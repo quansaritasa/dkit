@@ -202,6 +202,12 @@ class Gallery(Server):
         lift = self.page.evaluate("getComputedStyle(document.querySelector('.k-fx-lift')).getPropertyValue('--k-fx-lift').trim()")
         self.assertEqual(lift, "-2px")
 
+    def test_item_hover_variants(self):
+        get = lambda c: self.page.evaluate("c => { const e = document.querySelector(c); const s = getComputedStyle(e); return [s.getPropertyValue('--k-item-x').trim() || '0px', s.getPropertyValue('--k-item-y').trim() || '-2px'] }", c)
+        self.assertEqual(get("button.k-item:not([class*=k-item-])"), ["0px", "-2px"])
+        self.assertEqual(get(".k-item-slide"), ["2px", "0px"])
+        self.assertEqual(get(".k-item-raise-left"), ["-2px", "-2px"])
+
     def test_busy_state(self):
         b = self.page.locator("button:has-text('Save')").first
         b.click()

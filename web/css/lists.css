@@ -13,10 +13,11 @@
 .k-list-hover .k-list-item { cursor: pointer; transition: background var(--k-fx-speed) }
 .k-list-hover .k-list-item:hover { background: var(--k-soft) }
 
-/* ---------- Item: selectable row with an intent accent bar (k-item [k-item-<intent>], aria-current) ---------- */
+/* ---------- Item: selectable row with an intent accent bar (k-item [k-item-<intent>], aria-current). Hover: raise (default), k-item-slide (right), k-item-raise-left ---------- */
 .k-item { display: block; width: 100%; text-align: left; margin: 0 0 var(--k-s-1); padding: var(--k-s-2) var(--k-s-3) var(--k-s-2) var(--k-s-3); background: var(--k-surface); border: 1px solid var(--k-line); border-radius: var(--k-r); position: relative; overflow: hidden; cursor: pointer; color: inherit;
   transition: background var(--k-fx-speed), border-color var(--k-fx-speed), box-shadow var(--k-fx-speed), transform var(--k-fx-speed) }
-.k-item:hover { background: var(--k-soft); border-color: var(--k-line-strong); transform: translateX(var(--k-item-shift, 2px)) }
+.k-item:hover { background: var(--k-soft); border-color: var(--k-line-strong); transform: translate(var(--k-item-x, 0px), var(--k-item-y, -2px)) }
+.k-item-slide { --k-item-x: 2px; --k-item-y: 0px } .k-item-raise-left { --k-item-x: -2px }
 .k-item::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 0.25rem; background: var(--k-faint); transition: background var(--k-med) }
 .k-item-success::before { background: var(--k-success) } .k-item-warn::before { background: var(--k-warn) }
 .k-item-danger::before { background: var(--k-danger) } .k-item-info::before, .k-item-primary::before { background: var(--k-accent) }

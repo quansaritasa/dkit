@@ -225,7 +225,7 @@ Every interactive control reads the same effect tokens:
 [data-theme="ocean"] { --k-fx-ripple: 1; --k-fx-press: .95 }
 /* 2. one control type in one theme */
 [data-theme="ocean"] .k-btn { --k-fx-lift: -2px; --k-fx-shadow: var(--k-shadow) }
-[data-theme="ocean"] .k-item { --k-item-shift: 0px }       /* no slide on list rows */
+[data-theme="ocean"] .k-item { --k-item-y: 0px }       /* no raise on list rows; k-item-slide / k-item-raise-left pick other hovers */
 ```
 ```html
 <!-- 3. one element: k-fx-* beats theme and control rules (!important on purpose) -->
