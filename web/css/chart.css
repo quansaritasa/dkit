@@ -1,0 +1,33 @@
+/* chart.css — kit.chart() SVG charts. Colors come from --k-chart-1..8 (tokens.css), so themes recolor with no re-render. */
+.k-chart { position: relative; width: 100%; min-height: 120px; color: var(--k-muted); font-size: 11px }
+.k-chart svg { display: block; width: 100%; overflow: visible }
+.k-chart-grid line { stroke: var(--k-chart-grid); stroke-width: 1 }
+.k-chart-axis text { fill: var(--k-chart-axis); font-size: 11px; font-variant-numeric: tabular-nums }
+.k-chart-axis line, .k-chart-axis path { stroke: var(--k-line-strong) }
+.k-chart-line { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; stroke-dasharray: var(--k-len, 0); animation: k-draw .8s var(--k-ease) both }
+.k-chart-area { opacity: .16; transition: opacity var(--k-fx-speed) }
+.k-chart-bar { transform-box: fill-box; transform-origin: bottom; animation: k-grow-y .5s var(--k-ease) both; transition: opacity var(--k-fx-speed), filter var(--k-fx-speed) }
+.k-chart-hbar { transform-box: fill-box; transform-origin: left; animation: k-grow-x .5s var(--k-ease) both; transition: opacity var(--k-fx-speed), filter var(--k-fx-speed) }
+.k-chart-slice { transition: opacity var(--k-fx-speed), transform var(--k-fx-speed) var(--k-ease); transform-origin: center; stroke: var(--k-surface); stroke-width: 2 }
+.k-chart-dot { stroke: var(--k-surface); stroke-width: 2; transition: r var(--k-fx-speed) }
+.k-chart-hit { fill: transparent; cursor: crosshair }
+.k-chart:has(.k-chart-bar:hover) .k-chart-bar:not(:hover), .k-chart:has(.k-chart-hbar:hover) .k-chart-hbar:not(:hover), .k-chart:has(.k-chart-slice:hover) .k-chart-slice:not(:hover) { opacity: .45 }
+.k-chart-slice:hover { transform: scale(1.03) }
+.k-chart-cross { stroke: var(--k-line-strong); stroke-width: 1; pointer-events: none }
+.k-chart-center { fill: var(--k-ink); font-size: 22px; font-weight: 750; font-variant-numeric: tabular-nums }
+.k-chart-center-sub { fill: var(--k-muted); font-size: 11px }
+.k-chart-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-bottom: 8px; font-size: 12px; color: var(--k-text) }
+.k-chart-legend-item { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; border: 0; background: none; padding: 0; color: inherit; font: inherit }
+.k-chart-legend-item[aria-pressed="false"] { opacity: .4 }
+.k-chart-key { width: 12px; height: 10px; border-radius: 3px; flex: none }
+.k-chart-key-line { height: 3px; border-radius: 2px; width: 14px }
+.k-chart-tip { position: absolute; z-index: 5; pointer-events: none; min-width: 120px; padding: 8px 10px; border-radius: 10px; background: var(--k-raised); border: 1px solid var(--k-line); box-shadow: var(--k-shadow-pop); font-size: 12px; color: var(--k-muted); opacity: 0; transition: opacity var(--k-fast); white-space: nowrap }
+.k-chart-tip[data-show] { opacity: 1 }
+.k-chart-tip-title { color: var(--k-muted); margin-bottom: 4px; font-size: 11px }
+.k-chart-tip-row { display: flex; align-items: center; gap: 8px }
+.k-chart-tip-row b { color: var(--k-ink); font-variant-numeric: tabular-nums; margin-left: auto; padding-left: 12px }
+.k-chart-table { margin-top: 8px; font-size: 12px }
+.k-chart-table > summary { cursor: pointer; color: var(--k-muted); width: fit-content }
+.k-chart[data-static] :is(.k-chart-line, .k-chart-bar, .k-chart-hbar, .k-chart-slice, .k-chart-dot) { animation: none !important }
+.k-spark { display: inline-block; vertical-align: middle; width: var(--k-spark-w, 96px); height: var(--k-spark-h, 26px) }
+.k-spark path { fill: none; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round }

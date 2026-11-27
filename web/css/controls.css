@@ -1,0 +1,175 @@
+/* controls.css — inputs people act on: button, toggle, swap, FAB, segmented, inputs, select, check, radio,
+   switch, range, file, rating, field. Intent modifiers set --k-c* (color set); style modifiers consume them. */
+
+/* ---------- Intent color sets (shared by btn, badge, alert, check, …) ---------- */
+.k-btn, .k-badge, .k-check, .k-radio, .k-switch, .k-range, .k-progress, .k-radial, .k-alert, .k-toast, .k-status, .k-dot, .k-spinner {
+  --k-c: var(--k-accent); --k-c-hover: var(--k-accent-hover); --k-c-soft: var(--k-accent-soft); --k-c-text: var(--k-accent); --k-c-line: var(--k-accent); --k-c-ink: var(--k-on-accent);
+}
+/* alert with no intent = error banner */
+.k-alert { --k-c: var(--k-danger); --k-c-hover: var(--k-danger-hover); --k-c-soft: var(--k-danger-soft); --k-c-text: var(--k-danger-text); --k-c-line: var(--k-danger-line); --k-c-ink: #fff }
+[class*="-primary"] { --k-c: var(--k-accent); --k-c-hover: var(--k-accent-hover); --k-c-soft: var(--k-accent-soft); --k-c-text: var(--k-accent); --k-c-line: var(--k-accent); --k-c-ink: var(--k-on-accent) }
+[class*="-success"] { --k-c: var(--k-success); --k-c-hover: var(--k-success-hover); --k-c-soft: var(--k-success-soft); --k-c-text: var(--k-success-text); --k-c-line: var(--k-success-line); --k-c-ink: #fff }
+[class*="-warn"]    { --k-c: var(--k-warn); --k-c-hover: var(--k-warn-hover); --k-c-soft: var(--k-warn-soft); --k-c-text: var(--k-warn-text); --k-c-line: var(--k-warn-line); --k-c-ink: #fff }
+[class*="-danger"]  { --k-c: var(--k-danger); --k-c-hover: var(--k-danger-hover); --k-c-soft: var(--k-danger-soft); --k-c-text: var(--k-danger-text); --k-c-line: var(--k-danger-line); --k-c-ink: #fff }
+[class*="-info"]    { --k-c: var(--k-info); --k-c-hover: var(--k-info-hover); --k-c-soft: var(--k-info-soft); --k-c-text: var(--k-info-text); --k-c-line: var(--k-info-line); --k-c-ink: #fff }
+[class*="-neutral"] { --k-c: var(--k-neutral); --k-c-hover: var(--k-neutral-hover); --k-c-soft: var(--k-neutral-soft); --k-c-text: var(--k-neutral-text); --k-c-line: var(--k-neutral-line); --k-c-ink: var(--k-surface) }
+
+/* ---------- Button: k-btn [intent] [style] [size] [shape] ---------- */
+.k-btn {
+  position: relative; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  height: var(--k-btn-h, var(--k-h)); padding: 0 var(--k-btn-px, 12px); border: 1px solid var(--k-line); border-radius: var(--k-btn-radius, var(--k-r));
+  background: var(--k-surface); color: var(--k-muted); font-size: var(--k-btn-fs, 13px); line-height: 1; cursor: pointer; white-space: nowrap; user-select: none; text-decoration: none;
+}
+.k-btn:hover:not(:disabled) { background: var(--k-soft); border-color: var(--k-line-strong); color: var(--k-ink) }
+.k-btn:disabled, .k-btn[aria-disabled="true"] { opacity: .45; cursor: not-allowed }
+/* intent without a style = solid */
+.k-btn:is(.k-btn-primary, .k-btn-success, .k-btn-warn, .k-btn-danger, .k-btn-info, .k-btn-neutral) { background: var(--k-c); border-color: var(--k-c); color: var(--k-c-ink); font-weight: 600 }
+.k-btn:is(.k-btn-primary, .k-btn-success, .k-btn-warn, .k-btn-danger, .k-btn-info, .k-btn-neutral):hover:not(:disabled) { background: var(--k-c-hover); border-color: var(--k-c-hover); color: var(--k-c-ink) }
+/* styles */
+.k-btn.k-btn-outline { background: transparent; border-color: var(--k-c-line); color: var(--k-c-text) }
+.k-btn.k-btn-outline:hover:not(:disabled) { background: var(--k-c-soft); border-color: var(--k-c); color: var(--k-c-text) }
+.k-btn.k-btn-soft { background: var(--k-c-soft); border-color: transparent; color: var(--k-c-text) }
+.k-btn.k-btn-soft:hover:not(:disabled) { background: var(--k-c-soft); border-color: var(--k-c-line); color: var(--k-c-text); filter: brightness(.97) }
+.k-btn.k-btn-flat { background: transparent; border-color: transparent; color: var(--k-c-text) }
+.k-btn.k-btn-flat:not([class*="-primary"], [class*="-success"], [class*="-warn"], [class*="-danger"], [class*="-info"]) { color: var(--k-muted) }
+.k-btn.k-btn-flat:hover:not(:disabled) { background: var(--k-soft); border-color: transparent; color: var(--k-c-text) }
+.k-btn.k-btn-link { background: none; border-color: transparent; color: var(--k-accent); height: auto; padding: 0; text-decoration: underline transparent; text-underline-offset: 3px }
+.k-btn.k-btn-link:hover:not(:disabled) { background: none; color: var(--k-accent-hover); text-decoration-color: currentColor }
+/* sizes */
+.k-btn-xs { --k-btn-h: var(--k-h-xs); --k-btn-px: 8px; --k-btn-fs: 11px; --k-btn-radius: var(--k-r-xs) }
+.k-btn-sm { --k-btn-h: var(--k-h-sm); --k-btn-px: 10px; --k-btn-fs: 12px; --k-btn-radius: var(--k-r-sm) }
+.k-btn-lg { --k-btn-h: var(--k-h-lg); --k-btn-px: 16px; --k-btn-fs: 14px; --k-btn-radius: 11px }
+.k-btn-xl { --k-btn-h: var(--k-h-xl); --k-btn-px: 22px; --k-btn-fs: 16px; --k-btn-radius: 13px }
+/* shapes */
+.k-btn-round { --k-btn-radius: var(--k-r-pill) }
+.k-btn-circle { --k-btn-radius: 50%; width: var(--k-btn-h, var(--k-h)); padding: 0 }
+.k-btn-square { width: var(--k-btn-h, var(--k-h)); padding: 0 }
+.k-btn-block { display: flex; width: 100% }
+/* toggle button: aria-pressed (kit.js flips it on .k-btn-toggle) */
+.k-btn[aria-pressed="true"] { background: var(--k-c-soft); border-color: var(--k-c-line); color: var(--k-c-text); box-shadow: inset 0 1px 2px #0000001a }
+/* loading: aria-busy="true" (kit.busy(btn, promise)) */
+.k-btn[aria-busy="true"] { color: transparent !important; pointer-events: none }
+.k-btn[aria-busy="true"] > * { visibility: hidden }
+.k-btn[aria-busy="true"]::after { content: ""; position: absolute; width: 1.1em; height: 1.1em; border-radius: 50%; border: 2px solid var(--k-busy-color, currentColor); border-color: var(--k-muted) var(--k-muted) var(--k-muted) transparent; animation: k-spin .7s linear infinite }
+.k-btn:is([class*="-primary"], [class*="-success"], [class*="-warn"], [class*="-danger"], [class*="-info"]):not(.k-btn-outline, .k-btn-soft, .k-btn-flat, .k-btn-link)[aria-busy="true"]::after { border-color: #fff #fff #fff transparent }
+
+/* Swap: two children, aria-pressed picks which shows (kit.js toggles on click) */
+.k-swap { position: relative; display: inline-grid; place-items: center; cursor: pointer }
+.k-swap:not(.k-btn) { background: none; border: 0; padding: 0; color: inherit }
+.k-swap > * { grid-area: 1 / 1; transition: transform var(--k-med) var(--k-ease), opacity var(--k-med) }
+.k-swap > .k-swap-on, .k-swap[aria-pressed="true"] > .k-swap-off { opacity: 0; transform: rotate(-90deg) scale(.6) }
+.k-swap[aria-pressed="true"] > .k-swap-on { opacity: 1; transform: none }
+
+/* FAB: floating action button */
+.k-fab { position: fixed; right: 24px; bottom: 24px; z-index: 800; --k-btn-h: 52px; --k-btn-radius: 50%; width: 52px; padding: 0; box-shadow: var(--k-shadow-pop); font-size: 20px }
+
+/* Segmented control: .k-seg > .k-seg-item[aria-pressed] (kit.js keeps one pressed, fires "change") */
+.k-seg { display: inline-flex; gap: 2px; padding: 3px; background: var(--k-sunken); border: 1px solid var(--k-line); border-radius: var(--k-r) }
+.k-seg-item { border: 0; background: none; color: var(--k-muted); padding: 0 12px; height: calc(var(--k-h) - 8px); border-radius: var(--k-r-sm); font-size: 13px; font-weight: 600; cursor: pointer; transition: background var(--k-fx-speed), color var(--k-fx-speed), box-shadow var(--k-fx-speed) }
+.k-seg-item:hover { color: var(--k-ink) }
+.k-seg-item[aria-pressed="true"], .k-seg-item[aria-checked="true"] { background: var(--k-surface); color: var(--k-ink); box-shadow: var(--k-shadow-sm) }
+
+/* ---------- Text input / textarea / select ---------- */
+.k-input, .k-select, .k-textarea {
+  width: 100%; border: 1px solid var(--k-line); border-radius: var(--k-input-radius, var(--k-r)); background: var(--k-surface);
+  color: var(--k-ink); padding: 0 12px; height: var(--k-input-h, var(--k-h)); outline: none;
+  transition: border-color var(--k-fx-speed), box-shadow var(--k-fx-speed), background var(--k-fx-speed);
+}
+.k-textarea, textarea.k-input { height: auto; min-height: 80px; padding: 8px 12px; line-height: 1.5; resize: vertical }
+.k-input:hover, .k-select:hover, .k-textarea:hover { border-color: var(--k-line-strong) }
+.k-input:focus, .k-select:focus, .k-textarea:focus { border-color: var(--k-accent); box-shadow: var(--k-fx-focus) }
+.k-input::placeholder, .k-textarea::placeholder { color: var(--k-faint) }
+.k-input:disabled, .k-select:disabled, .k-textarea:disabled { opacity: .55; cursor: not-allowed; background: var(--k-soft) }
+.k-input[aria-invalid="true"], .k-input-error, .k-select[aria-invalid="true"], .k-textarea[aria-invalid="true"] { border-color: var(--k-danger); --k-fx-focus: 0 0 0 3px var(--k-danger-soft) }
+.k-input-success { border-color: var(--k-success); --k-fx-focus: 0 0 0 3px var(--k-success-soft) }
+.k-input-sm, .k-select-sm { --k-input-h: var(--k-h-sm); font-size: 13px; --k-input-radius: var(--k-r-sm) }
+.k-input-lg, .k-select-lg { --k-input-h: var(--k-h-lg); font-size: 15px }
+.k-input-flat { border-color: transparent; background: var(--k-soft) }
+.k-select {
+  appearance: none; padding-right: 32px; cursor: pointer; text-overflow: ellipsis;
+  background-image: linear-gradient(45deg, transparent 50%, var(--k-faint) 50%), linear-gradient(135deg, var(--k-faint) 50%, transparent 50%);
+  background-position: calc(100% - 17px) 50%, calc(100% - 12px) 50%; background-size: 5px 5px; background-repeat: no-repeat;
+}
+.k-select[multiple] { height: auto; padding: 4px; background-image: none }
+input.k-input[type="date"], input.k-input[type="time"], input.k-input[type="datetime-local"] { padding-right: 8px }
+input.k-input[type="search"]::-webkit-search-cancel-button { cursor: pointer }
+
+/* Input group: <div class="k-input-group"><span class="k-input-addon">https://</span><input class="k-input"></div> */
+.k-input-group { display: flex; align-items: stretch }
+.k-input-group > * { border-radius: 0 !important; margin-left: -1px }
+.k-input-group > :first-child { border-radius: var(--k-r) 0 0 var(--k-r) !important; margin-left: 0 }
+.k-input-group > :last-child { border-radius: 0 var(--k-r) var(--k-r) 0 !important }
+.k-input-group > .k-input:focus { z-index: 1 }
+.k-input-addon { display: inline-flex; align-items: center; padding: 0 10px; background: var(--k-soft); border: 1px solid var(--k-line); color: var(--k-muted); font-size: 13px; white-space: nowrap }
+/* Input with a leading icon: <label class="k-input-icon">{icon}<input class="k-input"></label> */
+.k-input-icon { position: relative; display: block }
+.k-input-icon > .k-icon { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: var(--k-faint); pointer-events: none }
+.k-input-icon > .k-input { padding-left: 32px }
+
+/* ---------- Checkbox / radio / switch (native inputs, appearance:none) ---------- */
+.k-check, .k-radio, .k-switch {
+  appearance: none; margin: 0; flex: none; cursor: pointer; display: inline-grid; place-content: center;
+  border: 1.5px solid var(--k-line-strong); background: var(--k-surface); vertical-align: middle;
+  transition: background var(--k-fx-speed), border-color var(--k-fx-speed), box-shadow var(--k-fx-speed);
+}
+.k-check { width: var(--k-check-size, 18px); height: var(--k-check-size, 18px); border-radius: 5px }
+.k-check::before { content: ""; width: 5px; height: 9px; border: solid var(--k-c-ink); border-width: 0 2px 2px 0; transform: translateY(-1px) rotate(45deg) scale(0); transition: transform var(--k-fx-speed) var(--k-ease) }
+.k-check:checked, .k-check:indeterminate { background: var(--k-c); border-color: var(--k-c) }
+.k-check:checked::before { transform: translateY(-1px) rotate(45deg) scale(1) }
+.k-check:indeterminate::before { width: 9px; height: 0; border-width: 0 0 2px 0; transform: none }
+.k-radio { width: var(--k-check-size, 18px); height: var(--k-check-size, 18px); border-radius: 50% }
+.k-radio::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--k-c-ink); transform: scale(0); transition: transform var(--k-fx-speed) var(--k-ease) }
+.k-radio:checked { background: var(--k-c); border-color: var(--k-c) }
+.k-radio:checked::before { transform: scale(1) }
+.k-switch { --k-sw-w: 36px; --k-sw-h: 20px; width: var(--k-sw-w); height: var(--k-sw-h); border-radius: 999px; background: var(--k-line); border-color: transparent; place-content: center start; padding: 2px }
+.k-switch::before { content: ""; width: calc(var(--k-sw-h) - 4px); height: calc(var(--k-sw-h) - 4px); border-radius: 50%; background: #fff; box-shadow: 0 1px 2px #0003; transition: transform var(--k-med) var(--k-ease) }
+.k-switch:checked { background: var(--k-c) }
+.k-switch:checked::before { transform: translateX(calc(var(--k-sw-w) - var(--k-sw-h))) }
+.k-switch-sm { --k-sw-w: 28px; --k-sw-h: 16px } .k-switch-lg { --k-sw-w: 46px; --k-sw-h: 26px }
+.k-check-sm, .k-radio-sm { --k-check-size: 15px } .k-check-lg, .k-radio-lg { --k-check-size: 22px }
+.k-check:hover:not(:disabled), .k-radio:hover:not(:disabled) { border-color: var(--k-c) }
+.k-check:focus-visible, .k-radio:focus-visible, .k-switch:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--k-accent-ring) }
+.k-check:disabled, .k-radio:disabled, .k-switch:disabled { opacity: .45; cursor: not-allowed }
+.k-check:active:not(:disabled), .k-radio:active:not(:disabled), .k-switch:active:not(:disabled) { transform: scale(var(--k-fx-press)) }
+/* label wrapper: <label class="k-choice"><input class="k-check"> Text</label> */
+.k-choice { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; color: var(--k-text); user-select: none }
+.k-choice:has(:disabled) { opacity: .6; cursor: not-allowed }
+
+/* ---------- Range ---------- */
+.k-range { appearance: none; width: 100%; height: 20px; background: transparent; cursor: pointer; margin: 0; --k-range-pct: 50% }
+.k-range::-webkit-slider-runnable-track { height: 6px; border-radius: 999px; background: linear-gradient(to right, var(--k-c) var(--k-range-pct), var(--k-line) var(--k-range-pct)) }
+.k-range::-moz-range-track { height: 6px; border-radius: 999px; background: var(--k-line) }
+.k-range::-moz-range-progress { height: 6px; border-radius: 999px; background: var(--k-c) }
+.k-range::-webkit-slider-thumb { appearance: none; width: 18px; height: 18px; margin-top: -6px; border-radius: 50%; background: #fff; border: 2px solid var(--k-c); box-shadow: var(--k-shadow-sm); transition: transform var(--k-fx-speed), box-shadow var(--k-fx-speed) }
+.k-range::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: #fff; border: 2px solid var(--k-c) }
+.k-range:hover::-webkit-slider-thumb { transform: scale(1.12) }
+.k-range:focus-visible { outline: none }
+.k-range:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 4px var(--k-accent-ring) }
+.k-range:disabled { opacity: .45; cursor: not-allowed }
+
+/* ---------- File input ---------- */
+.k-file { width: 100%; color: var(--k-muted); font-size: 13px; border: 1px dashed var(--k-line-strong); border-radius: var(--k-r); padding: 6px; background: var(--k-soft); cursor: pointer; transition: border-color var(--k-fx-speed), background var(--k-fx-speed) }
+.k-file:hover, .k-file.k-file-over { border-color: var(--k-accent); background: var(--k-accent-soft) }
+.k-file::file-selector-button { margin-right: 10px; height: var(--k-h-sm); padding: 0 12px; border: 1px solid var(--k-line); border-radius: var(--k-r-sm); background: var(--k-surface); color: var(--k-ink); font: inherit; font-weight: 600; cursor: pointer }
+
+/* ---------- Rating: <div class="k-rating"><input type="radio" name="r" class="k-rating-star" aria-label="1">…</div> ---------- */
+.k-rating { display: inline-flex; gap: 2px; --k-star: var(--k-warn) }
+.k-rating-star { appearance: none; margin: 0; width: var(--k-star-size, 22px); height: var(--k-star-size, 22px); cursor: pointer; background: var(--k-star);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z'/%3E%3C/svg%3E") center / contain no-repeat;
+  transition: transform var(--k-fx-speed), background var(--k-fx-speed) }
+.k-rating:not(:has(:checked)) .k-rating-star, .k-rating-star:checked ~ .k-rating-star { background: var(--k-line-strong) }
+.k-rating:hover .k-rating-star { background: var(--k-star) }
+.k-rating .k-rating-star:hover ~ .k-rating-star { background: var(--k-line-strong) }
+.k-rating-star:hover { transform: scale(1.15) }
+.k-rating-star:focus-visible { outline: 2px solid var(--k-accent); outline-offset: 1px }
+.k-rating-sm { --k-star-size: 16px } .k-rating-lg { --k-star-size: 30px }
+
+/* ---------- Field: label + control + hint/error ---------- */
+.k-field { display: flex; flex-direction: column; gap: 5px; min-width: 0 }
+.k-field-label { font-size: 13px; font-weight: 600; color: var(--k-ink) }
+.k-field-label .k-req { color: var(--k-danger); margin-left: 2px }
+.k-field-hint { font-size: 12px; color: var(--k-faint) }
+.k-field-error { font-size: 12px; color: var(--k-danger-text) }
+.k-fieldset { border: 1px solid var(--k-line); border-radius: var(--k-r-lg); padding: 12px 14px 14px; margin: 0; display: flex; flex-direction: column; gap: 12px }
+.k-fieldset > legend { padding: 0 6px; font-size: 12px; font-weight: 700; color: var(--k-muted); text-transform: uppercase; letter-spacing: .05em }

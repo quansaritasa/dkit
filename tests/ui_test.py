@@ -1,0 +1,316 @@
+"""Browser tests for kit.js + kit.css, run against the template app's dev server.
+
+    pip install playwright && playwright install chromium
+    python3 -m unittest discover -s tests -p "*_test.py"
+
+Covers the http transport only; the Wails transport needs a real desktop build.
+"""
+import os
+import re
+import subprocess
+import unittest
+from pathlib import Path
+
+from playwright.sync_api import sync_playwright
+
+ROOT = Path(__file__).resolve().parent.parent
+TEMPLATE = ROOT / "templates" / "wails"
+
+
+class Server(unittest.TestCase):
+    """Starts the template dev server and one browser for the whole class."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.srv = subprocess.Popen(["go", "run", "./cmd/web", "-addr", "127.0.0.1:0"], cwd=TEMPLATE,
+                                   stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, env={**os.environ})
+        line = cls.srv.stdout.readline()
+        m = re.search(r"(http://\S+)", line)
+        if not m:
+            cls.srv.kill()
+            raise RuntimeError("dev server did not start: " + line)
+        cls.url = m.group(1)
+        cls.pw = sync_playwright().start()
+        cls.browser = cls.pw.chromium.launch()
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.browser.close()
+        cls.pw.stop()
+        cls.srv.kill()
+        cls.srv.wait()
+        cls.srv.stdout.close()
+
+    def tearDown(self):
+        self.page.close()
+        self.assertEqual(self.errors, [])
+
+    def kit(self, expr):
+        """Run expr with `kit` bound to the page's kit.js module."""
+        return self.page.evaluate(f"async () => {{ const kit = await import('/kit/kit.js'); return {expr}; }}")
+
+
+class KitUI(Server):
+    def setUp(self):
+        self.page = self.browser.new_page()
+        self.errors = []
+        self.page.on("pageerror", lambda e: self.errors.append(str(e)))
+        self.page.goto(self.url)
+        self.page.wait_for_selector(".k-item")
+
+    def test_transport_file(self):
+        body = self.page.evaluate("fetch('/kit/transport.js').then(r => r.text())")
+        self.assertEqual(body, 'export const mode = "http";\nexport const bridge = "";\n')
+
+    def test_call_and_user_error(self):
+        self.assertEqual(len(self.kit("await kit.call('items')")), 2)
+        msg = self.kit("await kit.call('items/add', {text: ' '}).then(() => 'ok', e => e.message)")
+        self.assertEqual(msg, "text is empty")
+        msg = self.kit("await kit.call('nope').then(() => 'ok', e => e.message)")
+        self.assertIn("unknown method", msg)
+
+    def test_confirm_cancel_and_ok(self):
+        self.page.fill("#text", "one")
+        self.page.click("#add button")
+        self.page.click("dialog[open] .k-btn:not(.k-btn-primary)")
+        self.assertEqual(self.page.locator("dialog").count(), 0)
+        self.assertEqual(self.page.locator(".k-item").count(), 2)
+        self.page.fill("#text", "two")
+        self.page.click("#add button")
+        self.page.click("dialog[open] .k-btn-primary")
+        self.page.wait_for_selector(".k-toast-success")
+        self.assertEqual(self.page.locator(".k-item").count(), 3)
+
+    def test_theme_list_toggle_and_persist(self):
+        self.assertEqual(self.kit("kit.theme.list"), ["light", "dark"])
+        self.kit("kit.theme.set('light')")
+        self.page.click("button[aria-label='Switch theme']")
+        self.assertEqual(self.page.evaluate("document.documentElement.dataset.theme"), "dark")
+        self.assertTrue(self.page.evaluate("document.documentElement.classList.contains('dark')"))
+        self.page.reload()
+        self.page.wait_for_selector(".k-item")
+        self.assertEqual(self.page.evaluate("document.documentElement.dataset.theme"), "dark")
+        bg = self.page.evaluate("getComputedStyle(document.body).getPropertyValue('--k-surface').trim()")
+        self.assertEqual(bg, "#131c2f")
+        self.kit("kit.theme.set('nope')")
+        self.assertEqual(self.page.evaluate("document.documentElement.dataset.theme"), "dark")
+
+    def test_on_fans_out_and_cancel_stops_delivery(self):
+        got = self.kit("""await new Promise((resolve) => {
+            const seen = [];
+            const stop = kit.on('items:changed', () => seen.push('a'));
+            kit.on('items:changed', (n) => { seen.push('b' + n); setTimeout(() => resolve(seen), 200); });
+            stop();
+            setTimeout(() => kit.call('items/add', {text: 'evt'}), 300);  // let the SSE stream connect
+        })""")
+        self.assertEqual(len(got), 1)  # the cancelled handler never ran
+        self.assertRegex(got[0], r"^b\d+$")
+
+    def test_layout_utilities(self):
+        style = self.page.evaluate("""(() => { const d = document.createElement('div'); d.className = 'k-row k-gap-4';
+            document.body.append(d); const s = getComputedStyle(d); return [s.display, s.alignItems, s.columnGap]; })()""")
+        self.assertEqual(style, ["flex", "center", "16px"])
+
+
+class Gallery(Server):
+    """Every control on /gallery.html: behaviour, states and effects."""
+
+    def setUp(self):
+        self.page = self.browser.new_page(viewport={"width": 1280, "height": 900})
+        self.errors = []
+        self.page.on("pageerror", lambda e: self.errors.append(str(e)))
+        self.page.goto(self.url.replace("/#", "/gallery.html#"))
+        self.page.wait_for_selector("#c-scatter svg")
+
+    def test_all_charts_render(self):
+        for c in ["c-line", "c-area", "c-bar", "c-stacked", "c-hbar", "c-donut", "c-pie", "c-scatter"]:
+            self.assertEqual(self.page.locator(f"#{c} svg[role=img]").count(), 1, c)
+        self.assertEqual(self.page.locator("#c-bar .k-chart-bar").count(), 8)
+        self.assertEqual(self.page.locator("#c-donut .k-chart-slice").count(), 4)
+        self.assertEqual(self.page.locator("#c-line .k-chart-legend-item").count(), 3)
+        self.assertEqual(self.page.locator("#c-area .k-chart-legend:not([hidden])").count(), 0)  # one series: no legend box
+
+    def test_chart_tooltip_and_legend_toggle(self):
+        self.page.locator("#c-line").scroll_into_view_if_needed()
+        box = self.page.locator("#c-line svg").bounding_box()
+        self.page.mouse.move(box["x"] + box["width"] * 0.5, box["y"] + box["height"] * 0.5)
+        self.page.wait_for_selector("#c-line .k-chart-tip[data-show]")
+        self.assertEqual(self.page.locator("#c-line .k-chart-tip-row").count(), 3)
+        self.page.click("#c-line .k-chart-legend-item >> nth=1")
+        self.assertEqual(self.page.locator("#c-line .k-chart-line").count(), 2)
+        self.assertEqual(self.page.locator("#c-line .k-chart-legend-item[aria-pressed=false]").count(), 1)
+
+    def test_chart_colors_follow_theme_tokens(self):
+        fill = self.page.locator("#c-bar .k-chart-bar >> nth=0").get_attribute("fill")
+        self.assertEqual(fill, "var(--k-chart-1)")
+
+    def test_dropdown_menu_keyboard(self):
+        self.page.locator("#demo-dropdown").scroll_into_view_if_needed()
+        self.page.click("#demo-dropdown")
+        self.page.wait_for_selector(".k-menu")
+        self.assertEqual(self.page.get_attribute("#demo-dropdown", "aria-expanded"), "true")
+        self.page.keyboard.press("ArrowDown")
+        self.page.keyboard.press("Enter")
+        self.page.wait_for_selector(".k-toast:has-text('Picked dup')")
+        self.assertEqual(self.page.locator(".k-menu").count(), 0)
+        self.page.click("#demo-dropdown")
+        self.page.keyboard.press("Escape")
+        self.assertEqual(self.page.locator(".k-menu").count(), 0)
+
+    def test_context_menu(self):
+        self.page.locator("#demo-context").scroll_into_view_if_needed()
+        self.page.click("#demo-context", button="right")
+        self.page.click(".k-menu-item:has-text('Rename')")
+        self.page.wait_for_selector(".k-toast:has-text('Context: rename')")
+
+    def test_combobox_multi_search(self):
+        self.page.locator("#demo-combo-multi").scroll_into_view_if_needed()
+        self.page.click("#demo-combo-multi")
+        self.page.keyboard.type("ru")
+        self.assertEqual(self.page.locator(".k-menu-item").count(), 1)
+        self.page.keyboard.press("Enter")
+        self.page.keyboard.press("Escape")
+        self.assertEqual(self.page.evaluate("document.getElementById('demo-combo-multi').value"), ["Go", "C#", "Rust"])
+        self.page.click("#demo-combo-multi .k-chip-remove >> nth=0")
+        self.assertEqual(self.page.evaluate("document.getElementById('demo-combo-multi').value"), ["C#", "Rust"])
+
+    def test_toggle_swap_segmented(self):
+        self.page.click("#demo-toggle")
+        self.assertEqual(self.page.get_attribute("#demo-toggle", "aria-pressed"), "true")
+        self.page.click("#demo-swap")
+        self.assertEqual(self.page.get_attribute("#demo-swap", "aria-pressed"), "true")
+        self.page.click("#demo-seg .k-seg-item >> nth=2")
+        pressed = self.page.eval_on_selector_all("#demo-seg .k-seg-item", "xs => xs.map(x => x.getAttribute('aria-pressed'))")
+        self.assertEqual(pressed, ["false", "false", "true"])
+        self.page.wait_for_selector(".k-toast:has-text('Range: month')")
+
+    def test_ripple_effect_class_and_theme_override(self):
+        self.page.dispatch_event("#demo-ripple", "pointerdown", {"clientX": 5, "clientY": 5})
+        self.assertEqual(self.page.locator("#demo-ripple .k-ripple").count(), 1)
+        self.page.dispatch_event("#demo-fx-none", "pointerdown")
+        self.assertEqual(self.page.locator("#demo-fx-none .k-ripple").count(), 0)
+        # a theme turns the effect on for every button by setting the token on the control class
+        self.page.add_style_tag(content=".k-btn { --k-fx-ripple: 1 }")
+        self.page.dispatch_event("#demo-toggle", "pointerdown")
+        self.assertEqual(self.page.locator("#demo-toggle .k-ripple").count(), 1)
+        self.page.dispatch_event("#demo-fx-none", "pointerdown")  # k-fx-none still wins on that element
+        self.assertEqual(self.page.locator("#demo-fx-none .k-ripple").count(), 0)
+
+    def test_effect_tokens_reach_computed_style(self):
+        press = self.page.evaluate("getComputedStyle(document.querySelector('#demo-fx-none')).getPropertyValue('--k-fx-press').trim()")
+        self.assertEqual(press, "1")
+        lift = self.page.evaluate("getComputedStyle(document.querySelector('.k-fx-lift')).getPropertyValue('--k-fx-lift').trim()")
+        self.assertEqual(lift, "-2px")
+
+    def test_busy_state(self):
+        b = self.page.locator("button:has-text('Save')").first
+        b.click()
+        self.assertEqual(b.get_attribute("aria-busy"), "true")
+        self.page.wait_for_selector(".k-toast:has-text('Saved')")
+        self.assertIsNone(b.get_attribute("aria-busy"))
+
+    def test_range_fill_and_rating(self):
+        self.page.fill("#demo-range", "80")
+        self.assertEqual(self.page.evaluate("document.getElementById('demo-range').style.getPropertyValue('--k-range-pct')"), "80%")
+        self.page.click("#demo-rating .k-rating-star >> nth=4")
+        self.assertEqual(self.page.evaluate("document.getElementById('demo-rating').value"), 5)
+
+    def test_table_sort_and_tabs(self):
+        self.page.click("#demo-table th:has-text('Runs')")
+        self.assertEqual(self.page.get_attribute("#demo-table th:has-text('Runs')", "aria-sort"), "ascending")
+        self.assertIn("Linus", self.page.inner_text("#demo-table tbody tr >> nth=0"))
+        self.page.click("#demo-table th:has-text('Runs')")
+        self.assertIn("Grace", self.page.inner_text("#demo-table tbody tr >> nth=0"))
+        tab = self.page.locator(".k-tabs:not(.k-tabs-pills):not(.k-tabs-boxed) .k-tab >> nth=1")
+        tab.click()
+        self.assertEqual(tab.get_attribute("aria-selected"), "true")
+        self.page.keyboard.press("ArrowRight")
+        self.assertEqual(self.page.locator(".k-tabs:not(.k-tabs-pills):not(.k-tabs-boxed) .k-tab >> nth=2").get_attribute("aria-selected"), "true")
+
+    def test_dialog_drawer_switch(self):
+        self.page.click("#demo-dialog")
+        self.page.click("dialog[open] .k-btn:has-text('CSV')")
+        self.page.wait_for_selector(".k-toast:has-text('Export csv')")
+        self.page.click("#demo-drawer")
+        self.page.wait_for_selector(".k-drawer[open]")
+        self.page.keyboard.press("Escape")
+        self.page.wait_for_selector(".k-drawer", state="detached")
+        self.page.click("#demo-switch")
+        self.assertFalse(self.page.is_checked("#demo-switch"))
+
+
+FAKE_ELECTRON = """
+window.__events = {};
+const items = [{ text: 'one', status: 'done' }];
+window.dkit = {
+  call: async (method, argsJSON) => {
+    const a = JSON.parse(argsJSON);
+    if (method === 'items') return JSON.stringify(items);
+    if (method === 'items/add') {
+      if (!String(a.text || '').trim()) throw new Error("Error invoking remote method 'dkit:call': Error: text is empty");
+      items.push({ text: a.text, status: 'new' });
+      setTimeout(() => (window.__events['items:changed'] || []).forEach((cb) => cb(items.length)), 10);
+      return JSON.stringify(items);
+    }
+    throw new Error("Error invoking remote method 'dkit:call': Error: unknown method \\"" + method + "\\"");
+  },
+  on: (name, cb) => { (window.__events[name] = window.__events[name] || []).push(cb); },
+};
+"""
+
+FAKE_TAURI = """
+window.__listeners = {};
+const items = [{ text: 'one', status: 'done' }, { text: 'two', status: 'new' }];
+window.__TAURI__ = {
+  core: { invoke: async (cmd, { method, args }) => {
+    if (cmd !== 'dkit_call') throw 'wrong command ' + cmd;
+    const a = JSON.parse(args);
+    if (method === 'items') return JSON.stringify(items);
+    if (method === 'items/add') { if (!String(a.text || '').trim()) throw 'text is empty'; items.push({ text: a.text, status: 'new' });
+      setTimeout(() => (window.__listeners['items:changed'] || []).forEach((cb) => cb({ payload: items.length })), 10); return JSON.stringify(items); }
+    throw 'unknown method "' + method + '"';
+  } },
+  event: { listen: async (name, cb) => { (window.__listeners[name] = window.__listeners[name] || []).push(cb); return () => {}; } },
+};
+"""
+
+
+class Hosts(Server):
+    """kit.js picks the Electron preload or Tauri global before the Go transport and speaks the same contract."""
+
+    def open_with(self, script):
+        self.page = self.browser.new_page()
+        self.errors = []
+        self.requests = []
+        self.page.on("pageerror", lambda e: self.errors.append(str(e)))
+        self.page.on("request", lambda r: self.requests.append(r.url))
+        self.page.add_init_script(script)
+        self.page.goto(self.url)
+        self.page.wait_for_selector(".k-item")
+
+    def check_host(self, name, start_count):
+        self.assertEqual(self.kit("await kit.transportName()"), name)
+        self.assertEqual(self.page.locator(".k-item").count(), start_count)
+        self.assertEqual(self.kit("await kit.call('items/add', {text: ' '}).then(() => 'ok', e => e.message)"), "text is empty")
+        self.assertIn("unknown method", self.kit("await kit.call('nope').then(() => 'ok', e => e.message)"))
+        got = self.kit("""await new Promise((resolve) => { kit.on('items:changed', (n) => resolve(n)); kit.call('items/add', {text: 'evt'}); })""")
+        self.assertEqual(got, start_count + 1)
+        self.assertFalse(any(u.endswith("/kit/transport.js") for u in self.requests), "Go transport must not be fetched")
+
+    def test_electron_preload(self):
+        self.open_with(FAKE_ELECTRON)
+        self.check_host("electron", 1)
+
+    def test_tauri_global(self):
+        self.open_with(FAKE_TAURI)
+        self.check_host("tauri", 2)
+
+    def test_set_transport_wins(self):
+        self.open_with("")
+        name = self.kit("""(kit.setTransport({ name: 'custom', call: async (m) => [{ text: m, status: 'info' }], listen() {} }), await kit.transportName())""")
+        self.assertEqual(name, "custom")
+        self.assertEqual(self.kit("await kit.call('hello')"), [{"text": "hello", "status": "info"}])
+
+
+if __name__ == "__main__":
+    unittest.main()

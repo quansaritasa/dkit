@@ -1,0 +1,12 @@
+/* kit.css — load this one file. Order matters: tokens first, effects before components.
+   Naming: k-<control> · k-<control>-<modifier> · k-fx-<effect> · tokens --k-<group>-<name>.
+   States are native/ARIA only (:hover :active :focus-visible :disabled [aria-pressed] [aria-busy] [aria-invalid] [aria-selected] [aria-current]).
+   App CSS should use var(--k-*) tokens, never raw colors. */
+@import url("css/tokens.css");
+@import url("css/base.css");
+@import url("css/layout.css");
+@import url("css/fx.css");
+@import url("css/controls.css");
+@import url("css/display.css");
+@import url("css/overlay.css");
+@import url("css/chart.css");

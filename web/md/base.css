@@ -1,0 +1,600 @@
+/* ===================== md-editor — base =====================
+   Document chrome the themes do not own, scoped to the class mount() applies.
+   Colours come from theme variables, so this stays structural and works with
+   every theme in light and dark alike.
+
+   The outline PANEL is deliberately absent: where it sits, how wide it is and
+   what colour it takes are host layout decisions. The library only promises the
+   markup — .outline-h2, .outline-h3, .outline-active, .outline-empty,
+   .outline-parent, .outline-toggle, .outline-actions-off — and demo/host.css
+   is a worked example of styling it. */
+
+/* ---------- paragraph / line spacing ---------- */
+/* The Line gap slider (a Qview host control) sets --good-view-gap on :root and
+   controls spacing everywhere, Good View on or off. This loads AFTER each
+   theme's own CSS, so at equal selector specificity it wins the cascade tie
+   and overrides whatever fixed margin a theme set. mount() sets .good-view
+   when the good-view transform ran — it splits <br>-separated lines into
+   their own <p>, so this same rule also fires between every line of a
+   line-per-entry file once that has run. */
+.md-editor p {
+  margin: 0 0 var(--good-view-gap, 1em);
+}
+/* Without Good View, a line-per-entry file stays ONE <p> full of bare <br>s —
+   the rule above never sees them. Giving <br> a block box is what lets
+   margin-top apply to it, so the slider reaches that case too. */
+.md-editor br {
+  display: block;
+  content: "";
+  margin-top: var(--good-view-gap, 1em);
+}
+
+/* "header: content" lines — the leading header becomes a highlighted chip. */
+.md-editor.good-view .md-kv-label {
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-radius: 3px;
+  padding: 0 3px;
+}
+
+/* ---------- collapsible sections ---------- */
+/* The glyph is a ::before, never a text node: a "−" inside the h2 would show up
+   in h2.textContent, which the outline labels and the browser's own find both
+   read. */
+.md-editor .sec-toggle {
+  display: inline-block;
+  width: 1.1em;
+  margin-right: 0.35em;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--muted, #888);
+  font: inherit;
+  font-weight: 400;
+  line-height: inherit;
+  text-align: left;
+  cursor: pointer;
+  opacity: 0.55;
+  transition: opacity 0.15s, color 0.15s;
+}
+.md-editor .sec-toggle::before { content: '\2212'; }                        /* minus, section open */
+.md-editor .sec-toggle[aria-expanded="false"]::before { content: '+'; }
+.md-editor .sec-toggle:hover { opacity: 1; color: var(--accent, currentColor); }
+.md-editor h2.sec-collapsed { opacity: 0.75; }
+
+/* ---------- source editor ---------- */
+/* Typography only. Whether the textarea is showing, where it sits and which of
+   it or the preview is visible are host layout decisions — createEditor adds
+   this class and touches nothing else.
+
+   The colours are literal, not theme variables. A host puts its textarea
+   BESIDE the mount element rather than inside it, because mount() rewrites that
+   element's innerHTML — and a sibling inherits none of the theme's custom
+   properties, so var(--text) would silently fall back and dark mode would never
+   engage. Verified in a browser: the two modes came out identical. A host that
+   wants exact theme colours overrides this rule with its own. */
+.md-editor-source {
+  border: none;
+  outline: none;
+  resize: none;
+  padding: 24px 28px 40px;
+  font-family: var(--mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
+  font-size: 14px;
+  line-height: 1.7;
+  color: #1f2937;
+  background: #fafbfc;
+}
+html.dark .md-editor-source {
+  color: #e2e8f0;
+  background: #0f172a;
+}
+
+/* ---------- wide tables ---------- */
+/* A table is only as narrow as its widest unbreakable cell, so one long
+   identifier — a code span holding a fully qualified call, say — can push it
+   well past the card it sits in. The card clips, because it must to keep its
+   rounded corners, and the right-hand columns end up unreachable rather than
+   merely off screen. transform.wrapTables puts every table in this box so the
+   overflow gets a scrollbar of its own; column widths are untouched, and a
+   table that already fits shows no scrollbar at all.
+
+   Only overflow-x is set. Pairing it with overflow-y: visible would be a lie —
+   the spec computes a visible axis to auto the moment the other axis scrolls —
+   but the box is content-height, so there is never anything to scroll
+   vertically and the page keeps owning up-and-down. */
+.md-editor .md-table-scroll {
+  overflow-x: auto;
+}
+
+/* ER tables: mermaid strokes every row and column in the border colour, which
+   reads as a dense grid. Lines inside a table go faint; its outline stays. */
+.md-editor .mermaid svg .row-rect-odd path[fill="none"],
+.md-editor .mermaid svg .row-rect-even path[fill="none"],
+.md-editor .mermaid svg .divider path[fill="none"] {
+  stroke: color-mix(in srgb, color-mix(in srgb, var(--accent) 60%, #1f2937) 30%, var(--mermaid-bg, #f6f8fa));
+}
+
+/* ER tables: the title band is not a shape of its own — it is the entity box
+   showing through above the first row, so mermaid fills it with mainBkg, the
+   same pale tint every flowchart node gets and a shade away from the rows.
+   mermaid has no theme variable for that band alone, so repaint it here: a
+   table then reads header-then-rows instead of one block of colour. Only the
+   filled path is touched — the outline path of the same group carries
+   fill="none".
+
+   --mermaid-er-header is the theme's to set, because no single formula suits
+   every theme: the fallback below tints the paper with the accent, which a
+   monochrome theme like eink cannot use — its light accent is near-black and
+   its dark accent near-white, so the same mix lands on a slab or on nothing.
+   Themes that fit the formula may simply leave it alone. The band's text is
+   #1f2937, so keep whatever a theme sets at 3:1 or better against that. */
+.md-editor .mermaid svg.erDiagram g.node > g.outer-path path[stroke="none"] {
+  fill: var(--mermaid-er-header, color-mix(in srgb, var(--accent) 45%, var(--mermaid-bg, #f6f8fa)));
+}
+
+/* ER tables: how connected a table is, in the colour of its title band.
+   mermaid-degree.js counts the OTHER tables each one links to and tags it —
+   none, one to four, five or more — so a hub and a stranded table are told
+   apart before any line is traced. Only the band changes; the rows keep the
+   theme's tints and stay readable.
+
+   These win over the plain band rule above by carrying one class more. The
+   middle bucket deliberately resolves to that same rule's colour, so a normal
+   table looks exactly as it did and only the two ends stand out. The band's
+   text is #1f2937, so an override has to stay light enough to keep 3:1. */
+.md-editor .mermaid svg.erDiagram g.node.mmd-deg-0 > g.outer-path path[stroke="none"] {
+  fill: var(--mermaid-er-deg-0, color-mix(in srgb, #64748b 35%, var(--mermaid-bg, #f6f8fa)));
+}
+.md-editor .mermaid svg.erDiagram g.node.mmd-deg-low > g.outer-path path[stroke="none"] {
+  fill: var(--mermaid-er-deg-low, var(--mermaid-er-header, color-mix(in srgb, var(--accent) 45%, var(--mermaid-bg, #f6f8fa))));
+}
+.md-editor .mermaid svg.erDiagram g.node.mmd-deg-high > g.outer-path path[stroke="none"] {
+  fill: var(--mermaid-er-deg-high, color-mix(in srgb, #f59e0b 55%, var(--mermaid-bg, #f6f8fa)));
+}
+
+/* ER text: every theme pins mermaid labels to 14px !important, but mermaid
+   sized the ER boxes with its own 42px font (mermaid.js ER_FONT). Table names
+   inherit that size; rows draw at 38px, so they never outgrow their columns. */
+.md-editor .mermaid-wrapper .mermaid svg.erDiagram g.node p,
+.md-editor .mermaid-wrapper .mermaid svg.erDiagram g.node text,
+.md-editor .mermaid-fullscreen-canvas .mermaid svg.erDiagram g.node p,
+.md-editor .mermaid-fullscreen-canvas .mermaid svg.erDiagram g.node text {
+  font-size: inherit !important;
+}
+.md-editor .mermaid-wrapper .mermaid svg.erDiagram g.node g.label:not(.name) p,
+.md-editor .mermaid-fullscreen-canvas .mermaid svg.erDiagram g.node g.label:not(.name) p {
+  font-size: 38px !important;
+}
+/* ER rows: mermaid insets a cell's text by half of er.entityPadding and nothing
+   more, so a value sits almost against its column's left rule. Nudge it over.
+
+   The nudge moves the label box; it is not padding inside it. mermaid measured
+   every foreignObject with its own 42px font while the cell draws at 38px,
+   which leaves most cells a sliver of slack but not all — the tightest cell of
+   a real schema already overflows its box by 0.6 units, and a foreignObject
+   clips what overflows, so padding would eat the end of that text. Moving the
+   box carries the text with it and clips nothing.
+
+   1px here is one SVG user unit, so the inset scales with the diagram like the
+   text does, instead of growing as the reader zooms out. */
+.md-editor .mermaid svg.erDiagram g.node g.label:not(.name) foreignObject {
+  translate: 7px 0;
+}
+
+/* ER relationships: mermaid leaves markerUnits at the SVG default of
+   strokeWidth, so a crow's foot is drawn at markerWidth TIMES the line's own
+   stroke-width — the markers are sized by the line, not set on their own. An ER
+   diagram is laid out in 42-unit type and then scaled down to fit its frame, so
+   the 1px mermaid bakes in lands under a screen pixel, and the markers shrink
+   with it: the cardinality at each end of a relationship is the one part of the
+   diagram a reader cannot make out. Three units carries both back.
+
+   !important because the width is baked as #<svg id> .edge-thickness-normal,
+   and no rule made of classes outranks an id. */
+.md-editor .mermaid svg.erDiagram path[data-edge] {
+  stroke-width: 3px !important;
+}
+
+/* Relationship labels on the lines: 40px, wrapping inside 480px — the same
+   rules mermaid measured them with (mermaid.js ER_EDGE_CSS). */
+.md-editor .mermaid-wrapper .mermaid svg.erDiagram .edgeLabel p,
+.md-editor .mermaid-fullscreen-canvas .mermaid svg.erDiagram .edgeLabel p {
+  font-size: 42px !important;
+}
+.md-editor .mermaid-wrapper .mermaid svg.erDiagram .edgeLabel div,
+.md-editor .mermaid-fullscreen-canvas .mermaid svg.erDiagram .edgeLabel div {
+  max-width: 480px !important;
+  white-space: normal !important;
+}
+/* Themes pad this box by 2px a side, which mermaid never measured: a label
+   laid out on one line then wraps to two and spills out of its box. */
+.md-editor .mermaid-wrapper .mermaid svg.erDiagram .edgeLabel foreignObject,
+.md-editor .mermaid-fullscreen-canvas .mermaid svg.erDiagram .edgeLabel foreignObject {
+  padding: 0 !important;
+}
+
+/* ---------- mermaid navigation: focus, minimap, table search ---------- */
+/* Focus: a clicked node, its neighbours and the edges between them stay; the
+   rest fades. Markers (crow's feet, arrowheads) hang off the edge path, so
+   they fade and light with it. */
+.md-editor .mermaid svg g.node { cursor: pointer; }
+/* Only the outer <g class="edgeLabel"> is faded, never the <span
+   class="edgeLabel"> mermaid also puts inside it: the span would fade its own
+   text a second time, inside a group that focus had just kept lit. */
+.md-editor .mermaid svg.mmd-focus g.node,
+.md-editor .mermaid svg.mmd-focus path[data-edge],
+.md-editor .mermaid svg.mmd-focus g.edgeLabel {
+  transition: opacity 0.15s;
+}
+.md-editor .mermaid svg.mmd-focus g.node:not(.mmd-hit),
+.md-editor .mermaid svg.mmd-focus path[data-edge]:not(.mmd-hit),
+.md-editor .mermaid svg.mmd-focus g.edgeLabel:not(.mmd-hit) {
+  opacity: 0.12;
+}
+.md-editor .mermaid svg.mmd-focus path[data-edge].mmd-hit {
+  stroke: var(--accent) !important;
+  stroke-width: 2.5px !important;
+}
+/* 2.5 was chosen against a 1px line. An ER relationship now starts at 3, so a
+   lit one goes to 4 — enough of a step to read as lit, without the line and its
+   crow's feet, both sized by this stroke-width, turning heavy. */
+.md-editor .mermaid svg.erDiagram.mmd-focus path[data-edge].mmd-hit {
+  stroke-width: 4px !important;
+}
+.md-editor .mermaid svg.mmd-focus g.node.mmd-hit-root {
+  filter: drop-shadow(0 0 6px var(--mermaid-focus-glow, #e11d48)) drop-shadow(0 0 14px var(--mermaid-focus-glow, #e11d48)) drop-shadow(0 0 28px var(--mermaid-focus-glow, #e11d48));
+}
+/* The neighbour the relations panel just jumped to: same glow in the theme's
+   accent, so it reads apart from the red focused table while both stay lit. */
+.md-editor .mermaid svg.mmd-focus g.node.mmd-peek {
+  filter: drop-shadow(0 0 6px var(--accent)) drop-shadow(0 0 14px var(--accent)) drop-shadow(0 0 28px var(--accent));
+}
+
+/* While a neighbour is peeked, the pair reads on its own: the focused table,
+   the peeked one and the line(s) between them stay lit; the rest of the
+   neighbourhood steps back, still visible. */
+.md-editor .mermaid svg.mmd-focus.mmd-peeking g.node.mmd-hit:not(.mmd-hit-root):not(.mmd-peek),
+.md-editor .mermaid svg.mmd-focus.mmd-peeking path[data-edge].mmd-hit:not(.mmd-pair),
+.md-editor .mermaid svg.mmd-focus.mmd-peeking g.edgeLabel.mmd-hit:not(.mmd-pair) {
+  opacity: 0.35;
+}
+
+/* Shift+click picks out a table; it must not also select diagram text. */
+.md-editor .mermaid-fullscreen-canvas { user-select: none; }
+.md-editor .mermaid-relations { user-select: text; }
+
+/* OS fullscreen: every theme sizes the canvas to 90% of the viewport inside a
+   dimmed backdrop; once the overlay owns the screen the canvas takes all of it. */
+.md-editor .mermaid-fullscreen-overlay:fullscreen { background: var(--mermaid-bg, #f6f8fa); }
+.md-editor .mermaid-fullscreen-overlay:fullscreen .mermaid-fullscreen-canvas {
+  width: 100vw;
+  height: 100vh;
+  border-radius: 0;
+}
+
+/* Fullscreen: the diagram is placed by one transform from the top-left corner,
+   so it must not also be centred by the canvas's flex layout. */
+.md-editor .mermaid-fullscreen-canvas .mermaid-fullscreen-diagram {
+  position: absolute;
+  left: 0;
+  top: 0;
+  margin: 0;
+  transform-origin: 0 0;
+}
+
+.md-editor .mermaid-minimap {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  overflow: hidden;
+  background: var(--mermaid-bg, var(--surface));
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+  cursor: crosshair;
+  z-index: 10;
+}
+.md-editor .mermaid-minimap .mermaid-minimap-diagram {
+  position: absolute;
+  left: 0;
+  top: 0;
+  margin: 0;
+  transform-origin: 0 0;
+  pointer-events: none;
+}
+.md-editor .mermaid-minimap-frame {
+  position: absolute;
+  border: 2px solid var(--accent);
+  /* Tinted, never solid: --accent-soft is an opaque colour in every theme,
+     and a solid frame hides the very tables it is framing. */
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+  border-radius: 2px;
+  pointer-events: none;
+  box-sizing: border-box;
+}
+
+/* The ER degree scale, named. It sits opposite the minimap, and passes every
+   pointer event through: a drag that starts on it still pans the diagram, and
+   a click still clears a focus. Swatch fills come from the same variables the
+   title bands use, so a theme that repaints one repaints the other. */
+.md-editor .mermaid-degree-legend {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 9px;
+  background: var(--mermaid-bg, var(--surface));
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 11px;
+  line-height: 1;
+  color: #1f2937;
+  pointer-events: none;
+  z-index: 10;
+}
+.md-editor .mermaid-degree-legend-title { opacity: 0.7; }
+.md-editor .mermaid-degree-key {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.md-editor .mermaid-degree-key i {
+  width: 11px;
+  height: 11px;
+  border: 1px solid color-mix(in srgb, #1f2937 30%, transparent);
+  border-radius: 2px;
+}
+.md-editor .mermaid-degree-key.mmd-deg-0 i {
+  background: var(--mermaid-er-deg-0, color-mix(in srgb, #64748b 35%, var(--mermaid-bg, #f6f8fa)));
+}
+.md-editor .mermaid-degree-key.mmd-deg-low i {
+  background: var(--mermaid-er-deg-low, var(--mermaid-er-header, color-mix(in srgb, var(--accent) 45%, var(--mermaid-bg, #f6f8fa))));
+}
+.md-editor .mermaid-degree-key.mmd-deg-high i {
+  background: var(--mermaid-er-deg-high, color-mix(in srgb, #f59e0b 55%, var(--mermaid-bg, #f6f8fa)));
+}
+
+.md-editor .mermaid-search { position: relative; }
+.md-editor .mermaid-search-input {
+  width: 180px;
+  height: 28px;
+  box-sizing: border-box;
+  padding: 0 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 13px;
+}
+.md-editor .mermaid-search-input:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+.md-editor .mermaid-search-list {
+  position: absolute;
+  top: 32px;
+  left: 0;
+  right: 0;
+  margin: 0;
+  padding: 4px 0;
+  list-style: none;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+  max-height: 260px;
+  overflow-y: auto;
+}
+.md-editor .mermaid-search-list[hidden] { display: none; }
+.md-editor .mermaid-search-list li {
+  padding: 4px 10px;
+  font-size: 13px;
+  color: var(--text);
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.md-editor .mermaid-search-list li.is-active,
+.md-editor .mermaid-search-list li:hover { background: var(--accent-soft, var(--border)); }
+
+/* The focused ER table's keys and relationships. Top-left, clear of the
+   toolbar (top-right), the minimap (bottom-right) and the degree legend
+   (bottom-left); a long list scrolls inside it. */
+.md-editor .mermaid-relations {
+  position: absolute;
+  left: 16px;
+  top: 16px;
+  width: 300px;
+  max-height: calc(100% - 80px);
+  overflow-y: auto;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+  font-size: 12px;
+  line-height: 1.4;
+  z-index: 11;
+}
+.md-editor .mermaid-relations[hidden] { display: none; }
+.md-editor .mermaid-relations-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.md-editor .mermaid-relations-name {
+  flex: 1;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.md-editor .mermaid-relations-name:hover { text-decoration: underline; }
+.md-editor .mermaid-relations-close {
+  border: 0;
+  background: none;
+  color: var(--text);
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0.6;
+}
+.md-editor .mermaid-relations-close:hover { opacity: 1; }
+.md-editor .mermaid-relations-keys {
+  display: flex;
+  gap: 6px;
+  align-items: baseline;
+  margin: 2px 0;
+}
+.md-editor .mermaid-relations-tag {
+  flex: none;
+  padding: 0 4px;
+  border-radius: 3px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  background: color-mix(in srgb, var(--accent) 22%, transparent);
+}
+.md-editor .mermaid-relations-tag.is-pk { background: color-mix(in srgb, #f59e0b 30%, transparent); }
+.md-editor .mermaid-relations-cols {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  overflow-wrap: anywhere;
+}
+.md-editor .mermaid-relations-none { opacity: 0.6; font-style: italic; }
+.md-editor .mermaid-relations-heading {
+  margin: 10px 0 4px;
+  font-weight: 600;
+  opacity: 0.75;
+}
+.md-editor .mermaid-relations-list { margin: 0; padding: 0; list-style: none; }
+.md-editor .mermaid-relations-item {
+  padding: 6px 0;
+  border-top: 1px solid var(--border);
+}
+.md-editor .mermaid-relations-item.is-peek {
+  margin: 0 -12px;
+  padding: 6px 12px 6px 9px;
+  border-left: 3px solid var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+}
+.md-editor .mermaid-relations-head {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  flex-wrap: wrap;
+}
+.md-editor .mermaid-relations-partner {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.md-editor .mermaid-relations-partner:hover { text-decoration: underline; }
+.md-editor .mermaid-relations-label { font-style: italic; opacity: 0.8; }
+.md-editor .mermaid-relations-says { margin-top: 1px; }
+/* The focused table's own "one"/"many": bold only. Themes restyle <strong>
+   in prose (size, colour), which would jolt this line. */
+.md-editor .mermaid-relations-says strong.is-me {
+  font-size: inherit;
+  font-weight: 700;
+  color: inherit;
+  letter-spacing: inherit;
+}
+.md-editor .mermaid-relations-kind { opacity: 0.7; font-size: 11px; }
+
+/* ---------- callouts: > [!NOTE] and ::: containers (src/callouts.js) ---------- */
+/* One hue per kind, mixed toward the theme's own text and background so the
+   same rule reads in light and dark themes alike. An unknown container name
+   keeps the neutral --callout-c. */
+.md-editor .callout {
+  --callout-c: var(--text-secondary, #656d76);
+  margin: 0 0 var(--good-view-gap, 1em);
+  padding: 0.6em 1em;
+  border-left: 4px solid var(--callout-c);
+  border-radius: var(--radius, 6px);
+  background: color-mix(in srgb, var(--callout-c) 9%, transparent);
+}
+.md-editor .callout > :last-child { margin-bottom: 0; }
+.md-editor .callout-title {
+  margin: 0 0 0.4em;
+  font-weight: 700;
+  /* 45%, not 75%: the callout's own 9% tint is the background, and at 75% the
+     title sat at 2.7-3.0:1 on a light page (warning's amber was the worst).
+     The hue still carries the type; the rail and tint carry it too. Dark pages
+     keep the stronger share — measured 6.8:1 or better there. */
+  color: color-mix(in srgb, var(--callout-c) 45%, var(--text, currentColor));
+}
+html.dark .md-editor .callout-title {
+  color: color-mix(in srgb, var(--callout-c) 75%, var(--text, currentColor));
+}
+.md-editor details.callout > summary.callout-title { cursor: pointer; margin: 0; }
+.md-editor details.callout[open] > summary.callout-title { margin-bottom: 0.4em; }
+.md-editor .callout-note, .md-editor .callout-info { --callout-c: #2f81f7; }
+.md-editor .callout-tip { --callout-c: #2da44e; }
+.md-editor .callout-important { --callout-c: #8250df; }
+.md-editor .callout-warning { --callout-c: #d4a72c; }
+.md-editor .callout-caution, .md-editor .callout-danger { --callout-c: #e5534b; }
+
+/* ── Syntax palette ─────────────────────────
+   Lives in base, not in a theme body, because every theme needs it — including
+   the three hand-maintained ones, which never had it at all.
+
+   The host ships one highlight.js stylesheet for the whole app; the demo and
+   the first consumer both load github-dark. On a light theme every token then
+   arrived in a dark-theme colour: measured on the themes' own code surface,
+   github-dark's keyword (#ff7b72) read 2.1:1 and its name/quote/bullet
+   (#c9d1d9) 1.2:1 — not dim, invisible. Theme tokens paint them instead, so a
+   light theme gets light-theme syntax and every role lands on an ink already
+   verified against the page.
+
+   Strings and attrs keep their per-theme colours (the two the palettes
+   genuinely differ on, set in each theme's override block, which loads after
+   this file and wins); eink's own grayscale block still wins over all of it.
+   Anything a language emits that is not listed here inherits --text from
+   `pre code`, because these rules carry the .md-editor scope and outrank an
+   unscoped `.hljs-*` at equal weight. */
+.md-editor .hljs-keyword, .md-editor .hljs-doctag, .md-editor .hljs-meta,
+.md-editor .hljs-built_in, .md-editor .hljs-type, .md-editor .hljs-title,
+.md-editor .hljs-section, .md-editor .hljs-selector-tag, .md-editor .hljs-selector-id,
+.md-editor .hljs-selector-class, .md-editor .hljs-selector-attr,
+.md-editor .hljs-selector-pseudo, .md-editor .hljs-template-tag,
+.md-editor .hljs-formula, .md-editor .hljs-addition {
+  color: var(--heading-ink);
+}
+.md-editor .hljs-number, .md-editor .hljs-literal {
+  color: var(--note-amber);
+}
+.md-editor .hljs-comment, .md-editor .hljs-quote {
+  color: var(--text-secondary);
+  font-style: italic;
+}
+.md-editor .hljs-regexp, .md-editor .hljs-code, .md-editor .hljs-template-variable,
+.md-editor .hljs-deletion, .md-editor .hljs-symbol {
+  color: var(--code-text);
+}
+.md-editor .hljs-variable, .md-editor .hljs-operator, .md-editor .hljs-attribute,
+.md-editor .hljs-name, .md-editor .hljs-bullet, .md-editor .hljs-subst {
+  color: var(--text);
+}
+/* Markup marks, not colours: inherit so they never bring the host's ink in. */
+.md-editor .hljs-emphasis {
+  color: inherit;
+  font-style: italic;
+}
+.md-editor .hljs-strong {
+  color: inherit;
+  font-weight: 700;
+}

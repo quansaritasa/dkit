@@ -1,0 +1,41 @@
+/* overlay.css — things that float: menu/dropdown, popover, combobox list, dialog, toast, alert. */
+
+/* ---------- Menu (kit.menu / kit.dropdown) ---------- */
+.k-menu { position: fixed; z-index: 1100; min-width: 180px; max-width: 320px; max-height: min(420px, 70vh); overflow: auto; padding: 5px; background: var(--k-raised); border: 1px solid var(--k-line); border-radius: 12px; box-shadow: var(--k-shadow-pop); animation: k-drop var(--k-fast) var(--k-ease); outline: none }
+.k-menu-item { display: flex; align-items: center; gap: 9px; width: 100%; padding: 7px 10px; border: 0; border-radius: var(--k-r-sm); background: none; color: var(--k-text); font-size: 13px; text-align: left; cursor: pointer; outline: none; transition: background var(--k-fx-speed), color var(--k-fx-speed) }
+.k-menu-item:hover, .k-menu-item[data-active] { background: var(--k-soft); color: var(--k-ink) }
+.k-menu-item[aria-checked="true"]::after { content: "✓"; margin-left: auto; color: var(--k-accent); font-weight: 700 }
+.k-menu-item[aria-disabled="true"] { opacity: .45; cursor: not-allowed }
+.k-menu-item-danger { color: var(--k-danger-text) } .k-menu-item-danger:hover, .k-menu-item-danger[data-active] { background: var(--k-danger-soft); color: var(--k-danger-text) }
+.k-menu-hint { margin-left: auto; color: var(--k-faint); font-size: 11px }
+.k-menu-sep { height: 1px; margin: 4px 6px; background: var(--k-line) }
+.k-menu-title { padding: 6px 10px 3px; font-size: 11px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--k-faint) }
+.k-menu-search { margin: 2px 2px 5px; width: calc(100% - 4px) }
+.k-menu-empty { padding: 10px; color: var(--k-faint); font-size: 13px; text-align: center }
+
+/* Combobox trigger (kit.combobox): looks like a select, shows chips when multiple */
+.k-combo { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; min-height: var(--k-h); padding: 3px 32px 3px 8px; text-align: left; cursor: pointer; height: auto }
+.k-combo-placeholder { color: var(--k-faint) }
+
+/* Popover: anchored panel with any content (kit.popover) */
+.k-popover { position: fixed; z-index: 1100; padding: 12px 14px; background: var(--k-raised); border: 1px solid var(--k-line); border-radius: 12px; box-shadow: var(--k-shadow-pop); animation: k-drop var(--k-fast) var(--k-ease); max-width: 360px }
+
+/* ---------- Dialog (kit.confirm / kit.dialog / <dialog class="k-dialog">) ---------- */
+.k-dialog { border: 1px solid var(--k-line); border-radius: var(--k-r-lg); padding: 0; width: min(var(--k-dialog-w, 460px), 92vw); color: var(--k-text); background: var(--k-surface); box-shadow: var(--k-shadow-pop) }
+.k-dialog[open] { animation: k-pop var(--k-med) var(--k-ease) }
+.k-dialog::backdrop { background: var(--k-backdrop); animation: k-fade var(--k-med) }
+.k-dialog-lg { --k-dialog-w: 720px } .k-dialog-sm { --k-dialog-w: 360px }
+.k-dialog-body { padding: 18px 20px 6px; white-space: pre-wrap; overflow-wrap: anywhere }
+.k-dialog-title { font-weight: 700; color: var(--k-ink); margin-bottom: 6px; font-size: 16px }
+.k-dialog-foot { display: flex; justify-content: flex-end; gap: 8px; padding: 14px 20px 16px }
+
+/* ---------- Toast (kit.toast) ---------- */
+.k-toasts { position: fixed; right: 16px; bottom: 16px; display: flex; flex-direction: column; gap: 8px; z-index: 1200; pointer-events: none }
+.k-toasts-top { top: 16px; bottom: auto }
+.k-toast { pointer-events: auto; min-width: 220px; max-width: 380px; padding: 10px 14px; border-radius: 12px; background: var(--k-surface); border: 1px solid var(--k-line); border-left: 4px solid var(--k-c); box-shadow: var(--k-shadow-pop); color: var(--k-ink); font-size: 13px; overflow-wrap: anywhere; cursor: pointer; animation: k-slide var(--k-med) var(--k-ease) }
+.k-toast-out { animation: k-out var(--k-med) var(--k-ease) forwards }
+
+/* ---------- Alert: k-alert [k-alert-<intent>] (default danger, as an error banner) ---------- */
+.k-alert {
+  display: flex; align-items: center; gap: 8px; color: var(--k-c-text); background: var(--k-c-soft); border: 1px solid var(--k-c-line); border-radius: var(--k-r); padding: 8px 12px; font-size: 13px; overflow-wrap: anywhere; animation: k-in var(--k-med) var(--k-ease) }
+.k-alert > button { margin-left: auto; background: none; border: 0; color: inherit; font-size: 18px; line-height: 1; cursor: pointer }

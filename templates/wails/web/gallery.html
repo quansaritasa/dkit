@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kit gallery</title>
+<link rel="stylesheet" href="/kit/kit.css">
+<style>
+  .g-wrap { max-width: 1180px; margin: 0 auto; padding: 20px }
+  .g-sec { padding: 16px 18px }
+  .g-sec > h2 { margin: 0 0 12px }
+  .g-name { font: 11px var(--k-mono); color: var(--k-faint); min-width: 170px }
+  .g-chart { min-height: 260px }
+</style>
+</head>
+<body>
+<main class="g-wrap k-stack k-gap-4">
+  <nav class="k-navbar">
+    <span class="k-navbar-brand">▣ Kit gallery</span>
+    <ul class="k-breadcrumbs"><li><a href="/">Home</a></li><li><a href="#">Kit</a></li><li aria-current="page">Gallery</li></ul>
+    <span class="k-navbar-end" id="nav-end"></span>
+  </nav>
+  <div id="sections" class="k-stack k-gap-4"></div>
+</main>
+<script type="module" src="/gallery.js"></script>
+</body>
+</html>

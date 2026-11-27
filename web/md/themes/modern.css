@@ -1,0 +1,547 @@
+
+/* theme-modern.css — Clean documentation theme, no cards, dark mode */
+.md-editor {
+    /* Long-form reading surface for EPUB/MOBI. Deliberately NOT --surface:
+       a book wants paper, not a document card. */
+    --book-bg: #FAF7F0;
+    --mermaid-bg: #f6f8fa;
+    --mermaid-er-header: color-mix(in srgb, var(--accent) 45%, var(--mermaid-bg));
+    --bg: #ffffff;
+    --surface: #f6f8fa;
+    --text: #1f2328;
+    --text-secondary: #656d76;
+    --border: #d0d7de;
+    --accent: #0969da;
+    --accent-soft: #ddf4ff;
+    /* The table's header band. It has to read as a header against BOTH the page
+       and the striped row, which is --surface — so it is the body ink over
+       --surface, not --surface itself (that made the header one more zebra row)
+       and not the accent (a header in the link colour competes with the
+       headings). Muted by construction: every palette's ink is near-neutral.
+       Declared light-only like --heading-ink below: the mix re-reads --text and
+       --surface where it is used. */
+    --table-head-bg: color-mix(in srgb, var(--accent) 20%, var(--surface));
+    /* See tools/gen_themes.py: accent pulled toward the body ink. Declared in
+       the light block only — the mix re-reads --accent/--text where it is used,
+       so dark mode gets its own pair without a second declaration. */
+    --heading-ink: color-mix(in srgb, var(--accent) 60%, var(--text));
+    --strong-ink: color-mix(in srgb, var(--accent) 42%, var(--text));
+    /* Link ink is its own token because a palette's accent can be too light to
+       read as body-size text while still being the right colour for h1, borders
+       and the eyebrow chip. */
+    --link-ink: var(--accent);
+    --code-bg: #FBF6AE;
+    --code-text: #cf222e;
+    --radius: 6px;
+    --max-w: 900px;
+    --note-amber: #7c5c00;
+    --note-amber-lt: #fef8e7;
+    --note-amber-border: #e6a817;
+    --info-blue: #3b6ea5;
+    --info-blue-lt: #eaf1f9;
+    --info-blue-border: #5b9bd5;
+    --fields-key: #2d6a4f;
+}.md-editor .hljs-string { color: #0e4bb9; }.md-editor .hljs-attr { color: #A95D05; }
+html.dark .md-editor .hljs-attr { color: #d97706; }html.dark .md-editor {
+    --book-bg: #191F26;
+    --mermaid-bg: #f6f8fa;
+    --bg: #131b24;
+    --surface: #1c2330;
+    --text: #e6edf3;
+    --text-secondary: #8b949e;
+    --border: #30363d;
+    --accent: #58a6ff;
+    --accent-soft: #0c2d6b;
+    --code-bg: #161b22;
+    --code-text: #f778ba;
+    --note-amber: #fde68a;
+    --note-amber-lt: #3d2e0a;
+    --note-amber-border: #ca8a04;
+    --info-blue: #93c5fd;
+    --info-blue-lt: #172554;
+    --info-blue-border: #3b82f6;
+    --fields-key: #6ee7b7;
+}html.dark .md-editor .hljs-string { color: #98c379; }.md-editor {
+    font-family:
+        -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica,
+        Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    font-size: 16px;
+}.md-editor {
+    max-width: var(--max-w);
+    margin: 0 auto;
+    padding: 48px 24px 96px;
+    line-height: 1.45;
+}
+/* ── Frontmatter Display ───────────────────── */
+.md-editor .md-header {
+    margin-bottom: 36px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+}.md-editor .md-eyebrow {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 6px;
+    background: var(--accent-soft);
+    padding: 3px 10px;
+    border-radius: 12px;
+}.md-editor .md-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    margin-top: 14px;
+}.md-editor .md-meta-item {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}.md-editor .md-meta-label {
+    font-weight: 600;
+    color: var(--text);
+    margin-right: 6px;
+}.md-editor .md-meta-label::after {
+    content: ":";
+}
+/* ── Headings ─────────────────────────────── */
+.md-editor h1 {
+    font-size: 2rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+    margin-bottom: 8px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+}.md-editor h2 {
+    font-size: 1.625rem;
+    font-weight: 600;
+    margin: 32px 0 14px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--border);
+}.md-editor h3 {
+    font-size: 1.05rem;
+    font-weight: 600;
+    margin: 38px 0 10px;
+}.md-editor h4 {
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin: 24px 0 8px;
+}
+/* Headings take --heading-ink, not the body ink they inherited: a heading the
+   same colour as the text under it leaned on size and weight alone, and in a
+   dense document that read as plain prose with a bigger font. h4 is left on
+   --text on purpose — it is a label, and the step down from h3 is the point.
+   --heading-ink / --strong-ink are mixed from --accent and --text (see
+   tools/gen_themes.py), so each palette keeps its hue and its contrast in both
+   modes. A theme's own h1/h2/h3 colour rule, where it has one, still wins by
+   source order. */
+.md-editor h1, .md-editor h2, .md-editor h3 {
+    color: var(--heading-ink);
+}
+/* ── Paragraphs & Links ───────────────────── */
+.md-editor p {
+    margin: 0 0 12px;
+    color: var(--text);
+}.md-editor p + p {
+    margin-top: 12px;
+}.md-editor a {
+    color: var(--link-ink);
+    text-decoration: none;
+}.md-editor a:hover {
+    text-decoration: underline;
+}.md-editor strong {
+    color: var(--strong-ink);
+    font-weight: 600;
+}
+/* ── Tables ───────────────────────────────── */
+/* em, never rem: a table is a step down from the prose AROUND it, and the host
+   owns that prose size. rem reached past the host's size to the root element,
+   which is how a 13px panel got 14.4px tables that ignored its own text-size
+   control. 0.9em = one step down; the header cell keeps its own sub-step. */
+.md-editor table {
+    width: 100%;
+    border-collapse: collapse;
+    /* Chrome ignores border-radius on a collapsed table: clip the corner and
+       redraw the outline over the clipped border. */
+    border-radius: 4px;
+    clip-path: inset(0 round 4px);
+    outline: 1px solid var(--border);
+    outline-offset: -1px;
+    margin: 12px 0 20px;
+    font-size: 0.9em;
+}.md-editor th, .md-editor td {
+    padding: 8px 14px;
+    text-align: left;
+    border: 1px solid var(--border);
+    line-height: 1.4;
+}.md-editor th {
+    font-weight: 600;
+    background: var(--table-head-bg);
+    font-size: 0.91em;
+    color: var(--text);
+}.md-editor td {
+    color: var(--text);
+}.md-editor tr:nth-child(even) td {
+    background: var(--surface);
+}.md-editor table.md-fields {
+    font-variant-numeric: tabular-nums;
+}.md-editor table.md-fields th {
+    font-size: 0.8em;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-secondary);
+}.md-editor table.md-fields td:first-child {
+    font-family:
+        ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 0.85em;
+    color: var(--fields-key);
+    white-space: nowrap;
+}
+/* ── Code ─────────────────────────────────── */
+/* Inline code is a step DOWN from the prose, never 1em: the mono face draws a
+   taller ink box than the sans at the same size (cap 8.75px against 8.46px,
+   x-height 6.56 against 6.32 at 12px), so code pinned to the prose's size
+   reads bigger than the words around it. 0.9em is the step every theme now
+   takes — it is the same look the sprints-planner Task tab shipped when its
+   inline code was a flat 11px on 12px prose, and because it is an em it
+   follows whatever size the host sets. A fenced block is exempt: `pre code`
+   takes the block's own size below. This file is the shared body the eight
+   generated themes are cut from, so the number is stated once. */
+.md-editor code {
+    background: var(--code-bg);
+    color: var(--code-text);
+    padding: 2px 6px;
+    border-radius: var(--radius);
+    font-size: 0.88em;
+    font-family:
+        ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+}.md-editor pre {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    overflow-x: auto;
+    font-size: var(--pre-font-size, 0.9em);
+    line-height: 1.5;
+    margin: 12px 0 20px;
+}
+/* A code block is a step off the page, not a light panel on it. --surface sits
+   well above --bg in the darker palettes — nord's #3B4252 on #2E3440 is a
+   1.24:1 jump, gruvbox's #3C3836 on #282828 1.27:1 — which reads as a glowing
+   box rather than a code block. Dark mode pulls the fill back toward --bg
+   (1.05:1, the same subtle step light mode already has at ~1.1:1); light mode
+   keeps --surface, where the border is doing the separating anyway. */
+html.dark .md-editor pre {
+    background: color-mix(in srgb, var(--bg) 78%, var(--surface));
+}.md-editor pre.mermaid {
+    background: var(--mermaid-bg);
+    color: #1f2937;
+}.md-editor pre code {
+    background: none;
+    padding: 0;
+    color: var(--text);
+    font-size: inherit;
+}
+.md-editor .md-code-block {
+    position: relative;
+    margin: 12px 0 20px;
+}.md-editor .md-code-block pre {
+    margin: 0;
+    padding-top: 34px; /* buttons: top 8px + height 22px = 30px, leaving a tight 4px gap */
+}.md-editor .md-code-copy-btn {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    height: 22px;
+    min-width: 56px;
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text-secondary);
+    padding: 0 8px;
+    border-radius: var(--radius);
+    font-size: 0.7rem;
+    font-weight: 600;
+    font-family: inherit;
+    line-height: 1;
+    cursor: pointer;
+    transition: background 0.12s;
+}.md-editor .md-code-copy-btn:hover {
+    background: var(--border);
+    color: var(--text);
+}.md-editor .md-code-copy-btn.md-copied {
+    color: var(--accent);
+    border-color: var(--accent);
+}.md-editor .md-code-full-btn {
+    position: absolute;
+    top: 8px;
+    right: 218px;
+    height: 22px;
+    min-width: 56px;
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text-secondary);
+    padding: 0 8px;
+    border-radius: var(--radius);
+    font-size: 0.7rem;
+    font-weight: 600;
+    font-family: inherit;
+    line-height: 1;
+    cursor: pointer;
+    transition: background 0.12s;
+}.md-editor .md-code-full-btn:hover, .md-editor .md-code-full-btn.md-copied {
+    background: var(--border);
+    color: var(--text);
+}.md-editor .md-code-wrap-btn, .md-editor .md-code-beautify-btn {
+    position: absolute;
+    top: 8px;
+    right: 70px;
+    height: 22px;
+    min-width: 56px;
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text-secondary);
+    padding: 0 8px;
+    border-radius: var(--radius);
+    font-size: 0.7rem;
+    font-weight: 600;
+    font-family: inherit;
+    line-height: 1;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+}.md-editor .md-code-wrap-btn:hover, .md-editor .md-code-beautify-btn:hover {
+    background: var(--border);
+    color: var(--text);
+}
+.md-editor .md-code-beautify-btn { right: 132px; width: 80px; padding: 0 4px; white-space: nowrap; }
+/* ── Lists ────────────────────────────────── */
+.md-editor ul, .md-editor ol {
+    margin: 6px 0 14px 0;
+    padding-left: 32px;
+    color: var(--text);
+}
+/* Nested lists step in 20px per level (level 1 sits 32px from the edge). */
+.md-editor li > ul, .md-editor li > ol { padding-left: 20px; }.md-editor li {
+    margin-bottom: 8px;
+    line-height: 1.45;
+}
+/* ── Blockquotes ──────────────────────────── */
+.md-editor blockquote, .md-editor .md-blockquotes {
+    border-left: 3px solid var(--accent);
+    padding: 8px 16px;
+    margin: 12px 0 20px;
+    color: var(--text-secondary);
+    background: var(--accent-soft);
+    border-radius: 0 var(--radius) var(--radius) 0;
+}.md-editor blockquote p, .md-editor .md-blockquotes p {
+    margin: 0;
+}.md-editor .md-blockquotes.md-note {
+    border-left-color: var(--note-amber-border);
+    background: var(--note-amber-lt);
+    color: var(--note-amber);
+}.md-editor .md-blockquotes.md-note strong, .md-editor .md-blockquotes.md-note p {
+    color: var(--note-amber);
+}.md-editor .md-blockquotes.md-info {
+    border-left-color: var(--info-blue-border);
+    background: var(--info-blue-lt);
+    color: var(--info-blue);
+}.md-editor .md-blockquotes.md-info strong, .md-editor .md-blockquotes.md-info p {
+    color: var(--info-blue);
+}
+/* ── Misc ─────────────────────────────────── */
+.md-editor .md-example-box {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px 16px;
+    margin: 12px 0;
+    background: var(--surface);
+}.md-editor .md-example-box p {
+    margin: 0;
+}.md-editor .md-example-box.md-good-box {
+    border-left: 4px solid #0f766e;
+}.md-editor .md-example-box.md-bad-box {
+    border-left: 4px solid #9a3412;
+}.md-editor .md-block-card {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+}.md-editor .md-block-grid {
+    display: grid;
+    gap: 14px;
+}.md-editor hr {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 32px 0;
+}.md-editor img {
+    max-width: 100%;
+    height: auto;
+}
+/* ── Theme Toggle ─────────────────────────── */
+
+/* ── Responsive ───────────────────────────── */
+.md-editor select {
+    padding: 5px 12px;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 0.9rem;
+    font-family: inherit;
+    height: 29px;
+    cursor: pointer;
+}@media (max-width: 640px) {
+.md-editor {
+        padding: 28px 16px 56px;
+    }.md-editor h1 {
+        font-size: 1.5rem;
+    }.md-editor h2 {
+        font-size: 1.1rem;
+    }.md-editor table {
+        font-size: 0.82rem;
+    }.md-editor th, .md-editor td {
+        padding: 6px 10px;
+    }
+}
+/* ── Mermaid zoom controls ────────────────── */
+.md-editor .mermaid-wrapper {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--mermaid-bg);
+    margin: 0 0 20px;
+    min-height: 100px;
+    cursor: grab;
+    user-select: none;
+}.md-editor .mermaid-wrapper .mermaid {
+    margin: 0;
+    border: none;
+    border-radius: 0;
+    padding: 44px 20px 20px;
+    color: #1f2937;
+}.md-editor .mermaid-wrapper .mermaid svg, .md-editor .mermaid-fullscreen-canvas .mermaid svg {
+    overflow: visible;
+}.md-editor .mermaid-wrapper .mermaid text, .md-editor .mermaid-fullscreen-canvas .mermaid text {
+    font-size: 14px !important;
+}.md-editor .mermaid-wrapper .mermaid p, .md-editor .mermaid-fullscreen-canvas .mermaid p {
+    margin: 0;
+    padding-left: 0;
+    padding-right: 0;
+    font-size: 14px !important;
+    line-height: 1.25;
+}.md-editor .mermaid-wrapper .mermaid foreignObject, .md-editor .mermaid-fullscreen-canvas .mermaid foreignObject {
+    overflow: visible;
+}.md-editor .mermaid-wrapper .mermaid .edgeLabel foreignObject, .md-editor .mermaid-fullscreen-canvas .mermaid .edgeLabel foreignObject {
+    box-sizing: content-box;
+    padding: 0 2px;
+}.md-editor .mermaid-wrapper .mermaid p, .md-editor .mermaid-wrapper .mermaid div, .md-editor .mermaid-wrapper .mermaid span {
+    color: #1f2937;
+}.md-editor .mermaid-wrapper .mermaid .nodeLabel, .md-editor .mermaid-fullscreen-canvas .mermaid .nodeLabel {
+    display: block;
+    width: 100%;
+    text-align: center;
+}.md-editor .mermaid-wrapper .mermaid .nodeLabel p, .md-editor .mermaid-fullscreen-canvas .mermaid .nodeLabel p {
+    text-align: center;
+    transform: translateX(-10px);
+}.md-editor .mermaid-zoom-controls {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    display: flex;
+    gap: 4px;
+    z-index: 10;
+}.md-editor .mermaid-zoom-btn {
+    width: 28px;
+    height: 28px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--surface);
+    color: var(--text-secondary);
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    line-height: 1;
+    transition: background 0.15s;
+}.md-editor .mermaid-zoom-btn:hover {
+    background: var(--border);
+    color: var(--text);
+}.md-editor .mermaid-zoom-label {
+    min-width: 44px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    background: var(--surface);
+    border-radius: 6px;
+}.md-editor .mermaid-fullscreen-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.85);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}.md-editor .mermaid-fullscreen-canvas .mermaid p, .md-editor .mermaid-fullscreen-canvas .mermaid div, .md-editor .mermaid-fullscreen-canvas .mermaid span {
+    color: #1f2937;
+}.md-editor .mermaid-fullscreen-canvas {
+    width: 90vw;
+    height: 90vh;
+    overflow: hidden;
+    background: var(--mermaid-bg);
+    border-radius: var(--radius);
+    position: relative;
+    cursor: grab;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ── Section rhythm ───────────────────────────
+   md-editor's postprocess cuts the document into .md-section wrappers at each h2,
+   so an h2 is always that wrapper's first child. Its top margin therefore
+   stacked INSIDE the section's own padding, and any .md-section margin stacked on
+   top of that again — three separate values deciding one gap, none of them
+   nameable. The gap now belongs to .md-section alone; the h2 rule above is kept
+   as the fallback for an h2 rendered outside a section. Card has worked this
+   way from the start; this brings the rest into line. */
+.md-editor .md-section { margin-bottom: 32px; }
+.md-editor .md-section > h2:first-child { margin-top: 0; }
+/* Heading ladder: h1 strongest, h2 accent, h3 quieter; each >= 5:1 on the page. */
+.md-editor {
+    --h1-ink: #0a4db3;
+    --h2-ink: #0969da;
+    --h3-ink: #6639ba;
+    --link-ink: #0860ca;
+}
+html.dark .md-editor {
+    --h1-ink: #a5d0ff;
+    --h2-ink: #58a6ff;
+    --h3-ink: #d2a8ff;
+    --link-ink: #6cb2ff;
+}
+.md-editor h1, html.dark .md-editor h1 { color: var(--h1-ink); }
+.md-editor h2, html.dark .md-editor h2 { color: var(--h2-ink); }
+.md-editor h3, html.dark .md-editor h3 { color: var(--h3-ink); }

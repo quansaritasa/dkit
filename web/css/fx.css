@@ -1,0 +1,57 @@
+/* fx.css — effects. Controls read the --k-fx-* tokens (tokens.css); k-fx-* classes set them per element.
+   Default per theme: set tokens in the theme block, or per control: [data-theme=x] .k-btn { --k-fx-lift: -2px }. */
+
+/* Interactive base used by buttons, rows, chips, cards with k-fx-*; the effect is all token-driven. */
+.k-btn, .k-fx-lift, .k-fx-press, .k-fx-glow, .k-fx-ripple {
+  transition: background var(--k-fx-speed), border-color var(--k-fx-speed), color var(--k-fx-speed),
+              transform var(--k-fx-speed) var(--k-ease), box-shadow var(--k-fx-speed);
+}
+.k-btn:hover:not(:disabled), .k-fx-lift:hover, .k-fx-glow:hover {
+  transform: translateY(var(--k-fx-lift)); box-shadow: var(--k-fx-shadow), var(--k-fx-glow);
+}
+.k-btn:active:not(:disabled), .k-fx-press:active { transform: translateY(var(--k-fx-lift)) scale(var(--k-fx-press)) }
+
+/* Effect classes: each one only sets tokens, so they combine (k-fx-lift k-fx-ripple).
+   They use !important on purpose: an effect put on one element beats any theme or control default. */
+.k-fx-lift   { --k-fx-lift: -2px !important; --k-fx-shadow: var(--k-shadow) !important }
+.k-fx-press  { --k-fx-press: .94 !important }
+.k-fx-glow   { --k-fx-glow: 0 0 0 4px var(--k-accent-ring) !important }
+.k-fx-ripple { --k-fx-ripple: 1 !important; position: relative; overflow: hidden }
+.k-fx-none   { --k-fx-press: 1 !important; --k-fx-lift: 0px !important; --k-fx-shadow: 0 0 0 0 transparent !important; --k-fx-glow: 0 0 0 0 transparent !important; --k-fx-ripple: 0 !important; --k-fx-speed: 0s !important }
+.k-fx-slow   { --k-fx-speed: var(--k-slow) !important }
+
+/* Looping / one-shot effects */
+.k-fx-pulse { animation: k-pulse-ring 1.8s ease-in-out infinite }
+.k-fx-shine { position: relative; overflow: hidden }
+.k-fx-shine::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 30%, #ffffff40 50%, transparent 70%); transform: translateX(-100%); animation: k-shine 2.4s ease-in-out infinite; pointer-events: none }
+.k-fx-bounce { animation: k-bounce .9s var(--k-ease) infinite }
+.k-fx-spin { animation: k-spin 1s linear infinite }
+.k-fx-shake { animation: k-shake .4s ease-in-out }
+.k-enter { animation: k-in var(--k-med) var(--k-ease) }
+.k-skeleton { background: linear-gradient(90deg, var(--k-soft), var(--k-line), var(--k-soft)); background-size: 200% 100%; animation: k-shimmer 1.2s linear infinite; border-radius: var(--k-r-sm); min-height: 12px }
+
+/* Ripple element added by kit.js */
+.k-ripple { position: absolute; border-radius: 50%; background: var(--k-ripple-color); transform: scale(0); animation: k-ripple .55s ease-out forwards; pointer-events: none }
+
+@keyframes k-in { from { opacity: 0; transform: translateY(4px) } to { opacity: 1; transform: none } }
+@keyframes k-fade { from { opacity: 0 } to { opacity: 1 } }
+@keyframes k-pop { from { opacity: 0; transform: scale(.96) } to { opacity: 1; transform: none } }
+@keyframes k-slide { from { opacity: 0; transform: translateX(24px) } to { opacity: 1; transform: none } }
+@keyframes k-out { to { opacity: 0; transform: translateX(24px) } }
+@keyframes k-drop { from { opacity: 0; transform: translateY(-4px) scale(.98) } to { opacity: 1; transform: none } }
+@keyframes k-pulse-ring { 0%, 100% { box-shadow: 0 0 0 0 var(--k-accent-ring) } 50% { box-shadow: 0 0 0 8px transparent } }
+@keyframes k-pulse-dot { 50% { box-shadow: 0 0 0 7px transparent } }
+@keyframes k-shimmer { to { background-position: -200% 0 } }
+@keyframes k-shine { 60%, 100% { transform: translateX(100%) } }
+@keyframes k-bounce { 0%, 100% { transform: translateY(0) } 50% { transform: translateY(-4px) } }
+@keyframes k-spin { to { transform: rotate(360deg) } }
+@keyframes k-shake { 20%, 60% { transform: translateX(-4px) } 40%, 80% { transform: translateX(4px) } }
+@keyframes k-ripple { to { transform: scale(2.6); opacity: 0 } }
+@keyframes k-indeterminate { 0% { left: -40% } 100% { left: 100% } }
+@keyframes k-draw { from { stroke-dashoffset: var(--k-len, 1000) } to { stroke-dashoffset: 0 } }
+@keyframes k-grow-y { from { transform: scaleY(0) } to { transform: scaleY(1) } }
+@keyframes k-grow-x { from { transform: scaleX(0) } to { transform: scaleX(1) } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important }
+}

@@ -1,1 +1,236 @@
 # dkit
+
+A desktop UI kit with a host for each runtime: themes, controls, effects and SVG charts in plain CSS/JS. The same page runs on **Wails (Go)**, **Electron** or **Tauri (Rust)**, and a browser dev server.
+
+```
+page (web/: kit.css + kit.js)  ── kit.call("method", args) / kit.on("event", fn) ──┐
+                                                                                    │ one contract:
+  Go     go/kit       router + HTTP/SSE dev server ─┐                               │ call(method, argsJSON) -> resultJSON | error
+         go/kitwails  Wails v3 window, tray        ─┤                               │ emit(event, data)
+  Node   hosts/electron  Router over IPC + app://  ─┤ <──────────────────────────────┘
+  Rust   hosts/tauri     Router + dkit_call command ┘
+```
+
+kit.js finds its backend by itself, in this order:
+1. `kit.setTransport()` if the app set one
+2. Electron preload (`window.dkit`)
+3. Tauri (`window.__TAURI__`)
+4. the Go host's `/kit/transport.js` (Wails or the HTTP dev server)
+
+Pages never change between hosts.
+
+## Layout
+
+| Path | Package | Needs | What |
+|---|---|---|---|
+| `web/` | npm `@quansaritasa/dkit`; Go `github.com/quansaritasa/dkit/web` | nothing | The UI kit: `kit.css` + `css/*`, `kit.js` + `js/*` |
+| `web/md/` | Go `…/dkit/web/md`; npm `@quansaritasa/dkit/md/*` | — | Optional markdown pack (md-editor + marked, ~150 KB) |
+| `go/kit/` | Go `github.com/quansaritasa/dkit/go/kit` | Go 1.24, stdlib | Router, events, asset overlay, browser dev server |
+| `go/kitwails/` | Go module `github.com/quansaritasa/dkit/go/kitwails` | Go 1.26, Wails v3.0.0 | `kitwails.Run(app, opts)`: window, tray, bound `Bridge`, events |
+| `hosts/electron/` | npm `@quansaritasa/dkit-electron` | Electron | `Router`, `attach(router, ipcMain)`, `emitter(webContents)`, `serve()` for `app://`, `preload.cjs` |
+| `hosts/tauri/` | crate `dkit-tauri` | Tauri 2 (feature `tauri`) | `Router` (`handle`, `bind`), `dkit_call` command |
+| `templates/wails/` | — | — | Go/Wails starter; `web/gallery.html` shows every control, state, effect and chart |
+| `templates/electron/` | — | — | Electron starter, same page as the Wails one |
+
+The repo root is the Go module (`go.mod`), because `go:embed` can't reach parent folders: `web/web.go` embeds the kit for Go hosts. Electron and Tauri ignore the `.go` files. `go/kitwails` is its own module, so Go apps that skip Wails don't need Go 1.26.
+
+## Start an app
+
+**Wails / Go**
+1. Copy `templates/wails/`, rename `example.com/myapp`, and delete the in-repo `replace` lines.
+2. Run:
+   ```sh
+   export GOPRIVATE=github.com/quansaritasa/*
+   go get github.com/quansaritasa/dkit@v0.1.0
+   cd desktop && go get github.com/quansaritasa/dkit/go/kitwails@v0.1.0 && go mod tidy
+   go run ./cmd/web     # browser dev loop;   cd desktop && go run .   # desktop
+   ```
+
+**Electron**
+1. Copy `templates/electron/`, then `npm i @quansaritasa/dkit @quansaritasa/dkit-electron electron`.
+2. Switch the three in-repo paths in `main.cjs` to the package paths shown in its comments.
+3. `npm start`.
+4. Routes: `new Router().handle("items/add", async ({ text }) => …)`. Throw `Error("message")` to show a message on the page.
+
+**Tauri**
+1. Rust: add the crate with `dkit-tauri = { version = "0.1", features = ["tauri"] }` and register it:
+   ```rust
+   let mut router = dkit_tauri::Router::new();
+   router.bind("items/add", |a: AddArgs| -> Result<Vec<Item>, String> { … });
+   tauri::Builder::default().manage(router).invoke_handler(tauri::generate_handler![dkit_tauri::dkit_call])
+   ```
+2. In `tauri.conf.json`, set `"app": { "withGlobalTauri": true }`.
+3. Copy `web/` into your frontend output as `kit/` (e.g. `dist/kit/`), so `/kit/kit.js` resolves.
+4. Events: `app.emit("items:changed", n)` (`tauri::Emitter`) reaches `kit.on("items:changed", fn)`.
+
+**Vendoring**
+- Go: `go mod vendor` copies `web/**` too, because it's embedded.
+- npm: install the package, or copy `web/` into the app.
+- Any host: `git subtree add --prefix third_party/dkit <repo> main`.
+- To work on dkit and an app together: `go work init . /path/to/dkit` (don't commit `go.work`).
+
+## Go host API (`go/kit`, `go/kitwails`)
+
+```go
+app := kit.App{Name: "myapp", Title: "My App", Web: files} // files: fs.FS with index.html at the root
+app.Mount = map[string]fs.FS{"md": md.Files}             // optional packs, served under /kit/<name>/
+app.Defaults()                                             // Width 1280, Height 820, Router, Events
+
+kit.Bind(app.Router, "items/add", func(ctx context.Context, in struct{ Text string }) (any, error) {
+    if in.Text == "" { return nil, kit.Errorf("text is empty") } // message shown to the user
+    app.Events.Emit("items:changed", 1)                         // page: kit.on("items:changed", fn)
+    return items, nil                                           // any JSON-encodable value
+})
+app.Router.Handle("raw", func(ctx context.Context, args json.RawMessage) (any, error) { … })
+
+kit.Serve(ctx, app, "127.0.0.1:8765", "", os.Stdout) // browser dev server; token is printed in the URL #fragment
+kitwails.Run(app, kitwails.Options{Tray: true})    // desktop
+```
+
+- Errors: every error reaches the page as `Error(message)`. Use `kit.Errorf` for messages written for users.
+- Dev server: `POST /kit/call {method, args}` (Bearer token) and `GET /kit/events?token=` (SSE). It binds to localhost by default.
+- Desktop: one Wails service, `kitwails.Bridge.Call(ctx, method, argsJSON) (resultJSON, error)`. JSON is encoded by `encoding/json` on both transports, so result shapes are identical.
+- Electron and Tauri hosts mirror the router: a method name maps to a handler taking JSON args; an error's message goes to the page.
+- `/kit/transport.js` is generated by Go: `mode` (`http` | `wails`) and `bridge` (the Wails method name, derived from the `Bridge` type by reflection). Forks and vendored copies under another module path keep working.
+
+## Page API (`/kit/kit.js`, ES module)
+
+```js
+import * as kit from "/kit/kit.js";
+await kit.call("items/add", { text });                 // Go route; throws Error(message) on failure
+const stop = kit.on("items:changed", (data) => …);     // Go events; stop() really stops delivery
+
+// DOM
+kit.el("div", { className: "k-card", attrs: { "data-x": 1 } }, child, …);
+kit.btn("primary sm round", "play", "Run");            // modifiers are prefixed for you: k-btn-primary k-btn-sm k-btn-round
+kit.iconBtn("flat", "trash", "Delete");                // square icon button + aria-label + tooltip
+kit.mods("k-badge", "soft success");                   // "k-badge k-badge-soft k-badge-success"
+kit.icon("search"); kit.iconNames;                      // ~45 stroke icons
+kit.copyBtn("Copy ID", text); kit.busy(button, promise);
+
+// Overlays
+kit.toast("Saved", "success" | "warn" | "danger" | "info");
+await kit.confirm("Delete?", { ok: "Delete", danger: true });
+await kit.dialog({ title, body, buttons: [{ label, value, variants }] });
+await kit.menu(anchorOrPoint, items, { search, align });  // items: { label, value, icon, hint, danger, disabled, checked } | { sep } | { title }
+kit.dropdown(button, items, onSelect); kit.contextMenu(el, items, onSelect);
+kit.popover(anchor, content); kit.drawer({ title, body, side: "right" });
+
+// Builders
+kit.combobox({ options, value, multiple, search, placeholder, onChange });  // searchable / multi-select dropdown
+kit.table(columns, rows, { variants: "striped hover compact sticky", sortable: true });
+kit.pagination({ pages, page, onChange }); kit.rating({ max, value, onChange }); kit.avatar({ name, src, presence });
+kit.chart(el, spec); kit.sparkline(data, { slot, area });
+
+// Backend
+await kit.transportName();                             // "electron" | "tauri" | "wails" | "http"
+kit.setTransport({ name, call: async (method, args) => result, listen(event, cb) {} });  // custom host or tests
+
+// Theme and utils
+kit.theme.button(); kit.theme.set("dark"); kit.theme.next(); kit.theme.list;
+kit.statusPill("blocked"); kit.statusClass("failed");  // done/running→success, blocked→warn, fail/stop/error→danger, inbox/doing/new→info
+kit.markdown(cacheKey, text); kit.store.get/set; kit.fmtDur(s); kit.fmtNum(n);
+```
+
+Some behaviour needs no JS call at all. kit.js handles it by event delegation: toggle buttons (`.k-btn-toggle`), `.k-swap`, `.k-seg` (fires `change`), `.k-tabs` (click and arrow keys, shows the `aria-controls` panel, fires `change`), sortable tables (`th[aria-sort]`), range fill, file drag-over, and ripple.
+
+## Naming: how to pick a control and an effect
+
+| Part | Pattern | Examples |
+|---|---|---|
+| Control | `k-<control>` | `k-btn`, `k-input`, `k-select`, `k-check`, `k-radio`, `k-switch`, `k-range`, `k-menu`, `k-table`, `k-chart` |
+| Intent | `k-<control>-<intent>` | `primary success warn danger info neutral`: `k-btn-danger`, `k-badge-success`, `k-alert-warn`, `k-switch-success` |
+| Style | `k-<control>-<style>` | buttons: `outline soft flat link`; badges: `soft outline`; tabs: `pills boxed`; inputs: `flat` |
+| Size | `k-<control>-<size>` | `xs sm lg xl`: `k-btn-sm`, `k-input-lg`, `k-switch-sm`, `k-avatar-xl` |
+| Shape | `k-btn-<shape>` | `round` (pill), `circle` (round icon), `square` (square icon), `block` (full width) |
+| Effect | `k-fx-<effect>` | `lift press ripple glow pulse shine bounce spin shake slow none` |
+| State | native / ARIA only | `:hover :active :focus-visible :disabled [aria-pressed] [aria-busy] [aria-invalid] [aria-selected] [aria-current] [aria-sort] [open]` |
+| Token | `--k-<group>-<name>` | `--k-accent`, `--k-danger-soft`, `--k-h-sm`, `--k-r-lg`, `--k-fx-press`, `--k-chart-3` |
+
+### Effects: defaults, per theme, per control, per element
+
+Every interactive control reads the same effect tokens:
+
+| Token | Default | Meaning |
+|---|---|---|
+| `--k-fx-speed` | `.12s` | transition duration |
+| `--k-fx-press` | `.97` | scale while pressed (`1` = off) |
+| `--k-fx-lift` | `0px` | translateY on hover |
+| `--k-fx-shadow` | none | shadow on hover |
+| `--k-fx-glow` | none | ring on hover |
+| `--k-fx-ripple` | `0` | `1` = click ripple |
+| `--k-fx-focus` | accent ring | focus ring on inputs |
+
+```css
+/* 1. a theme default for everything */
+[data-theme="ocean"] { --k-fx-ripple: 1; --k-fx-press: .95 }
+/* 2. one control type in one theme */
+[data-theme="ocean"] .k-btn { --k-fx-lift: -2px; --k-fx-shadow: var(--k-shadow) }
+[data-theme="ocean"] .k-item { --k-item-shift: 0px }       /* no slide on list rows */
+```
+```html
+<!-- 3. one element: k-fx-* beats theme and control rules (!important on purpose) -->
+<button class="k-btn k-btn-primary k-fx-lift k-fx-ripple">Save</button>
+<button class="k-btn k-fx-none">No effects at all</button>
+```
+
+### Add a theme
+Copy the `[data-theme="dark"]` block in `css/tokens.css` and rename it, change the values, then add the name to `--k-themes`. Every control, effect and chart picks it up. Chart colours (`--k-chart-1..8`) must stay colour-blind safe; check them with a palette validator before shipping.
+
+## CSS files (`/kit/kit.css` imports them in this order)
+
+| File | Contents |
+|---|---|
+| `css/tokens.css` | themes (light, dark), shared sizes/radii/speeds, effect tokens, chart palette |
+| `css/base.css` | reset, focus ring, typography (`k-h1..3 k-label k-link k-mono k-muted k-small k-truncate k-clamp-2 k-sr-only`), icons |
+| `css/layout.css` | `k-screen k-stack k-row k-wrap k-gap-0..5 k-grow k-fill k-scroll k-grid k-cols-2..4/auto k-split k-pad*`, navbar, side nav, drawer, divider, indicator, join |
+| `css/fx.css` | effect classes, skeleton, ripple, keyframes, reduced motion |
+| `css/controls.css` | button (intents × styles × sizes × shapes, toggle, loading), swap, FAB, segmented, input / textarea / select / input group / icon input, checkbox, radio, switch, range, file, rating, field, fieldset |
+| `css/display.css` | card, doc, log, empty, badge, chip, status, dot, avatar (+group, presence), table, kbd, stat, list, item, timeline, accordion, tabs (+pills, boxed), steps, breadcrumbs, pagination, progress (+indeterminate), radial, spinner, dots, tooltip (`data-tip`), chat bubble, markdown view |
+| `css/overlay.css` | menu, combobox, popover, dialog, toast, alert |
+| `css/chart.css` | chart grid/axes/marks/legend/tooltip/table, sparkline |
+
+Not ported from daisyUI because they're web-page parts, not desktop controls: carousel, hero, footer, device mockups, mask, diff, hover gallery, countdown, calendar grid (native `input[type=date]` is styled instead).
+
+## Charts (`kit.chart`)
+
+```js
+kit.chart("#sales", { type: "line", labels: months, series: [{ name: "Revenue", data: […] }, { name: "Cost", data: […] }],
+                      format: (v) => "$" + v, axisFormat: (v) => "$" + v + "k", height: 260 });
+kit.chart(el, { type: "donut", series: [{ name: "Done", value: 64 }, …], center: { value: "90", label: "runs" } });
+```
+
+| Type | Data | Hover |
+|---|---|---|
+| `line`, `area` | `labels` + `series[].data` | crosshair snaps to the nearest x and lists every series |
+| `bar` (grouped), `stacked`, `hbar` | `labels` + `series[].data` | per-bar tooltip; others dim |
+| `donut`, `pie` | `series[].value` | per-slice tooltip with % |
+| `scatter` | `series[].data: [{x, y}]` | nearest point within 24px |
+| `sparkline()` | `number[]` | none (inline trend) |
+
+Built in:
+- one y-axis
+- fixed colour order: series `i` gets `--k-chart-(i+1)`, or set `series.slot` so a colour follows the entity when series are filtered
+- legend for 2+ series, click to hide/show
+- table view under each chart (accessibility, and values without hovering)
+- 2px lines, 4px rounded bar ends, 2px gaps between fills
+- draw-in animation (off under reduced motion), redraw on resize
+
+Colours are CSS variables, so switching theme recolours charts without a redraw. Past 8 series, fold the rest into "Other" instead of adding colours. Scatter stays readable up to 3 series.
+
+## Tests
+
+```sh
+go test ./...                                             # Go: router, dev server auth, assets, mounts, SSE, md pack
+python3 -m unittest discover -s tests -p "*_test.py"      # 22 Chromium tests: controls, effects, charts, Electron/Tauri/custom transports (needs playwright)
+node --test hosts/electron/test/*.test.cjs                # Electron host: router, IPC wiring, app:// path guard
+(cd hosts/tauri && cargo test)                            # Tauri host: router
+```
+Not run here:
+- `go/kitwails`: needs Go 1.26 and Wails.
+- `cargo check --features tauri`: needs the Tauri system libraries (GTK/WebKitGTK on Linux).
+- Real Electron and Tauri windows: the browser tests replace them with stand-ins that follow the same contract.
+
+## Versioning
+
+Tag `v0.1.0` (root module: web, md, go/kit) and `go/kitwails/v0.1.0` (Go's submodule tag format). npm packages and the crate use the same version number.

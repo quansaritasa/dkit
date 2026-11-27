@@ -1,0 +1,16 @@
+{
+  "name": "@quansaritasa/dkit",
+  "version": "0.1.0",
+  "description": "dkit UI kit: themes, controls, effects and SVG charts for desktop apps (Wails, Electron, Tauri)",
+  "type": "module",
+  "main": "kit.js",
+  "exports": {
+    ".": "./kit.js",
+    "./kit.css": "./kit.css",
+    "./css/*": "./css/*",
+    "./js/*": "./js/*",
+    "./md/*": "./md/*"
+  },
+  "files": ["kit.css", "kit.js", "css", "js", "md/*.js", "md/*.css", "md/themes", "md/LICENSE", "md/marked-LICENSE.md"],
+  "license": "MIT"
+}

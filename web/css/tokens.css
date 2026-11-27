@@ -1,0 +1,72 @@
+/* tokens.css — every themable value. Themes are [data-theme] blocks; add one here and list it in --k-themes.
+   Naming: --k-<group>-<name>. Intents everywhere: accent (primary), success, warn, danger, info, neutral. */
+
+/* ---------- Theme: light ---------- */
+:root, [data-theme="light"] {
+  color-scheme: light;
+  --k-bg: #f1f5fc; --k-bg-grad: linear-gradient(135deg, #f8faff, #f1f5fc);
+  --k-surface: #fff; --k-soft: #f7f9fd; --k-sunken: #f1f4fa; --k-raised: #fff;
+  --k-ink: #111827; --k-text: #334155; --k-muted: #475569; --k-faint: #94a3b8;
+  --k-line: #dce4f1; --k-line-strong: #c5d1e6;
+  --k-accent: #1769f5; --k-accent-hover: #1257cc; --k-accent-soft: #edf4ff; --k-accent-ring: #1769f526; --k-on-accent: #fff;
+  --k-success: #13a85a; --k-success-hover: #0f8f4b; --k-success-text: #0f7a3f; --k-success-soft: #e6f7ee; --k-success-line: #bfe8d1;
+  --k-warn: #d97706; --k-warn-hover: #b86404; --k-warn-text: #b45309; --k-warn-soft: #fff4e0; --k-warn-line: #f3d9a8;
+  --k-danger: #dc2626; --k-danger-hover: #b91c1c; --k-danger-text: #dc2626; --k-danger-soft: #fdecec; --k-danger-line: #f3c3c3;
+  --k-info: #0891b2; --k-info-hover: #0e7490; --k-info-text: #0e7490; --k-info-soft: #e0f5fa; --k-info-line: #b3e3ee;
+  --k-neutral: #475569; --k-neutral-hover: #334155; --k-neutral-text: #475569; --k-neutral-soft: #eef1f5; --k-neutral-line: #d6dde8;
+  --k-backdrop: #0f172a66; --k-tip-bg: #111827; --k-tip-ink: #f8fafc;
+  --k-shadow-sm: 0 1px 2px #1e3a8a14;
+  --k-shadow: 0 1px 3px #1e3a8a0d, 0 10px 26px #1e3a8a12;
+  --k-shadow-pop: 0 12px 40px #0f172a33;
+  --k-ripple-color: #ffffff66;
+  /* charts: categorical, fixed order (validated: adjacent CVD ΔE ≥ 11.8, normal-vision ΔE ≥ 20.5) */
+  --k-chart-1: #257de0; --k-chart-2: #f47230; --k-chart-3: #00b894; --k-chart-4: #f2a600;
+  --k-chart-5: #ee7fac; --k-chart-6: #008a17; --k-chart-7: #6a4ce2; --k-chart-8: #ec4647;
+  --k-chart-grid: #e6ebf3; --k-chart-axis: #94a3b8;
+}
+
+/* ---------- Theme: dark ---------- */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --k-bg: #0b1120; --k-bg-grad: linear-gradient(135deg, #0b1120, #111a2e);
+  --k-surface: #131c2f; --k-soft: #1a2540; --k-sunken: #0f1729; --k-raised: #1a2540;
+  --k-ink: #f1f5f9; --k-text: #cbd5e1; --k-muted: #94a3b8; --k-faint: #64748b;
+  --k-line: #24314d; --k-line-strong: #33446a;
+  --k-accent: #4c8dff; --k-accent-hover: #6aa1ff; --k-accent-soft: #172a4f; --k-accent-ring: #4c8dff40; --k-on-accent: #fff;
+  --k-success: #22c55e; --k-success-hover: #4ade80; --k-success-text: #4ade80; --k-success-soft: #0f2e1f; --k-success-line: #1e5a3a;
+  --k-warn: #f59e0b; --k-warn-hover: #fbbf24; --k-warn-text: #fbbf24; --k-warn-soft: #33240b; --k-warn-line: #5c4210;
+  --k-danger: #ef4444; --k-danger-hover: #f87171; --k-danger-text: #f87171; --k-danger-soft: #3a1416; --k-danger-line: #5f2326;
+  --k-info: #22b8d6; --k-info-hover: #4fcbe3; --k-info-text: #5fd0e6; --k-info-soft: #0c2b35; --k-info-line: #17505e;
+  --k-neutral: #94a3b8; --k-neutral-hover: #cbd5e1; --k-neutral-text: #cbd5e1; --k-neutral-soft: #1e293b; --k-neutral-line: #33446a;
+  --k-backdrop: #000000a0; --k-tip-bg: #e2e8f0; --k-tip-ink: #0f172a;
+  --k-shadow-sm: 0 1px 2px #0006;
+  --k-shadow: 0 1px 3px #0006, 0 10px 26px #0005;
+  --k-shadow-pop: 0 12px 40px #000a;
+  --k-ripple-color: #ffffff40;
+  /* charts: same hues stepped for the dark surface (validated, all ≥ 3:1 on --k-surface) */
+  --k-chart-1: #338ced; --k-chart-2: #e76624; --k-chart-3: #00a888; --k-chart-4: #d28e05;
+  --k-chart-5: #e24d8b; --k-chart-6: #0aac23; --k-chart-7: #9887ef; --k-chart-8: #eb6263;
+  --k-chart-grid: #1f2a42; --k-chart-axis: #64748b;
+}
+
+/* ---------- Shared (not per theme) ---------- */
+:root {
+  --k-themes: "light dark"; /* every [data-theme] block above; kit.js reads this list */
+  --k-font: Inter, "Segoe UI", system-ui, sans-serif;
+  --k-mono: ui-monospace, SFMono-Regular, Consolas, Menlo, monospace;
+  --k-r-xs: 6px; --k-r-sm: 8px; --k-r: 10px; --k-r-lg: 16px; --k-r-pill: 999px;
+  --k-fast: .12s; --k-med: .2s; --k-slow: .35s; --k-ease: cubic-bezier(.2, .8, .2, 1);
+
+  /* Control sizes: --k-h-<size> heights, shared by buttons, inputs, selects */
+  --k-h-xs: 24px; --k-h-sm: 28px; --k-h: 32px; --k-h-lg: 38px; --k-h-xl: 46px;
+
+  /* Effect tokens: every interactive control reads these. Override per theme, per control
+     ([data-theme=x] .k-btn { --k-fx-press: 1 }) or per element with a k-fx-* class. */
+  --k-fx-speed: var(--k-fast);  /* transition duration */
+  --k-fx-press: .97;            /* scale while pressed (1 = off) */
+  --k-fx-lift: 0px;             /* translateY on hover (negative = up) */
+  --k-fx-shadow: 0 0 0 0 transparent; /* box-shadow on hover (a shadow list, never "none") */
+  --k-fx-glow: 0 0 0 0 transparent; /* extra ring on hover */
+  --k-fx-ripple: 0;             /* 1 = click ripple (kit.js reads it) */
+  --k-fx-focus: 0 0 0 3px var(--k-accent-ring); /* focus ring for inputs */
+}

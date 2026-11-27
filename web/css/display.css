@@ -1,0 +1,174 @@
+/* display.css — things people read: card, badge, chip, status, dot, avatar, table, kbd, stat, list, item,
+   timeline, accordion, tabs, steps, breadcrumbs, pagination, progress, radial, spinner, tooltip, bubble, empty. */
+
+/* ---------- Card ---------- */
+.k-card { background: var(--k-surface); border: 1px solid var(--k-line); border-radius: var(--k-r-lg); box-shadow: var(--k-shadow) }
+.k-card-flat { box-shadow: none }
+.k-card-hover { cursor: pointer; --k-fx-lift: -2px; --k-fx-shadow: var(--k-shadow-pop); transition: transform var(--k-fx-speed) var(--k-ease), box-shadow var(--k-fx-speed), border-color var(--k-fx-speed) }
+.k-card-hover:hover { transform: translateY(var(--k-fx-lift)); box-shadow: var(--k-fx-shadow); border-color: var(--k-line-strong) }
+.k-card-head { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--k-line) }
+.k-card-title { margin: 0; font-size: 15px; font-weight: 700; color: var(--k-ink) }
+.k-card-body { padding: 14px 16px }
+.k-card-foot { display: flex; justify-content: flex-end; gap: 8px; padding: 10px 16px; border-top: 1px solid var(--k-line) }
+.k-doc { background: var(--k-soft); border: 1px solid var(--k-line); border-radius: 12px; padding: 12px 14px; overflow: auto }
+.k-log { background: var(--k-sunken); border-radius: 12px; padding: 12px 14px; color: var(--k-ink); font: 12px/1.7 var(--k-mono); white-space: pre-wrap; overflow-wrap: anywhere; overflow: auto }
+.k-empty { color: var(--k-muted); text-align: center; padding: 60px 20px; margin: auto; max-width: 420px }
+.k-empty-title { font-size: 18px; font-weight: 700; color: var(--k-ink); margin-bottom: 6px }
+
+/* ---------- Badge (counts, labels), chip (tags), status (state word), dot ---------- */
+.k-badge { display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-width: 20px; height: 20px; padding: 0 7px; border-radius: var(--k-r-pill); font-size: 11px; font-weight: 700; background: var(--k-c); color: var(--k-c-ink); white-space: nowrap; line-height: 1 }
+.k-badge-soft { background: var(--k-c-soft); color: var(--k-c-text) }
+.k-badge-outline { background: transparent; color: var(--k-c-text); box-shadow: inset 0 0 0 1px var(--k-c-line) }
+.k-badge-sm { height: 16px; min-width: 16px; padding: 0 5px; font-size: 10px } .k-badge-lg { height: 24px; padding: 0 10px; font-size: 12px }
+.k-chip { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; border-radius: var(--k-r-pill); padding: 1px 8px; background: var(--k-neutral-soft); color: var(--k-muted); white-space: nowrap }
+.k-chip-remove { border: 0; background: none; padding: 0; margin-left: 2px; color: inherit; cursor: pointer; opacity: .6; line-height: 1 }
+.k-chip-remove:hover { opacity: 1 }
+.k-status { display: inline-flex; align-items: center; gap: 5px; background: var(--k-neutral-soft); color: var(--k-muted); border-radius: var(--k-r-pill); padding: 1px 9px; font-size: 11px; font-weight: 700; white-space: nowrap }
+.k-status::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--k-faint) }
+.k-status:is([class*="-success"], [class*="-warn"], [class*="-danger"], [class*="-info"], [class*="-primary"]) { background: var(--k-c-soft); color: var(--k-c-text) }
+.k-status:is([class*="-success"], [class*="-warn"], [class*="-danger"], [class*="-info"], [class*="-primary"])::before { background: var(--k-c) }
+.k-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--k-faint); flex: none; transition: background var(--k-med), box-shadow var(--k-med) }
+.k-dot:is([class*="-success"], [class*="-warn"], [class*="-danger"], [class*="-info"], [class*="-primary"]) { background: var(--k-c) }
+.k-dot-live { --k-c: var(--k-success); --k-c-soft: var(--k-success-soft); background: var(--k-c); box-shadow: 0 0 0 4px var(--k-c-soft); animation: k-pulse-dot 1.8s ease-in-out infinite }
+
+/* ---------- Avatar ---------- */
+.k-avatar { position: relative; display: inline-grid; place-items: center; width: var(--k-avatar, 36px); height: var(--k-avatar, 36px); border-radius: 50%; background: var(--k-accent-soft); color: var(--k-accent); font-weight: 700; font-size: calc(var(--k-avatar, 36px) * .38); overflow: visible; flex: none; user-select: none }
+.k-avatar > img { width: 100%; height: 100%; border-radius: inherit; object-fit: cover }
+.k-avatar-square { border-radius: var(--k-r) }
+.k-avatar-sm { --k-avatar: 28px } .k-avatar-lg { --k-avatar: 48px } .k-avatar-xl { --k-avatar: 64px }
+.k-avatar[data-presence]::after { content: ""; position: absolute; right: 0; bottom: 0; width: 28%; height: 28%; border-radius: 50%; border: 2px solid var(--k-surface); background: var(--k-faint) }
+.k-avatar[data-presence="online"]::after { background: var(--k-success) } .k-avatar[data-presence="busy"]::after { background: var(--k-danger) } .k-avatar[data-presence="away"]::after { background: var(--k-warn) }
+.k-avatar-group { display: inline-flex }
+.k-avatar-group > .k-avatar { margin-left: calc(var(--k-avatar, 36px) * -.3); box-shadow: 0 0 0 2px var(--k-surface) }
+.k-avatar-group > .k-avatar:first-child { margin-left: 0 }
+
+/* ---------- Table: k-table [k-table-striped] [k-table-hover] [k-table-compact] [k-table-sticky]; th[aria-sort] for sortable ---------- */
+.k-table-wrap { overflow: auto; border: 1px solid var(--k-line); border-radius: var(--k-r-lg); background: var(--k-surface) }
+.k-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 13px; color: var(--k-text) }
+.k-table th { text-align: left; font-size: 11px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--k-muted); background: var(--k-soft); padding: 9px 12px; border-bottom: 1px solid var(--k-line); white-space: nowrap }
+.k-table td { padding: 9px 12px; border-bottom: 1px solid var(--k-line) }
+.k-table tr:last-child td { border-bottom: 0 }
+.k-table .k-num { text-align: right; font-variant-numeric: tabular-nums }
+.k-table-striped tbody tr:nth-child(even) td { background: var(--k-soft) }
+.k-table-hover tbody tr { transition: background var(--k-fx-speed) }
+.k-table-hover tbody tr:hover td { background: var(--k-accent-soft) }
+.k-table-compact th, .k-table-compact td { padding: 5px 10px }
+.k-table-sticky thead th { position: sticky; top: 0; z-index: 1 }
+.k-table tr[aria-selected="true"] td { background: var(--k-accent-soft) }
+.k-table th[aria-sort] { cursor: pointer; user-select: none }
+.k-table th[aria-sort]:hover { color: var(--k-ink) }
+.k-table th[aria-sort]::after { content: "↕"; margin-left: 6px; opacity: .35 }
+.k-table th[aria-sort="ascending"]::after { content: "↑"; opacity: 1; color: var(--k-accent) }
+.k-table th[aria-sort="descending"]::after { content: "↓"; opacity: 1; color: var(--k-accent) }
+
+/* ---------- Kbd, stat, list ---------- */
+.k-kbd { display: inline-flex; align-items: center; min-width: 22px; height: 22px; padding: 0 6px; justify-content: center; font: 600 11px var(--k-mono); color: var(--k-ink); background: var(--k-surface); border: 1px solid var(--k-line-strong); border-bottom-width: 2px; border-radius: 6px }
+.k-stat { display: flex; flex-direction: column; gap: 2px; padding: 14px 16px }
+.k-stat-label { font-size: 12px; color: var(--k-muted); font-weight: 600 }
+.k-stat-value { font-size: 28px; font-weight: 750; color: var(--k-ink); letter-spacing: -.02em; font-variant-numeric: tabular-nums; line-height: 1.15 }
+.k-stat-delta { font-size: 12px; font-weight: 700; color: var(--k-muted) }
+.k-stat-delta-up { color: var(--k-success-text) } .k-stat-delta-up::before { content: "▲ " }
+.k-stat-delta-down { color: var(--k-danger-text) } .k-stat-delta-down::before { content: "▼ " }
+.k-list { list-style: none; margin: 0; padding: 0; border: 1px solid var(--k-line); border-radius: var(--k-r-lg); background: var(--k-surface); overflow: hidden }
+.k-list-item { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-bottom: 1px solid var(--k-line) }
+.k-list-item:last-child { border-bottom: 0 }
+.k-list-hover .k-list-item { cursor: pointer; transition: background var(--k-fx-speed) }
+.k-list-hover .k-list-item:hover { background: var(--k-soft) }
+
+/* ---------- Item: selectable row with an intent accent bar (k-item [k-item-<intent>], aria-current) ---------- */
+.k-item { display: block; width: 100%; text-align: left; margin: 0 0 4px; padding: 7px 10px 7px 13px; background: var(--k-surface); border: 1px solid var(--k-line); border-radius: var(--k-r); position: relative; overflow: hidden; cursor: pointer; color: inherit;
+  transition: background var(--k-fx-speed), border-color var(--k-fx-speed), box-shadow var(--k-fx-speed), transform var(--k-fx-speed) }
+.k-item:hover { background: var(--k-soft); border-color: var(--k-line-strong); transform: translateX(var(--k-item-shift, 2px)) }
+.k-item::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--k-faint); transition: background var(--k-med) }
+.k-item-success::before { background: var(--k-success) } .k-item-warn::before { background: var(--k-warn) }
+.k-item-danger::before { background: var(--k-danger) } .k-item-info::before, .k-item-primary::before { background: var(--k-accent) }
+.k-item[aria-current="true"] { border-color: var(--k-accent); background: var(--k-accent-soft); box-shadow: 0 0 0 3px var(--k-accent-ring) }
+
+/* ---------- Timeline ---------- */
+.k-timeline { list-style: none; margin: 0; padding: 0 0 0 18px; position: relative }
+.k-timeline::before { content: ""; position: absolute; left: 5px; top: 6px; bottom: 6px; width: 2px; background: var(--k-line) }
+.k-timeline-item { position: relative; padding: 0 0 14px 8px }
+.k-timeline-item::before { content: ""; position: absolute; left: -18px; top: 5px; width: 12px; height: 12px; border-radius: 50%; background: var(--k-surface); border: 2px solid var(--k-c, var(--k-accent)) }
+.k-timeline-item:is([class*="-success"], [class*="-warn"], [class*="-danger"], [class*="-info"])::before { background: var(--k-c) }
+.k-timeline-time { font-size: 11px; color: var(--k-faint); font-variant-numeric: tabular-nums }
+
+/* ---------- Accordion / collapse: <details class="k-accordion"><summary>Title</summary><div>…</div></details> ---------- */
+.k-accordion { border: 1px solid var(--k-line); border-radius: var(--k-r); background: var(--k-surface); overflow: hidden }
+.k-accordion + .k-accordion { margin-top: 6px }
+.k-accordion > summary { list-style: none; display: flex; align-items: center; gap: 8px; padding: 10px 14px; cursor: pointer; font-weight: 600; color: var(--k-ink); user-select: none; transition: background var(--k-fx-speed) }
+.k-accordion > summary::-webkit-details-marker { display: none }
+.k-accordion > summary::after { content: ""; margin-left: auto; width: 7px; height: 7px; border: solid var(--k-faint); border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform var(--k-med) var(--k-ease) }
+.k-accordion[open] > summary::after { transform: rotate(-135deg) }
+.k-accordion > summary:hover { background: var(--k-soft) }
+.k-accordion > :not(summary) { padding: 0 14px 12px; animation: k-in var(--k-med) var(--k-ease) }
+.k-fold { display: flex; align-items: center; gap: 6px; cursor: pointer; user-select: none }
+.k-caret { width: 14px; height: 14px; flex: none; color: var(--k-faint); transition: transform var(--k-med) var(--k-ease) }
+.k-caret-closed { transform: rotate(-90deg) }
+
+/* ---------- Tabs: k-tabs [k-tabs-pills | k-tabs-boxed] > k-tab[aria-selected] ---------- */
+.k-tabs { display: flex; gap: 2px; border-bottom: 1px solid var(--k-line); flex: none }
+.k-tab { position: relative; border: 0; border-radius: 8px 8px 0 0; background: none; padding: 7px 14px; font-weight: 600; color: var(--k-muted); cursor: pointer; transition: color var(--k-fx-speed), background var(--k-fx-speed) }
+.k-tab:hover { background: var(--k-soft); color: var(--k-ink) }
+.k-tab::after { content: ""; position: absolute; left: 10px; right: 10px; bottom: -1px; height: 2px; border-radius: 2px; background: var(--k-accent); transform: scaleX(0); transition: transform var(--k-med) var(--k-ease) }
+.k-tab[aria-selected="true"] { color: var(--k-accent) }
+.k-tab[aria-selected="true"]::after { transform: scaleX(1) }
+.k-tabs-pills { border: 0; gap: 4px }
+.k-tabs-pills .k-tab { border-radius: var(--k-r-pill); padding: 5px 14px }
+.k-tabs-pills .k-tab::after { display: none }
+.k-tabs-pills .k-tab[aria-selected="true"] { background: var(--k-accent); color: var(--k-on-accent) }
+.k-tabs-boxed { border: 1px solid var(--k-line); border-radius: var(--k-r); padding: 3px; background: var(--k-sunken); width: fit-content }
+.k-tabs-boxed .k-tab { border-radius: var(--k-r-sm) } .k-tabs-boxed .k-tab::after { display: none }
+.k-tabs-boxed .k-tab[aria-selected="true"] { background: var(--k-surface); color: var(--k-ink); box-shadow: var(--k-shadow-sm) }
+
+/* ---------- Steps: k-steps > k-step [k-step-done | k-step-current | k-step-error] ---------- */
+.k-steps { display: flex; list-style: none; margin: 0; padding: 0 }
+.k-step { font-size: 12px; font-weight: 600; color: var(--k-faint); padding: 2px 12px 2px 14px; background: var(--k-soft); border: 1px solid var(--k-line); margin-left: -1px; text-transform: capitalize; transition: background var(--k-med), color var(--k-med) }
+.k-step:first-child { border-radius: var(--k-r-pill) 0 0 var(--k-r-pill); margin-left: 0 }
+.k-step:last-child { border-radius: 0 var(--k-r-pill) var(--k-r-pill) 0 }
+.k-step-done { background: var(--k-success-soft); color: var(--k-success-text); border-color: var(--k-success-line) }
+.k-step-current { background: var(--k-accent-soft); color: var(--k-accent); border-color: var(--k-accent-ring) }
+.k-step-error { background: var(--k-danger-soft); color: var(--k-danger); border-color: var(--k-danger-line) }
+
+/* ---------- Breadcrumbs & pagination ---------- */
+.k-breadcrumbs { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0; padding: 0; font-size: 13px; color: var(--k-muted) }
+.k-breadcrumbs > li + li::before { content: "/"; margin-right: 6px; color: var(--k-faint) }
+.k-breadcrumbs a { color: var(--k-muted); text-decoration: none } .k-breadcrumbs a:hover { color: var(--k-accent) }
+.k-breadcrumbs [aria-current="page"] { color: var(--k-ink); font-weight: 600 }
+.k-pagination { display: inline-flex; gap: 4px }
+.k-pagination > .k-btn { min-width: var(--k-h); padding: 0 8px }
+.k-pagination > .k-btn[aria-current="page"] { background: var(--k-accent); border-color: var(--k-accent); color: var(--k-on-accent); font-weight: 700 }
+
+/* ---------- Progress, radial, spinner ---------- */
+.k-progress { appearance: none; width: 100%; height: var(--k-progress-h, 8px); border: 0; border-radius: 999px; background: var(--k-line); overflow: hidden; color: var(--k-c) }
+.k-progress::-webkit-progress-bar { background: var(--k-line); border-radius: 999px }
+.k-progress::-webkit-progress-value { background: var(--k-c); border-radius: 999px; transition: width var(--k-slow) var(--k-ease) }
+.k-progress::-moz-progress-bar { background: var(--k-c); border-radius: 999px }
+.k-progress:indeterminate { position: relative }
+.k-progress:indeterminate::after { content: ""; position: absolute; top: 0; bottom: 0; width: 40%; border-radius: 999px; background: var(--k-c); animation: k-indeterminate 1.2s ease-in-out infinite }
+.k-progress:indeterminate::-moz-progress-bar { background: transparent }
+.k-progress-sm { --k-progress-h: 4px } .k-progress-lg { --k-progress-h: 12px }
+.k-radial { --k-value: 0; --k-size: 64px; --k-thick: 7px; position: relative; display: inline-grid; place-items: center; width: var(--k-size); height: var(--k-size); border-radius: 50%; font-size: calc(var(--k-size) * .22); font-weight: 700; color: var(--k-ink); font-variant-numeric: tabular-nums;
+  background: radial-gradient(closest-side, var(--k-surface) calc(100% - var(--k-thick)), transparent calc(100% - var(--k-thick) + 1px)), conic-gradient(var(--k-c) calc(var(--k-value) * 1%), var(--k-line) 0) }
+.k-spinner { display: inline-block; width: var(--k-spin, 20px); height: var(--k-spin, 20px); border-radius: 50%; border: 2.5px solid var(--k-line); border-top-color: var(--k-c); animation: k-spin .7s linear infinite; flex: none }
+.k-spinner-sm { --k-spin: 14px } .k-spinner-lg { --k-spin: 32px }
+.k-dots { display: inline-flex; gap: 4px } .k-dots > i { width: 6px; height: 6px; border-radius: 50%; background: var(--k-accent); animation: k-bounce .9s var(--k-ease) infinite }
+.k-dots > i:nth-child(2) { animation-delay: .15s } .k-dots > i:nth-child(3) { animation-delay: .3s }
+
+/* ---------- Tooltip: data-tip="text" [data-tip-pos="bottom|left|right"] ---------- */
+[data-tip] { position: relative }
+[data-tip]::after { content: attr(data-tip); position: absolute; left: 50%; bottom: calc(100% + 8px); transform: translate(-50%, 4px); padding: 5px 9px; border-radius: 7px; background: var(--k-tip-bg); color: var(--k-tip-ink); font-size: 12px; font-weight: 500; line-height: 1.3; white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity var(--k-fx-speed), transform var(--k-fx-speed); z-index: 1000; text-transform: none; letter-spacing: 0 }
+[data-tip]:hover::after, [data-tip]:focus-visible::after { opacity: 1; transform: translate(-50%, 0); transition-delay: .25s }
+[data-tip-pos="bottom"]::after { bottom: auto; top: calc(100% + 8px); transform: translate(-50%, -4px) }
+[data-tip-pos="left"]::after { left: auto; right: calc(100% + 8px); bottom: 50%; transform: translate(4px, 50%) }
+[data-tip-pos="left"]:hover::after { transform: translate(0, 50%) }
+[data-tip-pos="right"]::after { left: calc(100% + 8px); bottom: 50%; transform: translate(-4px, 50%) }
+[data-tip-pos="right"]:hover::after { transform: translate(0, 50%) }
+
+/* ---------- Chat bubble ---------- */
+.k-bubble { max-width: 70%; padding: 8px 12px; border-radius: 14px 14px 14px 4px; background: var(--k-soft); border: 1px solid var(--k-line); color: var(--k-ink); width: fit-content; overflow-wrap: anywhere }
+.k-bubble-me { margin-left: auto; border-radius: 14px 14px 4px 14px; background: var(--k-accent); border-color: var(--k-accent); color: var(--k-on-accent) }
+.k-bubble-meta { font-size: 11px; color: var(--k-faint); margin: 2px 4px }
+
+/* ---------- Markdown view (kit.markdown + kit/md pack) ---------- */
+.k-doc:has(.md-view) { padding: 0; background: var(--k-surface) }
+.md-view.md-editor { max-width: none; width: 100%; margin: 0; padding: 14px 20px; min-height: 0; border: 0; box-shadow: none; background: transparent; border-radius: 0 }

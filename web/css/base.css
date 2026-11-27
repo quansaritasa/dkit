@@ -1,0 +1,28 @@
+/* base.css — reset, typography, focus ring, text helpers. */
+*, *::before, *::after { box-sizing: border-box }
+html, body { height: 100% }
+body {
+  margin: 0; background: var(--k-bg-grad); background-attachment: fixed; color: var(--k-text);
+  font: 15px/1.5 var(--k-font); -webkit-font-smoothing: antialiased;
+  transition: background-color var(--k-med), color var(--k-med);
+}
+button, input, select, textarea { font: inherit; color: inherit }
+[hidden] { display: none !important }
+::selection { background: var(--k-accent-ring) }
+:focus-visible { outline: 2px solid var(--k-accent); outline-offset: 2px }
+
+/* Typography */
+.k-h1, .k-h2, .k-h3 { margin: 0; color: var(--k-ink); letter-spacing: -.01em; line-height: 1.25 }
+.k-h1 { font-size: 24px; font-weight: 750 } .k-h2 { font-size: 19px; font-weight: 700 } .k-h3 { font-size: 16px; font-weight: 650 }
+.k-label { font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--k-muted) }
+.k-link { color: var(--k-accent); text-decoration: none; cursor: pointer; border-radius: 4px; transition: color var(--k-fx-speed) }
+.k-link:hover { color: var(--k-accent-hover); text-decoration: underline; text-underline-offset: 3px }
+.k-mono { font-family: var(--k-mono) } .k-muted { color: var(--k-muted) } .k-faint { color: var(--k-faint) } .k-strong { color: var(--k-ink); font-weight: 600 }
+.k-small { font-size: 12px } .k-tabular { font-variant-numeric: tabular-nums }
+.k-truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0 }
+.k-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden }
+.k-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0 }
+
+/* Icons from kit.icon() */
+.k-icon { display: inline-flex; flex: none }
+.k-icon svg { width: 1.05em; height: 1.05em }

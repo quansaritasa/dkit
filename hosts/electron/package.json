@@ -1,0 +1,10 @@
+{
+  "name": "@quansaritasa/dkit-electron",
+  "version": "0.1.0",
+  "description": "dkit host for Electron: method router over IPC, event emit, app:// protocol serving /kit/",
+  "main": "main.cjs",
+  "files": ["main.cjs", "preload.cjs"],
+  "scripts": { "test": "node --test test/*.test.cjs" },
+  "peerDependencies": { "@quansaritasa/dkit": "0.1.x" },
+  "license": "MIT"
+}

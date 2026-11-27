@@ -1,0 +1,184 @@
+// Gallery: every kit control, its variants, states and effects, plus charts. Open /gallery.html.
+import * as kit from "/kit/kit.js";
+
+const { el, btn, iconBtn, icon } = kit;
+const $ = (id) => document.getElementById(id);
+const INTENTS = ["primary", "success", "warn", "danger", "info", "neutral"];
+
+const section = (title, ...kids) => el("section", { className: "k-card g-sec k-enter" }, el("h2", { className: "k-h2", textContent: title }), ...kids);
+const row = (name, ...kids) => el("div", { className: "k-row k-wrap k-gap-2", style: "margin:6px 0" }, el("span", { className: "g-name", textContent: name }), ...kids);
+const html = (s) => { const t = document.createElement("template"); t.innerHTML = s.trim(); return t.content; };
+
+$("nav-end").append(kit.theme.button({ id: "theme-toggle" }), kit.avatar({ name: "Ada Lovelace", presence: "online", size: "sm" }));
+
+// ---------- Buttons ----------
+const loading = btn("primary", "refresh", "Save");
+loading.onclick = () => kit.busy(loading, new Promise((r) => setTimeout(r, 1500))).then(() => kit.toast("Saved", "success"));
+const dd = btn("", "caret", "Actions", { id: "demo-dropdown" });
+kit.dropdown(dd, [{ title: "File" }, { label: "Open", value: "open", icon: "folder", hint: "Ctrl+O" }, { label: "Duplicate", value: "dup", icon: "copy" }, { sep: true }, { label: "Delete", value: "del", icon: "trash", danger: true }, { label: "Disabled", value: "x", disabled: true }], (v) => kit.toast("Picked " + v));
+const ctx = el("div", { className: "k-doc", id: "demo-context", textContent: "Right-click here for a context menu", style: "padding:18px;text-align:center" });
+kit.contextMenu(ctx, [{ label: "Copy", value: "copy", icon: "copy" }, { label: "Rename", value: "rename", icon: "edit" }, { sep: true }, { label: "Delete", value: "delete", icon: "trash", danger: true }], (v) => kit.toast("Context: " + v));
+const seg = html('<div class="k-seg" id="demo-seg"><button class="k-seg-item" aria-pressed="true" data-value="day">Day</button><button class="k-seg-item" aria-pressed="false" data-value="week">Week</button><button class="k-seg-item" aria-pressed="false" data-value="month">Month</button></div>').firstChild;
+seg.addEventListener("change", (e) => kit.toast("Range: " + e.detail));
+const swap = el("button", { className: "k-swap k-btn k-btn-square", id: "demo-swap", ariaLabel: "Play / pause", attrs: { "aria-pressed": "false" } }, icon("play", "k-swap-off"), icon("pause", "k-swap-on"));
+
+$("sections").append(section("Buttons",
+  row("k-btn (default)", btn("", null, "Default"), btn("", "plus", "With icon"), btn("", null, "Disabled", { disabled: true })),
+  row("k-btn-<intent> (solid)", ...INTENTS.map((i) => btn(i, null, i))),
+  row("k-btn-outline", ...INTENTS.map((i) => btn(i + " outline", null, i))),
+  row("k-btn-soft", ...INTENTS.map((i) => btn(i + " soft", null, i))),
+  row("k-btn-flat", btn("flat", null, "flat"), ...INTENTS.slice(0, 5).map((i) => btn(i + " flat", null, i))),
+  row("k-btn-link", btn("link", null, "Link button")),
+  row("sizes xs sm · lg xl", btn("primary xs", null, "xs"), btn("primary sm", null, "sm"), btn("primary", null, "default"), btn("primary lg", null, "lg"), btn("primary xl", null, "xl")),
+  row("k-btn-round", btn("primary round", "plus", "Pill"), btn("outline round", null, "Outline pill"), btn("soft success round", "check", "Done")),
+  row("k-btn-circle", btn("primary circle", "plus", null, { ariaLabel: "Add" }), btn("circle", "edit", null, { ariaLabel: "Edit" }), btn("danger soft circle", "trash", null, { ariaLabel: "Delete" }), btn("circle lg", "settings", null, { ariaLabel: "Settings" })),
+  row("k-btn-square", iconBtn("", "search", "Search"), iconBtn("flat", "more", "More"), iconBtn("primary", "download", "Download"), iconBtn("outline danger", "trash", "Delete"), iconBtn("sm", "x", "Close")),
+  row("k-btn-block", el("div", { style: "width:260px" }, btn("primary block", null, "Full width"))),
+  row("[aria-pressed] k-btn-toggle", btn("toggle", "star", "Star", { id: "demo-toggle", attrs: { "aria-pressed": "false" } }), btn("toggle success", "check", "Approved", { attrs: { "aria-pressed": "true" } })),
+  row("[aria-busy] kit.busy()", loading, btn("outline", null, "Loading", { attrs: { "aria-busy": "true" } })),
+  row("k-join", html('<div class="k-join"><button class="k-btn">Left</button><button class="k-btn">Middle</button><button class="k-btn">Right</button></div>')),
+  row("k-seg", seg),
+  row("k-swap", swap),
+  row("kit.dropdown / menu", dd),
+  row("kit.contextMenu", ctx),
+));
+
+// ---------- Effects ----------
+$("sections").append(section("Effects (k-fx-*)",
+  el("p", { className: "k-muted k-small", textContent: "Effects only set --k-fx-* tokens, so they combine. A theme sets defaults the same way: [data-theme=x] .k-btn { --k-fx-ripple: 1 }." }),
+  row("default", btn("primary", null, "Press me")),
+  row("k-fx-lift", btn("primary k-fx-lift", null, "Lift"), el("div", { className: "k-card k-pad k-fx-lift", textContent: "Card lift" })),
+  row("k-fx-press", btn("k-fx-press", null, "Deep press")),
+  row("k-fx-ripple", btn("primary k-fx-ripple", null, "Ripple", { id: "demo-ripple" }), btn("outline k-fx-ripple", null, "Ripple outline")),
+  row("k-fx-glow", btn("k-fx-glow", null, "Glow on hover")),
+  row("k-fx-pulse / shine / bounce", btn("primary round k-fx-pulse", null, "Pulse"), btn("success k-fx-shine", null, "Shine"), el("span", { className: "k-badge k-fx-bounce", textContent: "3" })),
+  row("k-fx-lift k-fx-ripple", btn("info k-fx-lift k-fx-ripple", null, "Combined")),
+  row("k-fx-none", btn("primary k-fx-none", null, "No effects", { id: "demo-fx-none" })),
+));
+
+// ---------- Inputs ----------
+const combo1 = kit.combobox({ options: ["Hanoi", "Ho Chi Minh City", "Da Nang", "Hue", "Can Tho"], placeholder: "City", onChange: (v) => kit.toast("City: " + v) });
+combo1.id = "demo-combo";
+const combo2 = kit.combobox({ options: ["Go", "Rust", "C#", "TypeScript", "Python", "Kotlin"], value: ["Go", "C#"], multiple: true, placeholder: "Languages" });
+combo2.id = "demo-combo-multi";
+const rate = kit.rating({ value: 3, onChange: (v) => kit.toast("Rated " + v) });
+rate.id = "demo-rating";
+const checks = (cls) => INTENTS.slice(0, 5).map((i, n) => el("input", { type: cls === "k-radio" ? "radio" : "checkbox", name: cls === "k-radio" ? "rg" : undefined, className: cls + " " + cls + "-" + i, checked: n < 3, ariaLabel: i }));
+const indet = el("input", { type: "checkbox", className: "k-check", ariaLabel: "Indeterminate" });
+indet.indeterminate = true;
+
+$("sections").append(section("Inputs",
+  el("div", { className: "k-grid k-cols-3" },
+    el("label", { className: "k-field" }, el("span", { className: "k-field-label", innerHTML: 'Name <span class="k-req">*</span>' }), el("input", { className: "k-input", placeholder: "Ada Lovelace" }), el("span", { className: "k-field-hint", textContent: "k-field + k-field-label + k-field-hint" })),
+    el("label", { className: "k-field" }, el("span", { className: "k-field-label", textContent: "Email" }), el("input", { className: "k-input", value: "not-an-email", attrs: { "aria-invalid": "true" } }), el("span", { className: "k-field-error", textContent: "Enter a valid email ([aria-invalid])" })),
+    el("label", { className: "k-field" }, el("span", { className: "k-field-label", textContent: "Disabled" }), el("input", { className: "k-input", value: "Read only", disabled: true })),
+    el("label", { className: "k-field" }, el("span", { className: "k-field-label", textContent: "Input group" }), html('<div class="k-input-group"><span class="k-input-addon">https://</span><input class="k-input" placeholder="example.com"><button class="k-btn k-btn-primary">Go</button></div>')),
+    el("label", { className: "k-field" }, el("span", { className: "k-field-label", textContent: "Leading icon" }), el("span", { className: "k-input-icon" }, icon("search"), el("input", { className: "k-input", type: "search", placeholder: "Search…" }))),
+    el("label", { className: "k-field" }, el("span", { className: "k-field-label", textContent: "Sizes" }), el("div", { className: "k-row" }, el("input", { className: "k-input k-input-sm", placeholder: "sm" }), el("input", { className: "k-input k-input-lg", placeholder: "lg" }))),
+    el("label", { className: "k-field" }, el("span", { className: "k-field-label", textContent: "Select (k-select)" }), html('<select class="k-select"><option>Light</option><option>Dark</option><option>System</option></select>')),
+    el("div", { className: "k-field" }, el("span", { className: "k-field-label", textContent: "Combobox (search)" }), combo1),
+    el("div", { className: "k-field" }, el("span", { className: "k-field-label", textContent: "Combobox (multiple)" }), combo2),
+    el("label", { className: "k-field" }, el("span", { className: "k-field-label", textContent: "Date / time" }), el("div", { className: "k-row" }, el("input", { className: "k-input", type: "date" }), el("input", { className: "k-input", type: "time" }))),
+    el("label", { className: "k-field" }, el("span", { className: "k-field-label", textContent: "Textarea" }), el("textarea", { className: "k-textarea", placeholder: "Notes…" })),
+    el("label", { className: "k-field" }, el("span", { className: "k-field-label", textContent: "File (drag & drop)" }), el("input", { className: "k-file", type: "file" })),
+  ),
+  row("k-check", ...checks("k-check"), indet, el("input", { type: "checkbox", className: "k-check", disabled: true, ariaLabel: "disabled" }), el("input", { type: "checkbox", className: "k-check k-check-lg", checked: true, ariaLabel: "lg" })),
+  row("k-radio", ...checks("k-radio")),
+  row("k-switch", el("input", { type: "checkbox", role: "switch", className: "k-switch", checked: true, id: "demo-switch", ariaLabel: "on" }), el("input", { type: "checkbox", role: "switch", className: "k-switch k-switch-success", checked: true, ariaLabel: "success" }), el("input", { type: "checkbox", role: "switch", className: "k-switch k-switch-sm", ariaLabel: "sm" }), el("input", { type: "checkbox", role: "switch", className: "k-switch k-switch-lg k-switch-danger", checked: true, ariaLabel: "lg" }), el("input", { type: "checkbox", role: "switch", className: "k-switch", disabled: true, ariaLabel: "disabled" })),
+  row("k-choice (label)", html('<label class="k-choice"><input type="checkbox" class="k-check" checked> Remember me</label>'), html('<label class="k-choice"><input type="radio" class="k-radio" name="pl" checked> Monthly</label>'), html('<label class="k-choice"><input type="radio" class="k-radio" name="pl"> Yearly</label>'), html('<label class="k-choice"><input type="checkbox" role="switch" class="k-switch"> Notifications</label>')),
+  row("k-range", el("input", { type: "range", className: "k-range", value: 35, style: "width:220px", id: "demo-range", ariaLabel: "Volume" }), el("input", { type: "range", className: "k-range k-range-success", value: 70, style: "width:220px", ariaLabel: "Level" })),
+  row("k-rating / kit.rating", rate, kit.rating({ value: 4, size: "sm" }), kit.rating({ value: 2, size: "lg" })),
+  html('<fieldset class="k-fieldset"><legend>k-fieldset</legend><div class="k-grid k-cols-2"><input class="k-input" placeholder="First"><input class="k-input" placeholder="Last"></div></fieldset>'),
+));
+
+// ---------- Display ----------
+const stat = (label, value, delta, up, data, slot) => el("div", { className: "k-card k-stat" },
+  el("span", { className: "k-stat-label", textContent: label }), el("span", { className: "k-stat-value", textContent: value }),
+  el("div", { className: "k-row k-between" }, el("span", { className: "k-stat-delta " + (up ? "k-stat-delta-up" : "k-stat-delta-down"), textContent: delta }), kit.sparkline(data, { slot, area: true })));
+const users = [
+  { name: "Ada Lovelace", role: "Engineer", runs: 42, cost: 12.5, status: "done" },
+  { name: "Alan Turing", role: "Research", runs: 17, cost: 4.25, status: "running" },
+  { name: "Grace Hopper", role: "Lead", runs: 63, cost: 21.0, status: "blocked" },
+  { name: "Linus T.", role: "Kernel", runs: 8, cost: 1.75, status: "failed" },
+];
+const tbl = kit.table([
+  { key: "name", label: "Name", format: (v) => el("span", { className: "k-row" }, kit.avatar({ name: v, size: "sm" }), v) },
+  { key: "role", label: "Role" },
+  { key: "runs", label: "Runs", num: true },
+  { key: "cost", label: "Cost", num: true, format: (v) => "$" + v.toFixed(2) },
+  { key: "status", label: "Status", format: (v) => kit.statusPill(v) },
+], users, { variants: "hover striped", sortable: true });
+tbl.id = "demo-table";
+
+$("sections").append(section("Display",
+  row("k-badge", ...INTENTS.map((i) => el("span", { className: "k-badge k-badge-" + i, textContent: i === "primary" ? "12" : i })), el("span", { className: "k-badge k-badge-soft k-badge-success", textContent: "soft" }), el("span", { className: "k-badge k-badge-outline k-badge-danger", textContent: "outline" })),
+  row("k-chip", el("span", { className: "k-chip", textContent: "design" }), el("span", { className: "k-chip" }, "removable", el("button", { className: "k-chip-remove", textContent: "×", ariaLabel: "Remove" }))),
+  row("k-status (kit.statusPill)", ...["done", "running", "blocked", "failed", "new", "queued"].map(kit.statusPill)),
+  row("k-dot", el("span", { className: "k-dot" }), ...INTENTS.slice(0, 5).map((i) => el("span", { className: "k-dot k-dot-" + i })), el("span", { className: "k-dot k-dot-live" }), el("span", { className: "k-muted k-small", textContent: "k-dot-live" })),
+  row("k-avatar / group / presence", kit.avatar({ name: "Ada Lovelace", presence: "online" }), kit.avatar({ name: "Alan Turing", presence: "away", size: "lg" }), kit.avatar({ name: "Grace Hopper", presence: "busy", size: "xl", square: true }),
+    el("span", { className: "k-avatar-group" }, ...["Ada L", "Bob K", "Cy D", "+5"].map((n) => kit.avatar({ name: n })))),
+  row("k-indicator", el("span", { className: "k-indicator" }, el("span", { className: "k-indicator-item k-badge k-badge-danger k-badge-sm", textContent: "3" }), iconBtn("", "bell", "Notifications"))),
+  row("k-kbd", el("span", { className: "k-kbd", textContent: "Ctrl" }), "+", el("span", { className: "k-kbd", textContent: "K" })),
+  row("tooltip [data-tip]", btn("", null, "Top", { attrs: { "data-tip": "Tooltip on top" } }), btn("", null, "Bottom", { attrs: { "data-tip": "Below", "data-tip-pos": "bottom" } }), btn("", null, "Right", { attrs: { "data-tip": "Right side", "data-tip-pos": "right" } })),
+  el("div", { className: "k-grid k-cols-3", style: "margin:10px 0" }, stat("Revenue", "$48.2k", "12.4%", true, [3, 4, 3.5, 5, 6, 5.5, 7, 8], 0), stat("Errors", "126", "4.1%", false, [9, 7, 8, 6, 7, 5, 4, 5], 1), stat("Active users", "2,941", "8.0%", true, [20, 22, 21, 25, 27, 30, 29, 33], 2)),
+  row("k-progress", el("progress", { className: "k-progress", value: 35, max: 100, style: "width:200px" }), el("progress", { className: "k-progress k-progress-success", value: 80, max: 100, style: "width:200px" }), el("progress", { className: "k-progress k-progress-warn k-progress-sm", style: "width:200px" })),
+  row("k-radial", ...[[25, "primary"], [60, "success"], [90, "danger"]].map(([v, i]) => el("div", { className: "k-radial k-radial-" + i, style: "--k-value:" + v, textContent: v + "%", role: "progressbar", ariaValueNow: String(v) }))),
+  row("k-spinner / k-dots / k-skeleton", el("span", { className: "k-spinner k-spinner-sm" }), el("span", { className: "k-spinner" }), el("span", { className: "k-spinner k-spinner-lg k-spinner-success" }), html('<span class="k-dots"><i></i><i></i><i></i></span>'), el("div", { className: "k-skeleton", style: "width:160px;height:14px" })),
+  row("k-tabs", html('<div class="k-tabs" role="tablist"><button class="k-tab" role="tab" aria-selected="true">Overview</button><button class="k-tab" role="tab" aria-selected="false">Activity</button><button class="k-tab" role="tab" aria-selected="false">Settings</button></div>')),
+  row("k-tabs-pills", html('<div class="k-tabs k-tabs-pills" role="tablist"><button class="k-tab" role="tab" aria-selected="true">All</button><button class="k-tab" role="tab" aria-selected="false">Open</button><button class="k-tab" role="tab" aria-selected="false">Closed</button></div>')),
+  row("k-tabs-boxed", html('<div class="k-tabs k-tabs-boxed" role="tablist"><button class="k-tab" role="tab" aria-selected="true">List</button><button class="k-tab" role="tab" aria-selected="false">Board</button></div>')),
+  row("k-steps", html('<ol class="k-steps"><li class="k-step k-step-done">spec</li><li class="k-step k-step-current">build</li><li class="k-step">review</li><li class="k-step">done</li></ol>'), html('<ol class="k-steps"><li class="k-step k-step-done">spec</li><li class="k-step k-step-error">build</li><li class="k-step">review</li></ol>')),
+  row("kit.pagination", kit.pagination({ pages: 12, page: 5, onChange: (p) => kit.toast("Page " + p) })),
+  row("k-alert-<intent>", el("div", { className: "k-stack", style: "flex:1" }, ...["info", "success", "warn", "danger"].map((i) => el("div", { className: "k-alert k-alert-" + i }, icon(i === "success" ? "check" : i === "info" ? "info" : "warn"), "This is a " + i + " alert.")))),
+  el("div", { className: "k-grid k-cols-2", style: "margin-top:10px" },
+    el("div", { className: "k-stack" }, el("span", { className: "k-label", textContent: "kit.table (sortable, striped, hover)" }), tbl),
+    el("div", { className: "k-stack" },
+      el("span", { className: "k-label", textContent: "k-accordion" }),
+      html('<details class="k-accordion" open><summary>What is the kit?</summary><div>Go routes + themed web controls for desktop apps.</div></details><details class="k-accordion"><summary>Does it need Node?</summary><div>No. Plain files embedded in the Go binary.</div></details>'),
+      el("span", { className: "k-label", textContent: "k-timeline" }),
+      html('<ol class="k-timeline"><li class="k-timeline-item k-timeline-item-success"><div class="k-timeline-time">09:12</div>Spec written</li><li class="k-timeline-item"><div class="k-timeline-time">09:20</div>Build started</li><li class="k-timeline-item k-timeline-item-danger"><div class="k-timeline-time">09:31</div>Gate failed</li></ol>'),
+    ),
+  ),
+  el("div", { className: "k-grid k-cols-2", style: "margin-top:10px" },
+    el("div", { className: "k-stack" }, el("span", { className: "k-label", textContent: "k-list k-list-hover" }), html('<ul class="k-list k-list-hover"><li class="k-list-item"><span class="k-dot k-dot-success"></span>API gateway<span class="k-end k-muted k-small">healthy</span></li><li class="k-list-item"><span class="k-dot k-dot-warn"></span>Worker pool<span class="k-end k-muted k-small">degraded</span></li><li class="k-list-item"><span class="k-dot k-dot-danger"></span>Database<span class="k-end k-muted k-small">down</span></li></ul>')),
+    el("div", { className: "k-stack" }, el("span", { className: "k-label", textContent: "k-bubble / k-divider / k-item" }),
+      el("div", { className: "k-bubble", textContent: "Can you ship the build tonight?" }), el("div", { className: "k-bubble k-bubble-me", textContent: "Yes — after the review passes." }),
+      el("div", { className: "k-divider", textContent: "today" }),
+      el("button", { className: "k-item k-item-warn", attrs: { "aria-current": "true" } }, el("div", { className: "k-strong", textContent: "Selected item (k-item-warn)" }), el("div", { className: "k-small k-muted", textContent: "aria-current=true" }))),
+  ),
+));
+
+// ---------- Overlays ----------
+const pop = btn("", "filter", "Popover", { id: "demo-popover" });
+pop.onclick = () => { const close = kit.popover(pop, el("div", { className: "k-stack" }, el("span", { className: "k-label", textContent: "Filter" }), el("label", { className: "k-choice" }, el("input", { type: "checkbox", className: "k-check", checked: true }), "Open only"), btn("primary sm", null, "Apply", { onclick: () => close() }))); };
+$("sections").append(section("Overlays",
+  row("kit.dialog / confirm", btn("", null, "Dialog", { id: "demo-dialog", onclick: async () => { const v = await kit.dialog({ title: "Export", body: "Choose a format.", buttons: [{ label: "Cancel", value: null }, { label: "CSV", value: "csv" }, { label: "Excel", value: "xlsx", variants: "primary" }] }); if (v) kit.toast("Export " + v, "success"); } }),
+    btn("danger outline", "trash", "Confirm delete", { onclick: async () => kit.toast((await kit.confirm("Delete 3 items?", { ok: "Delete", danger: true })) ? "Deleted" : "Kept", "warn") })),
+  row("kit.toast", ...["info", "success", "warn", "danger"].map((i) => btn(i + " soft", null, i, { onclick: () => kit.toast("A " + i + " toast", i) }))),
+  row("kit.drawer", btn("", "menu", "Left drawer", { id: "demo-drawer", onclick: () => kit.drawer({ title: "Navigation", body: html('<nav class="k-sidenav"><a class="k-sidenav-item" aria-current="page">Dashboard</a><a class="k-sidenav-item">Runs</a><a class="k-sidenav-item">Settings</a></nav>') }) }),
+    btn("", "settings", "Right drawer", { onclick: () => kit.drawer({ title: "Settings", side: "right", body: el("div", { className: "k-stack" }, el("label", { className: "k-choice" }, el("input", { type: "checkbox", role: "switch", className: "k-switch", checked: true }), "Auto refresh")) }) })),
+  row("kit.popover", pop),
+  row("k-fab (inline here)", btn("primary k-fab", "plus", null, { ariaLabel: "New", style: "position:static" })),
+));
+
+// ---------- Charts ----------
+const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const chartBox = (title, id) => el("div", { className: "k-card k-pad-lg k-stack" }, el("div", { className: "k-h3", textContent: title }), el("div", { className: "g-chart", id }));
+$("sections").append(section("Charts (kit.chart)",
+  el("div", { className: "k-grid k-cols-2" },
+    chartBox("Line · 3 series", "c-line"), chartBox("Area · 1 series", "c-area"),
+    chartBox("Bar · grouped", "c-bar"), chartBox("Stacked bar", "c-stacked"),
+    chartBox("Horizontal bar", "c-hbar"), chartBox("Donut", "c-donut"),
+    chartBox("Pie", "c-pie"), chartBox("Scatter · 2 series", "c-scatter"),
+  ),
+));
+const money = (v) => "$" + kit.fmtNum(v);
+kit.chart("#c-line", { type: "line", labels: months, series: [{ name: "Revenue", data: [12, 15, 14, 18, 22, 21, 25, 27, 26, 30, 33, 36] }, { name: "Cost", data: [8, 9, 10, 10, 12, 13, 13, 15, 16, 17, 18, 19] }, { name: "Profit", data: [4, 6, 4, 8, 10, 8, 12, 12, 10, 13, 15, 17] }], format: (v) => money(v * 1000), axisFormat: (v) => "$" + v + "k" });
+kit.chart("#c-area", { type: "area", labels: months, series: [{ name: "Active users", data: [210, 260, 250, 320, 380, 360, 420, 470, 450, 520, 560, 610] }] });
+kit.chart("#c-bar", { type: "bar", labels: ["Q1", "Q2", "Q3", "Q4"], series: [{ name: "2025", data: [32, 41, 38, 52] }, { name: "2026", data: [38, 47, 45, 61] }] });
+kit.chart("#c-stacked", { type: "stacked", labels: ["Mon", "Tue", "Wed", "Thu", "Fri"], series: [{ name: "Done", data: [12, 15, 9, 14, 18] }, { name: "Blocked", data: [3, 2, 4, 1, 2] }, { name: "Failed", data: [1, 2, 1, 3, 1] }] });
+kit.chart("#c-hbar", { type: "hbar", labels: ["Go", "Rust", "C#", "TypeScript", "Python"], series: [{ name: "Repos", data: [42, 18, 35, 51, 29] }] });
+kit.chart("#c-donut", { type: "donut", series: [{ name: "Done", value: 64 }, { name: "Running", value: 12 }, { name: "Blocked", value: 9 }, { name: "Failed", value: 5 }], center: { value: "90", label: "runs" } });
+kit.chart("#c-pie", { type: "pie", series: [{ name: "Desktop", value: 58 }, { name: "Web", value: 31 }, { name: "Mobile", value: 11 }], format: (v) => v + "%" });
+const rnd = (n, s) => Array.from({ length: n }, (_, i) => ({ x: +(i * 1.7 + Math.sin(i * s) * 3).toFixed(1), y: +(i * 2.1 + Math.cos(i * s) * 6 + 10).toFixed(1) }));
+kit.chart("#c-scatter", { type: "scatter", series: [{ name: "Team A", data: rnd(18, 1.3) }, { name: "Team B", data: rnd(18, 2.1).map((p) => ({ x: p.x + 2, y: p.y * 0.8 })) }], xLabel: "Hours", yLabel: "Tasks" });
