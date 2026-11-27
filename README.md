@@ -292,4 +292,4 @@ Not run here:
 
 ## Versioning
 
-Tag `v0.2.0` (root module: web, md, inspector, go/kit) and `go/kitwails/v0.1.0` (Go's submodule tag format). npm packages and the crate use the same version number.
+Tag `v0.2.0` (root module: web, md, inspector, go/kit) and `go/kitwails/v0.2.0` (Go's submodule tag format). npm packages and the crate use the same version number.
