@@ -85,13 +85,12 @@
 .k-vtable .k-num { justify-content: flex-end; font-variant-numeric: tabular-nums }
 
 /* ---------- Tree: tree(nodes, opts). Indent is rem per level, so zoom and root font size scale it ---------- */
-.k-tree, .k-tree ul { list-style: none; margin: 0; padding: 0 }
-.k-tree { font-size: var(--k-fs-md); color: var(--k-text) }
-.k-tree-item { outline: 0 }
-.k-tree-row { display: flex; align-items: center; gap: var(--k-s-2); min-height: var(--k-h-sm); padding: var(--k-s-1) var(--k-s-2); padding-inline-start: calc(var(--k-s-2) + var(--lvl, 0) * var(--k-s-4)); border-radius: var(--k-r); cursor: pointer; user-select: none; transition: background var(--k-fx-speed), color var(--k-fx-speed) }
-.k-tree-row:hover { background: var(--k-soft); color: var(--k-ink) }
-.k-tree-item[aria-selected="true"] > .k-tree-row { background: var(--k-accent-soft); color: var(--k-accent) }
-.k-tree-item:focus-visible > .k-tree-row { outline: 2px solid var(--k-accent); outline-offset: -2px }
-.k-tree-item[aria-busy="true"] > .k-tree-row { opacity: .6 }
+.k-tree { --k-tree-row: var(--k-h-sm); position: relative; overflow: auto; overflow-anchor: none; max-height: var(--k-tree-h, 100dvh); font-size: var(--k-fs-md); color: var(--k-text); outline: 0 }
+.k-tree-sizer { position: relative; min-width: 100%; height: calc(var(--k-tree-n, 0) * var(--k-tree-row)) }
+.k-tree-item { position: absolute; inset-inline: 0; top: calc(var(--k-tree-i) * var(--k-tree-row)); box-sizing: border-box; height: var(--k-tree-row); display: flex; align-items: center; gap: var(--k-s-2); padding: 0 var(--k-s-2); padding-inline-start: calc(var(--k-s-2) + var(--lvl, 0) * var(--k-s-4)); border-radius: var(--k-r); cursor: pointer; user-select: none; transition: background var(--k-fx-speed), color var(--k-fx-speed) }
+.k-tree-item:hover { background: var(--k-soft); color: var(--k-ink) }
+.k-tree-item[aria-selected="true"] { background: var(--k-accent-soft); color: var(--k-accent) }
+.k-tree:focus-visible .k-tree-active { outline: 2px solid var(--k-accent); outline-offset: -2px }
+.k-tree-item[aria-busy="true"] { opacity: .6 }
 .k-tree-gap { width: .875rem; flex: none }
 .k-tree-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }

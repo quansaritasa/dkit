@@ -1,128 +1,180 @@
-// tree.js — tree view for a navigation menu or a folder/file browser. ARIA tree, arrow-key navigation, lazy children.
+// tree.js — virtualized tree for a navigation menu or a folder/file browser: only the visible rows are in the DOM, so 100k+ nodes stay fast.
+// ARIA tree (focus stays on the tree, aria-activedescendant names the row), arrow-key navigation, lazy children.
+// Row height is rem (--k-tree-row); JS measures it in px only for the scroll -> row index maths, and re-measures on any resize.
 import { el, icon, caret } from "./core.js";
 
-// tree(nodes, { selected, expanded: [id], load(node) -> Promise<node[]>, onSelect(node, li), toggleOnClick: true, icons: true }) -> element
-// node: { id, label, icon?, children?: node[], lazy?: true }
+let uid = 0;
+
+// tree(nodes, { selected, expanded: [id], load(node) -> Promise<node[]>, onSelect(node, rowEl), toggleOnClick: true, icons: true, overscan }) -> element
+// node: { id, label, icon?, children?: node[], lazy?: true }; ids must be unique.
 // children => branch. lazy => branch whose children come from opts.load on first open. Anything else is a leaf.
 // Branches default to the folder icon and leaves to the file icon; icons: false hides them (menu navigation).
 // toggleOnClick: false makes a click only select a branch; the caret, double-click and Left/Right toggle it (folder view).
+// Keyboard: arrows, Home/End, PageUp/Down, Enter/Space. Height: grows to fit, capped by --k-tree-h (default 100dvh), or fill a flex parent.
 // The element has .setNodes(nodes), .select(id), .expand(id) and .collapse(id).
 export function tree(nodes, opts = {}) {
+  const prefix = `k-tree-${++uid}-`, overscan = opts.overscan ?? 6;
   const open = new Set(opts.expanded || []);
-  const items = new Map(); // id -> li
-  let current = opts.selected ?? null;
-  const root = el("ul", { className: "k-tree", attrs: { role: "tree" } });
+  const meta = new Map(); // node id -> { n, level, parent, size, pos, dom, i }
+  let top = nodes, flat = [], sel = opts.selected ?? null, act = null, rowH = 0, start = -1, end = -1, anchor = 0, frame = 0, seq = 0;
+  const later = []; // lazy branches listed in `expanded`: loaded once the first flatten ran
+  const sizer = el("div", { className: "k-tree-sizer", attrs: { role: "presentation" } });
+  const root = el("div", { className: "k-tree", attrs: { role: "tree", tabindex: "0" } }, sizer);
 
   const isBranch = (n) => !!(n.children || n.lazy);
-  const visible = () => [...root.querySelectorAll('[role="treeitem"]')].filter((li) => !li.parentElement.closest('[role="group"][hidden]'));
-  const parentItem = (li) => li.parentElement.closest('[role="treeitem"]');
+  const isOpen = (m) => open.has(m.n.id);
 
-  function focusItem(li) {
-    root.querySelectorAll('[tabindex="0"]').forEach((x) => x.setAttribute("tabindex", "-1"));
-    li.setAttribute("tabindex", "0");
-    li.focus();
+  function index(list, level, parent) {
+    list.forEach((n, k) => {
+      meta.set(n.id, { n, level, parent, size: list.length, pos: k + 1, dom: prefix + seq++, i: -1 });
+      if (n.children) index(n.children, level + 1, meta.get(n.id));
+      else if (n.lazy && open.delete(n.id)) later.push(meta.get(n.id));
+    });
   }
 
-  function fill(li) {
-    const level = +li.getAttribute("aria-level");
-    li._n.children.forEach((c) => li._g.append(item(c, level + 1)));
-  }
-
-  function item(n, level) {
-    const branch = isBranch(n);
-    const row = el("div", { className: "k-tree-row" });
-    row.style.setProperty("--lvl", level - 1);
-    const li = el("li", { className: "k-tree-item", attrs: { role: "treeitem", "aria-level": level, "aria-selected": "false", tabindex: "-1" } }, row);
-    li._n = n;
-    if (branch) {
-      li._c = caret(false);
-      li._g = el("ul", { attrs: { role: "group", hidden: true } });
-      li.setAttribute("aria-expanded", "false");
-      row.append(li._c);
-    } else row.append(el("span", { className: "k-tree-gap" }));
+  function rowEl(m) {
+    const { n } = m, branch = isBranch(n);
+    const row = el("div", { className: "k-tree-item" + (n.id === act ? " k-tree-active" : ""), attrs: {
+      role: "treeitem", id: m.dom, "aria-level": m.level, "aria-setsize": m.size, "aria-posinset": m.pos,
+      "aria-selected": String(n.id === sel), "aria-expanded": branch ? String(isOpen(m)) : null, "aria-busy": m.busy || null } });
+    row.dataset.i = m.i;
+    row.style.setProperty("--lvl", m.level - 1);
+    row.style.setProperty("--k-tree-i", m.i);
+    row.append(branch ? caret(isOpen(m)) : el("span", { className: "k-tree-gap" }));
     if (opts.icons !== false) row.append(icon(n.icon || (branch ? "folder" : "file")));
     row.append(el("span", { className: "k-tree-label", textContent: n.label }));
-    if (branch) {
-      li.append(li._g);
-      if (n.children) fill(li);
-      if (open.has(n.id)) setOpen(li, true);
-    }
-    items.set(n.id, li);
-    return li;
+    return row;
   }
 
-  async function setOpen(li, on) {
-    const n = li._n;
-    if (!li._g) return;
+  function render(force) {
+    if (!rowH) return;
+    const first = Math.max(0, Math.floor(root.scrollTop / rowH) - overscan);
+    const last = Math.min(flat.length, Math.ceil((root.scrollTop + root.clientHeight) / rowH) + overscan);
+    if (!force && first === start && last === end) return;
+    start = first; end = last;
+    sizer.replaceChildren(...flat.slice(first, last).map(rowEl));
+    const a = meta.get(act);
+    if (a && a.i >= first && a.i < last) root.setAttribute("aria-activedescendant", a.dom);
+    else root.removeAttribute("aria-activedescendant");
+  }
+
+  // Row height in px = rendered sizer height / row count. It changes on zoom or root font-size change;
+  // keep the same row at the top by scaling scrollTop by the same ratio.
+  function measure() {
+    const h = flat.length ? sizer.getBoundingClientRect().height / flat.length : 0;
+    if (!h) return;
+    const changed = !rowH || Math.abs(h - rowH) > 0.01;
+    if (rowH && changed) root.scrollTop = anchor * h;
+    rowH = h;
+    render(changed);
+  }
+
+  // Rebuild the visible-row list from `open`. O(visible rows), never O(all nodes).
+  function flatten() {
+    flat = [];
+    const walk = (list) => list.forEach((n) => {
+      const m = meta.get(n.id);
+      m.i = flat.push(m) - 1;
+      if (open.has(n.id) && n.children) walk(n.children);
+    });
+    walk(top);
+    let a = meta.get(act);
+    while (a && flat[a.i] !== a) { a = a.parent; if (a) act = a.n.id; } // active row got hidden: fall back to its closest visible ancestor
+    sizer.style.setProperty("--k-tree-n", flat.length);
+    rowH ? render(true) : measure();
+    later.splice(0).forEach((m) => setOpen(m, true));
+  }
+
+  function reveal(m) {
+    const t = m.i * rowH, b = t + rowH;
+    if (t < root.scrollTop) root.scrollTop = t;
+    else if (b > root.scrollTop + root.clientHeight) root.scrollTop = b - root.clientHeight;
+    render(true);
+  }
+
+  const go = (m) => { act = m.n.id; reveal(m); };
+
+  async function setOpen(m, on) {
+    const n = m.n;
+    if (!isBranch(n)) return;
     if (on && n.lazy && !n.children) {
-      if (li._busy) return;
-      li._busy = true;
-      li.setAttribute("aria-busy", "true");
-      try { n.children = await opts.load(n); fill(li); }
+      if (m.busy) return;
+      m.busy = true;
+      render(true);
+      try { n.children = await opts.load(n); index(n.children, m.level + 1, m); }
       catch (e) { (opts.onError || console.error)(e, n); return; }
-      finally { li._busy = false; li.removeAttribute("aria-busy"); }
+      finally { m.busy = false; render(true); }
     }
-    li.setAttribute("aria-expanded", String(on));
-    li._g.hidden = !on;
-    li._c.classList.toggle("k-caret-closed", !on);
     on ? open.add(n.id) : open.delete(n.id);
+    flatten();
   }
 
-  const toggle = (li) => setOpen(li, li.getAttribute("aria-expanded") !== "true");
+  const toggle = (m) => setOpen(m, !isOpen(m));
 
   function select(id) {
-    const li = items.get(id);
-    if (!li) return;
-    if (current != null) items.get(current)?.setAttribute("aria-selected", "false");
-    current = id;
-    li.setAttribute("aria-selected", "true");
-    for (let p = parentItem(li); p; p = parentItem(p)) setOpen(p, true); // reveal
-    return li;
+    const m = meta.get(id);
+    if (!m) return;
+    sel = id;
+    let hidden = false;
+    for (let p = m.parent; p; p = p.parent) if (!open.has(p.n.id)) { open.add(p.n.id); hidden = true; } // reveal
+    hidden ? flatten() : render(true);
+    return m;
   }
 
-  function activate(li) {
-    select(li._n.id);
-    focusItem(li);
-    if (li._g && opts.toggleOnClick !== false) toggle(li);
-    if (opts.onSelect) opts.onSelect(li._n, li);
+  function activate(m) {
+    select(m.n.id);
+    act = m.n.id;
+    if (isBranch(m.n) && opts.toggleOnClick !== false) toggle(m);
+    else render(true);
+    if (opts.onSelect) opts.onSelect(m.n, sizer.querySelector("#" + m.dom));
   }
 
   function setNodes(next) {
-    items.clear();
-    root.replaceChildren(...next.map((n) => item(n, 1)));
-    const sel = current != null && select(current);
-    (sel || root.firstElementChild)?.setAttribute("tabindex", "0");
+    top = next;
+    meta.clear();
+    index(next, 1, null);
+    for (let p = meta.get(sel)?.parent; p; p = p.parent) open.add(p.n.id);
+    act = meta.has(sel) ? sel : meta.has(act) ? act : next[0]?.id ?? null;
+    flatten();
   }
 
-  root.addEventListener("click", (e) => {
-    const row = e.target.closest(".k-tree-row");
-    if (!row) return;
-    const li = row.parentElement;
-    if (e.target.closest(".k-caret")) { focusItem(li); toggle(li); } else activate(li);
+  root.addEventListener("scroll", () => {
+    if (frame) return;
+    frame = requestAnimationFrame(() => { frame = 0; if (rowH) anchor = root.scrollTop / rowH; render(); });
   });
-  root.addEventListener("dblclick", (e) => {
-    const row = e.target.closest(".k-tree-row");
-    if (row && opts.toggleOnClick === false && !e.target.closest(".k-caret")) toggle(row.parentElement);
+  sizer.addEventListener("click", (e) => {
+    const row = e.target.closest(".k-tree-item");
+    if (!row) return;
+    const m = flat[+row.dataset.i];
+    if (e.target.closest(".k-caret")) { act = m.n.id; toggle(m); } else activate(m);
+  });
+  sizer.addEventListener("dblclick", (e) => {
+    const row = e.target.closest(".k-tree-item");
+    if (row && opts.toggleOnClick === false && !e.target.closest(".k-caret")) toggle(flat[+row.dataset.i]);
   });
   root.addEventListener("keydown", (e) => {
-    const li = e.target.closest('[role="treeitem"]');
-    if (!li || e.target !== li) return;
-    const list = visible(), i = list.indexOf(li), expanded = li.getAttribute("aria-expanded");
-    const go = { ArrowDown: list[i + 1], ArrowUp: list[i - 1], Home: list[0], End: list[list.length - 1] }[e.key];
-    if (go) focusItem(go);
-    else if (e.key === "ArrowRight" && expanded === "false") toggle(li);
-    else if (e.key === "ArrowRight" && expanded === "true" && li._g.firstElementChild) focusItem(li._g.firstElementChild);
-    else if (e.key === "ArrowLeft" && expanded === "true") toggle(li);
-    else if (e.key === "ArrowLeft" && parentItem(li)) focusItem(parentItem(li));
-    else if (e.key === "Enter" || e.key === " ") activate(li);
+    const m = meta.get(act);
+    if (!m || !rowH || e.target !== root) return;
+    const page = Math.max(1, Math.floor(root.clientHeight / rowH) - 1), expanded = isBranch(m.n) && isOpen(m);
+    const to = { ArrowDown: m.i + 1, ArrowUp: m.i - 1, Home: 0, End: flat.length - 1, PageDown: m.i + page, PageUp: m.i - page }[e.key];
+    if (to != null) go(flat[Math.max(0, Math.min(to, flat.length - 1))]);
+    else if (e.key === "ArrowRight" && isBranch(m.n) && !expanded) toggle(m);
+    else if (e.key === "ArrowRight" && expanded && flat[m.i + 1]?.parent === m) go(flat[m.i + 1]);
+    else if (e.key === "ArrowLeft" && expanded) toggle(m);
+    else if (e.key === "ArrowLeft" && m.parent) go(m.parent);
+    else if (e.key === "Enter" || e.key === " ") activate(m);
     else return;
     e.preventDefault();
   });
+  // Fires on attach, container resize and root font-size change (sizer height is rem-based).
+  const ro = new ResizeObserver(measure);
+  ro.observe(root);
+  ro.observe(sizer);
 
   root.setNodes = setNodes;
-  root.select = (id) => { const li = select(id); if (li) focusItem(li); };
-  root.expand = (id) => items.has(id) && setOpen(items.get(id), true);
-  root.collapse = (id) => items.has(id) && setOpen(items.get(id), false);
+  root.select = (id) => { const m = select(id); if (m) { go(m); root.focus({ preventScroll: true }); } };
+  root.expand = (id) => meta.has(id) && setOpen(meta.get(id), true);
+  root.collapse = (id) => meta.has(id) && setOpen(meta.get(id), false);
   setNodes(nodes);
   return root;
 }

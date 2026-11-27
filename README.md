@@ -176,7 +176,7 @@ kit.popover(anchor, content); kit.drawer({ title, body, side: "right" });
 kit.combobox({ options, value, multiple, search, placeholder, onChange });  // searchable / multi-select dropdown
 kit.table(columns, rows, { variants: "striped hover compact sticky", sortable: true });
 kit.vtable(columns, rows, { sortable, resize, pin, select: "single"|"multi", rowKey, onSelect, onEdit, onRow });  // virtualized data grid, 100k+ rows; column { editable }; height via --k-vtable-h; .setRows(rows) .scrollToIndex(i) .selected() .clearSelection() .columnWidths()
-kit.tree(nodes, { selected, expanded, load, onSelect, toggleOnClick, icons });  // nav menu or folder view; node { id, label, icon, children | lazy }; keyboard + lazy load
+kit.tree(nodes, { selected, expanded, load, onSelect, toggleOnClick, icons });  // nav menu or folder view; node { id, label, icon, children | lazy }; keyboard + lazy load; virtualized, 100k+ nodes. Unique ids. Height grows to fit up to --k-tree-h (default 100dvh)
 kit.pagination({ pages, page, onChange }); kit.rating({ max, value, onChange }); kit.avatar({ name, src, presence });
 kit.chart(el, spec); kit.sparkline(data, { slot, area });
 
