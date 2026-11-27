@@ -6,8 +6,10 @@
 // vtable:   vtable (virtualized table, 100k+ rows)
 // tree:     tree (nav menu / folder view, keyboard, lazy children)
 // charts:   chart, sparkline
+// inspector: inspector (optional kit/inspector pack; auto-bound to Ctrl/Cmd + \ on load)
 export * from "./js/core.js";
 export * from "./js/controls.js";
 export * from "./js/vtable.js";
 export * from "./js/tree.js";
 export * from "./js/chart.js";
+export * from "./js/inspector.js";
