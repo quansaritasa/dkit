@@ -21,6 +21,49 @@ Pages never change between hosts.
 
 ## Layout
 
+```mermaid
+flowchart TB
+  APP(["App page<br/>index.html + app.js"])
+
+  subgraph WEB["web/ — UI kit, plain CSS/JS (npm @quansaritasa/dkit)"]
+    direction LR
+    CSS["kit.css<br/>tokens · base · layout · fx<br/>controls · display · overlay · chart"]
+    JS["kit.js<br/>core · controls · chart"]
+    MD["md/<br/>optional markdown pack"]
+  end
+
+  T{"kit.call / kit.on<br/>transport detect"}
+
+  subgraph HOSTS["Hosts — one contract: call(method, argsJSON) → resultJSON or error · emit(event, data)"]
+    direction LR
+    subgraph GO["Go module github.com/quansaritasa/dkit"]
+      direction TB
+      EMB["web/web.go<br/>go:embed"]
+      KIT["go/kit<br/>Router · Hub · HTTP/SSE dev server"]
+      KW["go/kitwails<br/>Wails v3 window · tray · Bridge"]
+      EMB --> KIT --> KW
+    end
+    EL["hosts/electron<br/>Router over IPC · preload.cjs · app://"]
+    TA["hosts/tauri<br/>crate dkit-tauri · dkit_call"]
+    CU["custom<br/>kit.setTransport()"]
+  end
+
+  APP --> WEB --> T
+  T -- "1 · setTransport" --> CU
+  T -- "2 · window.dkit" --> EL
+  T -- "3 · window.__TAURI__" --> TA
+  T -- "4 · /kit/transport.js" --> KIT
+  WEB -. "embedded" .-> EMB
+
+  subgraph TPL["templates/ — copy to start"]
+    direction LR
+    TW["wails/<br/>starter + gallery.html"]
+    TE["electron/<br/>starter"]
+  end
+  TW -. uses .-> KW
+  TE -. uses .-> EL
+```
+
 | Path | Package | Needs | What |
 |---|---|---|---|
 | `web/` | npm `@quansaritasa/dkit`; Go `github.com/quansaritasa/dkit/web` | nothing | The UI kit: `kit.css` + `css/*`, `kit.js` + `js/*` |
