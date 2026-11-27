@@ -16,9 +16,9 @@
 
 /* ---------- Button: k-btn [intent] [style] [size] [shape] ---------- */
 .k-btn {
-  position: relative; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-  height: var(--k-btn-h, var(--k-h)); padding: 0 var(--k-btn-px, 12px); border: 1px solid var(--k-line); border-radius: var(--k-btn-radius, var(--k-r));
-  background: var(--k-surface); color: var(--k-muted); font-size: var(--k-btn-fs, 13px); line-height: 1; cursor: pointer; white-space: nowrap; user-select: none; text-decoration: none;
+  position: relative; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; gap: var(--k-s-2);
+  height: var(--k-btn-h, var(--k-h)); padding: 0 var(--k-btn-px, var(--k-s-3)); border: 1px solid var(--k-line); border-radius: var(--k-btn-radius, var(--k-r));
+  background: var(--k-surface); color: var(--k-muted); font-size: var(--k-btn-fs, var(--k-fs-md)); line-height: 1; cursor: pointer; white-space: nowrap; user-select: none; text-decoration: none;
 }
 .k-btn:hover:not(:disabled) { background: var(--k-soft); border-color: var(--k-line-strong); color: var(--k-ink) }
 .k-btn:disabled, .k-btn[aria-disabled="true"] { opacity: .45; cursor: not-allowed }
@@ -36,10 +36,10 @@
 .k-btn.k-btn-link { background: none; border-color: transparent; color: var(--k-accent); height: auto; padding: 0; text-decoration: underline transparent; text-underline-offset: 3px }
 .k-btn.k-btn-link:hover:not(:disabled) { background: none; color: var(--k-accent-hover); text-decoration-color: currentColor }
 /* sizes */
-.k-btn-xs { --k-btn-h: var(--k-h-xs); --k-btn-px: 8px; --k-btn-fs: 11px; --k-btn-radius: var(--k-r-xs) }
-.k-btn-sm { --k-btn-h: var(--k-h-sm); --k-btn-px: 10px; --k-btn-fs: 12px; --k-btn-radius: var(--k-r-sm) }
-.k-btn-lg { --k-btn-h: var(--k-h-lg); --k-btn-px: 16px; --k-btn-fs: 14px; --k-btn-radius: 11px }
-.k-btn-xl { --k-btn-h: var(--k-h-xl); --k-btn-px: 22px; --k-btn-fs: 16px; --k-btn-radius: 13px }
+.k-btn-xs { --k-btn-h: var(--k-h-xs); --k-btn-px: var(--k-s-2); --k-btn-fs: var(--k-fs-xs); --k-btn-radius: var(--k-r-xs) }
+.k-btn-sm { --k-btn-h: var(--k-h-sm); --k-btn-px: var(--k-s-3); --k-btn-fs: var(--k-fs-sm); --k-btn-radius: var(--k-r-sm) }
+.k-btn-lg { --k-btn-h: var(--k-h-lg); --k-btn-px: var(--k-s-4); --k-btn-fs: var(--k-fs-lg); --k-btn-radius: var(--k-r) }
+.k-btn-xl { --k-btn-h: var(--k-h-xl); --k-btn-px: var(--k-s-5); --k-btn-fs: var(--k-fs-lg); --k-btn-radius: var(--k-r-lg) }
 /* shapes */
 .k-btn-round { --k-btn-radius: var(--k-r-pill) }
 .k-btn-circle { --k-btn-radius: 50%; width: var(--k-btn-h, var(--k-h)); padding: 0 }
@@ -61,37 +61,37 @@
 .k-swap[aria-pressed="true"] > .k-swap-on { opacity: 1; transform: none }
 
 /* FAB: floating action button */
-.k-fab { position: fixed; right: 24px; bottom: 24px; z-index: 800; --k-btn-h: 52px; --k-btn-radius: 50%; width: 52px; padding: 0; box-shadow: var(--k-shadow-pop); font-size: 20px }
+.k-fab { position: fixed; right: 1.5rem; bottom: 1.5rem; z-index: 800; --k-btn-h: 3.25rem; --k-btn-radius: 50%; width: 3.25rem; padding: 0; box-shadow: var(--k-shadow-pop); font-size: var(--k-fs-2xl) }
 
 /* Segmented control: .k-seg > .k-seg-item[aria-pressed] (kit.js keeps one pressed, fires "change") */
-.k-seg { display: inline-flex; gap: 2px; padding: 3px; background: var(--k-sunken); border: 1px solid var(--k-line); border-radius: var(--k-r) }
-.k-seg-item { border: 0; background: none; color: var(--k-muted); padding: 0 12px; height: calc(var(--k-h) - 8px); border-radius: var(--k-r-sm); font-size: 13px; font-weight: 600; cursor: pointer; transition: background var(--k-fx-speed), color var(--k-fx-speed), box-shadow var(--k-fx-speed) }
+.k-seg { display: inline-flex; gap: var(--k-s-0); padding: var(--k-s-1); background: var(--k-sunken); border: 1px solid var(--k-line); border-radius: var(--k-r) }
+.k-seg-item { border: 0; background: none; color: var(--k-muted); padding: 0 var(--k-s-3); height: calc(var(--k-h) - .5rem); border-radius: var(--k-r-sm); font-size: var(--k-fs-md); font-weight: 600; cursor: pointer; transition: background var(--k-fx-speed), color var(--k-fx-speed), box-shadow var(--k-fx-speed) }
 .k-seg-item:hover { color: var(--k-ink) }
 .k-seg-item[aria-pressed="true"], .k-seg-item[aria-checked="true"] { background: var(--k-surface); color: var(--k-ink); box-shadow: var(--k-shadow-sm) }
 
 /* ---------- Text input / textarea / select ---------- */
 .k-input, .k-select, .k-textarea {
   width: 100%; border: 1px solid var(--k-line); border-radius: var(--k-input-radius, var(--k-r)); background: var(--k-surface);
-  color: var(--k-ink); padding: 0 12px; height: var(--k-input-h, var(--k-h)); outline: none;
+  color: var(--k-ink); padding: 0 var(--k-s-3); height: var(--k-input-h, var(--k-h)); outline: none;
   transition: border-color var(--k-fx-speed), box-shadow var(--k-fx-speed), background var(--k-fx-speed);
 }
-.k-textarea, textarea.k-input { height: auto; min-height: 80px; padding: 8px 12px; line-height: 1.5; resize: vertical }
+.k-textarea, textarea.k-input { height: auto; min-height: 5rem; padding: var(--k-s-2) var(--k-s-3); line-height: 1.5; resize: vertical }
 .k-input:hover, .k-select:hover, .k-textarea:hover { border-color: var(--k-line-strong) }
 .k-input:focus, .k-select:focus, .k-textarea:focus { border-color: var(--k-accent); box-shadow: var(--k-fx-focus) }
 .k-input::placeholder, .k-textarea::placeholder { color: var(--k-faint) }
 .k-input:disabled, .k-select:disabled, .k-textarea:disabled { opacity: .55; cursor: not-allowed; background: var(--k-soft) }
 .k-input[aria-invalid="true"], .k-input-error, .k-select[aria-invalid="true"], .k-textarea[aria-invalid="true"] { border-color: var(--k-danger); --k-fx-focus: 0 0 0 3px var(--k-danger-soft) }
 .k-input-success { border-color: var(--k-success); --k-fx-focus: 0 0 0 3px var(--k-success-soft) }
-.k-input-sm, .k-select-sm { --k-input-h: var(--k-h-sm); font-size: 13px; --k-input-radius: var(--k-r-sm) }
-.k-input-lg, .k-select-lg { --k-input-h: var(--k-h-lg); font-size: 15px }
+.k-input-sm, .k-select-sm { --k-input-h: var(--k-h-sm); font-size: var(--k-fs-md); --k-input-radius: var(--k-r-sm) }
+.k-input-lg, .k-select-lg { --k-input-h: var(--k-h-lg); font-size: var(--k-fs-lg) }
 .k-input-flat { border-color: transparent; background: var(--k-soft) }
 .k-select {
-  appearance: none; padding-right: 32px; cursor: pointer; text-overflow: ellipsis;
+  appearance: none; padding-right: var(--k-s-6); cursor: pointer; text-overflow: ellipsis;
   background-image: linear-gradient(45deg, transparent 50%, var(--k-faint) 50%), linear-gradient(135deg, var(--k-faint) 50%, transparent 50%);
-  background-position: calc(100% - 17px) 50%, calc(100% - 12px) 50%; background-size: 5px 5px; background-repeat: no-repeat;
+  background-position: calc(100% - 1.0625rem) 50%, calc(100% - .75rem) 50%; background-size: .3125rem .3125rem; background-repeat: no-repeat;
 }
-.k-select[multiple] { height: auto; padding: 4px; background-image: none }
-input.k-input[type="date"], input.k-input[type="time"], input.k-input[type="datetime-local"] { padding-right: 8px }
+.k-select[multiple] { height: auto; padding: var(--k-s-1); background-image: none }
+input.k-input[type="date"], input.k-input[type="time"], input.k-input[type="datetime-local"] { padding-right: var(--k-s-2) }
 input.k-input[type="search"]::-webkit-search-cancel-button { cursor: pointer }
 
 /* Input group: <div class="k-input-group"><span class="k-input-addon">https://</span><input class="k-input"></div> */
@@ -100,11 +100,11 @@ input.k-input[type="search"]::-webkit-search-cancel-button { cursor: pointer }
 .k-input-group > :first-child { border-radius: var(--k-r) 0 0 var(--k-r) !important; margin-left: 0 }
 .k-input-group > :last-child { border-radius: 0 var(--k-r) var(--k-r) 0 !important }
 .k-input-group > .k-input:focus { z-index: 1 }
-.k-input-addon { display: inline-flex; align-items: center; padding: 0 10px; background: var(--k-soft); border: 1px solid var(--k-line); color: var(--k-muted); font-size: 13px; white-space: nowrap }
+.k-input-addon { display: inline-flex; align-items: center; padding: 0 var(--k-s-3); background: var(--k-soft); border: 1px solid var(--k-line); color: var(--k-muted); font-size: var(--k-fs-md); white-space: nowrap }
 /* Input with a leading icon: <label class="k-input-icon">{icon}<input class="k-input"></label> */
 .k-input-icon { position: relative; display: block }
-.k-input-icon > .k-icon { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: var(--k-faint); pointer-events: none }
-.k-input-icon > .k-input { padding-left: 32px }
+.k-input-icon > .k-icon { position: absolute; left: .625rem; top: 50%; transform: translateY(-50%); color: var(--k-faint); pointer-events: none }
+.k-input-icon > .k-input { padding-left: var(--k-s-6) }
 
 /* ---------- Checkbox / radio / switch (native inputs, appearance:none) ---------- */
 .k-check, .k-radio, .k-switch {
@@ -112,49 +112,49 @@ input.k-input[type="search"]::-webkit-search-cancel-button { cursor: pointer }
   border: 1.5px solid var(--k-line-strong); background: var(--k-surface); vertical-align: middle;
   transition: background var(--k-fx-speed), border-color var(--k-fx-speed), box-shadow var(--k-fx-speed);
 }
-.k-check { width: var(--k-check-size, 18px); height: var(--k-check-size, 18px); border-radius: 5px }
-.k-check::before { content: ""; width: 5px; height: 9px; border: solid var(--k-c-ink); border-width: 0 2px 2px 0; transform: translateY(-1px) rotate(45deg) scale(0); transition: transform var(--k-fx-speed) var(--k-ease) }
+.k-check { width: var(--k-check-size, 1.125rem); height: var(--k-check-size, 1.125rem); border-radius: .3125rem }
+.k-check::before { content: ""; width: .3125rem; height: .5625rem; border: solid var(--k-c-ink); border-width: 0 2px 2px 0; transform: translateY(-1px) rotate(45deg) scale(0); transition: transform var(--k-fx-speed) var(--k-ease) }
 .k-check:checked, .k-check:indeterminate { background: var(--k-c); border-color: var(--k-c) }
 .k-check:checked::before { transform: translateY(-1px) rotate(45deg) scale(1) }
-.k-check:indeterminate::before { width: 9px; height: 0; border-width: 0 0 2px 0; transform: none }
-.k-radio { width: var(--k-check-size, 18px); height: var(--k-check-size, 18px); border-radius: 50% }
-.k-radio::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--k-c-ink); transform: scale(0); transition: transform var(--k-fx-speed) var(--k-ease) }
+.k-check:indeterminate::before { width: .5625rem; height: 0; border-width: 0 0 2px 0; transform: none }
+.k-radio { width: var(--k-check-size, 1.125rem); height: var(--k-check-size, 1.125rem); border-radius: 50% }
+.k-radio::before { content: ""; width: .5rem; height: .5rem; border-radius: 50%; background: var(--k-c-ink); transform: scale(0); transition: transform var(--k-fx-speed) var(--k-ease) }
 .k-radio:checked { background: var(--k-c); border-color: var(--k-c) }
 .k-radio:checked::before { transform: scale(1) }
-.k-switch { --k-sw-w: 36px; --k-sw-h: 20px; width: var(--k-sw-w); height: var(--k-sw-h); border-radius: 999px; background: var(--k-line); border-color: transparent; place-content: center start; padding: 2px }
-.k-switch::before { content: ""; width: calc(var(--k-sw-h) - 4px); height: calc(var(--k-sw-h) - 4px); border-radius: 50%; background: #fff; box-shadow: 0 1px 2px #0003; transition: transform var(--k-med) var(--k-ease) }
+.k-switch { --k-sw-w: 2.25rem; --k-sw-h: 1.25rem; width: var(--k-sw-w); height: var(--k-sw-h); border-radius: var(--k-r-pill); background: var(--k-line); border-color: transparent; place-content: center start; padding: var(--k-s-0) }
+.k-switch::before { content: ""; width: calc(var(--k-sw-h) - .25rem); height: calc(var(--k-sw-h) - .25rem); border-radius: 50%; background: #fff; box-shadow: 0 1px 2px #0003; transition: transform var(--k-med) var(--k-ease) }
 .k-switch:checked { background: var(--k-c) }
 .k-switch:checked::before { transform: translateX(calc(var(--k-sw-w) - var(--k-sw-h))) }
-.k-switch-sm { --k-sw-w: 28px; --k-sw-h: 16px } .k-switch-lg { --k-sw-w: 46px; --k-sw-h: 26px }
-.k-check-sm, .k-radio-sm { --k-check-size: 15px } .k-check-lg, .k-radio-lg { --k-check-size: 22px }
+.k-switch-sm { --k-sw-w: 1.75rem; --k-sw-h: 1rem } .k-switch-lg { --k-sw-w: 2.875rem; --k-sw-h: 1.625rem }
+.k-check-sm, .k-radio-sm { --k-check-size: .9375rem } .k-check-lg, .k-radio-lg { --k-check-size: 1.375rem }
 .k-check:hover:not(:disabled), .k-radio:hover:not(:disabled) { border-color: var(--k-c) }
 .k-check:focus-visible, .k-radio:focus-visible, .k-switch:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--k-accent-ring) }
 .k-check:disabled, .k-radio:disabled, .k-switch:disabled { opacity: .45; cursor: not-allowed }
 .k-check:active:not(:disabled), .k-radio:active:not(:disabled), .k-switch:active:not(:disabled) { transform: scale(var(--k-fx-press)) }
 /* label wrapper: <label class="k-choice"><input class="k-check"> Text</label> */
-.k-choice { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; color: var(--k-text); user-select: none }
+.k-choice { display: inline-flex; align-items: center; gap: var(--k-s-2); cursor: pointer; color: var(--k-text); user-select: none }
 .k-choice:has(:disabled) { opacity: .6; cursor: not-allowed }
 
 /* ---------- Range ---------- */
-.k-range { appearance: none; width: 100%; height: 20px; background: transparent; cursor: pointer; margin: 0; --k-range-pct: 50% }
-.k-range::-webkit-slider-runnable-track { height: 6px; border-radius: 999px; background: linear-gradient(to right, var(--k-c) var(--k-range-pct), var(--k-line) var(--k-range-pct)) }
-.k-range::-moz-range-track { height: 6px; border-radius: 999px; background: var(--k-line) }
-.k-range::-moz-range-progress { height: 6px; border-radius: 999px; background: var(--k-c) }
-.k-range::-webkit-slider-thumb { appearance: none; width: 18px; height: 18px; margin-top: -6px; border-radius: 50%; background: #fff; border: 2px solid var(--k-c); box-shadow: var(--k-shadow-sm); transition: transform var(--k-fx-speed), box-shadow var(--k-fx-speed) }
-.k-range::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: #fff; border: 2px solid var(--k-c) }
+.k-range { appearance: none; width: 100%; height: 1.25rem; background: transparent; cursor: pointer; margin: 0; --k-range-pct: 50% }
+.k-range::-webkit-slider-runnable-track { height: .375rem; border-radius: var(--k-r-pill); background: linear-gradient(to right, var(--k-c) var(--k-range-pct), var(--k-line) var(--k-range-pct)) }
+.k-range::-moz-range-track { height: .375rem; border-radius: var(--k-r-pill); background: var(--k-line) }
+.k-range::-moz-range-progress { height: .375rem; border-radius: var(--k-r-pill); background: var(--k-c) }
+.k-range::-webkit-slider-thumb { appearance: none; width: 1.125rem; height: 1.125rem; margin-top: -.375rem; border-radius: 50%; background: #fff; border: 2px solid var(--k-c); box-shadow: var(--k-shadow-sm); transition: transform var(--k-fx-speed), box-shadow var(--k-fx-speed) }
+.k-range::-moz-range-thumb { width: .875rem; height: .875rem; border-radius: 50%; background: #fff; border: 2px solid var(--k-c) }
 .k-range:hover::-webkit-slider-thumb { transform: scale(1.12) }
 .k-range:focus-visible { outline: none }
 .k-range:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 4px var(--k-accent-ring) }
 .k-range:disabled { opacity: .45; cursor: not-allowed }
 
 /* ---------- File input ---------- */
-.k-file { width: 100%; color: var(--k-muted); font-size: 13px; border: 1px dashed var(--k-line-strong); border-radius: var(--k-r); padding: 6px; background: var(--k-soft); cursor: pointer; transition: border-color var(--k-fx-speed), background var(--k-fx-speed) }
+.k-file { width: 100%; color: var(--k-muted); font-size: var(--k-fs-md); border: 1px dashed var(--k-line-strong); border-radius: var(--k-r); padding: var(--k-s-2); background: var(--k-soft); cursor: pointer; transition: border-color var(--k-fx-speed), background var(--k-fx-speed) }
 .k-file:hover, .k-file.k-file-over { border-color: var(--k-accent); background: var(--k-accent-soft) }
-.k-file::file-selector-button { margin-right: 10px; height: var(--k-h-sm); padding: 0 12px; border: 1px solid var(--k-line); border-radius: var(--k-r-sm); background: var(--k-surface); color: var(--k-ink); font: inherit; font-weight: 600; cursor: pointer }
+.k-file::file-selector-button { margin-right: var(--k-s-3); height: var(--k-h-sm); padding: 0 var(--k-s-3); border: 1px solid var(--k-line); border-radius: var(--k-r-sm); background: var(--k-surface); color: var(--k-ink); font: inherit; font-weight: 600; cursor: pointer }
 
 /* ---------- Rating: <div class="k-rating"><input type="radio" name="r" class="k-rating-star" aria-label="1">…</div> ---------- */
-.k-rating { display: inline-flex; gap: 2px; --k-star: var(--k-warn) }
-.k-rating-star { appearance: none; margin: 0; width: var(--k-star-size, 22px); height: var(--k-star-size, 22px); cursor: pointer; background: var(--k-star);
+.k-rating { display: inline-flex; gap: var(--k-s-0); --k-star: var(--k-warn) }
+.k-rating-star { appearance: none; margin: 0; width: var(--k-star-size, 1.375rem); height: var(--k-star-size, 1.375rem); cursor: pointer; background: var(--k-star);
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z'/%3E%3C/svg%3E") center / contain no-repeat;
           mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z'/%3E%3C/svg%3E") center / contain no-repeat;
   transition: transform var(--k-fx-speed), background var(--k-fx-speed) }
@@ -163,13 +163,13 @@ input.k-input[type="search"]::-webkit-search-cancel-button { cursor: pointer }
 .k-rating .k-rating-star:hover ~ .k-rating-star { background: var(--k-line-strong) }
 .k-rating-star:hover { transform: scale(1.15) }
 .k-rating-star:focus-visible { outline: 2px solid var(--k-accent); outline-offset: 1px }
-.k-rating-sm { --k-star-size: 16px } .k-rating-lg { --k-star-size: 30px }
+.k-rating-sm { --k-star-size: 1rem } .k-rating-lg { --k-star-size: 1.875rem }
 
 /* ---------- Field: label + control + hint/error ---------- */
-.k-field { display: flex; flex-direction: column; gap: 5px; min-width: 0 }
-.k-field-label { font-size: 13px; font-weight: 600; color: var(--k-ink) }
-.k-field-label .k-req { color: var(--k-danger); margin-left: 2px }
-.k-field-hint { font-size: 12px; color: var(--k-faint) }
-.k-field-error { font-size: 12px; color: var(--k-danger-text) }
-.k-fieldset { border: 1px solid var(--k-line); border-radius: var(--k-r-lg); padding: 12px 14px 14px; margin: 0; display: flex; flex-direction: column; gap: 12px }
-.k-fieldset > legend { padding: 0 6px; font-size: 12px; font-weight: 700; color: var(--k-muted); text-transform: uppercase; letter-spacing: .05em }
+.k-field { display: flex; flex-direction: column; gap: var(--k-s-1); min-width: 0 }
+.k-field-label { font-size: var(--k-fs-md); font-weight: 600; color: var(--k-ink) }
+.k-field-label .k-req { color: var(--k-danger); margin-left: var(--k-s-0) }
+.k-field-hint { font-size: var(--k-fs-sm); color: var(--k-faint) }
+.k-field-error { font-size: var(--k-fs-sm); color: var(--k-danger-text) }
+.k-fieldset { border: 1px solid var(--k-line); border-radius: var(--k-r-lg); padding: var(--k-s-3) var(--k-s-4) var(--k-s-4); margin: 0; display: flex; flex-direction: column; gap: var(--k-s-3) }
+.k-fieldset > legend { padding: 0 var(--k-s-2); font-size: var(--k-fs-sm); font-weight: 700; color: var(--k-muted); text-transform: uppercase; letter-spacing: .05em }

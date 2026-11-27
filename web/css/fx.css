@@ -28,7 +28,7 @@
 .k-fx-spin { animation: k-spin 1s linear infinite }
 .k-fx-shake { animation: k-shake .4s ease-in-out }
 .k-enter { animation: k-in var(--k-med) var(--k-ease) }
-.k-skeleton { background: linear-gradient(90deg, var(--k-soft), var(--k-line), var(--k-soft)); background-size: 200% 100%; animation: k-shimmer 1.2s linear infinite; border-radius: var(--k-r-sm); min-height: 12px }
+.k-skeleton { background: linear-gradient(90deg, var(--k-soft), var(--k-line), var(--k-soft)); background-size: 200% 100%; animation: k-shimmer 1.2s linear infinite; border-radius: var(--k-r-sm); min-height: .75rem }
 
 /* Ripple element added by kit.js */
 .k-ripple { position: absolute; border-radius: 50%; background: var(--k-ripple-color); transform: scale(0); animation: k-ripple .55s ease-out forwards; pointer-events: none }

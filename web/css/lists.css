@@ -1,0 +1,53 @@
+/* lists.css — kbd, stat, list, item, timeline, accordion, fold, chat bubble, markdown view. All sizes follow the units rule in AGENTS.md. */
+
+.k-kbd { display: inline-flex; align-items: center; min-width: 1.375rem; height: 1.375rem; padding: 0 var(--k-s-1); justify-content: center; font: 600 var(--k-fs-xs) var(--k-mono); color: var(--k-ink); background: var(--k-surface); border: 1px solid var(--k-line-strong); border-bottom-width: 2px; border-radius: 0.375rem }
+.k-stat { display: flex; flex-direction: column; gap: var(--k-s-0); padding: var(--k-s-3) var(--k-s-4) }
+.k-stat-label { font-size: var(--k-fs-sm); color: var(--k-muted); font-weight: 600 }
+.k-stat-value { font-size: var(--k-fs-3xl); font-weight: 750; color: var(--k-ink); letter-spacing: -.02em; font-variant-numeric: tabular-nums; line-height: 1.15 }
+.k-stat-delta { font-size: var(--k-fs-sm); font-weight: 700; color: var(--k-muted) }
+.k-stat-delta-up { color: var(--k-success-text) } .k-stat-delta-up::before { content: "▲ " }
+.k-stat-delta-down { color: var(--k-danger-text) } .k-stat-delta-down::before { content: "▼ " }
+.k-list { list-style: none; margin: 0; padding: 0; border: 1px solid var(--k-line); border-radius: var(--k-r-lg); background: var(--k-surface); overflow: hidden }
+.k-list-item { display: flex; align-items: center; gap: var(--k-s-2); padding: var(--k-s-2) var(--k-s-3); border-bottom: 1px solid var(--k-line) }
+.k-list-item:last-child { border-bottom: 0 }
+.k-list-hover .k-list-item { cursor: pointer; transition: background var(--k-fx-speed) }
+.k-list-hover .k-list-item:hover { background: var(--k-soft) }
+
+/* ---------- Item: selectable row with an intent accent bar (k-item [k-item-<intent>], aria-current) ---------- */
+.k-item { display: block; width: 100%; text-align: left; margin: 0 0 var(--k-s-1); padding: var(--k-s-2) var(--k-s-3) var(--k-s-2) var(--k-s-3); background: var(--k-surface); border: 1px solid var(--k-line); border-radius: var(--k-r); position: relative; overflow: hidden; cursor: pointer; color: inherit;
+  transition: background var(--k-fx-speed), border-color var(--k-fx-speed), box-shadow var(--k-fx-speed), transform var(--k-fx-speed) }
+.k-item:hover { background: var(--k-soft); border-color: var(--k-line-strong); transform: translateX(var(--k-item-shift, 2px)) }
+.k-item::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 0.25rem; background: var(--k-faint); transition: background var(--k-med) }
+.k-item-success::before { background: var(--k-success) } .k-item-warn::before { background: var(--k-warn) }
+.k-item-danger::before { background: var(--k-danger) } .k-item-info::before, .k-item-primary::before { background: var(--k-accent) }
+.k-item[aria-current="true"] { border-color: var(--k-accent); background: var(--k-accent-soft); box-shadow: 0 0 0 3px var(--k-accent-ring) }
+
+/* ---------- Timeline ---------- */
+.k-timeline { list-style: none; margin: 0; padding: 0 0 0 var(--k-s-4); position: relative }
+.k-timeline::before { content: ""; position: absolute; left: 0.3125rem; top: 0.375rem; bottom: 0.375rem; width: 2px; background: var(--k-line) }
+.k-timeline-item { position: relative; padding: 0 0 var(--k-s-3) var(--k-s-2) }
+.k-timeline-item::before { content: ""; position: absolute; left: -1.125rem; top: 0.3125rem; width: 0.75rem; height: 0.75rem; border-radius: 50%; background: var(--k-surface); border: 2px solid var(--k-c, var(--k-accent)) }
+.k-timeline-item:is([class*="-success"], [class*="-warn"], [class*="-danger"], [class*="-info"])::before { background: var(--k-c) }
+.k-timeline-time { font-size: var(--k-fs-xs); color: var(--k-faint); font-variant-numeric: tabular-nums }
+
+/* ---------- Accordion / collapse: <details class="k-accordion"><summary>Title</summary><div>…</div></details> ---------- */
+.k-accordion { border: 1px solid var(--k-line); border-radius: var(--k-r); background: var(--k-surface); overflow: hidden }
+.k-accordion + .k-accordion { margin-top: var(--k-s-1) }
+.k-accordion > summary { list-style: none; display: flex; align-items: center; gap: var(--k-s-2); padding: var(--k-s-2) var(--k-s-3); cursor: pointer; font-weight: 600; color: var(--k-ink); user-select: none; transition: background var(--k-fx-speed) }
+.k-accordion > summary::-webkit-details-marker { display: none }
+.k-accordion > summary::after { content: ""; margin-left: auto; width: 0.4375rem; height: 0.4375rem; border: solid var(--k-faint); border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform var(--k-med) var(--k-ease) }
+.k-accordion[open] > summary::after { transform: rotate(-135deg) }
+.k-accordion > summary:hover { background: var(--k-soft) }
+.k-accordion > :not(summary) { padding: 0 var(--k-s-3) var(--k-s-3); animation: k-in var(--k-med) var(--k-ease) }
+.k-fold { display: flex; align-items: center; gap: var(--k-s-1); cursor: pointer; user-select: none }
+.k-caret { width: 0.875rem; height: 0.875rem; flex: none; color: var(--k-faint); transition: transform var(--k-med) var(--k-ease) }
+.k-caret-closed { transform: rotate(-90deg) }
+
+/* ---------- Chat bubble ---------- */
+.k-bubble { max-width: 70%; padding: var(--k-s-2) var(--k-s-3); border-radius: 0.875rem 0.875rem 0.875rem 0.25rem; background: var(--k-soft); border: 1px solid var(--k-line); color: var(--k-ink); width: fit-content; overflow-wrap: anywhere }
+.k-bubble-me { margin-left: auto; border-radius: 0.875rem 0.875rem 0.25rem 0.875rem; background: var(--k-accent); border-color: var(--k-accent); color: var(--k-on-accent) }
+.k-bubble-meta { font-size: var(--k-fs-xs); color: var(--k-faint); margin: var(--k-s-0) var(--k-s-1) }
+
+/* ---------- Markdown view (kit.markdown + kit/md pack) ---------- */
+.k-doc:has(.md-view) { padding: 0; background: var(--k-surface) }
+.md-view.md-editor { max-width: none; width: 100%; margin: 0; padding: var(--k-s-3) var(--k-s-4); min-height: 0; border: 0; box-shadow: none; background: transparent; border-radius: 0 }

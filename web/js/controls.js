@@ -146,11 +146,11 @@ export function popover(anchor, content, opts = {}) {
 export function combobox({ options = [], value = null, multiple = false, search = true, placeholder = "Select…", onChange, className = "" } = {}) {
   const opts = options.map((o) => (typeof o === "object" ? o : { label: String(o), value: o }));
   let current = multiple ? [...(value || [])] : value;
-  const trigger = el("button", { type: "button", className: "k-select k-combo " + className, attrs: { "aria-haspopup": "listbox" } });
+  const trigger = el("button", { type: "button", className: "k-select k-combobox " + className, attrs: { "aria-haspopup": "listbox" } });
   const labelOf = (v) => (opts.find((o) => o.value === v) || { label: String(v) }).label;
   const paint = () => {
     const vals = multiple ? current : current == null ? [] : [current];
-    if (!vals.length) return trigger.replaceChildren(el("span", { className: "k-combo-placeholder", textContent: placeholder }));
+    if (!vals.length) return trigger.replaceChildren(el("span", { className: "k-combobox-placeholder", textContent: placeholder }));
     if (!multiple) return trigger.replaceChildren(el("span", { className: "k-truncate", textContent: labelOf(current) }));
     trigger.replaceChildren(...vals.map((v) => {
       const x = el("span", { className: "k-chip-remove", textContent: "×", role: "button", ariaLabel: "Remove " + labelOf(v) });

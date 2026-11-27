@@ -3,7 +3,11 @@
 // backend:  call, on, transportName, setTransport, electronTransport, tauriTransport, wailsTransport, httpTransport
 // core:     el, mods, icon, btn, iconBtn, caret, copyBtn, busy, toast, dialog, confirm, theme, markdown, store, fmtDur, fmtNum, statusClass, statusPill
 // controls: menu, dropdown, contextMenu, popover, combobox, drawer, table, pagination, rating, avatar (+ delegated ripple/toggle/swap/segmented/tabs/sort/range)
+// vtable:   vtable (virtualized table, 100k+ rows)
+// tree:     tree (nav menu / folder view, keyboard, lazy children)
 // charts:   chart, sparkline
 export * from "./js/core.js";
 export * from "./js/controls.js";
+export * from "./js/vtable.js";
+export * from "./js/tree.js";
 export * from "./js/chart.js";

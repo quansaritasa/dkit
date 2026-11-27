@@ -162,6 +162,8 @@ kit.popover(anchor, content); kit.drawer({ title, body, side: "right" });
 // Builders
 kit.combobox({ options, value, multiple, search, placeholder, onChange });  // searchable / multi-select dropdown
 kit.table(columns, rows, { variants: "striped hover compact sticky", sortable: true });
+kit.vtable(columns, rows, { sortable, resize, pin, select: "single"|"multi", rowKey, onSelect, onEdit, onRow });  // virtualized data grid, 100k+ rows; column { editable }; height via --k-vtable-h; .setRows(rows) .scrollToIndex(i) .selected() .clearSelection() .columnWidths()
+kit.tree(nodes, { selected, expanded, load, onSelect, toggleOnClick, icons });  // nav menu or folder view; node { id, label, icon, children | lazy }; keyboard + lazy load
 kit.pagination({ pages, page, onChange }); kit.rating({ max, value, onChange }); kit.avatar({ name, src, presence });
 kit.chart(el, spec); kit.sparkline(data, { slot, area });
 
@@ -182,6 +184,7 @@ Some behaviour needs no JS call at all. kit.js handles it by event delegation: t
 | Part | Pattern | Examples |
 |---|---|---|
 | Control | `k-<control>` | `k-btn`, `k-input`, `k-select`, `k-check`, `k-radio`, `k-switch`, `k-range`, `k-menu`, `k-table`, `k-chart` |
+| JS builder | `kit.<control>()` builds `k-<control>` | `kit.table()` → `k-table`, `kit.vtable()` → `k-vtable`, `kit.tree()` → `k-tree`, `kit.combobox()` → `k-combobox`. Parts and CSS variables keep the full name: `k-vtable-row`, `--k-vtable-h`. Menus are the exception: `dropdown`, `contextMenu` and `menu` all render `k-menu`. |
 | Intent | `k-<control>-<intent>` | `primary success warn danger info neutral`: `k-btn-danger`, `k-badge-success`, `k-alert-warn`, `k-switch-success` |
 | Style | `k-<control>-<style>` | buttons: `outline soft flat link`; badges: `soft outline`; tabs: `pills boxed`; inputs: `flat` |
 | Size | `k-<control>-<size>` | `xs sm lg xl`: `k-btn-sm`, `k-input-lg`, `k-switch-sm`, `k-avatar-xl` |
@@ -229,7 +232,7 @@ Copy the `[data-theme="dark"]` block in `css/tokens.css` and rename it, change t
 | `css/layout.css` | `k-screen k-stack k-row k-wrap k-gap-0..5 k-grow k-fill k-scroll k-grid k-cols-2..4/auto k-split k-pad*`, navbar, side nav, drawer, divider, indicator, join |
 | `css/fx.css` | effect classes, skeleton, ripple, keyframes, reduced motion |
 | `css/controls.css` | button (intents × styles × sizes × shapes, toggle, loading), swap, FAB, segmented, input / textarea / select / input group / icon input, checkbox, radio, switch, range, file, rating, field, fieldset |
-| `css/display.css` | card, doc, log, empty, badge, chip, status, dot, avatar (+group, presence), table, kbd, stat, list, item, timeline, accordion, tabs (+pills, boxed), steps, breadcrumbs, pagination, progress (+indeterminate), radial, spinner, dots, tooltip (`data-tip`), chat bubble, markdown view |
+| `css/display.css` | card, doc, log, empty, badge, chip, status, dot, avatar (+group, presence), table, data grid (`k-vtable`), tree (`k-tree`), kbd, stat, list, item, timeline, accordion, tabs (+pills, boxed), steps, breadcrumbs, pagination, progress (+indeterminate), radial, spinner, dots, tooltip (`data-tip`), chat bubble, markdown view |
 | `css/overlay.css` | menu, combobox, popover, dialog, toast, alert |
 | `css/chart.css` | chart grid/axes/marks/legend/tooltip/table, sparkline |
 

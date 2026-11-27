@@ -54,11 +54,20 @@
   --k-themes: "light dark"; /* every [data-theme] block above; kit.js reads this list */
   --k-font: Inter, "Segoe UI", system-ui, sans-serif;
   --k-mono: ui-monospace, SFMono-Regular, Consolas, Menlo, monospace;
-  --k-r-xs: 6px; --k-r-sm: 8px; --k-r: 10px; --k-r-lg: 16px; --k-r-pill: 999px;
+  /* Units: rem for type, spacing, radius, sizes (follows the user's browser font size; never set html font-size in px).
+     em only for glyphs sized to their own text. px only for hairlines (1-2px borders, outlines, shadows, rings). */
+  --k-r-xs: .375rem; --k-r-sm: .5rem; --k-r: .625rem; --k-r-lg: 1rem; --k-r-pill: 999px;
+
+  /* Spacing scale (4px base, rem): padding, margin, gap. Odd values snap to the nearest step. */
+  --k-s-0: .125rem; --k-s-1: .25rem; --k-s-2: .5rem; --k-s-3: .75rem; --k-s-4: 1rem; --k-s-5: 1.5rem; --k-s-6: 2rem;
+
+  /* Type scale: --k-fs-lg is the body size */
+  --k-fs-xs: .6875rem; --k-fs-sm: .75rem; --k-fs-md: .8125rem; --k-fs-lg: .9375rem;
+  --k-fs-xl: 1.125rem; --k-fs-2xl: 1.375rem; --k-fs-3xl: 1.75rem;
   --k-fast: .12s; --k-med: .2s; --k-slow: .35s; --k-ease: cubic-bezier(.2, .8, .2, 1);
 
   /* Control sizes: --k-h-<size> heights, shared by buttons, inputs, selects */
-  --k-h-xs: 24px; --k-h-sm: 28px; --k-h: 32px; --k-h-lg: 38px; --k-h-xl: 46px;
+  --k-h-xs: 1.5rem; --k-h-sm: 1.75rem; --k-h: 2rem; --k-h-lg: 2.375rem; --k-h-xl: 2.875rem;
 
   /* Effect tokens: every interactive control reads these. Override per theme, per control
      ([data-theme=x] .k-btn { --k-fx-press: 1 }) or per element with a k-fx-* class. */

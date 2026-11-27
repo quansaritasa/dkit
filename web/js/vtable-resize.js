@@ -1,0 +1,32 @@
+// vtable-resize.js — drag (or Left/Right on the focused grip) to resize a column. Widths are stored in rem, so they scale with zoom.
+import { el } from "./core.js";
+
+const MIN = 3; // rem
+const STEP = 1; // rem per arrow key
+
+export function resizable(ctx) {
+  const remPx = () => parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+  ctx.head.querySelectorAll(".k-vtable-th").forEach((th, i) => {
+    if (ctx.cols[i].fixed) return;
+    const grip = el("span", { className: "k-vtable-grip", attrs: { role: "separator", "aria-orientation": "vertical", "aria-label": "Resize column", tabindex: "0" } });
+    const set = (rem) => ctx.setWidth(i, Math.max(MIN, rem));
+    grip.addEventListener("pointerdown", (e) => {
+      e.preventDefault();
+      grip.setPointerCapture(e.pointerId);
+      grip.dataset.drag = "";
+      const x0 = e.clientX, w0 = th.getBoundingClientRect().width;
+      const move = (ev) => set((w0 + ev.clientX - x0) / remPx());
+      const up = () => { delete grip.dataset.drag; grip.removeEventListener("pointermove", move); grip.removeEventListener("pointerup", up); };
+      grip.addEventListener("pointermove", move);
+      grip.addEventListener("pointerup", up);
+    });
+    grip.addEventListener("keydown", (e) => {
+      const dir = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+      if (!dir) return;
+      e.preventDefault();
+      set(th.getBoundingClientRect().width / remPx() + dir * STEP);
+    });
+    grip.addEventListener("click", (e) => e.stopPropagation());
+    th.append(grip);
+  });
+}
