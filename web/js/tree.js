@@ -16,10 +16,11 @@ export function tree(nodes, opts = {}) {
   const prefix = `k-tree-${++uid}-`, overscan = opts.overscan ?? 6;
   const open = new Set(opts.expanded || []);
   const meta = new Map(); // node id -> { n, level, parent, size, pos, dom, i }
-  let top = nodes, flat = [], sel = opts.selected ?? null, act = null, rowH = 0, start = -1, end = -1, anchor = 0, frame = 0, seq = 0;
+  let top = nodes, flat = [], sel = opts.selected ?? null, act = null, rowH = 0, start = -1, end = -1, anchor = 0, frame = 0, seq = 0, gen = 0;
   const later = []; // lazy branches listed in `expanded`: loaded once the first flatten ran
   const sizer = el("div", { className: "k-tree-sizer", attrs: { role: "presentation" } });
-  const root = el("div", { className: "k-tree", attrs: { role: "tree", tabindex: "0" } }, sizer);
+  const probe = el("div", { className: "k-tree-probe", attrs: { "aria-hidden": "true" } });
+  const root = el("div", { className: "k-tree", attrs: { role: "tree", tabindex: "0" } }, probe, sizer);
 
   const isBranch = (n) => !!(n.children || n.lazy);
   const isOpen = (m) => open.has(m.n.id);
@@ -58,10 +59,12 @@ export function tree(nodes, opts = {}) {
     else root.removeAttribute("aria-activedescendant");
   }
 
-  // Row height in px = rendered sizer height / row count. It changes on zoom or root font-size change;
-  // keep the same row at the top by scaling scrollTop by the same ratio.
+  // Row height in px: use sizer/n for exact subpixel pitch across 100k+ rows, falling back to the 1-row probe if clamped.
+  // It changes on zoom or root font-size change; keep the same row at the top by scaling scrollTop by the same ratio.
   function measure() {
-    const h = flat.length ? sizer.getBoundingClientRect().height / flat.length : 0;
+    const p = probe.getBoundingClientRect().height;
+    const s = flat.length ? sizer.getBoundingClientRect().height / flat.length : 0;
+    const h = s && (!p || Math.abs(s - p) < 0.5) ? s : p;
     if (!h) return;
     const changed = !rowH || Math.abs(h - rowH) > 0.01;
     if (rowH && changed) root.scrollTop = anchor * h;
@@ -81,14 +84,22 @@ export function tree(nodes, opts = {}) {
     let a = meta.get(act);
     while (a && flat[a.i] !== a) { a = a.parent; if (a) act = a.n.id; } // active row got hidden: fall back to its closest visible ancestor
     sizer.style.setProperty("--k-tree-n", flat.length);
-    rowH ? render(true) : measure();
+    if (!flat.length) {
+      start = end = -1;
+      sizer.replaceChildren();
+      root.removeAttribute("aria-activedescendant");
+    } else {
+      rowH ? render(true) : measure();
+    }
     later.splice(0).forEach((m) => setOpen(m, true));
   }
 
   function reveal(m) {
+    if (!rowH) return;
     const t = m.i * rowH, b = t + rowH;
     if (t < root.scrollTop) root.scrollTop = t;
     else if (b > root.scrollTop + root.clientHeight) root.scrollTop = b - root.clientHeight;
+    anchor = root.scrollTop / rowH;
     render(true);
   }
 
@@ -98,12 +109,17 @@ export function tree(nodes, opts = {}) {
     const n = m.n;
     if (!isBranch(n)) return;
     if (on && n.lazy && !n.children) {
-      if (m.busy) return;
+      if (m.busy || !opts.load) return;
+      const g = gen;
       m.busy = true;
       render(true);
-      try { n.children = await opts.load(n); index(n.children, m.level + 1, m); }
-      catch (e) { (opts.onError || console.error)(e, n); return; }
-      finally { m.busy = false; render(true); }
+      try {
+        const kids = await opts.load(n);
+        if (g !== gen) return;
+        n.children = kids || [];
+        index(n.children, m.level + 1, m);
+      } catch (e) { (opts.onError || console.error)(e, n); return; }
+      finally { m.busy = false; if (g === gen) render(true); }
     }
     on ? open.add(n.id) : open.delete(n.id);
     flatten();
@@ -130,7 +146,9 @@ export function tree(nodes, opts = {}) {
   }
 
   function setNodes(next) {
+    gen++;
     top = next;
+    later.length = 0;
     meta.clear();
     index(next, 1, null);
     for (let p = meta.get(sel)?.parent; p; p = p.parent) open.add(p.n.id);
@@ -141,7 +159,7 @@ export function tree(nodes, opts = {}) {
   root.addEventListener("scroll", () => {
     if (frame) return;
     frame = requestAnimationFrame(() => { frame = 0; if (rowH) anchor = root.scrollTop / rowH; render(); });
-  });
+  }, { passive: true });
   sizer.addEventListener("click", (e) => {
     const row = e.target.closest(".k-tree-item");
     if (!row) return;
@@ -166,15 +184,17 @@ export function tree(nodes, opts = {}) {
     else return;
     e.preventDefault();
   });
-  // Fires on attach, container resize and root font-size change (sizer height is rem-based).
+  // Fires on attach, container resize and root font-size change (probe height is rem-based).
   const ro = new ResizeObserver(measure);
   ro.observe(root);
   ro.observe(sizer);
+  ro.observe(probe);
 
   root.setNodes = setNodes;
   root.select = (id) => { const m = select(id); if (m) { go(m); root.focus({ preventScroll: true }); } };
   root.expand = (id) => meta.has(id) && setOpen(meta.get(id), true);
   root.collapse = (id) => meta.has(id) && setOpen(meta.get(id), false);
+  root.destroy = () => ro.disconnect();
   setNodes(nodes);
   return root;
 }

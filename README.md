@@ -27,8 +27,8 @@ flowchart TB
 
   subgraph WEB["web/ — UI kit, plain CSS/JS (npm @quansaritasa/dkit)"]
     direction LR
-    CSS["kit.css<br/>tokens · base · layout · fx<br/>controls · display · overlay · chart"]
-    JS["kit.js<br/>core · controls · chart"]
+    CSS["kit.css<br/>tokens · base · layout · fx<br/>controls · display · lists · nav · overlay · chart"]
+    JS["kit.js<br/>core · controls · vtable · tree · chart · inspector"]
     MD["md/<br/>optional markdown pack"]
     INS["inspector/<br/>optional ui-inspector pack"]
   end
@@ -86,8 +86,8 @@ The repo root is the Go module (`go.mod`), because `go:embed` can't reach parent
 2. Run:
    ```sh
    export GOPRIVATE=github.com/quansaritasa/*
-   go get github.com/quansaritasa/dkit@v0.2.0
-   cd desktop && go get github.com/quansaritasa/dkit/go/kitwails@v0.2.0 && go mod tidy
+   go get github.com/quansaritasa/dkit@v0.2.1
+   cd desktop && go get github.com/quansaritasa/dkit/go/kitwails@v0.2.1 && go mod tidy
    go run ./cmd/web     # browser dev loop;   cd desktop && go run .   # desktop
    ```
 
@@ -98,7 +98,7 @@ The repo root is the Go module (`go.mod`), because `go:embed` can't reach parent
 4. Routes: `new Router().handle("items/add", async ({ text }) => …)`. Throw `Error("message")` to show a message on the page.
 
 **Tauri**
-1. Rust: add the crate with `dkit-tauri = { version = "0.1", features = ["tauri"] }` and register it:
+1. Rust: add the crate with `dkit-tauri = { version = "0.2", features = ["tauri"] }` and register it:
    ```rust
    let mut router = dkit_tauri::Router::new();
    router.bind("items/add", |a: AddArgs| -> Result<Vec<Item>, String> { … });
@@ -245,7 +245,9 @@ Copy the `[data-theme="dark"]` block in `css/tokens.css` and rename it, change t
 | `css/layout.css` | `k-screen k-stack k-row k-wrap k-gap-0..5 k-grow k-fill k-scroll k-grid k-cols-2..4/auto k-split k-pad*`, navbar, side nav, drawer, divider, indicator, join |
 | `css/fx.css` | effect classes, skeleton, ripple, keyframes, reduced motion |
 | `css/controls.css` | button (intents × styles × sizes × shapes, toggle, loading), swap, FAB, segmented, input / textarea / select / input group / icon input, checkbox, radio, switch, range, file, rating, field, fieldset |
-| `css/display.css` | card, doc, log, empty, badge, chip, status, dot, avatar (+group, presence), table, data grid (`k-vtable`), tree (`k-tree`), kbd, stat, list, item, timeline, accordion, tabs (+pills, boxed), steps, breadcrumbs, pagination, progress (+indeterminate), radial, spinner, dots, tooltip (`data-tip`), chat bubble, markdown view |
+| `css/display.css` | card, doc, log, empty, badge, chip, status, dot, avatar (+group, presence), table, data grid (`k-vtable`), tree (`k-tree`) |
+| `css/lists.css` | kbd, stat, list, item, timeline, accordion, fold, chat bubble, markdown view |
+| `css/nav.css` | tabs (+pills, boxed), steps, breadcrumbs, pagination, progress (+indeterminate), radial, spinner, dots, tooltip (`data-tip`) |
 | `css/overlay.css` | menu, combobox, popover, dialog, toast, alert |
 | `css/chart.css` | chart grid/axes/marks/legend/tooltip/table, sparkline |
 
@@ -292,4 +294,4 @@ Not run here:
 
 ## Versioning
 
-Tag `v0.2.0` (root module: web, md, inspector, go/kit) and `go/kitwails/v0.2.0` (Go's submodule tag format). npm packages and the crate use the same version number.
+Tag `v0.2.1` (root module: web, md, inspector, go/kit) and `go/kitwails/v0.2.1` (Go's submodule tag format). npm packages and the crate use the same version number.

@@ -36,6 +36,7 @@ class KitPage(unittest.TestCase):
         cls.browser.close()
         cls.pw.stop()
         cls.srv.shutdown()
+        cls.srv.server_close()
         cls.tmp.cleanup()
 
     def tearDown(self):

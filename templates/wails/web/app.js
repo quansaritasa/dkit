@@ -1,11 +1,11 @@
 import * as kit from "/kit/kit.js";
 
-const { el, statusPill, statusClass } = kit;
+const { el, mods, statusPill, statusClass } = kit;
 const $ = (id) => document.getElementById(id);
 
 function render(items) {
   $("list").replaceChildren(...items.map((it) =>
-    el("div", { className: "k-item k-enter k-item-" + statusClass(it.status) }, el("div", { className: "k-row k-between" }, it.text, statusPill(it.status)))));
+    el("div", { className: mods("k-item", statusClass(it.status)) + " k-enter" }, el("div", { className: "k-row k-between" }, it.text, statusPill(it.status)))));
 }
 
 async function load() {

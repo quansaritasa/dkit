@@ -2,7 +2,7 @@ package kit
 
 import (
 	"encoding/json"
-	"errors"
+	"fmt"
 	"io/fs"
 	"strings"
 
@@ -77,7 +77,7 @@ func (o overlay) Open(name string) (fs.File, error) {
 		return o.kit.Open(rest)
 	}
 	if o.app == nil {
-		return nil, &fs.PathError{Op: "open", Path: name, Err: errors.New("no app files")}
+		return nil, &fs.PathError{Op: "open", Path: name, Err: fmt.Errorf("no app files: %w", fs.ErrNotExist)}
 	}
 	return o.app.Open(name)
 }

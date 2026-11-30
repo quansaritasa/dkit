@@ -4,6 +4,7 @@
 package kit
 
 import (
+	"bytes"
 	"context"
 	"encoding/json"
 	"errors"
@@ -37,8 +38,8 @@ func (r *Router) Handle(name string, h Handler) {
 func Bind[T any](r *Router, name string, fn func(ctx context.Context, in T) (any, error)) {
 	r.Handle(name, func(ctx context.Context, raw json.RawMessage) (any, error) {
 		var in T
-		if len(raw) > 0 && string(raw) != "null" {
-			if err := json.Unmarshal(raw, &in); err != nil {
+		if trimmed := bytes.TrimSpace(raw); len(trimmed) > 0 && !bytes.Equal(trimmed, []byte("null")) {
+			if err := json.Unmarshal(trimmed, &in); err != nil {
 				return nil, Errorf("bad arguments: %v", err)
 			}
 		}

@@ -33,6 +33,9 @@ func (h *Hub) Emit(name string, data any) {
 // Subscribe adds a sink and returns its cancel func.
 func (h *Hub) Subscribe(fn func(Event)) (cancel func()) {
 	h.mu.Lock()
+	if h.sinks == nil {
+		h.sinks = map[int]func(Event){}
+	}
 	id := h.next
 	h.next++
 	h.sinks[id] = fn

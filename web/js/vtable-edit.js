@@ -9,7 +9,7 @@ export function editable(ctx) {
 
   function start(r, c) {
     const col = cols[c], row = ctx.view[r], td = ctx.cellAt(r, c);
-    if (ed || !col || !col.editable || !td) return;
+    if (ed || !col || !col.editable || !row || !td) return;
     const old = row[col.key];
     const input = el("input", { className: "k-vtable-editor", value: old ?? "", ariaLabel: col.label || col.key, attrs: { inputmode: col.num ? "decimal" : null } });
     ed = { r, col, row, old, input };
@@ -18,13 +18,13 @@ export function editable(ctx) {
     input.select();
     input.addEventListener("keydown", (e) => {
       e.stopPropagation();
-      if (e.key === "Enter") end(true);
-      else if (e.key === "Escape") end(false);
+      if (e.key === "Enter") end(true, true);
+      else if (e.key === "Escape") end(false, true);
     });
-    input.addEventListener("blur", () => end(true));
+    input.addEventListener("blur", () => end(true, false));
   }
 
-  function end(commit) {
+  function end(commit, refocus = true) {
     if (!ed) return;
     const { r, col, row, old, input } = ed;
     ed = null; // first, so the blur caused by the re-render below is a no-op
@@ -34,12 +34,14 @@ export function editable(ctx) {
       if (valid && value !== old && !(opts.onEdit && opts.onEdit(row, col.key, value, old) === false)) row[col.key] = value;
     }
     ctx.refreshRow(r);
-    ctx.body.focus({ preventScroll: true });
+    if (refocus) ctx.body.focus({ preventScroll: true });
   }
 
-  ctx.endEdit = () => end(true);
+  ctx.endEdit = () => end(true, false);
   ctx.keys.push((e) => {
     if (e.key !== "Enter" && e.key !== "F2") return false;
+    const col = cols[ctx.active.c];
+    if (!col || !col.editable) return false;
     start(ctx.active.r, ctx.active.c);
     return true;
   });

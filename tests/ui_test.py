@@ -156,6 +156,17 @@ class Gallery(Server):
         self.page.click("#demo-dropdown")
         self.page.keyboard.press("Escape")
         self.assertEqual(self.page.locator(".k-menu").count(), 0)
+        # second click on trigger toggles the menu closed
+        self.page.click("#demo-dropdown")
+        self.page.wait_for_selector(".k-menu")
+        self.page.click("#demo-dropdown")
+        self.assertEqual(self.page.locator(".k-menu").count(), 0)
+
+    def test_button_tooltip_not_clipped_by_overflow(self):
+        ov = self.page.evaluate("getComputedStyle(document.querySelector('button[data-tip]')).overflow")
+        self.assertEqual(ov, "visible")
+        self.page.dispatch_event("#demo-ripple", "pointerdown", {"clientX": 5, "clientY": 5})
+        self.assertEqual(self.page.evaluate("getComputedStyle(document.querySelector('#demo-ripple')).overflow"), "visible")
 
     def test_context_menu(self):
         self.page.locator("#demo-context").scroll_into_view_if_needed()
@@ -173,6 +184,9 @@ class Gallery(Server):
         self.assertEqual(self.page.evaluate("document.getElementById('demo-combo-multi').value"), ["Go", "C#", "Rust"])
         self.page.click("#demo-combo-multi .k-chip-remove >> nth=0")
         self.assertEqual(self.page.evaluate("document.getElementById('demo-combo-multi').value"), ["C#", "Rust"])
+        self.assertEqual(self.page.get_attribute("#demo-combo-multi", "aria-haspopup"), "listbox")
+        self.page.evaluate("document.getElementById('demo-combo-multi').value = null")
+        self.assertEqual(self.page.evaluate("document.getElementById('demo-combo-multi').value"), [])
 
     def test_toggle_swap_segmented(self):
         self.page.click("#demo-toggle")
@@ -243,6 +257,40 @@ class Gallery(Server):
         self.page.wait_for_selector(".k-drawer", state="detached")
         self.page.click("#demo-switch")
         self.assertFalse(self.page.is_checked("#demo-switch"))
+
+    def test_edge_cases_chart_table_nan_popover_toast_rating_pagination(self):
+        out = self.kit("""(() => {
+            const box = document.createElement('div');
+            document.body.append(box);
+            // chart table with null gap must show em-dash, never NaN; zero-sum donut shows 0
+            kit.chart(box, { type: 'line', labels: ['A', 'B'], series: [{ name: 'S', data: [10, null] }] });
+            const tableText = box.querySelector('table').textContent;
+            const dbox = document.createElement('div');
+            document.body.append(dbox);
+            kit.chart(dbox, { type: 'donut', series: [{ name: 'Empty', value: 0 }] });
+            const donutCenter = dbox.querySelector('.k-chart-center').textContent;
+            // popover close is idempotent
+            let closes = 0;
+            const close = kit.popover(document.body, 'hi', { onClose: () => closes++ });
+            close(); close();
+            // rating .value setter works
+            const r = kit.rating({ value: 2 });
+            r.value = 4;
+            const rVal = r.value;
+            // pagination with 0 pages disables Next
+            const p = kit.pagination({ pages: 0 });
+            const nextDisabled = p.querySelector('button[aria-label="Next"]').disabled;
+            // fmtDur handles NaN safely
+            const dur = kit.fmtDur(NaN);
+            return { tableText, donutCenter, closes, rVal, nextDisabled, dur };
+        })()""")
+        self.assertNotIn("NaN", out["tableText"])
+        self.assertIn("—", out["tableText"])
+        self.assertEqual(out["donutCenter"], "0")
+        self.assertEqual(out["closes"], 1)
+        self.assertEqual(out["rVal"], 4)
+        self.assertTrue(out["nextDisabled"])
+        self.assertEqual(out["dur"], "0:00")
 
 
 FAKE_ELECTRON = """

@@ -17,14 +17,15 @@ function place(node, anchorRect, align = "start", gap = 6) {
 
 // closeOn: closes a floating node on outside pointerdown, Escape, resize, and outer scroll. Returns the cleanup fn.
 function closeOn(node, anchor, close) {
-  const down = (e) => { if (!node.contains(e.target) && !(anchor && anchor.contains && anchor.contains(e.target))) close(null); };
-  const key = (e) => { if (e.key === "Escape") { e.preventDefault(); close(null); } };
-  const away = (e) => { if (!node.contains(e.target)) close(null); };
-  setTimeout(() => document.addEventListener("pointerdown", down, true));
+  const down = (e) => { if (!node.contains(e.target) && !(anchor && anchor.contains && anchor.contains(e.target))) close(null, false); };
+  const key = (e) => { if (e.key === "Escape") { e.preventDefault(); close(null, true); } };
+  const away = (e) => { if (!node.contains(e.target)) close(null, false); };
+  const tid = setTimeout(() => document.addEventListener("pointerdown", down, true));
   document.addEventListener("keydown", key, true);
   addEventListener("resize", away);
   document.addEventListener("scroll", away, true);
   return () => {
+    clearTimeout(tid);
     document.removeEventListener("pointerdown", down, true);
     document.removeEventListener("keydown", key, true);
     removeEventListener("resize", away);
@@ -37,9 +38,11 @@ function closeOn(node, anchor, close) {
 // items: { label, value, icon, hint, danger, disabled, checked } | { sep: true } | { title: "Group" }
 // opts: { align: "start" | "end", search: bool, keepOpen: bool, onPick(value, item) }
 let openMenu = null;
+let openAnchor = null;
 export function menu(anchor, items, opts = {}) {
-  if (openMenu) openMenu(null);
+  if (openMenu) openMenu(null, false);
   return new Promise((resolve) => {
+    const entries = items.map((it) => ({ ...it }));
     const isPoint = anchor && typeof anchor.x === "number" && !anchor.getBoundingClientRect;
     const rect = isPoint ? new DOMRect(anchor.x, anchor.y, 0, 0) : anchor.getBoundingClientRect();
     const box = el("div", { className: "k-menu", role: "menu", tabIndex: -1 });
@@ -48,7 +51,7 @@ export function menu(anchor, items, opts = {}) {
     const list = el("div");
     const render = () => {
       const q = query.toLowerCase();
-      const shown = items.filter((it) => it.sep || it.title || !q || String(it.label).toLowerCase().includes(q));
+      const shown = entries.filter((it) => it.sep || it.title || !q || String(it.label).toLowerCase().includes(q));
       list.replaceChildren(...shown.map((it) => {
         if (it.sep) return q ? null : el("div", { className: "k-menu-sep", role: "separator" });
         if (it.title) return q ? null : el("div", { className: "k-menu-title", textContent: it.title });
@@ -74,15 +77,19 @@ export function menu(anchor, items, opts = {}) {
         return;
       }
       opts.onPick && opts.onPick(it.value, it);
-      close(it.value);
+      close(it.value, true);
     };
     let cleanup = () => {};
-    const close = (v) => {
+    const close = (v, restore = true) => {
       if (!box.isConnected) return;
       cleanup();
       box.remove();
       openMenu = null;
-      if (!isPoint && anchor.setAttribute) { anchor.setAttribute("aria-expanded", "false"); anchor.focus({ preventScroll: true }); }
+      openAnchor = null;
+      if (!isPoint && anchor.setAttribute) {
+        anchor.setAttribute("aria-expanded", "false");
+        if (restore) anchor.focus({ preventScroll: true });
+      }
       resolve(v);
     };
     box.onkeydown = (e) => {
@@ -90,17 +97,29 @@ export function menu(anchor, items, opts = {}) {
       else if (e.key === "ArrowUp") { e.preventDefault(); move(-1); }
       else if (e.key === "Home" || e.key === "End") { e.preventDefault(); const xs = itemsEls(); activate(e.key === "Home" ? xs[0] : xs[xs.length - 1]); }
       else if (e.key === "Enter" || (e.key === " " && document.activeElement !== search)) { const a = list.querySelector("[data-active]"); if (a) { e.preventDefault(); a.click(); } }
-      else if (e.key === "Tab") close(null);
-      else if (!search && e.key.length === 1) { const xs = itemsEls(); const hit = xs.find((x) => x.textContent.trim().toLowerCase().startsWith(e.key.toLowerCase())); if (hit) activate(hit); }
+      else if (e.key === "Tab") close(null, false);
+      else if (!search && e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        const xs = itemsEls();
+        const cur = xs.indexOf(list.querySelector("[data-active]"));
+        const ch = e.key.toLowerCase();
+        for (let k = 1; k <= xs.length; k++) {
+          const hit = xs[(cur + k) % xs.length];
+          if (hit.textContent.trim().toLowerCase().startsWith(ch)) { activate(hit); break; }
+        }
+      }
     };
     if (search) { search.oninput = () => { query = search.value; render(); move(1); }; box.append(search); }
     box.append(list);
     render();
     document.body.append(box);
     place(box, rect, opts.align);
-    if (!isPoint && anchor.setAttribute) { anchor.setAttribute("aria-haspopup", "menu"); anchor.setAttribute("aria-expanded", "true"); }
+    if (!isPoint && anchor.setAttribute) {
+      if (!anchor.hasAttribute("aria-haspopup")) anchor.setAttribute("aria-haspopup", "menu");
+      anchor.setAttribute("aria-expanded", "true");
+    }
     cleanup = closeOn(box, isPoint ? null : anchor, close);
     openMenu = close;
+    openAnchor = isPoint ? null : anchor;
     (search || box).focus({ preventScroll: true });
     if (!search) move(1);
   });
@@ -109,6 +128,7 @@ export function menu(anchor, items, opts = {}) {
 // dropdown(button, items | () => items, onSelect, opts): opens a menu under the button on click / ArrowDown.
 export function dropdown(button, items, onSelect, opts = {}) {
   const open = async () => {
+    if (openAnchor === button) { openMenu(null, true); return; }
     const v = await menu(button, typeof items === "function" ? items() : items, opts);
     if (v != null && onSelect) onSelect(v);
   };
@@ -134,33 +154,40 @@ export function popover(anchor, content, opts = {}) {
   document.body.append(box);
   place(box, anchor.getBoundingClientRect(), opts.align);
   let cleanup = () => {};
-  const close = () => { cleanup(); box.remove(); opts.onClose && opts.onClose(); };
+  const close = () => { if (!box.isConnected) return; cleanup(); box.remove(); opts.onClose && opts.onClose(); };
   cleanup = closeOn(box, anchor, close);
   (box.querySelector("input, button, select, textarea") || box).focus({ preventScroll: true });
   return close;
 }
 
 // ---------- Combobox: searchable, optionally multi-select dropdown ----------
-// combobox({ options: [{ label, value }] | string[], value, multiple, search, placeholder, onChange }) -> <button>
+// combobox({ options: [{ label, value }] | string[], value, multiple, search, placeholder, onChange }) -> <div role="combobox">
 // The returned element has .value (value or array) and fires "change".
 export function combobox({ options = [], value = null, multiple = false, search = true, placeholder = "Select…", onChange, className = "" } = {}) {
   const opts = options.map((o) => (typeof o === "object" ? o : { label: String(o), value: o }));
   let current = multiple ? [...(value || [])] : value;
-  const trigger = el("button", { type: "button", className: "k-select k-combobox " + className, attrs: { "aria-haspopup": "listbox" } });
+  const trigger = el("div", { className: "k-select k-combobox " + className, tabIndex: 0, attrs: { role: "combobox", "aria-haspopup": "listbox", "aria-expanded": "false" } });
   const labelOf = (v) => (opts.find((o) => o.value === v) || { label: String(v) }).label;
   const paint = () => {
     const vals = multiple ? current : current == null ? [] : [current];
     if (!vals.length) return trigger.replaceChildren(el("span", { className: "k-combobox-placeholder", textContent: placeholder }));
     if (!multiple) return trigger.replaceChildren(el("span", { className: "k-truncate", textContent: labelOf(current) }));
     trigger.replaceChildren(...vals.map((v) => {
-      const x = el("span", { className: "k-chip-remove", textContent: "×", role: "button", ariaLabel: "Remove " + labelOf(v) });
-      x.onclick = (e) => { e.stopPropagation(); set(current.filter((c) => c !== v)); };
+      const x = el("button", { type: "button", className: "k-chip-remove", textContent: "×", ariaLabel: "Remove " + labelOf(v) });
+      x.onclick = (e) => {
+        e.stopPropagation();
+        if (trigger.getAttribute("aria-disabled") === "true") return;
+        if (openAnchor === trigger) openMenu(null, false);
+        set(current.filter((c) => c !== v));
+      };
       return el("span", { className: "k-chip" }, labelOf(v), x);
     }));
   };
   const set = (v) => { current = v; paint(); trigger.dispatchEvent(new Event("change", { bubbles: true })); onChange && onChange(current); };
-  Object.defineProperty(trigger, "value", { get: () => current, set: (v) => { current = v; paint(); } });
-  trigger.onclick = async () => {
+  Object.defineProperty(trigger, "value", { get: () => current, set: (v) => { current = multiple ? [...(v || [])] : (v ?? null); paint(); } });
+  const open = async () => {
+    if (trigger.getAttribute("aria-disabled") === "true") return;
+    if (openAnchor === trigger) { openMenu(null, true); return; }
     const items = opts.map((o) => ({ ...o, checked: multiple ? current.includes(o.value) : o.value === current }));
     if (multiple) {
       await menu(trigger, items, { search, keepOpen: true, onPick: (v, it) => set(it.checked ? [...current, v] : current.filter((c) => c !== v)) });
@@ -169,22 +196,36 @@ export function combobox({ options = [], value = null, multiple = false, search 
       if (v != null) set(v);
     }
   };
+  trigger.onclick = (e) => { if (!e.target.closest(".k-chip-remove")) open(); };
+  trigger.onkeydown = (e) => { if (e.target === trigger && (e.key === "Enter" || e.key === " " || e.key === "ArrowDown")) { e.preventDefault(); open(); } };
   paint();
   return trigger;
 }
 
 // ---------- Drawer ----------
 // drawer({ title, body, side: "left" | "right", width }) -> { el, close }
+const FOCUSABLE = 'a[href], button:not(:disabled), input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex]:not([tabindex="-1"])';
 export function drawer({ title = "", body = "", side = "left", width } = {}) {
   const closeBtn = btn("flat square sm", "x", null, { ariaLabel: "Close" });
   const panel = el("aside", { className: "k-drawer-panel", role: "dialog", ariaModal: "true", tabIndex: -1 },
-    el("div", { className: "k-row k-between", style: "margin-bottom:12px" }, el("div", { className: "k-h3", textContent: title }), closeBtn), body);
+    el("div", { className: "k-row k-between k-drawer-head" }, el("div", { className: "k-h3", textContent: title }), closeBtn), body);
   const root = el("div", { className: mods("k-drawer", side === "right" ? "right" : "") }, panel);
   if (width) root.style.setProperty("--k-drawer-w", width);
   document.body.append(root);
   const prev = document.activeElement;
-  const key = (e) => { if (e.key === "Escape") close(); };
+  let closed = false;
+  const key = (e) => {
+    if (e.key === "Escape") return close();
+    if (e.key !== "Tab") return;
+    const list = [...panel.querySelectorAll(FOCUSABLE)].filter((n) => !n.closest("[hidden]"));
+    if (!list.length) { e.preventDefault(); panel.focus(); return; }
+    const first = list[0], last = list[list.length - 1];
+    if (e.shiftKey && (document.activeElement === first || document.activeElement === panel)) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  };
   const close = () => {
+    if (closed) return;
+    closed = true;
     root.removeAttribute("open");
     document.removeEventListener("keydown", key);
     setTimeout(() => root.remove(), 250);
@@ -216,50 +257,58 @@ export function table(columns, rows, opts = {}) {
   return el("div", { className: "k-table-wrap" }, el("table", { className: mods("k-table", opts.variants || "hover") }, el("thead", {}, head), body));
 }
 
+const sortCollator = new Intl.Collator(undefined, { numeric: true });
 function sortBy(th) {
-  const tableEl = th.closest("table"), tbody = tableEl.tBodies[0];
+  const tableEl = th.closest("table"), tbody = tableEl && tableEl.tBodies[0];
   if (!tbody) return;
   const col = [...th.parentNode.children].indexOf(th);
   const dir = th.getAttribute("aria-sort") === "ascending" ? "descending" : "ascending";
   th.parentNode.querySelectorAll("th[aria-sort]").forEach((x) => x.setAttribute("aria-sort", "none"));
   th.setAttribute("aria-sort", dir);
-  const val = (tr) => { const td = tr.children[col]; const raw = td.dataset.sortValue ?? td.textContent.trim(); const n = Number(raw); return raw !== "" && !isNaN(n) ? n : raw.toLowerCase(); };
-  const rows = [...tbody.rows].sort((a, b) => { const x = val(a), y = val(b); return (x < y ? -1 : x > y ? 1 : 0) * (dir === "ascending" ? 1 : -1); });
+  const val = (tr) => { const td = tr.children[col]; const raw = td.dataset.sortValue ?? td.textContent.trim(); const n = Number(raw); return raw !== "" && Number.isFinite(n) ? n : raw; };
+  const cmp = (x, y) => (typeof x === "number" && typeof y === "number" ? x - y : sortCollator.compare(String(x), String(y)));
+  const rows = [...tbody.rows].sort((a, b) => cmp(val(a), val(b)) * (dir === "ascending" ? 1 : -1));
   tbody.append(...rows);
 }
 
 // ---------- Pagination ----------
 // pagination({ pages, page, onChange }) -> <nav>. Shows first, last, current ±1 and gaps.
-export function pagination({ pages, page = 1, onChange } = {}) {
+export function pagination({ pages = 0, page = 1, onChange } = {}) {
+  const total = Math.max(0, Math.floor(pages || 0));
+  let cur = total ? Math.max(1, Math.min(Math.floor(page || 1), total)) : 1;
   const nav = el("nav", { className: "k-pagination", ariaLabel: "Pagination" });
   const draw = () => {
-    const want = new Set([1, pages, page - 1, page, page + 1].filter((p) => p >= 1 && p <= pages));
+    const want = new Set([1, total, cur - 1, cur, cur + 1].filter((p) => p >= 1 && p <= total));
     const list = [...want].sort((a, b) => a - b);
-    const kids = [btn("sm", "chevronLeft", null, { ariaLabel: "Previous", disabled: page <= 1, onclick: () => go(page - 1) })];
+    const kids = [btn("sm", "chevronLeft", null, { ariaLabel: "Previous", disabled: !total || cur <= 1, onclick: () => go(cur - 1) })];
     list.forEach((p, i) => {
       if (i && p - list[i - 1] > 1) kids.push(el("span", { className: "k-faint", textContent: "…", style: "align-self:center" }));
       const b = btn("sm", null, String(p), { onclick: () => go(p) });
-      if (p === page) b.setAttribute("aria-current", "page");
+      if (p === cur) b.setAttribute("aria-current", "page");
       kids.push(b);
     });
-    kids.push(btn("sm", "chevronRight", null, { ariaLabel: "Next", disabled: page >= pages, onclick: () => go(page + 1) }));
+    kids.push(btn("sm", "chevronRight", null, { ariaLabel: "Next", disabled: !total || cur >= total, onclick: () => go(cur + 1) }));
     nav.replaceChildren(...kids);
   };
-  const go = (p) => { page = p; draw(); onChange && onChange(p); };
+  const go = (p) => { cur = Math.max(1, Math.min(p, total)); draw(); onChange && onChange(cur); };
   draw();
   return nav;
 }
 
 // ---------- Rating ----------
 // rating({ name, max: 5, value, size: "sm" | "lg", onChange }) -> <div class="k-rating"> with .value
-export function rating({ name = "r" + Math.random().toString(36).slice(2, 7), max = 5, value = 0, size = "", onChange } = {}) {
+let ratingUid = 0;
+export function rating({ name = "k-rating-" + (++ratingUid), max = 5, value = 0, size = "", onChange } = {}) {
   const box = el("div", { className: mods("k-rating", size), role: "radiogroup" });
   for (let i = 1; i <= max; i++) {
     const r = el("input", { type: "radio", name, className: "k-rating-star", value: String(i), ariaLabel: i + " of " + max, checked: i === value });
     r.onchange = () => onChange && onChange(i);
     box.append(r);
   }
-  Object.defineProperty(box, "value", { get: () => Number((box.querySelector(":checked") || {}).value || 0) });
+  Object.defineProperty(box, "value", {
+    get: () => Number((box.querySelector(":checked") || {}).value || 0),
+    set: (v) => { const n = Number(v) || 0; box.querySelectorAll(".k-rating-star").forEach((r) => { r.checked = Number(r.value) === n; }); },
+  });
   return box;
 }
 
@@ -279,14 +328,16 @@ function rangeFill(r) {
 }
 function ripple(e) {
   const t = e.target.closest(".k-btn, .k-fx-ripple, .k-menu-item, .k-seg-item, .k-tab");
-  if (!t || t.disabled || getComputedStyle(t).getPropertyValue("--k-fx-ripple").trim() !== "1") return;
+  if (!t || t.disabled || t.getAttribute("aria-disabled") === "true" || getComputedStyle(t).getPropertyValue("--k-fx-ripple").trim() !== "1") return;
   const r = t.getBoundingClientRect(), size = Math.max(r.width, r.height);
   if (getComputedStyle(t).position === "static") t.style.position = "relative";
-  t.style.overflow = "hidden";
   const s = el("span", { className: "k-ripple" });
   Object.assign(s.style, { width: size + "px", height: size + "px", left: e.clientX - r.left - size / 2 + "px", top: e.clientY - r.top - size / 2 + "px" });
-  t.append(s);
-  s.addEventListener("animationend", () => s.remove());
+  const clip = el("span", { className: "k-ripple-clip" }, s);
+  t.append(clip);
+  const drop = () => clip.remove();
+  s.addEventListener("animationend", drop, { once: true });
+  setTimeout(drop, 700);
 }
 function selectTab(tab, focus) {
   const list = tab.closest(".k-tabs");
@@ -306,28 +357,34 @@ export function install(root = document) {
   if (installed) return;
   installed = true;
   root.addEventListener("pointerdown", ripple);
+  const isOff = (n) => n.disabled || n.getAttribute("aria-disabled") === "true";
   root.addEventListener("click", (e) => {
     const toggle = e.target.closest(".k-btn-toggle, .k-swap");
-    if (toggle && !toggle.disabled) {
+    if (toggle && !isOff(toggle)) {
       toggle.setAttribute("aria-pressed", String(toggle.getAttribute("aria-pressed") !== "true"));
       toggle.dispatchEvent(new Event("change", { bubbles: true }));
     }
     const seg = e.target.closest(".k-seg-item");
-    if (seg && !seg.disabled) {
+    if (seg && !isOff(seg)) {
       const group = seg.closest(".k-seg");
       group.querySelectorAll(".k-seg-item").forEach((x) => x.setAttribute("aria-pressed", String(x === seg)));
       group.dispatchEvent(new CustomEvent("change", { detail: seg.dataset.value ?? seg.textContent.trim() }));
     }
     const tab = e.target.closest(".k-tabs .k-tab");
-    if (tab && tab.closest(".k-tabs").dataset.manual === undefined) selectTab(tab);
+    if (tab && !isOff(tab) && tab.closest(".k-tabs").dataset.manual === undefined) selectTab(tab);
     const th = e.target.closest(".k-table th[aria-sort]");
     if (th) sortBy(th);
   });
   root.addEventListener("keydown", (e) => {
     const tab = e.target.closest && e.target.closest(".k-tabs .k-tab");
-    if (tab && (e.key === "ArrowRight" || e.key === "ArrowLeft")) {
-      const tabs = [...tab.closest(".k-tabs").querySelectorAll(".k-tab")];
-      selectTab(tabs[(tabs.indexOf(tab) + (e.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length], true);
+    if (tab && (e.key === "ArrowRight" || e.key === "ArrowLeft" || e.key === "Home" || e.key === "End")) {
+      const list = tab.closest(".k-tabs");
+      if (list.dataset.manual !== undefined) return;
+      const tabs = [...list.querySelectorAll(".k-tab:not(:disabled):not([aria-disabled='true'])")];
+      if (!tabs.length) return;
+      e.preventDefault();
+      const idx = e.key === "Home" ? 0 : e.key === "End" ? tabs.length - 1 : (tabs.indexOf(tab) + (e.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length;
+      selectTab(tabs[idx], true);
     }
     const th = e.target.closest && e.target.closest(".k-table th[aria-sort]");
     if (th && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); sortBy(th); }
@@ -336,7 +393,12 @@ export function install(root = document) {
   root.addEventListener("dragover", (e) => { const f = e.target.closest && e.target.closest(".k-file"); if (f) f.classList.add("k-file-over"); });
   root.addEventListener("dragleave", (e) => { const f = e.target.closest && e.target.closest(".k-file"); if (f) f.classList.remove("k-file-over"); });
   root.addEventListener("drop", (e) => { const f = e.target.closest && e.target.closest(".k-file"); if (f) f.classList.remove("k-file-over"); });
-  const scan = (node) => { if (node.querySelectorAll) node.querySelectorAll(".k-range").forEach(rangeFill); if (node.classList && node.classList.contains("k-range")) rangeFill(node); };
+  const scan = (node) => {
+    if (!node || (node.nodeType !== 1 && node.nodeType !== 9)) return;
+    if (node.nodeType === 1 && node.tagName === "INPUT" && node.classList.contains("k-range")) return rangeFill(node);
+    const inputs = node.getElementsByTagName("input");
+    for (let i = 0; i < inputs.length; i++) if (inputs[i].classList.contains("k-range")) rangeFill(inputs[i]);
+  };
   scan(document);
   new MutationObserver((ms) => ms.forEach((m) => m.addedNodes.forEach(scan))).observe(document.documentElement, { childList: true, subtree: true });
 }

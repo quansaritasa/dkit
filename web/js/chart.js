@@ -9,7 +9,7 @@ import { table } from "./controls.js";
 const NS = "http://www.w3.org/2000/svg";
 const SLOTS = 8;
 const PAD = { top: 10, right: 12, bottom: 24, left: 8 };
-const color = (slot) => `var(--k-chart-${(slot % SLOTS) + 1})`;
+const color = (slot) => `var(--k-chart-${((((Number(slot) || 0) % SLOTS) + SLOTS) % SLOTS) + 1})`;
 
 const svg = (tag, attrs = {}, ...kids) => {
   const n = document.createElementNS(NS, tag);
@@ -20,6 +20,7 @@ const svg = (tag, attrs = {}, ...kids) => {
 
 // nice ticks: 0, 25, 50 … covering [lo, hi]
 function ticks(lo, hi, count = 5) {
+  if (lo > hi) [lo, hi] = [hi, lo];
   if (lo === hi) { hi = lo + 1; }
   const span = hi - lo, raw = span / count, mag = 10 ** Math.floor(Math.log10(raw));
   const step = [1, 2, 2.5, 5, 10].map((m) => m * mag).find((s) => span / s <= count) || 10 * mag;
@@ -34,9 +35,10 @@ const full = new Intl.NumberFormat();
 
 // rounded-end bar path: only the end away from the baseline is rounded
 function barPath(x, y, w, h, r, dir) {
-  r = Math.max(0, Math.min(r, w / 2, Math.abs(h)));
+  r = Math.max(0, Math.min(r, w / 2, Math.abs(h) / 2));
   if (dir === "up") return `M${x},${y + h}V${y + r}Q${x},${y} ${x + r},${y}H${x + w - r}Q${x + w},${y} ${x + w},${y + r}V${y + h}Z`;
   if (dir === "down") return `M${x},${y}V${y + h - r}Q${x},${y + h} ${x + r},${y + h}H${x + w - r}Q${x + w},${y + h} ${x + w},${y + h - r}V${y}Z`;
+  if (dir === "left") return `M${x + w},${y}H${x + r}Q${x},${y} ${x},${y + r}V${y + h - r}Q${x},${y + h} ${x + r},${y + h}H${x + w}Z`;
   return `M${x},${y}H${x + w - r}Q${x + w},${y} ${x + w},${y + r}V${y + h - r}Q${x + w},${y + h} ${x + w - r},${y + h}H${x}Z`; // right
 }
 const plainRect = (x, y, w, h) => `M${x},${y}h${w}v${h}h${-w}Z`;
@@ -73,6 +75,7 @@ const hideTip = (tip) => tip.removeAttribute("data-show");
 //   scatter: series: [{ name, data: [{ x, y }] }]  (≤ 3 series recommended: past that colors stop being distinguishable)
 export function chart(target, spec) {
   const host = typeof target === "string" ? document.querySelector(target) : target;
+  if (!host) throw new Error("kit.chart: target not found");
   host.classList.add("k-chart");
   let current = { ...spec };
   const hidden = new Set();
@@ -86,10 +89,11 @@ export function chart(target, spec) {
   const draw = () => {
     const s = current, type = s.type || "line";
     const fmt = s.format || ((v) => full.format(v));
+    const safeFmt = (v) => (v == null ? "—" : fmt(v));
     const axisFmt = s.axisFormat || ((v) => compact.format(v));
     const W = Math.max(160, plot.clientWidth || host.clientWidth || 480), H = s.height || 240;
     const cartesian = type !== "donut" && type !== "pie";
-    const series = (s.series || []).map((x, i) => ({ ...x, slot: x.slot ?? i, i }));
+    const series = (s.series || []).map((x, i) => ({ ...x, data: x.data || [], slot: x.slot ?? i, i }));
     const visible = series.filter((x) => !hidden.has(x.i));
     plot.querySelectorAll("svg").forEach((n) => n.remove());
     const root = svg("svg", { viewBox: `0 0 ${W} ${H}`, height: H, role: "img", "aria-label": s.title || type + " chart" });
@@ -102,7 +106,7 @@ export function chart(target, spec) {
       legendBox.replaceChildren(...series.map((x) => {
         const b = el("button", { type: "button", className: "k-chart-legend-item", attrs: { "aria-pressed": String(!hidden.has(x.i)) } },
           el("span", { className: "k-chart-key " + (type === "line" || type === "scatter" ? "k-chart-key-line" : ""), style: "background:" + color(x.slot) }),
-          x.name + (cartesian ? "" : " · " + fmt(x.value)));
+          x.name + (cartesian ? "" : " · " + safeFmt(x.value)));
         b.onclick = () => { hidden.has(x.i) ? hidden.delete(x.i) : hidden.add(x.i); if (hidden.size === series.length) hidden.delete(x.i); draw(); };
         return b;
       }));
@@ -112,9 +116,9 @@ export function chart(target, spec) {
     tableBox.hidden = s.table === false;
     if (s.table !== false) {
       let cols, rows;
-      if (!cartesian) { cols = [{ key: "name", label: "Series" }, { key: "value", label: "Value", num: true, format: fmt }]; rows = series.map((x) => ({ name: x.name, value: x.value })); }
-      else if (type === "scatter") { cols = [{ key: "s", label: "Series" }, { key: "x", label: s.xLabel || "x", num: true }, { key: "y", label: s.yLabel || "y", num: true, format: fmt }]; rows = series.flatMap((x) => x.data.map((p) => ({ s: x.name, ...p }))); }
-      else { cols = [{ key: "label", label: s.xLabel || "" }, ...series.map((x, i) => ({ key: "s" + i, label: x.name, num: true, format: fmt }))]; rows = (s.labels || []).map((l, j) => Object.fromEntries([["label", l], ...series.map((x, i) => ["s" + i, x.data[j]])])); }
+      if (!cartesian) { cols = [{ key: "name", label: "Series" }, { key: "value", label: "Value", num: true, format: safeFmt }]; rows = series.map((x) => ({ name: x.name, value: x.value })); }
+      else if (type === "scatter") { cols = [{ key: "s", label: "Series" }, { key: "x", label: s.xLabel || "x", num: true, format: safeFmt }, { key: "y", label: s.yLabel || "y", num: true, format: safeFmt }]; rows = series.flatMap((x) => x.data.map((p) => ({ s: x.name, ...p }))); }
+      else { cols = [{ key: "label", label: s.xLabel || "" }, ...series.map((x, i) => ({ key: "s" + i, label: x.name, num: true, format: safeFmt }))]; rows = (s.labels || []).map((l, j) => Object.fromEntries([["label", l], ...series.map((x, i) => ["s" + i, x.data[j]])])); }
       tableBox.replaceChildren(tableBox.firstChild, table(cols, rows, { variants: "compact striped" }));
     }
 
@@ -141,7 +145,8 @@ export function chart(target, spec) {
     const vmin = tk[0], vmax = tk[tk.length - 1];
 
     if (horizontal) {
-      const labelW = Math.min(W * 0.35, Math.max(...labels.map((l) => String(l).length)) * 6.6 + 10);
+      const maxLen = labels.length ? Math.max(...labels.map((l) => String(l).length)) : 0;
+      const labelW = Math.min(W * 0.35, maxLen * 6.6 + 10);
       const x0 = PAD.left + labelW, x1 = W - PAD.right, y0 = PAD.top, y1 = H - PAD.bottom;
       const sx = (v) => x0 + ((v - vmin) / (vmax - vmin)) * (x1 - x0);
       const band = (y1 - y0) / Math.max(1, n), barH = Math.min(28, (band * 0.7) / Math.max(1, series.length));
@@ -153,7 +158,7 @@ export function chart(target, spec) {
         if (v == null) return;
         const y = y0 + band * j + (band - barH * series.length) / 2 + si * barH;
         const a = sx(Math.min(0, v)), b = sx(Math.max(0, v));
-        const p = svg("path", { class: "k-chart-hbar", d: barPath(a, y + 1, Math.max(1, b - a), barH - 2, 4, "right"), fill: color(x.slot), style: `animation-delay:${j * 30}ms` });
+        const p = svg("path", { class: "k-chart-hbar", d: barPath(a, y + 1, Math.max(1, b - a), Math.max(1, barH - 2), 4, v >= 0 ? "right" : "left"), fill: color(x.slot), style: `animation-delay:${j * 30}ms` });
         hover(p, (e) => [labels[j], [{ name: x.name, value: fmt(v), color: color(x.slot) }]]);
         root.append(p);
       }));
@@ -187,10 +192,10 @@ export function chart(target, spec) {
           else { a = Math.min(0, v); b = Math.max(0, v); }
           const bx = sx(j) - inner / 2 + (stacked ? 0 : si * bw);
           const yTop = sy(b), yBot = sy(a), h = Math.max(1, yBot - yTop);
-          const gap = stacked ? 1 : 1; // 2px surface gap between neighbouring fills
-          const w = bw - (stacked ? 0 : 2);
+          const gap = 1; // 2px surface gap between neighbouring fills
+          const w = Math.max(1, bw - (stacked ? 0 : 2));
           const d = stacked
-            ? (si === top ? barPath(bx, yTop, w, h - gap, 4, "up") : plainRect(bx, yTop + gap, w, h - 2 * gap))
+            ? (si === top ? barPath(bx, yTop, w, Math.max(1, h - gap), 4, "up") : plainRect(bx, yTop + gap, w, Math.max(1, h - 2 * gap)))
             : barPath(bx + 1, yTop, w, h, 4, v >= 0 ? "up" : "down");
           const p = svg("path", { class: "k-chart-bar", d, fill: color(x.slot), style: `animation-delay:${j * 25}ms` });
           hover(p, () => [labels[j], stacked ? series.map((y) => ({ name: y.name, value: fmt(y.data[j] ?? 0), color: color(y.slot) })) : [{ name: x.name, value: fmt(v), color: color(x.slot) }]]);
@@ -222,7 +227,9 @@ export function chart(target, spec) {
     const hit = svg("rect", { class: "k-chart-hit", x: x0, y: y0, width: Math.max(0, x1 - x0), height: Math.max(0, y1 - y0) });
     root.append(cross, dots, hit);
     hit.addEventListener("pointermove", (e) => {
-      const r = root.getBoundingClientRect(), px = ((e.clientX - r.left) / r.width) * W;
+      const r = root.getBoundingClientRect();
+      if (!n || !r.width || !r.height) return;
+      const px = ((e.clientX - r.left) / r.width) * W;
       const j = Math.max(0, Math.min(n - 1, Math.round((px - x0) / (band || 1))));
       cross.setAttribute("x1", sx(j)); cross.setAttribute("x2", sx(j)); cross.setAttribute("visibility", "visible");
       dots.replaceChildren(...series.filter((x) => x.data[j] != null).map((x) => svg("circle", { class: "k-chart-dot", cx: sx(j), cy: sy(x.data[j]), r: 4.5, fill: color(x.slot) })));
@@ -233,7 +240,8 @@ export function chart(target, spec) {
 
   // ---- donut / pie ----
   function drawRound(root, W, H, series, s, fmt) {
-    const total = series.reduce((a, x) => a + Math.max(0, x.value || 0), 0) || 1;
+    const sum = series.reduce((a, x) => a + Math.max(0, x.value || 0), 0);
+    const total = sum || 1;
     const R = Math.min(W, H) / 2 - 4, cx = W / 2, cy = H / 2, r0 = s.type === "pie" ? 0 : R * 0.62;
     let a = 0;
     series.forEach((x, k) => {
@@ -246,7 +254,7 @@ export function chart(target, spec) {
       a = b;
     });
     if (r0 && s.center !== false) {
-      const c = s.center || { value: fmt(total), label: "Total" };
+      const c = s.center || { value: fmt(sum), label: "Total" };
       root.append(svg("text", { class: "k-chart-center", x: cx, y: cy + (c.label ? 2 : 8), "text-anchor": "middle" }, document.createTextNode(String(c.value))));
       if (c.label) root.append(svg("text", { class: "k-chart-center-sub", x: cx, y: cy + 20, "text-anchor": "middle" }, document.createTextNode(c.label)));
     }
@@ -254,7 +262,8 @@ export function chart(target, spec) {
 
   // ---- scatter ----
   function drawScatter(root, W, H, series, s, fmt, axisFmt) {
-    const all = series.flatMap((x) => x.data);
+    const all = series.flatMap((x) => x.data || []);
+    if (!all.length) return;
     const xt = ticks(Math.min(...all.map((p) => p.x), s.xMin ?? Infinity), Math.max(...all.map((p) => p.x)), 5);
     const yt = ticks(Math.min(...all.map((p) => p.y), s.yMin ?? Infinity), Math.max(...all.map((p) => p.y)), 5);
     const yw = Math.max(...yt.map((t) => axisFmt(t).length)) * 6.6 + 10;
@@ -266,17 +275,19 @@ export function chart(target, spec) {
     xt.forEach((t) => ax.append(svg("text", { x: sx(t), y: H - 6, "text-anchor": "middle" }, document.createTextNode(axisFmt(t)))));
     root.append(g, ax);
     const flat = [];
-    series.forEach((x) => x.data.forEach((p) => {
+    series.forEach((x) => (x.data || []).forEach((p) => {
       const c = svg("circle", { class: "k-chart-dot", cx: sx(p.x), cy: sy(p.y), r: 5, fill: color(x.slot), style: "animation:k-fade .4s both" });
       root.append(c);
       flat.push({ c, p, x });
     }));
     // nearest point within 24px: nobody has to hit an 8px dot
-    const hit = svg("rect", { class: "k-chart-hit", x: x0, y: y0, width: x1 - x0, height: y1 - y0 });
+    const hit = svg("rect", { class: "k-chart-hit", x: x0, y: y0, width: Math.max(0, x1 - x0), height: Math.max(0, y1 - y0) });
     root.append(hit);
     let last = null;
     hit.addEventListener("pointermove", (e) => {
-      const r = root.getBoundingClientRect(), px = ((e.clientX - r.left) / r.width) * W, py = ((e.clientY - r.top) / r.height) * H;
+      const r = root.getBoundingClientRect();
+      if (!r.width || !r.height) return;
+      const px = ((e.clientX - r.left) / r.width) * W, py = ((e.clientY - r.top) / r.height) * H;
       let best = null, bd = 24 * 24;
       flat.forEach((f) => { const d = (sx(f.p.x) - px) ** 2 + (sy(f.p.y) - py) ** 2; if (d < bd) { bd = d; best = f; } });
       if (last && last !== best) last.c.setAttribute("r", 5);
@@ -303,19 +314,27 @@ export function chart(target, spec) {
   ro.observe(plot);
   return {
     el: host,
-    update(next) { current = { ...current, ...next }; draw(); },
+    update(next) {
+      current = { ...current, ...next };
+      const len = (current.series || []).length;
+      for (const i of [...hidden]) if (i >= len) hidden.delete(i);
+      draw();
+    },
     destroy() { ro.disconnect(); host.replaceChildren(); },
   };
 }
 
 // sparkline(data, { slot, width, height, area }) -> <svg class="k-spark">: tiny trend line for tables and stat tiles.
 export function sparkline(data, { slot = 0, width = 96, height = 26, area = false } = {}) {
-  const vals = data.filter((v) => v != null);
+  const vals = (data || []).filter((v) => v != null);
+  if (!vals.length) return svg("svg", { class: "k-spark", viewBox: `0 0 ${width} ${height}`, width, height, role: "img", "aria-label": "empty trend" });
   const lo = Math.min(...vals), hi = Math.max(...vals), span = hi - lo || 1;
   const sx = (j) => 1 + (j / Math.max(1, data.length - 1)) * (width - 2), sy = (v) => height - 2 - ((v - lo) / span) * (height - 4);
-  const d = "M" + data.map((v, j) => (v == null ? null : `${sx(j)},${sy(v)}`)).filter(Boolean).join("L");
+  const pts = data.map((v, j) => (v == null ? null : [sx(j), sy(v)])).filter(Boolean);
+  const d = "M" + pts.map((p) => p.join(",")).join("L");
+  const last = pts[pts.length - 1];
   const root = svg("svg", { class: "k-spark", viewBox: `0 0 ${width} ${height}`, width, height, role: "img", "aria-label": `trend from ${vals[0]} to ${vals[vals.length - 1]}` });
-  if (area) root.append(svg("path", { d: d + `L${sx(data.length - 1)},${height}L${sx(0)},${height}Z`, fill: color(slot), opacity: ".15", stroke: "none" }));
-  root.append(svg("path", { d, stroke: color(slot) }), svg("circle", { cx: sx(data.length - 1), cy: sy(vals[vals.length - 1]), r: 2.2, fill: color(slot) }));
+  if (area) root.append(svg("path", { d: d + `L${last[0]},${height}L${pts[0][0]},${height}Z`, fill: color(slot), opacity: ".15", stroke: "none" }));
+  root.append(svg("path", { d, stroke: color(slot) }), svg("circle", { cx: last[0], cy: last[1], r: 2.2, fill: color(slot) }));
   return root;
 }

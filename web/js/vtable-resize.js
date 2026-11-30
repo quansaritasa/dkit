@@ -16,9 +16,17 @@ export function resizable(ctx) {
       grip.dataset.drag = "";
       const x0 = e.clientX, w0 = th.getBoundingClientRect().width;
       const move = (ev) => set((w0 + ev.clientX - x0) / remPx());
-      const up = () => { delete grip.dataset.drag; grip.removeEventListener("pointermove", move); grip.removeEventListener("pointerup", up); };
+      const up = () => {
+        delete grip.dataset.drag;
+        grip.removeEventListener("pointermove", move);
+        grip.removeEventListener("pointerup", up);
+        grip.removeEventListener("pointercancel", up);
+        grip.removeEventListener("lostpointercapture", up);
+      };
       grip.addEventListener("pointermove", move);
       grip.addEventListener("pointerup", up);
+      grip.addEventListener("pointercancel", up);
+      grip.addEventListener("lostpointercapture", up);
     });
     grip.addEventListener("keydown", (e) => {
       const dir = { ArrowLeft: -1, ArrowRight: 1 }[e.key];

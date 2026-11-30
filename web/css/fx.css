@@ -6,17 +6,17 @@
   transition: background var(--k-fx-speed), border-color var(--k-fx-speed), color var(--k-fx-speed),
               transform var(--k-fx-speed) var(--k-ease), box-shadow var(--k-fx-speed);
 }
-.k-btn:hover:not(:disabled), .k-fx-lift:hover, .k-fx-glow:hover {
+.k-btn:hover:not(:disabled, [aria-disabled="true"]), .k-fx-lift:hover, .k-fx-glow:hover {
   transform: translateY(var(--k-fx-lift)); box-shadow: var(--k-fx-shadow), var(--k-fx-glow);
 }
-.k-btn:active:not(:disabled), .k-fx-press:active { transform: translateY(var(--k-fx-lift)) scale(var(--k-fx-press)) }
+.k-btn:active:not(:disabled, [aria-disabled="true"]), .k-fx-press:active { transform: translateY(var(--k-fx-lift)) scale(var(--k-fx-press)) }
 
 /* Effect classes: each one only sets tokens, so they combine (k-fx-lift k-fx-ripple).
    They use !important on purpose: an effect put on one element beats any theme or control default. */
 .k-fx-lift   { --k-fx-lift: -2px !important; --k-fx-shadow: var(--k-shadow) !important }
 .k-fx-press  { --k-fx-press: .94 !important }
 .k-fx-glow   { --k-fx-glow: 0 0 0 4px var(--k-accent-ring) !important }
-.k-fx-ripple { --k-fx-ripple: 1 !important; position: relative; overflow: hidden }
+.k-fx-ripple { --k-fx-ripple: 1 !important; position: relative }
 .k-fx-none   { --k-fx-press: 1 !important; --k-fx-lift: 0px !important; --k-fx-shadow: 0 0 0 0 transparent !important; --k-fx-glow: 0 0 0 0 transparent !important; --k-fx-ripple: 0 !important; --k-fx-speed: 0s !important }
 .k-fx-slow   { --k-fx-speed: var(--k-slow) !important }
 
@@ -30,7 +30,8 @@
 .k-enter { animation: k-in var(--k-med) var(--k-ease) }
 .k-skeleton { background: linear-gradient(90deg, var(--k-soft), var(--k-line), var(--k-soft)); background-size: 200% 100%; animation: k-shimmer 1.2s linear infinite; border-radius: var(--k-r-sm); min-height: .75rem }
 
-/* Ripple element added by kit.js */
+/* Ripple element added by kit.js (clipped inside its own inset box so [data-tip] on the button is never clipped) */
+.k-ripple-clip { position: absolute; inset: 0; border-radius: inherit; overflow: hidden; pointer-events: none }
 .k-ripple { position: absolute; border-radius: 50%; background: var(--k-ripple-color); transform: scale(0); animation: k-ripple .55s ease-out forwards; pointer-events: none }
 
 @keyframes k-in { from { opacity: 0; transform: translateY(4px) } to { opacity: 1; transform: none } }

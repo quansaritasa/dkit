@@ -2,7 +2,6 @@
 
 // ---------- Config ----------
 const THEME_KEY = "kit-theme";
-const THEMES = themeList(); // from tokens.css --k-themes, so a theme is added in CSS only
 export const INTENTS = ["primary", "success", "warn", "danger", "info", "neutral"];
 const TAURI_COMMAND = "dkit_call";      // the one Tauri command a host registers (hosts/tauri)
 const ELECTRON_GLOBAL = "dkit";         // what the Electron preload exposes (hosts/electron)
@@ -20,8 +19,16 @@ function themeList() {
 let transport = null;
 let detecting = null;
 
-// setTransport replaces detection, e.g. for tests or a custom host. Call it before the first call()/on().
-export function setTransport(t) { transport = t; detecting = Promise.resolve(t); }
+// setTransport replaces detection, e.g. for tests or a custom host.
+export function setTransport(t) {
+  if (transport && transport !== t && typeof transport.close === "function") transport.close();
+  transport = t;
+  detecting = Promise.resolve(t);
+  wired.clear();
+  if (t && typeof t.listen === "function") {
+    for (const [name, set] of handlers) if (set.size) { wired.add(name); t.listen(name, (data) => dispatch(name, data)); }
+  }
+}
 
 const unwrap = (e) => new Error(String((e && e.message) || e).replace(/^Error invoking remote method '[^']+': (?:Error: )?/, ""));
 
@@ -52,7 +59,19 @@ export function wailsTransport(runtime, bridge) {
 export function httpTransport(base = "") {
   let tok = null;
   const token = () => {
-    if (tok == null) { tok = new URLSearchParams(location.hash.slice(1)).get("token") || store.get("kit-token", ""); store.set("kit-token", tok); }
+    if (tok == null) {
+      const p = new URLSearchParams(location.hash.slice(1));
+      const fromHash = p.get("token");
+      if (fromHash) {
+        tok = fromHash;
+        p.delete("token");
+        const rest = p.toString();
+        try { history.replaceState(null, "", location.pathname + location.search + (rest ? "#" + rest : "")); } catch { /* ignore */ }
+      } else {
+        tok = store.get("kit-token", "");
+      }
+      store.set("kit-token", tok);
+    }
     return tok;
   };
   let source = null;
@@ -74,6 +93,10 @@ export function httpTransport(base = "") {
       if (source) return;
       source = new EventSource(base + "/kit/events?token=" + encodeURIComponent(token()));
       source.onmessage = (m) => { let e; try { e = JSON.parse(m.data); } catch { return; } const f = subs.get(e.name); if (f) f(e.data); };
+    },
+    close() {
+      if (source) { source.close(); source = null; }
+      subs.clear();
     },
   };
 }
@@ -102,7 +125,7 @@ export async function call(method, args) {
 // on subscribes to backend events. One native listener per name; the returned stop() really stops delivery.
 const handlers = new Map();
 const wired = new Set();
-const dispatch = (name, data) => (handlers.get(name) || []).forEach((f) => f(data));
+const dispatch = (name, data) => (handlers.get(name) || []).forEach((f) => { try { f(data); } catch (e) { console.error(e); } });
 export function on(name, fn) {
   if (!handlers.has(name)) handlers.set(name, new Set());
   handlers.get(name).add(fn);
@@ -191,10 +214,12 @@ export function caret(open) {
 
 export function copyBtn(label, text, props) {
   const b = btn("", "copy", label, props);
+  let timer = 0;
   b.onclick = async () => {
     try { await navigator.clipboard.writeText(typeof text === "function" ? text() : text); } catch { return toast("Copy failed", "danger"); }
+    clearTimeout(timer);
     b.replaceChildren(icon("check"), "Copied");
-    setTimeout(() => b.replaceChildren(icon("copy"), label), 1200);
+    timer = setTimeout(() => b.replaceChildren(icon("copy"), label), 1200);
   };
   return b;
 }
@@ -208,11 +233,20 @@ export async function busy(button, promise) {
 // ---------- Toast ----------
 let toastHost = null;
 export function toast(msg, intent = "info", ms = 3500) {
-  if (!toastHost) toastHost = document.body.appendChild(el("div", { className: "k-toasts", role: "status", ariaLive: "polite" }));
+  if (!toastHost || !toastHost.isConnected) toastHost = document.body.appendChild(el("div", { className: "k-toasts", role: "status", ariaLive: "polite" }));
   const t = toastHost.appendChild(el("div", { className: mods("k-toast", intentOf(intent)), textContent: msg }));
-  const close = () => { t.classList.add("k-toast-out"); t.addEventListener("animationend", () => t.remove(), { once: true }); setTimeout(() => t.remove(), 400); };
+  let closing = false;
+  let auto = 0;
+  const close = () => {
+    if (closing) return;
+    closing = true;
+    clearTimeout(auto);
+    t.classList.add("k-toast-out");
+    t.addEventListener("animationend", () => t.remove(), { once: true });
+    setTimeout(() => t.remove(), 400);
+  };
   t.onclick = close;
-  setTimeout(close, ms);
+  if (ms > 0 && Number.isFinite(ms)) auto = setTimeout(close, ms);
   return t;
 }
 // accept old/short words: ok->success, bad->danger
@@ -222,8 +256,17 @@ const intentOf = (w) => ({ ok: "success", bad: "danger", error: "danger", warnin
 // dialog({ title, body: Node|string, buttons: [{ label, value, variants }], size: "sm"|"lg" }) -> Promise<value | null>
 export function dialog({ title = "", body = "", buttons = [{ label: "OK", value: true, variants: "primary" }], size = "" } = {}) {
   return new Promise((resolve) => {
+    const prev = document.activeElement;
     const d = el("dialog", { className: mods("k-dialog", size) });
-    const done = (v) => { d.close(); d.remove(); resolve(v); };
+    let settled = false;
+    const done = (v) => {
+      if (settled) return;
+      settled = true;
+      d.close();
+      d.remove();
+      if (prev && prev.isConnected && prev.focus) prev.focus({ preventScroll: true });
+      resolve(v);
+    };
     const btns = buttons.map((b) => { const x = btn(b.variants || "", b.icon, b.label); x.onclick = () => done(b.value); return x; });
     d.append(el("div", { className: "k-dialog-body" }, title ? el("div", { className: "k-dialog-title", textContent: title }) : null, body),
       el("div", { className: "k-dialog-foot" }, ...btns));
@@ -240,22 +283,32 @@ export async function confirm(message, opts = {}) {
 }
 
 // ---------- Theme ----------
+const themeBtns = new Set();
+let themeListening = false;
+function paintThemeBtn(b) { b.replaceChildren(icon(theme.get() === "dark" ? "sun" : "moon")); }
+function onThemeChange() {
+  for (const ref of themeBtns) {
+    const b = ref.deref();
+    if (!b) themeBtns.delete(ref);
+    else paintThemeBtn(b);
+  }
+}
 export const theme = {
-  list: THEMES,
+  get list() { return themeList(); },
   get: () => document.documentElement.dataset.theme || "light",
   set(name) {
-    if (!THEMES.includes(name)) return;
+    if (!themeList().includes(name)) return;
     applyTheme(name);
     try { localStorage.setItem(THEME_KEY, name); } catch { /* storage may be unavailable */ }
     document.dispatchEvent(new CustomEvent("kit:theme", { detail: name }));
   },
-  next() { theme.set(THEMES[(THEMES.indexOf(theme.get()) + 1) % THEMES.length]); },
+  next() { const list = themeList(); theme.set(list[(list.indexOf(theme.get()) + 1) % list.length]); },
   button(props) {
     const b = btn("square flat", null, null, { ariaLabel: "Switch theme", title: "Switch theme", ...props });
-    const paint = () => b.replaceChildren(icon(theme.get() === "dark" ? "sun" : "moon"));
-    paint();
+    paintThemeBtn(b);
     b.onclick = theme.next;
-    document.addEventListener("kit:theme", paint);
+    themeBtns.add(new WeakRef(b));
+    if (!themeListening) { themeListening = true; document.addEventListener("kit:theme", onThemeChange); }
     return b;
   },
 };
@@ -263,7 +316,7 @@ export const theme = {
   let saved = null;
   try { saved = localStorage.getItem(THEME_KEY); } catch { /* ignore */ }
   const sys = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-  applyTheme(THEMES.includes(saved) ? saved : sys);
+  applyTheme(themeList().includes(saved) ? saved : sys);
 })();
 // html.dark is what vendored widgets (md-editor) key on.
 function applyTheme(name) {
@@ -272,11 +325,17 @@ function applyTheme(name) {
 }
 
 // ---------- Markdown (needs the kit/md pack mounted and its scripts on the page; else plain text) ----------
+const MD_CACHE_MAX = 64;
 const mdCache = new Map();
 export function markdown(key, text, props) {
   const hit = mdCache.get(key);
-  if (hit && hit.text === text) return hit.node;
+  if (hit && hit.text === text) {
+    mdCache.delete(key);
+    mdCache.set(key, hit);
+    return hit.node;
+  }
   const node = el("div", { className: "md-view", ...props });
+  if (mdCache.size >= MD_CACHE_MAX) mdCache.delete(mdCache.keys().next().value);
   mdCache.set(key, { text, node });
   if (window.MdEditor) window.MdEditor.mount(node, text, { docPath: location.href }).catch(() => { node.textContent = text; });
   else node.textContent = text;
@@ -290,7 +349,7 @@ export const store = {
 };
 
 export function fmtDur(sec) {
-  const s = Math.max(0, Math.floor(sec));
+  const s = Number.isFinite(sec) ? Math.max(0, Math.floor(sec)) : 0;
   const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), ss = String(s % 60).padStart(2, "0");
   return h ? h + ":" + String(m).padStart(2, "0") + ":" + ss : m + ":" + ss;
 }

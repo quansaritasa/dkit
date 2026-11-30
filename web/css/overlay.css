@@ -1,7 +1,7 @@
 /* overlay.css — things that float: menu/dropdown, popover, combobox list, dialog, toast, alert. */
 
 /* ---------- Menu (kit.menu / kit.dropdown) ---------- */
-.k-menu { position: fixed; z-index: 1100; min-width: 11.25rem; max-width: 20rem; max-height: min(26.25rem, 70vh); overflow: auto; padding: var(--k-s-1); background: var(--k-raised); border: 1px solid var(--k-line); border-radius: var(--k-r); box-shadow: var(--k-shadow-pop); animation: k-drop var(--k-fast) var(--k-ease); outline: none }
+.k-menu { position: fixed; z-index: 1100; min-width: 11.25rem; max-width: 20rem; max-height: min(26.25rem, 70dvh); overflow: auto; padding: var(--k-s-1); background: var(--k-raised); border: 1px solid var(--k-line); border-radius: var(--k-r); box-shadow: var(--k-shadow-pop); animation: k-drop var(--k-fast) var(--k-ease); outline: none }
 .k-menu-item { display: flex; align-items: center; gap: var(--k-s-2); width: 100%; padding: var(--k-s-2) var(--k-s-3); border: 0; border-radius: var(--k-r-sm); background: none; color: var(--k-text); font-size: var(--k-fs-md); text-align: left; cursor: pointer; outline: none; transition: background var(--k-fx-speed), color var(--k-fx-speed) }
 .k-menu-item:hover, .k-menu-item[data-active] { background: var(--k-soft); color: var(--k-ink) }
 .k-menu-item[aria-checked="true"]::after { content: "✓"; margin-left: auto; color: var(--k-accent); font-weight: 700 }
@@ -15,6 +15,7 @@
 
 /* Combobox trigger (kit.combobox): looks like a select, shows chips when multiple */
 .k-combobox { display: flex; align-items: center; flex-wrap: wrap; gap: var(--k-s-1); min-height: var(--k-h); padding: var(--k-s-1) var(--k-s-6) var(--k-s-1) var(--k-s-2); text-align: left; cursor: pointer; height: auto }
+.k-combobox[aria-disabled="true"] { opacity: .55; cursor: not-allowed; background: var(--k-soft) }
 .k-combobox-placeholder { color: var(--k-faint) }
 
 /* Popover: anchored panel with any content (kit.popover) */
@@ -30,8 +31,8 @@
 .k-dialog-foot { display: flex; justify-content: flex-end; gap: var(--k-s-2); padding: var(--k-s-4) var(--k-s-5) var(--k-s-4) }
 
 /* ---------- Toast (kit.toast) ---------- */
-.k-toasts { position: fixed; right: 1rem; bottom: 1rem; display: flex; flex-direction: column; gap: var(--k-s-2); z-index: 1200; pointer-events: none }
-.k-toasts-top { top: 1rem; bottom: auto }
+.k-toasts { position: fixed; right: var(--k-s-4); bottom: var(--k-s-4); display: flex; flex-direction: column; gap: var(--k-s-2); z-index: 1200; pointer-events: none }
+.k-toasts-top { top: var(--k-s-4); bottom: auto }
 .k-toast { pointer-events: auto; min-width: 13.75rem; max-width: 23.75rem; padding: var(--k-s-3) var(--k-s-4); border-radius: var(--k-r); background: var(--k-surface); border: 1px solid var(--k-line); border-left: 4px solid var(--k-c); box-shadow: var(--k-shadow-pop); color: var(--k-ink); font-size: var(--k-fs-md); overflow-wrap: anywhere; cursor: pointer; animation: k-slide var(--k-med) var(--k-ease) }
 .k-toast-out { animation: k-out var(--k-med) var(--k-ease) forwards }
 

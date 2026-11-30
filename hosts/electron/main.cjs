@@ -23,8 +23,9 @@ class Router {
     const fn = this.routes.get(method);
     if (!fn) throw new Error(`unknown method "${method}"`);
     let args = null;
-    if (argsJSON) {
-      try { args = JSON.parse(argsJSON); } catch (e) { throw new Error("bad arguments: " + e.message); }
+    const raw = typeof argsJSON === "string" ? argsJSON.trim() : "";
+    if (raw) {
+      try { args = JSON.parse(raw); } catch (e) { throw new Error("bad arguments: " + e.message); }
     }
     const out = await fn(args);
     return JSON.stringify(out === undefined ? null : out);
@@ -48,13 +49,15 @@ function registerScheme(protocol) {
 }
 
 // resolve maps an app:// URL path to a file: /kit/* -> dkitDir, everything else -> appDir (index.html for "/").
-// Returns null for paths that escape their root.
+// Returns null for malformed URLs, directories, or paths that escape their root.
 function resolve(urlPath, { appDir, dkitDir }) {
-  const p = decodeURIComponent(urlPath);
+  let p;
+  try { p = decodeURIComponent(urlPath); } catch { return null; }
   const [root, rel] = p.startsWith("/kit/") ? [dkitDir, p.slice(5)] : [appDir, p === "/" ? "index.html" : p.slice(1)];
+  if (!rel) return null;
   const file = path.resolve(root, rel);
   const base = path.resolve(root);
-  return file === base || file.startsWith(base + path.sep) ? file : null;
+  return file.startsWith(base + path.sep) ? file : null;
 }
 
 // serve answers app://local/… from disk: serve(protocol, net, { appDir, dkitDir }). Load the window with url().
@@ -68,7 +71,10 @@ function serve(protocol, net, dirs) {
 
 const url = (page = "/") => `${SCHEME}://local${page.startsWith("/") ? page : "/" + page}`;
 
-// dkitWebDir is the folder with kit.css / kit.js (this package's sibling web/ in the repo, or the npm package root).
-const dkitWebDir = () => path.resolve(__dirname, "..", "..", "web");
+// dkitWebDir is the folder with kit.css / kit.js (the installed @quansaritasa/dkit package, or the sibling web/ in this repo).
+function dkitWebDir() {
+  try { return path.dirname(require.resolve("@quansaritasa/dkit/kit.css")); }
+  catch { return path.resolve(__dirname, "..", "..", "web"); }
+}
 
 module.exports = { Router, attach, emitter, registerScheme, serve, resolve, url, dkitWebDir, CALL_CHANNEL, EVENT_CHANNEL };

@@ -8,12 +8,17 @@ const CALL_CHANNEL = "dkit:call";
 const EVENT_CHANNEL = "dkit:event";
 
 const subs = new Map();
-ipcRenderer.on(EVENT_CHANNEL, (_event, name, data) => (subs.get(name) || []).forEach((cb) => cb(data)));
+ipcRenderer.on(EVENT_CHANNEL, (_event, name, data) => {
+  for (const cb of subs.get(name) || []) {
+    try { cb(data); } catch (e) { console.error(e); }
+  }
+});
 
 contextBridge.exposeInMainWorld("dkit", {
   call: (method, argsJSON) => ipcRenderer.invoke(CALL_CHANNEL, String(method), argsJSON == null ? "null" : String(argsJSON)),
   on: (name, cb) => {
     if (!subs.has(name)) subs.set(name, new Set());
     subs.get(name).add(cb);
+    return () => subs.get(name)?.delete(cb);
   },
 });

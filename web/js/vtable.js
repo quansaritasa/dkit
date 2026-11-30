@@ -35,8 +35,9 @@ export function vtable(columns, rows, opts = {}) {
   const th = (c, i) => stick(el("div", { className: "k-vtable-th" + (c.num ? " k-num" : "") + pinCls(i), attrs: { role: "columnheader", "data-col": i, "aria-sort": opts.sortable && !c.fixed ? "none" : null, tabindex: opts.sortable && !c.fixed ? "0" : null } }, c.head ? c.head() : c.label), i);
   const head = el("div", { className: "k-vtable-head", attrs: { role: "row", "aria-rowindex": 1 } }, ...cols.map(th));
   const sizer = el("div", { className: "k-vtable-sizer" });
+  const probe = el("div", { className: "k-vtable-probe", attrs: { "aria-hidden": "true" } });
   const body = el("div", { className: "k-vtable-body", attrs: { tabindex: "0" } }, head, sizer);
-  const root = el("div", { className: opts.onRow ? "k-vtable k-vtable-click" : "k-vtable", attrs: { role: "grid", "aria-rowcount": rows.length + 1, "aria-colcount": cols.length, "aria-multiselectable": opts.select === "multi" || null } }, body);
+  const root = el("div", { className: opts.onRow ? "k-vtable k-vtable-click" : "k-vtable", attrs: { role: "grid", "aria-rowcount": rows.length + 1, "aria-colcount": cols.length, "aria-multiselectable": opts.select === "multi" || null } }, probe, body);
   Object.assign(ctx, { root, head, body, sizer });
 
   function applyWidths() {
@@ -62,7 +63,10 @@ export function vtable(columns, rows, opts = {}) {
     return tr;
   };
   ctx.decorate.push((tr, _, i) => [...tr.children].forEach((td, k) => td.classList.toggle("k-vtable-active", i === ctx.active.r && k === ctx.active.c)));
-  ctx.paint = () => { [...sizer.children].forEach((tr) => paintRow(tr, ctx.view[tr.dataset.i], +tr.dataset.i)); if (sel) sel.sync(); };
+  ctx.paint = () => {
+    [...sizer.children].forEach((tr) => { const i = +tr.dataset.i; if (i < ctx.view.length) paintRow(tr, ctx.view[i], i); });
+    if (sel) sel.sync();
+  };
   ctx.refreshRow = (i) => { const tr = sizer.querySelector(`[data-i="${i}"]`); if (tr) tr.replaceWith(rowEl(ctx.view[i], i)); };
   ctx.cellAt = (r, c) => { const tr = sizer.querySelector(`[data-i="${r}"]`); return tr && tr.children[c]; };
   ctx.hit = (e) => { const td = e.target.closest(".k-vtable-cell"); return td ? { r: +td.parentElement.dataset.i, c: +td.dataset.c } : null; };
@@ -77,17 +81,27 @@ export function vtable(columns, rows, opts = {}) {
     sizer.replaceChildren(...ctx.view.slice(first, last).map((r, k) => rowEl(r, first + k)));
   }
 
-  // Row height in px = rendered sizer height / row count. It changes on zoom or root font-size change;
-  // keep the same row at the top by scaling scrollTop by the same ratio.
+  // Row height in px: use sizer/n for exact subpixel pitch across 100k+ rows, falling back to the 1-row probe if clamped.
+  // It changes on zoom or root font-size change; keep the same row at the top by scaling scrollTop by the same ratio.
   function layout(force) {
     const n = ctx.view.length;
     sizer.style.setProperty("--k-vtable-n", n);
-    const h = n ? sizer.getBoundingClientRect().height / n : 0;
+    if (!n) {
+      if (ctx.endEdit) ctx.endEdit();
+      start = end = -1;
+      sizer.replaceChildren();
+      if (sel) sel.sync();
+      return;
+    }
+    const p = probe.getBoundingClientRect().height;
+    const s = sizer.getBoundingClientRect().height / n;
+    const h = s && (!p || Math.abs(s - p) < 0.5) ? s : p;
     if (!h) return;
     const changed = !ctx.rowH || Math.abs(h - ctx.rowH) > 0.01;
     if (ctx.rowH && changed) body.scrollTop = anchor * h;
     ctx.rowH = h;
     render(force || changed);
+    if (sel) sel.sync();
   }
 
   function setRows(next) {
@@ -104,6 +118,7 @@ export function vtable(columns, rows, opts = {}) {
     head.querySelectorAll("[aria-sort]").forEach((x) => x.setAttribute("aria-sort", "none"));
     if (dir) node.setAttribute("aria-sort", dir === 1 ? "ascending" : "descending");
     setRows(root.rows);
+    anchor = 0;
     body.scrollTop = 0;
   }
 
@@ -113,6 +128,7 @@ export function vtable(columns, rows, opts = {}) {
     ctx.active = { r: Math.max(0, Math.min(r, n - 1)), c: Math.max(0, Math.min(c, cols.length - 1)) };
     if (ctx.active.r * H < body.scrollTop) body.scrollTop = ctx.active.r * H; // the sticky header covers one row-height
     else if ((ctx.active.r + 2) * H > body.scrollTop + body.clientHeight) body.scrollTop = (ctx.active.r + 2) * H - body.clientHeight;
+    if (H) anchor = body.scrollTop / H;
     render();
     ctx.paint();
     const td = ctx.cellAt(ctx.active.r, ctx.active.c);
@@ -121,13 +137,19 @@ export function vtable(columns, rows, opts = {}) {
 
   root.rows = rows;
   root.setRows = (next) => { root.rows = next; setRows(next); };
-  root.scrollToIndex = (i) => { body.scrollTop = Math.max(0, Math.min(i, ctx.view.length - 1)) * ctx.rowH; };
+  root.scrollToIndex = (i) => {
+    if (!ctx.rowH) layout();
+    if (!ctx.view.length || !ctx.rowH) return;
+    const idx = Math.max(0, Math.min(i, ctx.view.length - 1));
+    anchor = idx;
+    body.scrollTop = idx * ctx.rowH;
+  };
   root.columnWidths = () => widths.map(remOf);
   if (sel) Object.assign(root, sel.api);
 
   body.addEventListener("scroll", () => {
     if (frame) return;
-    frame = requestAnimationFrame(() => { frame = 0; anchor = body.scrollTop / ctx.rowH; render(); });
+    frame = requestAnimationFrame(() => { frame = 0; if (ctx.rowH) anchor = body.scrollTop / ctx.rowH; render(); });
   }, { passive: true });
   head.addEventListener("click", (e) => { const node = e.target.closest("[aria-sort]"); if (node && !e.target.closest(".k-vtable-grip")) sortBy(node); });
   head.addEventListener("keydown", (e) => { if (e.target.hasAttribute("aria-sort") && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); sortBy(e.target); } });
@@ -142,7 +164,9 @@ export function vtable(columns, rows, opts = {}) {
   body.addEventListener("keydown", (e) => {
     if (e.target !== body) return; // an open cell editor handles its own keys
     if (ctx.keys.some((f) => f(e))) return e.preventDefault();
-    const n = ctx.view.length, { r, c } = ctx.active, last = cols.length - 1, mod = e.ctrlKey || e.metaKey;
+    const n = ctx.view.length;
+    if (!n || !ctx.rowH) return;
+    const { r, c } = ctx.active, last = cols.length - 1, mod = e.ctrlKey || e.metaKey;
     const page = Math.max(1, Math.floor(body.clientHeight / ctx.rowH) - 2);
     const to = { ArrowDown: [r + 1, c], ArrowUp: [r - 1, c], ArrowRight: [r, c + 1], ArrowLeft: [r, c - 1], PageDown: [r + page, c], PageUp: [r - page, c], Home: mod ? [0, 0] : [r, 0], End: mod ? [n - 1, last] : [r, last] }[e.key];
     if (!to) return;
@@ -154,10 +178,12 @@ export function vtable(columns, rows, opts = {}) {
   applyWidths();
   if (opts.resize !== false) resizable(ctx);
   editable(ctx);
-  // Fires on attach, container resize (zoom changes the CSS-px viewport) and root font-size change (sizer height is rem-based).
+  // Fires on attach, container resize (zoom changes the CSS-px viewport) and root font-size change (probe height is rem-based).
   const ro = new ResizeObserver(() => layout());
   ro.observe(body);
   ro.observe(sizer);
+  ro.observe(probe);
+  root.destroy = () => ro.disconnect();
   setRows(rows);
   return root;
 }

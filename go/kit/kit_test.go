@@ -4,6 +4,7 @@ import (
 	"bufio"
 	"context"
 	"encoding/json"
+	"errors"
 	"io"
 	"io/fs"
 	"net/http"
@@ -25,6 +26,9 @@ func testApp() App {
 		}
 		return map[string]string{"msg": "hi " + a.Name}, nil
 	})
+	r.Handle("boom", func(context.Context, json.RawMessage) (any, error) {
+		return nil, errors.New("internal failure")
+	})
 	return App{Name: "t", Router: r, Web: fstest.MapFS{"index.html": {Data: []byte("<h1>app</h1>")}},
 		Mount: map[string]fs.FS{"pack": fstest.MapFS{"a.js": {Data: []byte("pack")}}}}
 }
@@ -34,6 +38,18 @@ func TestRouterBindAndErrors(t *testing.T) {
 	out, err := r.CallJSON(context.Background(), "hello", `{"Name":"x"}`)
 	if err != nil || out != `{"msg":"hi x"}` {
 		t.Fatalf("got %q %v", out, err)
+	}
+	if _, err := r.Call(context.Background(), "hello", json.RawMessage(` null `)); !IsUser(err) || err.Error() != "name is empty" {
+		t.Fatalf("whitespace null should decode zero value, got %v", err)
+	}
+	var zeroHub Hub
+	got := 0
+	cancel := zeroHub.Subscribe(func(Event) { got++ })
+	zeroHub.Emit("x", 1)
+	cancel()
+	zeroHub.Emit("x", 2)
+	if got != 1 {
+		t.Fatalf("zero-value Hub: got %d events, want 1", got)
 	}
 	if _, err := r.Call(context.Background(), "hello", json.RawMessage(`{}`)); !IsUser(err) || err.Error() != "name is empty" {
 		t.Fatalf("want user error, got %v", err)
@@ -107,6 +123,9 @@ func TestDevServer(t *testing.T) {
 	if code, body := post("tok", `{"method":"hello","args":{}}`); code != 400 || !strings.Contains(body, "name is empty") {
 		t.Fatalf("user error: %d %q", code, body)
 	}
+	if code, body := post("tok", `{"method":"boom","args":{}}`); code != 500 || !strings.Contains(body, "internal failure") {
+		t.Fatalf("internal error: %d %q", code, body)
+	}
 }
 
 func TestEventsStream(t *testing.T) {
@@ -114,8 +133,13 @@ func TestEventsStream(t *testing.T) {
 	app.Defaults()
 	srv := httptest.NewServer(HTTPHandler(app, "tok"))
 	defer srv.Close()
-	if res, _ := http.Get(srv.URL + "/kit/events?token=x"); res.StatusCode != 401 {
-		t.Fatalf("events without token: %d", res.StatusCode)
+	if res, err := http.Get(srv.URL + "/kit/events?token=x"); err != nil {
+		t.Fatal(err)
+	} else {
+		res.Body.Close()
+		if res.StatusCode != 401 {
+			t.Fatalf("events without token: %d", res.StatusCode)
+		}
 	}
 	res, err := http.Get(srv.URL + "/kit/events?token=tok")
 	if err != nil {
@@ -128,6 +152,7 @@ func TestEventsStream(t *testing.T) {
 	}
 	go func() {
 		time.Sleep(50 * time.Millisecond)
+		app.Events.Emit("bad", make(chan int)) // unmarshalable: skipped rather than sending malformed JSON
 		app.Events.Emit("ping", map[string]int{"n": 1})
 	}()
 	for {
@@ -152,6 +177,9 @@ func TestAssetsWailsTransportAndThemeList(t *testing.T) {
 	b, _ := io.ReadAll(f)
 	if string(b) != "export const mode = \"wails\";\nexport const bridge = \"x/y.Bridge.Call\";\n" {
 		t.Fatalf("transport %q", b)
+	}
+	if _, err := Assets(App{}, Transport{Mode: "http"}).Open("index.html"); !errors.Is(err, fs.ErrNotExist) {
+		t.Fatalf("nil Web must return fs.ErrNotExist, got %v", err)
 	}
 	css, _ := fs.ReadFile(web.Files, "css/tokens.css")
 	for _, th := range []string{"light", "dark"} {

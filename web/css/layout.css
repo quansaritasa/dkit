@@ -13,7 +13,7 @@
 .k-top { align-items: flex-start }
 .k-grid { display: grid; gap: var(--k-gap, var(--k-s-3)) }
 .k-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)) } .k-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)) }
-.k-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)) } .k-cols-auto { grid-template-columns: repeat(auto-fill, minmax(var(--k-col-min, 220px), 1fr)) }
+.k-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)) } .k-cols-auto { grid-template-columns: repeat(auto-fill, minmax(var(--k-col-min, 13.75rem), 1fr)) }
 .k-split { display: grid; grid-template-columns: var(--k-side, 21.25rem) minmax(0, 1fr); gap: var(--k-gap, var(--k-s-4)); min-height: 0 }
 .k-pad-sm { padding: var(--k-s-2) } .k-pad { padding: var(--k-s-3) } .k-pad-lg { padding: var(--k-s-4) var(--k-s-4) } .k-pad-xl { padding: var(--k-s-5) }
 
@@ -32,6 +32,7 @@
 .k-drawer { position: fixed; inset: 0; z-index: 900; pointer-events: none }
 .k-drawer::before { content: ""; position: absolute; inset: 0; background: var(--k-backdrop); opacity: 0; transition: opacity var(--k-med) }
 .k-drawer-panel { position: absolute; top: 0; bottom: 0; left: 0; width: min(var(--k-drawer-w, 22.5rem), 90vw); background: var(--k-surface); border-right: 1px solid var(--k-line); box-shadow: var(--k-shadow-pop); transform: translateX(-100%); transition: transform var(--k-med) var(--k-ease); overflow: auto; padding: var(--k-s-4) }
+.k-drawer-head { margin-bottom: var(--k-s-3) }
 .k-drawer-right .k-drawer-panel { left: auto; right: 0; border-right: 0; border-left: 1px solid var(--k-line); transform: translateX(100%) }
 .k-drawer[open] { pointer-events: auto }
 .k-drawer[open]::before { opacity: 1 }
@@ -53,6 +54,7 @@
 .k-join > * { border-radius: 0; margin-left: -1px }
 .k-join > *:first-child { border-radius: var(--k-r) 0 0 var(--k-r); margin-left: 0 }
 .k-join > *:last-child { border-radius: 0 var(--k-r) var(--k-r) 0 }
+.k-join > *:only-child { border-radius: var(--k-r) }
 .k-join > *:focus-visible, .k-join > *:hover { z-index: 1 }
 
 @media (max-width: 56.25em) {

@@ -17,9 +17,10 @@
 
 /* ---------- Steps: k-steps > k-step [k-step-done | k-step-current | k-step-error] ---------- */
 .k-steps { display: flex; list-style: none; margin: 0; padding: 0 }
-.k-step { font-size: var(--k-fs-sm); font-weight: 600; color: var(--k-faint); padding: var(--k-s-0) var(--k-s-3); background: var(--k-soft); border: 1px solid var(--k-line); margin-left: calc(-1 * var(--k-s-0)); text-transform: capitalize; transition: background var(--k-med), color var(--k-med) }
+.k-step { font-size: var(--k-fs-sm); font-weight: 600; color: var(--k-faint); padding: var(--k-s-0) var(--k-s-3); background: var(--k-soft); border: 1px solid var(--k-line); margin-left: -1px; text-transform: capitalize; transition: background var(--k-med), color var(--k-med) }
 .k-step:first-child { border-radius: var(--k-r-pill) 0 0 var(--k-r-pill); margin-left: 0 }
 .k-step:last-child { border-radius: 0 var(--k-r-pill) var(--k-r-pill) 0 }
+.k-step:only-child { border-radius: var(--k-r-pill) }
 .k-step-done { background: var(--k-success-soft); color: var(--k-success-text); border-color: var(--k-success-line) }
 .k-step-current { background: var(--k-accent-soft); color: var(--k-accent); border-color: var(--k-accent-ring) }
 .k-step-error { background: var(--k-danger-soft); color: var(--k-danger); border-color: var(--k-danger-line) }
@@ -34,27 +35,27 @@
 .k-pagination > .k-btn[aria-current="page"] { background: var(--k-accent); border-color: var(--k-accent); color: var(--k-on-accent); font-weight: 700 }
 
 /* ---------- Progress, radial, spinner ---------- */
-.k-progress { appearance: none; width: 100%; height: var(--k-progress-h, 0.5rem); border: 0; border-radius: 62.4375rem; background: var(--k-line); overflow: hidden; color: var(--k-c) }
-.k-progress::-webkit-progress-bar { background: var(--k-line); border-radius: 62.4375rem }
-.k-progress::-webkit-progress-value { background: var(--k-c); border-radius: 62.4375rem; transition: width var(--k-slow) var(--k-ease) }
-.k-progress::-moz-progress-bar { background: var(--k-c); border-radius: 62.4375rem }
+.k-progress { appearance: none; width: 100%; height: var(--k-progress-h, 0.5rem); border: 0; border-radius: var(--k-r-pill); background: var(--k-line); overflow: hidden; color: var(--k-c) }
+.k-progress::-webkit-progress-bar { background: var(--k-line); border-radius: var(--k-r-pill) }
+.k-progress::-webkit-progress-value { background: var(--k-c); border-radius: var(--k-r-pill); transition: width var(--k-slow) var(--k-ease) }
+.k-progress::-moz-progress-bar { background: var(--k-c); border-radius: var(--k-r-pill) }
 .k-progress:indeterminate { position: relative }
-.k-progress:indeterminate::after { content: ""; position: absolute; top: 0; bottom: 0; width: 40%; border-radius: 62.4375rem; background: var(--k-c); animation: k-indeterminate 1.2s ease-in-out infinite }
+.k-progress:indeterminate::after { content: ""; position: absolute; top: 0; bottom: 0; width: 40%; border-radius: var(--k-r-pill); background: var(--k-c); animation: k-indeterminate 1.2s ease-in-out infinite }
 .k-progress:indeterminate::-moz-progress-bar { background: transparent }
 .k-progress-sm { --k-progress-h: 0.25rem } .k-progress-lg { --k-progress-h: 0.75rem }
 .k-radial { --k-value: 0; --k-size: 4rem; --k-thick: .4375rem; position: relative; display: inline-grid; place-items: center; width: var(--k-size); height: var(--k-size); border-radius: 50%; font-size: calc(var(--k-size) * .22); font-weight: 700; color: var(--k-ink); font-variant-numeric: tabular-nums;
   background: radial-gradient(closest-side, var(--k-surface) calc(100% - var(--k-thick)), transparent calc(100% - var(--k-thick) + 1px)), conic-gradient(var(--k-c) calc(var(--k-value) * 1%), var(--k-line) 0) }
-.k-spinner { display: inline-block; width: var(--k-spin, 1.25rem); height: var(--k-spin, 1.25rem); border-radius: 50%; border: 2.5px solid var(--k-line); border-top-color: var(--k-c); animation: k-spin .7s linear infinite; flex: none }
-.k-spinner-sm { --k-spin: 0.875rem } .k-spinner-lg { --k-spin: 2rem }
+.k-spinner { display: inline-block; width: var(--k-spin, 1.25em); height: var(--k-spin, 1.25em); border-radius: 50%; border: 2.5px solid var(--k-line); border-top-color: var(--k-c); animation: k-spin .7s linear infinite; flex: none }
+.k-spinner-sm { --k-spin: 0.875em } .k-spinner-lg { --k-spin: 2em }
 .k-dots { display: inline-flex; gap: var(--k-s-1) } .k-dots > i { width: 0.375rem; height: 0.375rem; border-radius: 50%; background: var(--k-accent); animation: k-bounce .9s var(--k-ease) infinite }
 .k-dots > i:nth-child(2) { animation-delay: .15s } .k-dots > i:nth-child(3) { animation-delay: .3s }
 
 /* ---------- Tooltip: data-tip="text" [data-tip-pos="bottom|left|right"] ---------- */
 [data-tip] { position: relative }
-[data-tip]::after { content: attr(data-tip); position: absolute; left: 50%; bottom: calc(100% + 0.5rem); transform: translate(-50%, 4px); padding: var(--k-s-1) var(--k-s-2); border-radius: 0.4375rem; background: var(--k-tip-bg); color: var(--k-tip-ink); font-size: var(--k-fs-sm); font-weight: 500; line-height: 1.3; white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity var(--k-fx-speed), transform var(--k-fx-speed); z-index: 1000; text-transform: none; letter-spacing: 0 }
+[data-tip]::after { content: attr(data-tip); position: absolute; left: 50%; bottom: calc(100% + 0.5rem); transform: translate(-50%, 4px); padding: var(--k-s-1) var(--k-s-2); border-radius: var(--k-r-xs); background: var(--k-tip-bg); color: var(--k-tip-ink); font-size: var(--k-fs-sm); font-weight: 500; line-height: 1.3; white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity var(--k-fx-speed), transform var(--k-fx-speed); z-index: 1000; text-transform: none; letter-spacing: 0 }
 [data-tip]:hover::after, [data-tip]:focus-visible::after { opacity: 1; transform: translate(-50%, 0); transition-delay: .25s }
 [data-tip-pos="bottom"]::after { bottom: auto; top: calc(100% + 0.5rem); transform: translate(-50%, -4px) }
 [data-tip-pos="left"]::after { left: auto; right: calc(100% + 0.5rem); bottom: 50%; transform: translate(4px, 50%) }
-[data-tip-pos="left"]:hover::after { transform: translate(0, 50%) }
+[data-tip-pos="left"]:hover::after, [data-tip-pos="left"]:focus-visible::after { transform: translate(0, 50%) }
 [data-tip-pos="right"]::after { left: calc(100% + 0.5rem); bottom: 50%; transform: translate(-4px, 50%) }
-[data-tip-pos="right"]:hover::after { transform: translate(0, 50%) }
+[data-tip-pos="right"]:hover::after, [data-tip-pos="right"]:focus-visible::after { transform: translate(0, 50%) }

@@ -71,6 +71,7 @@
 .k-vtable-th { position: relative; font-size: var(--k-fs-xs); font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--k-muted); text-overflow: ellipsis }
 .k-vtable-cell { text-overflow: ellipsis }
 .k-vtable-sizer { position: relative; height: calc(var(--k-vtable-n, 0) * var(--k-vtable-row)) }
+.k-vtable-probe { position: absolute; visibility: hidden; height: var(--k-vtable-row); width: 0; pointer-events: none }
 .k-vtable-row { position: absolute; inset-inline: 0; top: calc(var(--k-vtable-i) * var(--k-vtable-row)); background: var(--k-surface) }
 .k-vtable-row:hover { background: var(--k-accent-soft) }
 .k-vtable-row[aria-selected="true"] { background: var(--k-accent-soft) }
@@ -87,6 +88,7 @@
 /* ---------- Tree: tree(nodes, opts). Indent is rem per level, so zoom and root font size scale it ---------- */
 .k-tree { --k-tree-row: var(--k-h-sm); position: relative; overflow: auto; overflow-anchor: none; max-height: var(--k-tree-h, 100dvh); font-size: var(--k-fs-md); color: var(--k-text); outline: 0 }
 .k-tree-sizer { position: relative; min-width: 100%; height: calc(var(--k-tree-n, 0) * var(--k-tree-row)) }
+.k-tree-probe { position: absolute; visibility: hidden; height: var(--k-tree-row); width: 0; pointer-events: none }
 .k-tree-item { position: absolute; inset-inline: 0; top: calc(var(--k-tree-i) * var(--k-tree-row)); box-sizing: border-box; height: var(--k-tree-row); display: flex; align-items: center; gap: var(--k-s-2); padding: 0 var(--k-s-2); padding-inline-start: calc(var(--k-s-2) + var(--lvl, 0) * var(--k-s-4)); border-radius: var(--k-r); cursor: pointer; user-select: none; transition: background var(--k-fx-speed), color var(--k-fx-speed) }
 .k-tree-item:hover { background: var(--k-soft); color: var(--k-ink) }
 .k-tree-item[aria-selected="true"] { background: var(--k-accent-soft); color: var(--k-accent) }

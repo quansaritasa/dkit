@@ -49,12 +49,15 @@ func Run(a kit.App, o Options) error {
 	if o.MinHeight == 0 {
 		o.MinHeight = 480
 	}
+	var quitting atomic.Bool
 	app := application.New(application.Options{
 		Name:        a.Name,
 		Description: a.Title,
 		Services:    []application.Service{application.NewService(&Bridge{router: a.Router})},
 		Assets:      application.AssetOptions{Handler: application.BundledAssetFileServer(kit.Assets(a, kit.Transport{Mode: "wails", Bridge: BridgeMethod()}))},
 		Mac:         application.MacOptions{ApplicationShouldTerminateAfterLastWindowClosed: !o.Tray},
+		ShouldQuit:  func() bool { quitting.Store(true); return true },
+		OnShutdown:  func() { quitting.Store(true) },
 	})
 	win := app.Window.NewWithOptions(application.WebviewWindowOptions{
 		Title: a.Title, Width: a.Width, Height: a.Height, MinWidth: o.MinWidth, MinHeight: o.MinHeight,
@@ -63,7 +66,7 @@ func Run(a kit.App, o Options) error {
 	cancel := a.Events.Subscribe(func(e kit.Event) { app.Event.Emit(e.Name, e.Data) })
 	defer cancel()
 	if o.Tray {
-		addTray(app, win, a.Title, o.TrayIcon)
+		addTray(app, win, a.Title, o.TrayIcon, &quitting)
 	}
 	if o.OnReady != nil {
 		o.OnReady(app, win)
@@ -71,7 +74,7 @@ func Run(a kit.App, o Options) error {
 	return app.Run()
 }
 
-func addTray(app *application.App, win *application.WebviewWindow, title string, icon []byte) {
+func addTray(app *application.App, win *application.WebviewWindow, title string, icon []byte, quitting *atomic.Bool) {
 	tray := app.SystemTray.New()
 	tray.SetTooltip(title)
 	if len(icon) > 0 {
@@ -81,7 +84,6 @@ func addTray(app *application.App, win *application.WebviewWindow, title string,
 	menu := application.NewMenu()
 	menu.Add("Show " + title).OnClick(func(*application.Context) { show() })
 	menu.AddSeparator()
-	var quitting atomic.Bool
 	menu.Add("Quit").OnClick(func(*application.Context) { quitting.Store(true); app.Quit() })
 	tray.SetMenu(menu)
 	tray.OnClick(show)

@@ -6,7 +6,7 @@
   color-scheme: light;
   --k-bg: #f1f5fc; --k-bg-grad: linear-gradient(135deg, #f8faff, #f1f5fc);
   --k-surface: #fff; --k-soft: #f7f9fd; --k-sunken: #f1f4fa; --k-raised: #fff;
-  --k-ink: #111827; --k-text: #334155; --k-muted: #475569; --k-faint: #94a3b8;
+  --k-ink: #111827; --k-text: #334155; --k-muted: #475569; --k-faint: #64748b;
   --k-line: #dce4f1; --k-line-strong: #c5d1e6;
   --k-accent: #1769f5; --k-accent-hover: #1257cc; --k-accent-soft: #edf4ff; --k-accent-ring: #1769f526; --k-on-accent: #fff;
   --k-success: #13a85a; --k-success-hover: #0f8f4b; --k-success-text: #0f7a3f; --k-success-soft: #e6f7ee; --k-success-line: #bfe8d1;
@@ -30,7 +30,7 @@
   color-scheme: dark;
   --k-bg: #0b1120; --k-bg-grad: linear-gradient(135deg, #0b1120, #111a2e);
   --k-surface: #131c2f; --k-soft: #1a2540; --k-sunken: #0f1729; --k-raised: #1a2540;
-  --k-ink: #f1f5f9; --k-text: #cbd5e1; --k-muted: #94a3b8; --k-faint: #64748b;
+  --k-ink: #f1f5f9; --k-text: #cbd5e1; --k-muted: #94a3b8; --k-faint: #8496ae;
   --k-line: #24314d; --k-line-strong: #33446a;
   --k-accent: #4c8dff; --k-accent-hover: #6aa1ff; --k-accent-soft: #172a4f; --k-accent-ring: #4c8dff40; --k-on-accent: #fff;
   --k-success: #22c55e; --k-success-hover: #4ade80; --k-success-text: #4ade80; --k-success-soft: #0f2e1f; --k-success-line: #1e5a3a;
@@ -56,7 +56,7 @@
   --k-mono: ui-monospace, SFMono-Regular, Consolas, Menlo, monospace;
   /* Units: rem for type, spacing, radius, sizes (follows the user's browser font size; never set html font-size in px).
      em only for glyphs sized to their own text. px only for hairlines (1-2px borders, outlines, shadows, rings). */
-  --k-r-xs: .375rem; --k-r-sm: .5rem; --k-r: .625rem; --k-r-lg: 1rem; --k-r-pill: 999px;
+  --k-r-xs: .375rem; --k-r-sm: .5rem; --k-r: .625rem; --k-r-lg: 1rem; --k-r-pill: 999rem;
 
   /* Spacing scale (4px base, rem): padding, margin, gap. Odd values snap to the nearest step. */
   --k-s-0: .125rem; --k-s-1: .25rem; --k-s-2: .5rem; --k-s-3: .75rem; --k-s-4: 1rem; --k-s-5: 1.5rem; --k-s-6: 2rem;

@@ -150,6 +150,31 @@ class Grid(KitPage):
         self.page.click(self.row(4) + " .k-vtable-cell >> nth=1", modifiers=["ControlOrMeta"])
         self.assertEqual(self.sel(), [4])
 
+    def test_empty_set_rows_clears_dom_and_filtered_header_syncs(self):
+        # select two rows, then filter to rows that exclude them -> header checkbox must be unchecked & not indeterminate
+        self.page.click(self.row(1) + " .k-check")
+        self.page.click(self.row(2) + " .k-check")
+        self.page.evaluate("t.setRows([{ id: 99, name: 'only', qty: 1, note: '', end: '' }])")
+        self.assertEqual(self.page.locator(".k-vtable-row").count(), 1)
+        self.assertFalse(self.page.eval_on_selector(".k-vtable-head .k-check", "c => c.checked"))
+        self.assertFalse(self.page.eval_on_selector(".k-vtable-head .k-check", "c => c.indeterminate"))
+        # empty setRows([]) must remove all rows from DOM and allow Ctrl+A / Select All safely
+        self.page.evaluate("t.setRows([])")
+        self.assertEqual(self.page.locator(".k-vtable-row").count(), 0)
+        self.page.click(".k-vtable-head .k-check")
+        self.page.focus(".k-vtable-body")
+        self.page.keyboard.press("Control+a")
+        self.assertEqual(self.sel(), [])
+
+    def test_edit_blur_does_not_steal_focus_from_external_input(self):
+        self.page.evaluate("const inp = document.createElement('input'); inp.id = 'ext'; document.body.prepend(inp);")
+        cell = self.row(1) + " .k-vtable-cell >> nth=2"
+        self.page.dblclick(cell)
+        self.page.fill(".k-vtable-editor", "edited")
+        self.page.click("#ext")
+        self.assertEqual(self.page.evaluate("rows[1].name"), "edited")
+        self.assertEqual(self.page.evaluate("document.activeElement.id"), "ext")
+
 
 if __name__ == "__main__":
     unittest.main()

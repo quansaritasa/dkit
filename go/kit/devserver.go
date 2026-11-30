@@ -11,6 +11,7 @@ import (
 	"net"
 	"net/http"
 	"strings"
+	"time"
 )
 
 // NewToken returns a random URL-safe token.
@@ -45,7 +46,11 @@ func HTTPHandler(app App, token string) http.Handler {
 		}
 		out, err := app.Router.Call(r.Context(), req.Method, req.Args)
 		if err != nil {
-			writeJSON(w, http.StatusBadRequest, map[string]string{"error": err.Error()})
+			code := http.StatusInternalServerError
+			if IsUser(err) {
+				code = http.StatusBadRequest
+			}
+			writeJSON(w, code, map[string]string{"error": err.Error()})
 			return
 		}
 		writeJSON(w, http.StatusOK, out)
@@ -77,7 +82,10 @@ func HTTPHandler(app App, token string) http.Handler {
 			case <-r.Context().Done():
 				return
 			case e := <-ch:
-				b, _ := json.Marshal(e)
+				b, err := json.Marshal(e)
+				if err != nil {
+					continue
+				}
 				fmt.Fprintf(w, "data: %s\n\n", b)
 				fl.Flush()
 			}
@@ -95,7 +103,7 @@ func Serve(ctx context.Context, app App, addr, token string, out io.Writer) erro
 	if err != nil {
 		return err
 	}
-	srv := &http.Server{Handler: HTTPHandler(app, token)}
+	srv := &http.Server{Handler: HTTPHandler(app, token), ReadHeaderTimeout: 10 * time.Second}
 	go func() {
 		<-ctx.Done()
 		_ = srv.Close()
@@ -104,7 +112,9 @@ func Serve(ctx context.Context, app App, addr, token string, out io.Writer) erro
 	if strings.HasPrefix(host, "[::]") || strings.HasPrefix(host, "0.0.0.0") {
 		host = "127.0.0.1" + host[strings.LastIndex(host, ":"):]
 	}
-	fmt.Fprintf(out, "%s: http://%s/#token=%s\n", app.Name, host, token)
+	if out != nil {
+		fmt.Fprintf(out, "%s: http://%s/#token=%s\n", app.Name, host, token)
+	}
 	if err := srv.Serve(ln); err != nil && err != http.ErrServerClosed {
 		return err
 	}
