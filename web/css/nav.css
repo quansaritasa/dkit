@@ -2,18 +2,18 @@
 
 /* ---------- Tabs: k-tabs [k-tabs-pills | k-tabs-boxed] > k-tab[aria-selected] ---------- */
 .k-tabs { display: flex; gap: var(--k-s-0); border-bottom: 1px solid var(--k-line); flex: none }
-.k-tab { position: relative; border: 0; border-radius: 0.5rem 0.5rem 0 0; background: none; padding: var(--k-s-2) var(--k-s-3); font-weight: 600; color: var(--k-muted); cursor: pointer; transition: color var(--k-fx-speed), background var(--k-fx-speed) }
+.k-tab { position: relative; border: 0; border-radius: var(--k-r-sm) var(--k-r-sm) 0 0; background: none; padding: var(--k-s-2) var(--k-s-3); font-size: var(--k-fs-md); font-weight: 550; color: var(--k-muted); cursor: pointer; transition: color var(--k-fx-speed), background var(--k-fx-speed) }
 .k-tab:hover { background: var(--k-soft); color: var(--k-ink) }
-.k-tab::after { content: ""; position: absolute; left: 0.625rem; right: 0.625rem; bottom: -1px; height: 2px; border-radius: 0.125rem; background: var(--k-accent); transform: scaleX(0); transition: transform var(--k-med) var(--k-ease) }
-.k-tab[aria-selected="true"] { color: var(--k-accent) }
+.k-tab::after { content: ""; position: absolute; left: var(--k-s-2); right: var(--k-s-2); bottom: -1px; height: 2px; border-radius: var(--k-r-pill); background: var(--k-accent); transform: scaleX(0); transition: transform var(--k-med) var(--k-ease) }
+.k-tab[aria-selected="true"] { color: var(--k-accent); font-weight: 600 }
 .k-tab[aria-selected="true"]::after { transform: scaleX(1) }
 .k-tabs-pills { border: 0; gap: var(--k-s-1) }
 .k-tabs-pills .k-tab { border-radius: var(--k-r-pill); padding: var(--k-s-1) var(--k-s-3) }
 .k-tabs-pills .k-tab::after { display: none }
-.k-tabs-pills .k-tab[aria-selected="true"] { background: var(--k-accent); color: var(--k-on-accent) }
+.k-tabs-pills .k-tab[aria-selected="true"] { background: var(--k-accent); color: var(--k-on-accent); box-shadow: var(--k-shadow-xs), var(--k-inset-hi) }
 .k-tabs-boxed { border: 1px solid var(--k-line); border-radius: var(--k-r); padding: var(--k-s-0); background: var(--k-sunken); width: fit-content }
 .k-tabs-boxed .k-tab { border-radius: var(--k-r-sm) } .k-tabs-boxed .k-tab::after { display: none }
-.k-tabs-boxed .k-tab[aria-selected="true"] { background: var(--k-surface); color: var(--k-ink); box-shadow: var(--k-shadow-sm) }
+.k-tabs-boxed .k-tab[aria-selected="true"] { background: var(--k-raised); color: var(--k-ink); box-shadow: var(--k-shadow-sm) }
 
 /* ---------- Steps: k-steps > k-step [k-step-done | k-step-current | k-step-error] ---------- */
 .k-steps { display: flex; list-style: none; margin: 0; padding: 0 }
@@ -52,7 +52,7 @@
 
 /* ---------- Tooltip: data-tip="text" [data-tip-pos="bottom|left|right"] ---------- */
 [data-tip] { position: relative }
-[data-tip]::after { content: attr(data-tip); position: absolute; left: 50%; bottom: calc(100% + 0.5rem); transform: translate(-50%, 4px); padding: var(--k-s-1) var(--k-s-2); border-radius: var(--k-r-xs); background: var(--k-tip-bg); color: var(--k-tip-ink); font-size: var(--k-fs-sm); font-weight: 500; line-height: 1.3; white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity var(--k-fx-speed), transform var(--k-fx-speed); z-index: 1000; text-transform: none; letter-spacing: 0 }
+[data-tip]::after { content: attr(data-tip); position: absolute; left: 50%; bottom: calc(100% + 0.5rem); transform: translate(-50%, 4px); padding: var(--k-s-1) var(--k-s-2); border-radius: var(--k-r-sm); background: var(--k-tip-bg); color: var(--k-tip-ink); box-shadow: var(--k-shadow); font-size: var(--k-fs-xs); font-weight: 500; line-height: 1.3; white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity var(--k-fx-speed), transform var(--k-fx-speed); z-index: 1000; text-transform: none; letter-spacing: 0 }
 [data-tip]:hover::after, [data-tip]:focus-visible::after { opacity: 1; transform: translate(-50%, 0); transition-delay: .25s }
 [data-tip-pos="bottom"]::after { bottom: auto; top: calc(100% + 0.5rem); transform: translate(-50%, -4px) }
 [data-tip-pos="left"]::after { left: auto; right: calc(100% + 0.5rem); bottom: 50%; transform: translate(4px, 50%) }

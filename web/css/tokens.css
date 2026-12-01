@@ -4,59 +4,65 @@
 /* ---------- Theme: light ---------- */
 :root, [data-theme="light"] {
   color-scheme: light;
-  --k-bg: #f1f5fc; --k-bg-grad: linear-gradient(135deg, #f8faff, #f1f5fc);
-  --k-surface: #fff; --k-soft: #f7f9fd; --k-sunken: #f1f4fa; --k-raised: #fff;
-  --k-ink: #111827; --k-text: #334155; --k-muted: #475569; --k-faint: #64748b;
-  --k-line: #dce4f1; --k-line-strong: #c5d1e6;
-  --k-accent: #1769f5; --k-accent-hover: #1257cc; --k-accent-soft: #edf4ff; --k-accent-ring: #1769f526; --k-on-accent: #fff;
-  --k-success: #13a85a; --k-success-hover: #0f8f4b; --k-success-text: #0f7a3f; --k-success-soft: #e6f7ee; --k-success-line: #bfe8d1;
-  --k-warn: #d97706; --k-warn-hover: #b86404; --k-warn-text: #b45309; --k-warn-soft: #fff4e0; --k-warn-line: #f3d9a8;
-  --k-danger: #dc2626; --k-danger-hover: #b91c1c; --k-danger-text: #dc2626; --k-danger-soft: #fdecec; --k-danger-line: #f3c3c3;
-  --k-info: #0891b2; --k-info-hover: #0e7490; --k-info-text: #0e7490; --k-info-soft: #e0f5fa; --k-info-line: #b3e3ee;
-  --k-neutral: #475569; --k-neutral-hover: #334155; --k-neutral-text: #475569; --k-neutral-soft: #eef1f5; --k-neutral-line: #d6dde8;
-  --k-backdrop: #0f172a66; --k-tip-bg: #111827; --k-tip-ink: #f8fafc;
-  --k-shadow-sm: 0 1px 2px #1e3a8a14;
-  --k-shadow: 0 1px 3px #1e3a8a0d, 0 10px 26px #1e3a8a12;
-  --k-shadow-pop: 0 12px 40px #0f172a33;
+  --k-bg: #f6f7f9; --k-bg-grad: linear-gradient(180deg, #f8f9fb 0%, #f3f5f8 100%);
+  --k-surface: #ffffff; --k-soft: #f5f7fa; --k-sunken: #eef1f5; --k-raised: #ffffff;
+  --k-ink: #0f172a; --k-text: #334155; --k-muted: #526071; --k-faint: #64748b;
+  --k-line: #e2e6ee; --k-line-strong: #cbd2df;
+  --k-accent: #2563eb; --k-accent-hover: #1d4ed8; --k-accent-soft: #eff4ff; --k-accent-ring: #2563eb2e; --k-on-accent: #ffffff;
+  --k-success: #16a34a; --k-success-hover: #15803d; --k-success-text: #15803d; --k-success-soft: #ecfdf3; --k-success-line: #bbf7d0;
+  --k-warn: #d97706; --k-warn-hover: #b45309; --k-warn-text: #b45309; --k-warn-soft: #fffbeb; --k-warn-line: #fde68a;
+  --k-danger: #dc2626; --k-danger-hover: #b91c1c; --k-danger-text: #b91c1c; --k-danger-soft: #fef2f2; --k-danger-line: #fecaca;
+  --k-info: #0284c7; --k-info-hover: #0369a1; --k-info-text: #0369a1; --k-info-soft: #f0f9ff; --k-info-line: #bae6fd;
+  --k-neutral: #334155; --k-neutral-hover: #1e293b; --k-neutral-text: #334155; --k-neutral-soft: #f1f5f9; --k-neutral-line: #cbd5e1;
+  --k-backdrop: #0f172a59; --k-tip-bg: #0f172a; --k-tip-ink: #f8fafc;
+  --k-shadow-xs: 0 1px 1px #0f172a0a;
+  --k-shadow-sm: 0 1px 2px #0f172a0d, 0 0 0 1px #0f172a05;
+  --k-shadow: 0 1px 2px #0f172a0a, 0 4px 12px -2px #0f172a0f;
+  --k-shadow-pop: 0 4px 12px #0f172a12, 0 16px 36px -6px #0f172a24;
+  --k-inset-hi: inset 0 1px 0 #ffffff2e;
+  --k-scroll-thumb: #cbd2df; --k-scroll-thumb-hover: #94a3b8;
   --k-ripple-color: #ffffff66;
   /* charts: categorical, fixed order (validated: adjacent CVD ΔE ≥ 11.8, normal-vision ΔE ≥ 20.5) */
   --k-chart-1: #257de0; --k-chart-2: #f47230; --k-chart-3: #00b894; --k-chart-4: #f2a600;
   --k-chart-5: #ee7fac; --k-chart-6: #008a17; --k-chart-7: #6a4ce2; --k-chart-8: #ec4647;
-  --k-chart-grid: #e6ebf3; --k-chart-axis: #94a3b8;
+  --k-chart-grid: #e8ecf2; --k-chart-axis: #64748b;
 }
 
 /* ---------- Theme: dark ---------- */
 [data-theme="dark"] {
   color-scheme: dark;
-  --k-bg: #0b1120; --k-bg-grad: linear-gradient(135deg, #0b1120, #111a2e);
-  --k-surface: #131c2f; --k-soft: #1a2540; --k-sunken: #0f1729; --k-raised: #1a2540;
-  --k-ink: #f1f5f9; --k-text: #cbd5e1; --k-muted: #94a3b8; --k-faint: #8496ae;
-  --k-line: #24314d; --k-line-strong: #33446a;
-  --k-accent: #4c8dff; --k-accent-hover: #6aa1ff; --k-accent-soft: #172a4f; --k-accent-ring: #4c8dff40; --k-on-accent: #fff;
-  --k-success: #22c55e; --k-success-hover: #4ade80; --k-success-text: #4ade80; --k-success-soft: #0f2e1f; --k-success-line: #1e5a3a;
-  --k-warn: #f59e0b; --k-warn-hover: #fbbf24; --k-warn-text: #fbbf24; --k-warn-soft: #33240b; --k-warn-line: #5c4210;
-  --k-danger: #ef4444; --k-danger-hover: #f87171; --k-danger-text: #f87171; --k-danger-soft: #3a1416; --k-danger-line: #5f2326;
-  --k-info: #22b8d6; --k-info-hover: #4fcbe3; --k-info-text: #5fd0e6; --k-info-soft: #0c2b35; --k-info-line: #17505e;
-  --k-neutral: #94a3b8; --k-neutral-hover: #cbd5e1; --k-neutral-text: #cbd5e1; --k-neutral-soft: #1e293b; --k-neutral-line: #33446a;
-  --k-backdrop: #000000a0; --k-tip-bg: #e2e8f0; --k-tip-ink: #0f172a;
-  --k-shadow-sm: 0 1px 2px #0006;
-  --k-shadow: 0 1px 3px #0006, 0 10px 26px #0005;
-  --k-shadow-pop: 0 12px 40px #000a;
+  --k-bg: #0b0e14; --k-bg-grad: linear-gradient(180deg, #0d1118 0%, #090c12 100%);
+  --k-surface: #121620; --k-soft: #181e2b; --k-sunken: #0e121a; --k-raised: #1a2130;
+  --k-ink: #f3f6fb; --k-text: #cbd5e1; --k-muted: #94a3b8; --k-faint: #8496ae;
+  --k-line: #232b3b; --k-line-strong: #323d54;
+  --k-accent: #3b82f6; --k-accent-hover: #60a5fa; --k-accent-soft: #1e3a6e59; --k-accent-ring: #3b82f648; --k-on-accent: #ffffff;
+  --k-success: #22c55e; --k-success-hover: #4ade80; --k-success-text: #4ade80; --k-success-soft: #14532d66; --k-success-line: #166534;
+  --k-warn: #f59e0b; --k-warn-hover: #fbbf24; --k-warn-text: #fbbf24; --k-warn-soft: #78350f66; --k-warn-line: #92400e;
+  --k-danger: #ef4444; --k-danger-hover: #f87171; --k-danger-text: #f87171; --k-danger-soft: #7f1d1d66; --k-danger-line: #991b1b;
+  --k-info: #38bdf8; --k-info-hover: #7dd3fc; --k-info-text: #7dd3fc; --k-info-soft: #0c4a6e66; --k-info-line: #075985;
+  --k-neutral: #94a3b8; --k-neutral-hover: #cbd5e1; --k-neutral-text: #cbd5e1; --k-neutral-soft: #1e2636; --k-neutral-line: #323d54;
+  --k-backdrop: #000000a8; --k-tip-bg: #e2e8f0; --k-tip-ink: #0f172a;
+  --k-shadow-xs: 0 1px 1px #00000040;
+  --k-shadow-sm: 0 1px 2px #00000059, inset 0 1px 0 #ffffff0a;
+  --k-shadow: 0 1px 3px #00000066, 0 8px 24px -4px #00000059, inset 0 1px 0 #ffffff0a;
+  --k-shadow-pop: 0 8px 24px #00000080, 0 20px 48px -8px #00000099, inset 0 1px 0 #ffffff14;
+  --k-inset-hi: inset 0 1px 0 #ffffff24;
+  --k-scroll-thumb: #2b3549; --k-scroll-thumb-hover: #42506d;
   --k-ripple-color: #ffffff40;
   /* charts: same hues stepped for the dark surface (validated, all ≥ 3:1 on --k-surface) */
   --k-chart-1: #338ced; --k-chart-2: #e76624; --k-chart-3: #00a888; --k-chart-4: #d28e05;
   --k-chart-5: #e24d8b; --k-chart-6: #0aac23; --k-chart-7: #9887ef; --k-chart-8: #eb6263;
-  --k-chart-grid: #1f2a42; --k-chart-axis: #64748b;
+  --k-chart-grid: #1e2636; --k-chart-axis: #8496ae;
 }
 
 /* ---------- Shared (not per theme) ---------- */
 :root {
   --k-themes: "light dark"; /* every [data-theme] block above; kit.js reads this list */
-  --k-font: Inter, "Segoe UI", system-ui, sans-serif;
-  --k-mono: ui-monospace, SFMono-Regular, Consolas, Menlo, monospace;
+  --k-font: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --k-mono: ui-monospace, SFMono-Regular, "SF Mono", Consolas, Menlo, monospace;
   /* Units: rem for type, spacing, radius, sizes (follows the user's browser font size; never set html font-size in px).
      em only for glyphs sized to their own text. px only for hairlines (1-2px borders, outlines, shadows, rings). */
-  --k-r-xs: .375rem; --k-r-sm: .5rem; --k-r: .625rem; --k-r-lg: 1rem; --k-r-pill: 999rem;
+  --k-r-xs: .25rem; --k-r-sm: .375rem; --k-r: .5rem; --k-r-lg: .75rem; --k-r-pill: 999rem;
 
   /* Spacing scale (4px base, rem): padding, margin, gap. Odd values snap to the nearest step. */
   --k-s-0: .125rem; --k-s-1: .25rem; --k-s-2: .5rem; --k-s-3: .75rem; --k-s-4: 1rem; --k-s-5: 1.5rem; --k-s-6: 2rem;
@@ -67,7 +73,7 @@
   --k-fast: .12s; --k-med: .2s; --k-slow: .35s; --k-ease: cubic-bezier(.2, .8, .2, 1);
 
   /* Control sizes: --k-h-<size> heights, shared by buttons, inputs, selects */
-  --k-h-xs: 1.5rem; --k-h-sm: 1.75rem; --k-h: 2rem; --k-h-lg: 2.375rem; --k-h-xl: 2.875rem;
+  --k-h-xs: 1.5rem; --k-h-sm: 1.75rem; --k-h: 2.125rem; --k-h-lg: 2.5rem; --k-h-xl: 2.875rem;
 
   /* Effect tokens: every interactive control reads these. Override per theme, per control
      ([data-theme=x] .k-btn { --k-fx-press: 1 }) or per element with a k-fx-* class. */

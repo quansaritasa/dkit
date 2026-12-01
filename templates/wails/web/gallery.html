@@ -6,23 +6,32 @@
 <title>Kit gallery</title>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="/kit/kit.css">
+<link rel="stylesheet" href="/kit/md/md-editor.css">
+<link rel="stylesheet" href="/kit/md/themes/modern.css">
+<link rel="stylesheet" href="/kit/md/base.css">
 <style>
-  .g-wrap { max-width: 73.75rem; margin: 0 auto; padding: var(--k-s-5) }
-  .g-sec { padding: var(--k-s-4) var(--k-s-4) }
-  .g-sec > h2 { margin: 0 0 var(--k-s-3) }
-  .g-name { font: var(--k-fs-xs) var(--k-mono); color: var(--k-faint); min-width: 10.625rem }
+  .g-wrap { max-width: 76rem; margin: 0 auto; padding: var(--k-s-5) var(--k-s-5) var(--k-s-6) }
+  .g-nav { position: sticky; top: var(--k-s-3); z-index: 50 }
+  .g-sec { padding: var(--k-s-5) }
+  .g-sec > h2 { margin: 0 0 var(--k-s-4); padding-bottom: var(--k-s-3); border-bottom: 1px solid var(--k-line) }
+  .g-name { font: var(--k-fs-xs) var(--k-mono); color: var(--k-faint); width: 13rem; flex: none }
   .g-chart { min-height: 16.25rem }
+  .g-brand-mark { display: inline-grid; place-items: center; width: 1.625rem; height: 1.625rem; border-radius: var(--k-r-sm); background: var(--k-accent); color: var(--k-on-accent); font-size: var(--k-fs-xs); font-weight: 700; box-shadow: var(--k-shadow-xs), var(--k-inset-hi) }
 </style>
 </head>
 <body>
 <main class="g-wrap k-stack k-gap-4">
-  <nav class="k-navbar">
-    <span class="k-navbar-brand">▣ Kit gallery</span>
+  <nav class="k-navbar g-nav">
+    <span class="k-navbar-brand"><span class="g-brand-mark" aria-hidden="true">dk</span>dkit Gallery</span>
+    <span class="k-divider k-divider-vertical" aria-hidden="true"></span>
     <ul class="k-breadcrumbs"><li><a href="/">Home</a></li><li><a href="#">Kit</a></li><li aria-current="page">Gallery</li></ul>
     <span class="k-navbar-end" id="nav-end"></span>
   </nav>
   <div id="sections" class="k-stack k-gap-4"></div>
 </main>
+<script src="/kit/md/marked.min.js"></script>
+<script src="/kit/md/md-editor.js"></script>
+<script src="/kit/inspector/ui-inspector.js"></script>
 <script type="module" src="/gallery.js"></script>
 </body>
 </html>

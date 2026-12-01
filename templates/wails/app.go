@@ -10,6 +10,8 @@ import (
 	"sync"
 
 	"github.com/quansaritasa/dkit/go/kit"
+	"github.com/quansaritasa/dkit/web/inspector"
+	"github.com/quansaritasa/dkit/web/md"
 )
 
 //go:embed web
@@ -24,7 +26,10 @@ type Item struct {
 // New builds the app. Both cmd/web (browser) and desktop/ (Wails) call it.
 func New() kit.App {
 	files, _ := fs.Sub(web, "web")
-	app := kit.App{Name: "myapp", Title: "My App", Web: files}
+	app := kit.App{
+		Name: "myapp", Title: "My App", Web: files,
+		Mount: map[string]fs.FS{"md": md.Files, "inspector": inspector.Files},
+	}
 	app.Defaults()
 
 	var mu sync.Mutex

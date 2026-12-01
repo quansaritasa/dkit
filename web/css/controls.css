@@ -18,28 +18,30 @@
 .k-btn {
   position: relative; display: inline-flex; align-items: center; justify-content: center; gap: var(--k-s-2);
   height: var(--k-btn-h, var(--k-h)); padding: 0 var(--k-btn-px, var(--k-s-3)); border: 1px solid var(--k-line); border-radius: var(--k-btn-radius, var(--k-r));
-  background: var(--k-surface); color: var(--k-muted); font-size: var(--k-btn-fs, var(--k-fs-md)); line-height: 1; cursor: pointer; white-space: nowrap; user-select: none; text-decoration: none;
+  background: var(--k-surface); color: var(--k-ink); font-size: var(--k-btn-fs, var(--k-fs-md)); font-weight: 500; letter-spacing: -.005em; line-height: 1;
+  box-shadow: var(--k-shadow-xs); cursor: pointer; white-space: nowrap; user-select: none; text-decoration: none;
 }
 .k-btn:hover:not(:disabled, [aria-disabled="true"]) { background: var(--k-soft); border-color: var(--k-line-strong); color: var(--k-ink) }
-.k-btn:disabled, .k-btn[aria-disabled="true"] { opacity: .45; cursor: not-allowed }
+.k-btn:disabled, .k-btn[aria-disabled="true"] { opacity: .45; cursor: not-allowed; box-shadow: none }
 /* intent without a style = solid */
-.k-btn:is(.k-btn-primary, .k-btn-success, .k-btn-warn, .k-btn-danger, .k-btn-info, .k-btn-neutral) { background: var(--k-c); border-color: var(--k-c); color: var(--k-c-ink); font-weight: 600 }
+.k-btn:is(.k-btn-primary, .k-btn-success, .k-btn-warn, .k-btn-danger, .k-btn-info, .k-btn-neutral) { background: var(--k-c); border-color: color-mix(in srgb, var(--k-c) 88%, #000); color: var(--k-c-ink); font-weight: 550; box-shadow: var(--k-shadow-xs), var(--k-inset-hi) }
 .k-btn:is(.k-btn-primary, .k-btn-success, .k-btn-warn, .k-btn-danger, .k-btn-info, .k-btn-neutral):hover:not(:disabled, [aria-disabled="true"]) { background: var(--k-c-hover); border-color: var(--k-c-hover); color: var(--k-c-ink) }
 /* styles */
-.k-btn.k-btn-outline { background: transparent; border-color: var(--k-c-line); color: var(--k-c-text) }
+.k-btn.k-btn-outline { background: var(--k-surface); border-color: var(--k-c-line); color: var(--k-c-text); box-shadow: var(--k-shadow-xs) }
 .k-btn.k-btn-outline:hover:not(:disabled, [aria-disabled="true"]) { background: var(--k-c-soft); border-color: var(--k-c); color: var(--k-c-text) }
-.k-btn.k-btn-soft { background: var(--k-c-soft); border-color: transparent; color: var(--k-c-text) }
+.k-btn.k-btn-soft { background: var(--k-c-soft); border-color: transparent; color: var(--k-c-text); box-shadow: none }
 .k-btn.k-btn-soft:hover:not(:disabled, [aria-disabled="true"]) { background: var(--k-c-soft); border-color: var(--k-c-line); color: var(--k-c-text); filter: brightness(.97) }
-.k-btn.k-btn-flat { background: transparent; border-color: transparent; color: var(--k-c-text) }
+.k-btn.k-btn-flat { background: transparent; border-color: transparent; color: var(--k-c-text); box-shadow: none }
 .k-btn.k-btn-flat:not(.k-btn-primary, .k-btn-success, .k-btn-warn, .k-btn-danger, .k-btn-info) { color: var(--k-muted) }
 .k-btn.k-btn-flat:hover:not(:disabled, [aria-disabled="true"]) { background: var(--k-soft); border-color: transparent; color: var(--k-c-text) }
-.k-btn.k-btn-link { background: none; border-color: transparent; color: var(--k-accent); height: auto; padding: 0; text-decoration: underline transparent; text-underline-offset: 3px }
+.k-btn.k-btn-flat:not(.k-btn-primary, .k-btn-success, .k-btn-warn, .k-btn-danger, .k-btn-info):hover:not(:disabled, [aria-disabled="true"]) { color: var(--k-ink) }
+.k-btn.k-btn-link { background: none; border-color: transparent; color: var(--k-accent); height: auto; padding: 0; box-shadow: none; text-decoration: underline transparent; text-underline-offset: 3px }
 .k-btn.k-btn-link:hover:not(:disabled, [aria-disabled="true"]) { background: none; color: var(--k-accent-hover); text-decoration-color: currentColor }
 /* sizes */
 .k-btn-xs { --k-btn-h: var(--k-h-xs); --k-btn-px: var(--k-s-2); --k-btn-fs: var(--k-fs-xs); --k-btn-radius: var(--k-r-xs) }
 .k-btn-sm { --k-btn-h: var(--k-h-sm); --k-btn-px: var(--k-s-3); --k-btn-fs: var(--k-fs-sm); --k-btn-radius: var(--k-r-sm) }
 .k-btn-lg { --k-btn-h: var(--k-h-lg); --k-btn-px: var(--k-s-4); --k-btn-fs: var(--k-fs-lg); --k-btn-radius: var(--k-r) }
-.k-btn-xl { --k-btn-h: var(--k-h-xl); --k-btn-px: var(--k-s-5); --k-btn-fs: var(--k-fs-lg); --k-btn-radius: var(--k-r-lg) }
+.k-btn-xl { --k-btn-h: var(--k-h-xl); --k-btn-px: var(--k-s-5); --k-btn-fs: var(--k-fs-lg); --k-btn-radius: var(--k-r) }
 /* shapes */
 .k-btn-round { --k-btn-radius: var(--k-r-pill) }
 .k-btn-circle { --k-btn-radius: 50%; width: var(--k-btn-h, var(--k-h)); padding: 0 }
@@ -65,31 +67,32 @@
 .k-fab { position: fixed; right: var(--k-s-5); bottom: var(--k-s-5); z-index: 800; --k-btn-h: 3.25rem; --k-btn-radius: 50%; width: 3.25rem; padding: 0; box-shadow: var(--k-shadow-pop); font-size: var(--k-fs-2xl) }
 
 /* Segmented control: .k-seg > .k-seg-item[aria-pressed] (kit.js keeps one pressed, fires "change") */
-.k-seg { display: inline-flex; gap: var(--k-s-0); padding: var(--k-s-1); background: var(--k-sunken); border: 1px solid var(--k-line); border-radius: var(--k-r) }
-.k-seg-item { border: 0; background: none; color: var(--k-muted); padding: 0 var(--k-s-3); height: calc(var(--k-h) - .5rem); border-radius: var(--k-r-sm); font-size: var(--k-fs-md); font-weight: 600; cursor: pointer; transition: background var(--k-fx-speed), color var(--k-fx-speed), box-shadow var(--k-fx-speed) }
+.k-seg { display: inline-flex; gap: var(--k-s-0); padding: var(--k-s-0); background: var(--k-sunken); border: 1px solid var(--k-line); border-radius: var(--k-r) }
+.k-seg-item { border: 0; background: none; color: var(--k-muted); padding: 0 var(--k-s-3); height: calc(var(--k-h) - .375rem); border-radius: var(--k-r-sm); font-size: var(--k-fs-md); font-weight: 500; cursor: pointer; transition: background var(--k-fx-speed), color var(--k-fx-speed), box-shadow var(--k-fx-speed) }
 .k-seg-item:hover { color: var(--k-ink) }
-.k-seg-item[aria-pressed="true"], .k-seg-item[aria-checked="true"] { background: var(--k-surface); color: var(--k-ink); box-shadow: var(--k-shadow-sm) }
+.k-seg-item[aria-pressed="true"], .k-seg-item[aria-checked="true"] { background: var(--k-raised); color: var(--k-ink); font-weight: 600; box-shadow: var(--k-shadow-sm) }
 
 /* ---------- Text input / textarea / select ---------- */
 .k-input, .k-select, .k-textarea {
   width: 100%; border: 1px solid var(--k-line); border-radius: var(--k-input-radius, var(--k-r)); background: var(--k-surface);
-  color: var(--k-ink); padding: 0 var(--k-s-3); height: var(--k-input-h, var(--k-h)); outline: none;
+  color: var(--k-ink); padding: 0 var(--k-s-3); height: var(--k-input-h, var(--k-h)); font-size: var(--k-fs-md); outline: none;
+  box-shadow: var(--k-shadow-xs);
   transition: border-color var(--k-fx-speed), box-shadow var(--k-fx-speed), background var(--k-fx-speed);
 }
 .k-textarea, textarea.k-input { height: auto; min-height: 5rem; padding: var(--k-s-2) var(--k-s-3); line-height: 1.5; resize: vertical }
 .k-input:hover, .k-select:hover, .k-textarea:hover { border-color: var(--k-line-strong) }
 .k-input:focus, .k-select:focus, .k-textarea:focus { border-color: var(--k-accent); box-shadow: var(--k-fx-focus) }
 .k-input::placeholder, .k-textarea::placeholder { color: var(--k-faint) }
-.k-input:disabled, .k-select:disabled, .k-textarea:disabled { opacity: .55; cursor: not-allowed; background: var(--k-soft) }
+.k-input:disabled, .k-select:disabled, .k-textarea:disabled { opacity: .55; cursor: not-allowed; background: var(--k-soft); box-shadow: none }
 .k-input[aria-invalid="true"], .k-input.k-input-error, .k-select[aria-invalid="true"], .k-textarea[aria-invalid="true"] { border-color: var(--k-danger); --k-fx-focus: 0 0 0 3px var(--k-danger-soft) }
 .k-input.k-input-success { border-color: var(--k-success); --k-fx-focus: 0 0 0 3px var(--k-success-soft) }
-.k-input-sm, .k-select-sm { --k-input-h: var(--k-h-sm); font-size: var(--k-fs-md); --k-input-radius: var(--k-r-sm) }
+.k-input-sm, .k-select-sm { --k-input-h: var(--k-h-sm); font-size: var(--k-fs-sm); --k-input-radius: var(--k-r-sm) }
 .k-input-lg, .k-select-lg { --k-input-h: var(--k-h-lg); font-size: var(--k-fs-lg) }
-.k-input-flat { border-color: transparent; background: var(--k-soft) }
+.k-input-flat { border-color: transparent; background: var(--k-soft); box-shadow: none }
 .k-select {
   appearance: none; padding-right: var(--k-s-6); cursor: pointer; text-overflow: ellipsis;
-  background-image: linear-gradient(45deg, transparent 50%, var(--k-faint) 50%), linear-gradient(135deg, var(--k-faint) 50%, transparent 50%);
-  background-position: calc(100% - 1.0625rem) 50%, calc(100% - .75rem) 50%; background-size: .3125rem .3125rem; background-repeat: no-repeat;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%2364748b' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 6.5 8 10l3.5-3.5'/%3E%3C/svg%3E");
+  background-position: right var(--k-s-2) center; background-size: 1rem 1rem; background-repeat: no-repeat;
 }
 .k-select[multiple] { height: auto; padding: var(--k-s-1); background-image: none }
 input.k-input[type="date"], input.k-input[type="time"], input.k-input[type="datetime-local"] { padding-right: var(--k-s-2) }

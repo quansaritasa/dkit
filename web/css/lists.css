@@ -1,6 +1,6 @@
 /* lists.css — kbd, stat, list, item, timeline, accordion, fold, chat bubble, markdown view. All sizes follow the units rule in AGENTS.md. */
 
-.k-kbd { display: inline-flex; align-items: center; min-width: 1.375rem; height: 1.375rem; padding: 0 var(--k-s-1); justify-content: center; font: 600 var(--k-fs-xs) var(--k-mono); color: var(--k-ink); background: var(--k-surface); border: 1px solid var(--k-line-strong); border-bottom-width: 2px; border-radius: var(--k-r-xs) }
+.k-kbd { display: inline-flex; align-items: center; min-width: 1.375rem; height: 1.375rem; padding: 0 var(--k-s-1); justify-content: center; font: 600 var(--k-fs-xs) var(--k-mono); color: var(--k-ink); background: var(--k-soft); border: 1px solid var(--k-line-strong); border-bottom-width: 2px; border-radius: var(--k-r-xs); box-shadow: var(--k-shadow-xs) }
 .k-stat { display: flex; flex-direction: column; gap: var(--k-s-0); padding: var(--k-s-3) var(--k-s-4) }
 .k-stat-label { font-size: var(--k-fs-sm); color: var(--k-muted); font-weight: 600 }
 .k-stat-value { font-size: var(--k-fs-3xl); font-weight: 750; color: var(--k-ink); letter-spacing: -.02em; font-variant-numeric: tabular-nums; line-height: 1.15 }
@@ -50,5 +50,5 @@
 .k-bubble-meta { font-size: var(--k-fs-xs); color: var(--k-faint); margin: var(--k-s-0) var(--k-s-1) }
 
 /* ---------- Markdown view (kit.markdown + kit/md pack) ---------- */
-.k-doc:has(.md-view) { padding: 0; background: var(--k-surface) }
-.md-view.md-editor { max-width: none; width: 100%; margin: 0; padding: var(--k-s-3) var(--k-s-4); min-height: 0; border: 0; box-shadow: none; background: transparent; border-radius: 0 }
+.k-doc:has(.md-view) { padding: 0; background: var(--k-surface); border-radius: var(--k-r-lg) }
+.md-view.md-editor { max-width: none; width: 100%; margin: 0; padding: var(--k-s-4) var(--k-s-5); min-height: 0; border: 0; box-shadow: none; background: transparent; border-radius: 0 }

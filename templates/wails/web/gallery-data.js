@@ -48,6 +48,43 @@ files.id = "demo-tree-files";
 document.getElementById("sections").append(
   section("Data (kit.vtable, kit.tree)",
     el("div", { className: "k-stack" }, el("div", { className: "k-row k-gap-3" }, label("kit.vtable: 100,000 rows. Sort, multi-select, drag column edges, pinned columns, Enter/double-click to edit"), jump, status), vt),
-    el("div", { className: "k-grid k-cols-2", style: "margin-top:16px" },
+    el("div", { className: "k-grid k-cols-2", style: "margin-top:1rem" },
       el("div", { className: "k-stack" }, label("kit.tree: navigation menu (arrow keys, click toggles branches)"), nav),
       el("div", { className: "k-stack" }, label("kit.tree: folder view, lazy children (caret / double-click / → to open)"), files))));
+
+// ---------- Optional packs: md-editor + ui-inspector ----------
+const sampleMd = [
+  "## Markdown Pack (`md-editor`)",
+  "",
+  "Rendered live via `kit.markdown(key, text)` with the vendored **md-editor** pack — switches seamlessly between light and dark themes.",
+  "",
+  "- [x] Headings, lists, tables, and blockquotes",
+  "- [x] Code blocks with one-click copy & Beautify",
+  "- [ ] Mount only when needed (`app.Mount = map[string]fs.FS{\"md\": md.Files}`)",
+  "",
+  "| Host | Transport | Runtime |",
+  "| --- | --- | --- |",
+  "| Go / Wails | `kitwails.Bridge` | Native webview |",
+  "| Electron | `window.dkit` IPC | Chromium |",
+  "| Tauri 2 | `dkit_call` command | WebView |",
+  "",
+  "```js",
+  "import * as kit from \"/kit/kit.js\";",
+  "const items = await kit.call(\"items/add\", { text: \"Ship 0.2.1\" });",
+  "kit.toast(`Saved ${items.length} items`, \"success\");",
+  "```",
+].join("\n");
+
+const mdHost = el("div", { className: "k-doc", id: "demo-markdown" }, kit.markdown("gallery-md", sampleMd));
+const inspCard = el("div", { className: "k-card k-card-flat k-pad-lg k-stack k-gap-3" },
+  el("div", { className: "k-row k-between k-wrap" },
+    el("div", { className: "k-stack k-gap-1" },
+      el("div", { className: "k-h3", textContent: "UI Inspector (`ui-inspector`)" }),
+      el("span", { className: "k-small k-muted", textContent: "Hover any control, click to pin, edit CSS vars live, press M for Match last, or copy a prompt for an AI agent." })),
+    el("div", { className: "k-row k-gap-2" },
+      el("span", { className: "k-kbd", textContent: "Ctrl / ⌘" }), "+", el("span", { className: "k-kbd", textContent: "\\" }),
+      kit.btn("primary sm", "search", "Toggle Inspector", { attrs: { "data-inspect-toggle": "", "aria-pressed": "false" }, onclick: () => window.UIInspector && window.UIInspector.toggle() }))));
+
+document.getElementById("sections").append(
+  section("Optional Packs (kit.markdown · kit.inspector)",
+    el("div", { className: "k-stack k-gap-4" }, inspCard, mdHost)));

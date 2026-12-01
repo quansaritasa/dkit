@@ -24,7 +24,7 @@
 /* ---------- Dialog (kit.confirm / kit.dialog / <dialog class="k-dialog">) ---------- */
 .k-dialog { border: 1px solid var(--k-line); border-radius: var(--k-r-lg); padding: 0; width: min(var(--k-dialog-w, 28.75rem), 92vw); color: var(--k-text); background: var(--k-surface); box-shadow: var(--k-shadow-pop) }
 .k-dialog[open] { animation: k-pop var(--k-med) var(--k-ease) }
-.k-dialog::backdrop { background: var(--k-backdrop); animation: k-fade var(--k-med) }
+.k-dialog::backdrop { background: var(--k-backdrop); backdrop-filter: blur(2px); animation: k-fade var(--k-med) }
 .k-dialog-lg { --k-dialog-w: 45rem } .k-dialog-sm { --k-dialog-w: 22.5rem }
 .k-dialog-body { padding: var(--k-s-4) var(--k-s-5) var(--k-s-2); white-space: pre-wrap; overflow-wrap: anywhere }
 .k-dialog-title { font-weight: 700; color: var(--k-ink); margin-bottom: var(--k-s-2); font-size: var(--k-fs-lg) }

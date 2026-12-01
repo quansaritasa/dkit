@@ -1,9 +1,10 @@
-/* base.css — reset, typography, focus ring, text helpers. */
+/* base.css — reset, typography, focus ring, scrollbars, text helpers. */
 *, *::before, *::after { box-sizing: border-box }
 html, body { height: 100% }
 body {
   margin: 0; background: var(--k-bg-grad); background-attachment: fixed; color: var(--k-text);
-  font: var(--k-fs-lg)/1.5 var(--k-font); -webkit-font-smoothing: antialiased;
+  font: var(--k-fs-lg)/1.5 var(--k-font); font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility;
   transition: background-color var(--k-med), color var(--k-med);
 }
 button, input, select, textarea { font: inherit; color: inherit }
@@ -11,11 +12,20 @@ button, input, select, textarea { font: inherit; color: inherit }
 ::selection { background: var(--k-accent-ring) }
 :focus-visible { outline: 2px solid var(--k-accent); outline-offset: 2px }
 
+/* Slim native-feel scrollbars */
+* { scrollbar-width: thin; scrollbar-color: var(--k-scroll-thumb) transparent }
+::-webkit-scrollbar { width: .5rem; height: .5rem }
+::-webkit-scrollbar-track { background: transparent }
+::-webkit-scrollbar-thumb { background: var(--k-scroll-thumb); border-radius: var(--k-r-pill); border: 2px solid transparent; background-clip: content-box }
+::-webkit-scrollbar-thumb:hover { background: var(--k-scroll-thumb-hover); border: 2px solid transparent; background-clip: content-box }
+
 /* Typography */
-.k-h1, .k-h2, .k-h3 { margin: 0; color: var(--k-ink); letter-spacing: -.01em; line-height: 1.25 }
-.k-h1 { font-size: var(--k-fs-2xl); font-weight: 750 } .k-h2 { font-size: var(--k-fs-xl); font-weight: 700 } .k-h3 { font-size: var(--k-fs-lg); font-weight: 650 }
-.k-label { font-size: var(--k-fs-xs); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--k-muted) }
-.k-link { color: var(--k-accent); text-decoration: none; cursor: pointer; border-radius: .25rem; transition: color var(--k-fx-speed) }
+.k-h1, .k-h2, .k-h3 { margin: 0; color: var(--k-ink); line-height: 1.25 }
+.k-h1 { font-size: var(--k-fs-2xl); font-weight: 700; letter-spacing: -.025em }
+.k-h2 { font-size: var(--k-fs-xl); font-weight: 650; letter-spacing: -.018em }
+.k-h3 { font-size: var(--k-fs-lg); font-weight: 600; letter-spacing: -.01em }
+.k-label { font-size: var(--k-fs-xs); font-weight: 650; letter-spacing: .05em; text-transform: uppercase; color: var(--k-muted) }
+.k-link { color: var(--k-accent); text-decoration: none; cursor: pointer; border-radius: var(--k-r-xs); transition: color var(--k-fx-speed) }
 .k-link:hover { color: var(--k-accent-hover); text-decoration: underline; text-underline-offset: 3px }
 .k-mono { font-family: var(--k-mono) } .k-muted { color: var(--k-muted) } .k-faint { color: var(--k-faint) } .k-strong { color: var(--k-ink); font-weight: 600 }
 .k-small { font-size: var(--k-fs-sm) } .k-tabular { font-variant-numeric: tabular-nums }

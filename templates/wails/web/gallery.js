@@ -9,7 +9,16 @@ const section = (title, ...kids) => el("section", { className: "k-card g-sec k-e
 const row = (name, ...kids) => el("div", { className: "k-row k-wrap k-gap-2", style: "margin:6px 0" }, el("span", { className: "g-name", textContent: name }), ...kids);
 const html = (s) => { const t = document.createElement("template"); t.innerHTML = s.trim(); return t.content; };
 
-$("nav-end").append(kit.theme.button({ id: "theme-toggle" }), kit.avatar({ name: "Ada Lovelace", presence: "online", size: "sm" }));
+const inspectBtn = btn("sm soft primary", "search", "Inspect", {
+  id: "demo-inspect",
+  attrs: { "data-tip": "Toggle UI Inspector (Ctrl/Cmd + \\)", "data-tip-pos": "bottom", "data-inspect-toggle": "", "aria-pressed": "false" },
+  onclick: () => window.UIInspector && window.UIInspector.toggle(),
+});
+kit.inspector({
+  ignore: ["[data-inspect-toggle]"],
+  onToggle: (on) => document.querySelectorAll("[data-inspect-toggle]").forEach((b) => b.setAttribute("aria-pressed", String(!!on))),
+});
+$("nav-end").append(inspectBtn, kit.theme.button({ id: "theme-toggle" }), kit.avatar({ name: "Ada Lovelace", presence: "online", size: "sm" }));
 
 // ---------- Buttons ----------
 const loading = btn("primary", "refresh", "Save");

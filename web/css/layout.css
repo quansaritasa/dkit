@@ -18,8 +18,8 @@
 .k-pad-sm { padding: var(--k-s-2) } .k-pad { padding: var(--k-s-3) } .k-pad-lg { padding: var(--k-s-4) var(--k-s-4) } .k-pad-xl { padding: var(--k-s-5) }
 
 /* Navbar: top bar with brand, actions */
-.k-navbar { display: flex; align-items: center; gap: var(--k-s-3); min-height: 3.25rem; padding: var(--k-s-2) var(--k-s-4); background: var(--k-surface); border: 1px solid var(--k-line); border-radius: var(--k-r-lg); box-shadow: var(--k-shadow-sm) }
-.k-navbar-brand { display: flex; align-items: center; gap: var(--k-s-3); font-weight: 750; color: var(--k-ink); font-size: var(--k-fs-xl) }
+.k-navbar { display: flex; align-items: center; gap: var(--k-s-3); min-height: 3.25rem; padding: var(--k-s-2) var(--k-s-4); background: color-mix(in srgb, var(--k-surface) 92%, transparent); backdrop-filter: blur(12px); border: 1px solid var(--k-line); border-radius: var(--k-r-lg); box-shadow: var(--k-shadow-sm) }
+.k-navbar-brand { display: flex; align-items: center; gap: var(--k-s-2); font-weight: 700; letter-spacing: -.02em; color: var(--k-ink); font-size: var(--k-fs-lg) }
 .k-navbar-end { margin-left: auto; display: flex; align-items: center; gap: var(--k-s-2) }
 
 /* Sidebar nav (vertical menu inside an aside) */
@@ -30,7 +30,7 @@
 
 /* Drawer: off-canvas panel (kit.drawer() or toggle [open]) */
 .k-drawer { position: fixed; inset: 0; z-index: 900; pointer-events: none }
-.k-drawer::before { content: ""; position: absolute; inset: 0; background: var(--k-backdrop); opacity: 0; transition: opacity var(--k-med) }
+.k-drawer::before { content: ""; position: absolute; inset: 0; background: var(--k-backdrop); backdrop-filter: blur(2px); opacity: 0; transition: opacity var(--k-med) }
 .k-drawer-panel { position: absolute; top: 0; bottom: 0; left: 0; width: min(var(--k-drawer-w, 22.5rem), 90vw); background: var(--k-surface); border-right: 1px solid var(--k-line); box-shadow: var(--k-shadow-pop); transform: translateX(-100%); transition: transform var(--k-med) var(--k-ease); overflow: auto; padding: var(--k-s-4) }
 .k-drawer-head { margin-bottom: var(--k-s-3) }
 .k-drawer-right .k-drawer-panel { left: auto; right: 0; border-right: 0; border-left: 1px solid var(--k-line); transform: translateX(100%) }

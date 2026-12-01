@@ -91,7 +91,7 @@ class KitUI(Server):
         self.page.wait_for_selector(".k-item")
         self.assertEqual(self.page.evaluate("document.documentElement.dataset.theme"), "dark")
         bg = self.page.evaluate("getComputedStyle(document.body).getPropertyValue('--k-surface').trim()")
-        self.assertEqual(bg, "#131c2f")
+        self.assertEqual(bg, "#121620")
         self.kit("kit.theme.set('nope')")
         self.assertEqual(self.page.evaluate("document.documentElement.dataset.theme"), "dark")
 
@@ -291,6 +291,15 @@ class Gallery(Server):
         self.assertEqual(out["rVal"], 4)
         self.assertTrue(out["nextDisabled"])
         self.assertEqual(out["dur"], "0:00")
+
+    def test_optional_packs_md_editor_and_ui_inspector(self):
+        self.page.wait_for_selector("#demo-markdown .md-editor table")
+        self.assertIn("kit.markdown", self.page.inner_text("#demo-markdown"))
+        self.assertTrue(self.page.evaluate("Boolean(window.UIInspector && typeof window.UIInspector.toggle === 'function')"))
+        self.page.click("#demo-inspect")
+        self.assertTrue(self.page.evaluate("window.UIInspector.isOn()"))
+        self.page.keyboard.press("Escape")
+        self.assertFalse(self.page.evaluate("window.UIInspector.isOn()"))
 
 
 FAKE_ELECTRON = """
