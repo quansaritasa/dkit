@@ -32,7 +32,9 @@
 
 /* ---------- Toast (kit.toast) ---------- */
 .k-toasts { position: fixed; right: var(--k-s-4); bottom: var(--k-s-4); display: flex; flex-direction: column; gap: var(--k-s-2); z-index: 1200; pointer-events: none }
-.k-toasts-top { top: var(--k-s-4); bottom: auto }
+.k-toasts[data-pos^="top"] { top: var(--k-s-4); bottom: auto }
+.k-toasts[data-pos$="left"] { left: var(--k-s-4); right: auto }
+.k-toasts[data-pos$="center"] { left: 50%; right: auto; transform: translateX(-50%); align-items: center }
 .k-toast { pointer-events: auto; min-width: 13.75rem; max-width: 23.75rem; padding: var(--k-s-3) var(--k-s-4); border-radius: var(--k-r); background: var(--k-surface); border: 1px solid var(--k-line); border-left: 4px solid var(--k-c); box-shadow: var(--k-shadow-pop); color: var(--k-ink); font-size: var(--k-fs-md); overflow-wrap: anywhere; cursor: pointer; animation: k-slide var(--k-med) var(--k-ease) }
 .k-toast-out { animation: k-out var(--k-med) var(--k-ease) forwards }
 

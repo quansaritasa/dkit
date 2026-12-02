@@ -24,10 +24,10 @@
 .k-item[aria-current="true"] { border-color: var(--k-accent); background: var(--k-accent-soft); box-shadow: 0 0 0 3px var(--k-accent-ring) }
 
 /* ---------- Timeline ---------- */
-.k-timeline { list-style: none; margin: 0; padding: 0 0 0 var(--k-s-4); position: relative }
-.k-timeline::before { content: ""; position: absolute; left: 0.3125rem; top: 0.375rem; bottom: 0.375rem; width: 2px; background: var(--k-line) }
+.k-timeline { --k-tl-x: 0.375rem; --k-tl-dot: 0.75rem; list-style: none; margin: 0; padding: 0 0 0 var(--k-s-4); position: relative }
+.k-timeline::before { content: ""; position: absolute; left: calc(var(--k-tl-x) - 1px); top: 0.375rem; bottom: 0.375rem; width: 2px; background: var(--k-line) }
 .k-timeline-item { position: relative; padding: 0 0 var(--k-s-3) var(--k-s-2) }
-.k-timeline-item::before { content: ""; position: absolute; left: -1.125rem; top: 0.3125rem; width: 0.75rem; height: 0.75rem; border-radius: 50%; background: var(--k-surface); border: 2px solid var(--k-c, var(--k-accent)) }
+.k-timeline-item::before { content: ""; position: absolute; left: calc(var(--k-tl-x) - var(--k-s-4) - var(--k-tl-dot) / 2); top: 0.3125rem; width: var(--k-tl-dot); height: var(--k-tl-dot); border-radius: 50%; background: var(--k-surface); border: 2px solid var(--k-c, var(--k-accent)) }
 .k-timeline-item:is([class*="-success"], [class*="-warn"], [class*="-danger"], [class*="-info"])::before { background: var(--k-c) }
 .k-timeline-time { font-size: var(--k-fs-xs); color: var(--k-faint); font-variant-numeric: tabular-nums }
 

@@ -1,4 +1,5 @@
-// core.js — transport (call/on), DOM helpers, theme, toast, dialog, confirm, busy, markdown, small utils.
+// core.js — transport (call/on), DOM helpers, theme, dialog, confirm, busy, markdown, small utils.
+import { toast } from "./toast.js"; // toast.js imports el/mods back from here: safe, both are only called after load
 
 // ---------- Config ----------
 const THEME_KEY = "kit-theme";
@@ -229,28 +230,6 @@ export async function busy(button, promise) {
   button.setAttribute("aria-busy", "true");
   try { return await promise; } finally { button.removeAttribute("aria-busy"); }
 }
-
-// ---------- Toast ----------
-let toastHost = null;
-export function toast(msg, intent = "info", ms = 3500) {
-  if (!toastHost || !toastHost.isConnected) toastHost = document.body.appendChild(el("div", { className: "k-toasts", role: "status", ariaLive: "polite" }));
-  const t = toastHost.appendChild(el("div", { className: mods("k-toast", intentOf(intent)), textContent: msg }));
-  let closing = false;
-  let auto = 0;
-  const close = () => {
-    if (closing) return;
-    closing = true;
-    clearTimeout(auto);
-    t.classList.add("k-toast-out");
-    t.addEventListener("animationend", () => t.remove(), { once: true });
-    setTimeout(() => t.remove(), 400);
-  };
-  t.onclick = close;
-  if (ms > 0 && Number.isFinite(ms)) auto = setTimeout(close, ms);
-  return t;
-}
-// accept old/short words: ok->success, bad->danger
-const intentOf = (w) => ({ ok: "success", bad: "danger", error: "danger", warning: "warn" }[w] || w || "info");
 
 // ---------- Dialog / confirm (styled, async; native confirm() is unreliable in webviews) ----------
 // dialog({ title, body: Node|string, buttons: [{ label, value, variants }], size: "sm"|"lg" }) -> Promise<value | null>

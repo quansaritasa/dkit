@@ -1,6 +1,6 @@
 {
   "name": "@quansaritasa/dkit",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "description": "dkit UI kit: themes, controls, effects and SVG charts for desktop apps (Wails, Electron, Tauri)",
   "type": "module",
   "main": "kit.js",

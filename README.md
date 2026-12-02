@@ -86,8 +86,8 @@ The repo root is the Go module (`go.mod`), because `go:embed` can't reach parent
 2. Run:
    ```sh
    export GOPRIVATE=github.com/quansaritasa/*
-   go get github.com/quansaritasa/dkit@v0.2.1
-   cd desktop && go get github.com/quansaritasa/dkit/go/kitwails@v0.2.1 && go mod tidy
+   go get github.com/quansaritasa/dkit@v0.3.0
+   cd desktop && go get github.com/quansaritasa/dkit/go/kitwails@v0.3.0 && go mod tidy
    go run ./cmd/web     # browser dev loop;   cd desktop && go run .   # desktop
    ```
 
@@ -165,7 +165,8 @@ kit.icon("search"); kit.iconNames;                      // ~45 stroke icons
 kit.copyBtn("Copy ID", text); kit.busy(button, promise);
 
 // Overlays
-kit.toast("Saved", "success" | "warn" | "danger" | "info");
+kit.toast("Saved", "success" | "warn" | "danger" | "info", 5000);  // 3rd arg: ms, default 3500; 0 = stay until clicked
+kit.toast.config({ position: "top-center", ms: 6000 });          // defaults: top|bottom-left|center|right, bottom-right
 await kit.confirm("Delete?", { ok: "Delete", danger: true });
 await kit.dialog({ title, body, buttons: [{ label, value, variants }] });
 await kit.menu(anchorOrPoint, items, { search, align });  // items: { label, value, icon, hint, danger, disabled, checked } | { sep } | { title }
@@ -294,4 +295,4 @@ Not run here:
 
 ## Versioning
 
-Tag `v0.2.1` (root module: web, md, inspector, go/kit) and `go/kitwails/v0.2.1` (Go's submodule tag format). npm packages and the crate use the same version number.
+Tag `v0.3.0` (root module: web, md, inspector, go/kit) and `go/kitwails/v0.3.0` (Go's submodule tag format). npm packages and the crate use the same version number.

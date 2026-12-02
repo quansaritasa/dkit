@@ -15,15 +15,27 @@
 .k-tabs-boxed .k-tab { border-radius: var(--k-r-sm) } .k-tabs-boxed .k-tab::after { display: none }
 .k-tabs-boxed .k-tab[aria-selected="true"] { background: var(--k-raised); color: var(--k-ink); box-shadow: var(--k-shadow-sm) }
 
-/* ---------- Steps: k-steps > k-step [k-step-done | k-step-current | k-step-error] ---------- */
-.k-steps { display: flex; list-style: none; margin: 0; padding: 0 }
-.k-step { font-size: var(--k-fs-sm); font-weight: 600; color: var(--k-faint); padding: var(--k-s-0) var(--k-s-3); background: var(--k-soft); border: 1px solid var(--k-line); margin-left: -1px; text-transform: capitalize; transition: background var(--k-med), color var(--k-med) }
-.k-step:first-child { border-radius: var(--k-r-pill) 0 0 var(--k-r-pill); margin-left: 0 }
-.k-step:last-child { border-radius: 0 var(--k-r-pill) var(--k-r-pill) 0 }
-.k-step:only-child { border-radius: var(--k-r-pill) }
-.k-step-done { background: var(--k-success-soft); color: var(--k-success-text); border-color: var(--k-success-line) }
-.k-step-current { background: var(--k-accent-soft); color: var(--k-accent); border-color: var(--k-accent-ring) }
-.k-step-error { background: var(--k-danger-soft); color: var(--k-danger); border-color: var(--k-danger-line) }
+/* ---------- Steps: k-steps > k-step [k-step-done | k-step-current | k-step-error]; numbered markers joined by a line ---------- */
+.k-steps { display: flex; align-items: center; flex-wrap: wrap; gap: var(--k-s-2); list-style: none; margin: 0; padding: 0; counter-reset: k-step }
+.k-step { display: flex; align-items: center; gap: var(--k-s-2); counter-increment: k-step; font-size: var(--k-fs-md); font-weight: 550; text-transform: capitalize; white-space: nowrap; color: var(--k-faint); transition: color var(--k-med) }
+.k-step::before { content: counter(k-step); flex: none; display: grid; place-items: center; width: 1.5rem; height: 1.5rem; border-radius: 50%; font-size: var(--k-fs-xs); font-weight: 700; color: var(--k-faint); box-shadow: inset 0 0 0 1px var(--k-line-strong); transition: background var(--k-med), box-shadow var(--k-med), color var(--k-med) }
+.k-step:not(:last-child)::after { content: ""; width: var(--k-step-link, 2rem); height: 2px; margin-left: var(--k-s-1); border-radius: 1px; background: var(--k-line) }
+.k-step-done { color: var(--k-muted) }
+.k-step-done::before { content: "\2713"; background: var(--k-success-soft); color: var(--k-success-text); box-shadow: inset 0 0 0 1px var(--k-success-line) }
+.k-step-done:not(:last-child)::after { background: var(--k-success) }
+.k-step-current { color: var(--k-ink); font-weight: 700 }
+.k-step-current::before { background: var(--k-accent); color: var(--k-on-accent); box-shadow: 0 0 0 3px var(--k-accent-ring) }
+.k-step-error { color: var(--k-danger) }
+.k-step-error::before { content: "!"; background: var(--k-danger-soft); color: var(--k-danger); box-shadow: inset 0 0 0 1px var(--k-danger-line) }
+
+/* ---------- Tasks: k-tasks > k-task [k-task-done | k-task-active (4 dots chasing)]; plain = pending. Progress panel for agent/CI step lists ---------- */
+.k-tasks { display: flex; flex-direction: column; gap: var(--k-s-3); list-style: none; margin: 0; padding: var(--k-s-4); background: var(--k-surface); border: 1px solid var(--k-line); border-radius: var(--k-r-lg) }
+.k-task { display: flex; align-items: center; gap: var(--k-s-3); font-size: var(--k-fs-lg); color: var(--k-ink) }
+.k-task::before { content: ""; flex: none; width: 1.25em; height: 1.25em; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9.5'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9.5'/%3E%3C/svg%3E") center / contain no-repeat; opacity: .6 }
+.k-task-done { color: var(--k-faint) }
+.k-task-done::before { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9.5'/%3E%3Cpath d='m8 12.5 3 3 5-6'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9.5'/%3E%3Cpath d='m8 12.5 3 3 5-6'/%3E%3C/svg%3E") }
+.k-task-active::before { background: none; -webkit-mask: none; mask: none; opacity: 1; animation: k-task-dots 1s step-end infinite }
+@keyframes k-task-dots { 0% { background-image: radial-gradient(circle at 25% 25%, var(--k-accent) .17em, #0000 .18em), radial-gradient(circle at 75% 25%, var(--k-line-strong) .17em, #0000 .18em), radial-gradient(circle at 75% 75%, var(--k-line-strong) .17em, #0000 .18em), radial-gradient(circle at 25% 75%, var(--k-line-strong) .17em, #0000 .18em) } 25% { background-image: radial-gradient(circle at 25% 25%, var(--k-line-strong) .17em, #0000 .18em), radial-gradient(circle at 75% 25%, var(--k-accent) .17em, #0000 .18em), radial-gradient(circle at 75% 75%, var(--k-line-strong) .17em, #0000 .18em), radial-gradient(circle at 25% 75%, var(--k-line-strong) .17em, #0000 .18em) } 50% { background-image: radial-gradient(circle at 25% 25%, var(--k-line-strong) .17em, #0000 .18em), radial-gradient(circle at 75% 25%, var(--k-line-strong) .17em, #0000 .18em), radial-gradient(circle at 75% 75%, var(--k-accent) .17em, #0000 .18em), radial-gradient(circle at 25% 75%, var(--k-line-strong) .17em, #0000 .18em) } 75% { background-image: radial-gradient(circle at 25% 25%, var(--k-line-strong) .17em, #0000 .18em), radial-gradient(circle at 75% 25%, var(--k-line-strong) .17em, #0000 .18em), radial-gradient(circle at 75% 75%, var(--k-line-strong) .17em, #0000 .18em), radial-gradient(circle at 25% 75%, var(--k-accent) .17em, #0000 .18em) } }
 
 /* ---------- Breadcrumbs & pagination ---------- */
 .k-breadcrumbs { display: flex; align-items: center; flex-wrap: wrap; gap: var(--k-s-1); list-style: none; margin: 0; padding: 0; font-size: var(--k-fs-md); color: var(--k-muted) }

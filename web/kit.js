@@ -1,13 +1,15 @@
 // kit.js — page side of the kit framework. One import gives everything:
 //   import * as kit from "/kit/kit.js";
 // backend:  call, on, transportName, setTransport, electronTransport, tauriTransport, wailsTransport, httpTransport
-// core:     el, mods, icon, btn, iconBtn, caret, copyBtn, busy, toast, dialog, confirm, theme, markdown, store, fmtDur, fmtNum, statusClass, statusPill
+// core:     el, mods, icon, btn, iconBtn, caret, copyBtn, busy, dialog, confirm, theme, markdown, store, fmtDur, fmtNum, statusClass, statusPill
+// toast:    toast, toast.config({ position, ms })
 // controls: menu, dropdown, contextMenu, popover, combobox, drawer, table, pagination, rating, avatar (+ delegated ripple/toggle/swap/segmented/tabs/sort/range)
 // vtable:   vtable (virtualized table, 100k+ rows)
 // tree:     tree (nav menu / folder view, keyboard, lazy children)
 // charts:   chart, sparkline
 // inspector: inspector (optional kit/inspector pack; auto-bound to Ctrl/Cmd + \ on load)
 export * from "./js/core.js";
+export * from "./js/toast.js";
 export * from "./js/controls.js";
 export * from "./js/vtable.js";
 export * from "./js/tree.js";
