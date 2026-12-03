@@ -172,6 +172,7 @@ await kit.dialog({ title, body, buttons: [{ label, value, variants }] });
 await kit.menu(anchorOrPoint, items, { search, align });  // items: { label, value, icon, hint, danger, disabled, checked } | { sep } | { title }
 kit.dropdown(button, items, onSelect); kit.contextMenu(el, items, onSelect);
 kit.popover(anchor, content); kit.drawer({ title, body, side: "right" });
+kit.sidebar(root, collapsed?);  // collapsible left nav: .k-sidebar + [data-k-sidebar-toggle]; [data-collapsed] = icon rail. Top bar: .k-navbar
 kit.settings({ sections: [{ id, label, group, render }], user: { name, email, section } }); // kit.win({ title, body }): centered, movable, resizable, maximize, X
 
 // Builders

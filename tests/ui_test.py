@@ -259,6 +259,18 @@ class Gallery(Server):
         self.page.click("#demo-switch")
         self.assertFalse(self.page.is_checked("#demo-switch"))
 
+    def test_sidebar_collapse(self):
+        sb = self.page.locator("#demo-sidebar")
+        full = sb.bounding_box()["width"]
+        self.page.click("#demo-sidebar-toggle")
+        self.page.wait_for_function("document.querySelector('#demo-sidebar').getBoundingClientRect().width < %f" % (full / 2))
+        self.assertIsNotNone(sb.get_attribute("data-collapsed"))
+        self.assertEqual(self.page.get_attribute("#demo-sidebar-toggle", "aria-expanded"), "false")
+        self.assertEqual(self.page.get_attribute("#demo-sidebar .k-sidenav-item", "data-tip"), "Dashboard")
+        self.page.click("#demo-sidebar-toggle")
+        self.page.wait_for_function("document.querySelector('#demo-sidebar').getBoundingClientRect().width > %f" % (full - 2))
+        self.assertIsNone(sb.get_attribute("data-collapsed"))
+
     def test_dropdown_submenu(self):
         self.page.locator("#demo-dropdown").scroll_into_view_if_needed()
         self.page.click("#demo-dropdown")

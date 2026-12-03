@@ -6,6 +6,7 @@
 // controls: menu, dropdown, contextMenu, popover, combobox, combochip, drawer, table, pagination, rating, avatar (+ delegated ripple/toggle/swap/segmented/tabs/sort/range)
 // window:   win (floating window: centered, movable, resizable, maximize, close), settings (nav + pane + user button), settingsGroup, settingsRow
 // vtable:   vtable (virtualized table, 100k+ rows)
+// sidebar:  sidebar (collapsible left nav: .k-sidebar, [data-k-sidebar-toggle], [data-collapsed] icon rail)
 // tree:     tree (nav menu / folder view, keyboard, lazy children)
 // charts:   chart, sparkline
 // inspector: inspector (optional kit/inspector pack; auto-bound to Ctrl/Cmd + \ on load)
@@ -14,6 +15,7 @@ export * from "./js/toast.js";
 export * from "./js/controls.js";
 export * from "./js/window.js";
 export * from "./js/vtable.js";
+export * from "./js/sidebar.js";
 export * from "./js/tree.js";
 export * from "./js/chart.js";
 export * from "./js/inspector.js";

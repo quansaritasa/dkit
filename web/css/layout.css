@@ -28,6 +28,18 @@
 .k-sidenav-item:hover { background: var(--k-soft); color: var(--k-ink) }
 .k-sidenav-item[aria-current="page"], .k-sidenav-item[aria-selected="true"] { background: var(--k-accent-soft); color: var(--k-accent) }
 
+/* Sidebar: collapsible left nav. [data-collapsed] shrinks it to an icon rail; kit.sidebar() / [data-k-sidebar-toggle] flips it */
+.k-shell { display: flex; min-height: 0; min-width: 0 }
+.k-sidebar { flex: none; display: flex; flex-direction: column; gap: var(--k-s-2); width: var(--k-sidebar-w, 15rem); padding: var(--k-s-2); overflow: hidden; background: var(--k-surface); border: 1px solid var(--k-line); border-radius: var(--k-r-lg); transition: width var(--k-med) var(--k-ease) }
+.k-sidebar[data-collapsed] { width: var(--k-sidebar-rail, 3.5rem) }
+.k-sidebar-head { display: flex; align-items: center; justify-content: space-between; gap: var(--k-s-2); min-height: var(--k-h-lg) }
+.k-sidebar .k-sidenav { padding: 0 }
+.k-sidenav-item { white-space: nowrap }
+.k-sidenav-item > .k-icon { font-size: 1.125rem }
+.k-sidebar[data-collapsed] .k-sidenav-item { justify-content: center; padding-inline: var(--k-s-2) }
+.k-sidebar[data-collapsed] .k-sidenav-label, .k-sidebar[data-collapsed] .k-sidebar-title { display: none }
+.k-sidebar[data-collapsed] .k-sidebar-head { justify-content: center }
+
 /* Drawer: off-canvas panel (kit.drawer() or toggle [open]) */
 .k-drawer { position: fixed; inset: 0; z-index: 900; pointer-events: none }
 .k-drawer::before { content: ""; position: absolute; inset: 0; background: var(--k-backdrop); backdrop-filter: blur(2px); opacity: 0; transition: opacity var(--k-med) }
