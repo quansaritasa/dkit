@@ -4,8 +4,8 @@ go 1.26
 
 require (
 	example.com/myapp v0.0.0
-	github.com/quansaritasa/dkit v0.3.0
-	github.com/quansaritasa/dkit/go/kitwails v0.3.0
+	github.com/quansaritasa/dkit v0.4.0
+	github.com/quansaritasa/dkit/go/kitwails v0.4.0
 )
 
 replace example.com/myapp => ../
