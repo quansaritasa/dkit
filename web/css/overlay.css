@@ -1,22 +1,29 @@
 /* overlay.css — things that float: menu/dropdown, popover, combobox list, dialog, toast, alert. */
 
 /* ---------- Menu (kit.menu / kit.dropdown) ---------- */
-.k-menu { position: fixed; z-index: 1100; min-width: 11.25rem; max-width: 20rem; max-height: min(26.25rem, 70dvh); overflow: auto; padding: var(--k-s-1); background: var(--k-raised); border: 1px solid var(--k-line); border-radius: var(--k-r); box-shadow: var(--k-shadow-pop); animation: k-drop var(--k-fast) var(--k-ease); outline: none }
-.k-menu-item { display: flex; align-items: center; gap: var(--k-s-2); width: 100%; padding: var(--k-s-2) var(--k-s-3); border: 0; border-radius: var(--k-r-sm); background: none; color: var(--k-text); font-size: var(--k-fs-md); text-align: left; cursor: pointer; outline: none; transition: background var(--k-fx-speed), color var(--k-fx-speed) }
+.k-menu { position: fixed; z-index: 1100; min-width: 15rem; max-width: 22rem; max-height: min(32rem, 80dvh); overflow: auto; padding: var(--k-s-2) 0; background: var(--k-raised); border: 1px solid var(--k-line); border-radius: var(--k-r-lg); box-shadow: var(--k-shadow-pop); animation: k-drop var(--k-fast) var(--k-ease); outline: none }
+.k-menu-item { display: flex; align-items: center; gap: var(--k-s-3); width: calc(100% - var(--k-s-4)); min-height: var(--k-h-lg); margin: 0 var(--k-s-2); padding: var(--k-s-1) var(--k-s-3); border: 0; border-radius: var(--k-r); background: none; color: var(--k-text); font-size: var(--k-fs-lg); text-align: left; cursor: pointer; outline: none; transition: background var(--k-fx-speed), color var(--k-fx-speed) }
+.k-menu-item > .k-icon { flex: none; font-size: 1.125rem; color: var(--k-muted) }
 .k-menu-item:hover, .k-menu-item[data-active] { background: var(--k-soft); color: var(--k-ink) }
+.k-menu-item:hover > .k-icon, .k-menu-item[data-active] > .k-icon { color: var(--k-ink) }
 .k-menu-item[aria-checked="true"]::after { content: "✓"; margin-left: auto; color: var(--k-accent); font-weight: 700 }
 .k-menu-item[aria-disabled="true"] { opacity: .45; cursor: not-allowed }
-.k-menu-item-danger { color: var(--k-danger-text) } .k-menu-item-danger:hover, .k-menu-item-danger[data-active] { background: var(--k-danger-soft); color: var(--k-danger-text) }
-.k-menu-hint { margin-left: auto; color: var(--k-faint); font-size: var(--k-fs-xs) }
-.k-menu-sep { height: 1px; margin: var(--k-s-1) var(--k-s-2); background: var(--k-line) }
-.k-menu-title { padding: var(--k-s-2) var(--k-s-3) var(--k-s-1); font-size: var(--k-fs-xs); font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--k-faint) }
-.k-menu-search { margin: var(--k-s-0) var(--k-s-0) var(--k-s-1); width: calc(100% - .25rem) }
+.k-menu-item-feature { background: var(--k-accent-soft); color: var(--k-ink) } .k-menu-item-feature:hover, .k-menu-item-feature[data-active] { background: var(--k-accent-soft); box-shadow: inset 0 0 0 1px var(--k-accent-ring) }
+.k-menu-item-danger, .k-menu-item-danger > .k-icon { color: var(--k-danger-text) } .k-menu-item-danger:hover, .k-menu-item-danger[data-active] { background: var(--k-danger-soft); color: var(--k-danger-text) }
+.k-menu-item-danger:hover > .k-icon, .k-menu-item-danger[data-active] > .k-icon { color: var(--k-danger-text) }
+.k-menu-hint { margin-left: auto; padding-left: var(--k-s-4); color: var(--k-faint); font-size: var(--k-fs-md); letter-spacing: .06em; white-space: nowrap }
+.k-menu-badge { margin-left: auto; padding: var(--k-s-0) var(--k-s-3); border-radius: var(--k-r-pill); background: var(--k-accent-soft); color: var(--k-accent); font-size: var(--k-fs-md); white-space: nowrap }
+.k-menu-badge + .k-menu-hint { margin-left: 0 }
+.k-menu-more { flex: none; margin-left: auto; font-size: 1rem; color: var(--k-faint) } .k-menu-badge + .k-menu-more { margin-left: 0 }
+.k-menu-sep { height: 1px; margin: var(--k-s-2) 0; background: var(--k-line) }
+.k-menu-title { padding: var(--k-s-2) var(--k-s-4) var(--k-s-1); font-size: var(--k-fs-xs); font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--k-faint) }
+.k-menu-search { display: block; margin: var(--k-s-0) var(--k-s-2) var(--k-s-2); width: calc(100% - var(--k-s-4)) }
 .k-menu-empty { padding: var(--k-s-3); color: var(--k-faint); font-size: var(--k-fs-md); text-align: center }
 
-/* Combobox trigger (kit.combobox): looks like a select, shows chips when multiple */
-.k-combobox { display: flex; align-items: center; flex-wrap: wrap; gap: var(--k-s-1); min-height: var(--k-h); padding: var(--k-s-1) var(--k-s-6) var(--k-s-1) var(--k-s-2); text-align: left; cursor: pointer; height: auto }
-.k-combobox[aria-disabled="true"] { opacity: .55; cursor: not-allowed; background: var(--k-soft) }
-.k-combobox-placeholder { color: var(--k-faint) }
+/* Combobox (kit.combobox) shows one value, combochip (kit.combochip) shows many as removable chips; both look like a select */
+.k-combobox, .k-combochip { display: flex; align-items: center; flex-wrap: wrap; gap: var(--k-s-1); min-height: var(--k-h); padding: var(--k-s-1) var(--k-s-6) var(--k-s-1) var(--k-s-2); text-align: left; cursor: pointer; height: auto }
+.k-combobox[aria-disabled="true"], .k-combochip[aria-disabled="true"] { opacity: .55; cursor: not-allowed; background: var(--k-soft) }
+.k-combobox-placeholder, .k-combochip-placeholder { color: var(--k-faint) }
 
 /* Popover: anchored panel with any content (kit.popover) */
 .k-popover { position: fixed; z-index: 1100; padding: var(--k-s-3) var(--k-s-4); background: var(--k-raised); border: 1px solid var(--k-line); border-radius: var(--k-r); box-shadow: var(--k-shadow-pop); animation: k-drop var(--k-fast) var(--k-ease); max-width: 22.5rem }

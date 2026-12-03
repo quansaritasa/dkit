@@ -6,9 +6,10 @@ import { el, icon, mods, btn } from "./core.js";
 // ---------- Floating placement ----------
 function place(node, anchorRect, align = "start", gap = 6) {
   const vw = innerWidth, vh = innerHeight, r = node.getBoundingClientRect();
-  let x = align === "end" ? anchorRect.right - r.width : anchorRect.left;
-  let y = anchorRect.bottom + gap;
-  if (y + r.height > vh - 8 && anchorRect.top - gap - r.height > 8) y = anchorRect.top - gap - r.height; // flip up
+  const side = align === "side"; // submenu: beside the anchor row, flipped left when it would overflow
+  let x = side ? (anchorRect.right + 2 + r.width > vw - 8 ? anchorRect.left - 2 - r.width : anchorRect.right + 2) : align === "end" ? anchorRect.right - r.width : anchorRect.left;
+  let y = side ? anchorRect.top - 8 : anchorRect.bottom + gap;
+  if (!side && y + r.height > vh - 8 && anchorRect.top - gap - r.height > 8) y = anchorRect.top - gap - r.height; // flip up
   x = Math.max(8, Math.min(x, vw - r.width - 8));
   y = Math.max(8, Math.min(y, vh - r.height - 8));
   node.style.left = x + "px";
@@ -17,9 +18,9 @@ function place(node, anchorRect, align = "start", gap = 6) {
 
 // closeOn: closes a floating node on outside pointerdown, Escape, resize, and outer scroll. Returns the cleanup fn.
 function closeOn(node, anchor, close) {
-  const down = (e) => { if (!node.contains(e.target) && !(anchor && anchor.contains && anchor.contains(e.target))) close(null, false); };
+  const down = (e) => { if (!node.contains(e.target) && !e.target.closest("[data-k-sub]") && !(anchor && anchor.contains && anchor.contains(e.target))) close(null, false); };
   const key = (e) => { if (e.key === "Escape") { e.preventDefault(); close(null, true); } };
-  const away = (e) => { if (!node.contains(e.target)) close(null, false); };
+  const away = (e) => { if (!node.contains(e.target) && !e.target.closest("[data-k-sub]")) close(null, false); };
   const tid = setTimeout(() => document.addEventListener("pointerdown", down, true));
   document.addEventListener("keydown", key, true);
   addEventListener("resize", away);
@@ -35,32 +36,46 @@ function closeOn(node, anchor, close) {
 
 // ---------- Menu ----------
 // menu(anchor | {x, y}, items, opts) -> Promise<value | null>
-// items: { label, value, icon, hint, danger, disabled, checked } | { sep: true } | { title: "Group" }
+// items: { label, value, icon, hint, badge, more, feature, danger, disabled, checked }  (more: trailing chevron; feature: highlighted row) | { sep: true } | { title: "Group" }
 // opts: { align: "start" | "end", search: bool, keepOpen: bool, onPick(value, item) }
+// item.sub: [items] opens a second list beside the row (hover, click or ArrowRight; ArrowLeft goes back). Picking inside it resolves the whole menu.
 let openMenu = null;
 let openAnchor = null;
 export function menu(anchor, items, opts = {}) {
-  if (openMenu) openMenu(null, false);
+  if (openMenu && !opts.nested) openMenu(null, false);
   return new Promise((resolve) => {
     const entries = items.map((it) => ({ ...it }));
     const isPoint = anchor && typeof anchor.x === "number" && !anchor.getBoundingClientRect;
     const rect = isPoint ? new DOMRect(anchor.x, anchor.y, 0, 0) : anchor.getBoundingClientRect();
-    const box = el("div", { className: "k-menu", role: "menu", tabIndex: -1 });
+    const box = el("div", { className: "k-menu", role: "menu", tabIndex: -1, attrs: { "data-k-sub": opts.nested } });
+    let subFor = null, closeSub = () => {};
+    const openSub = (it, b) => {
+      if (subFor === b) return;
+      closeSub();
+      subFor = b;
+      menu(b, it.sub, { align: "side", nested: true }).then((v) => { if (subFor === b) subFor = null; if (v != null) close(v, true); });
+      const sub = document.body.lastElementChild;
+      closeSub = () => { subFor = null; closeSub = () => {}; sub.isConnected && sub.dispatchEvent(new Event("k-sub-close")); };
+    };
     let query = "";
     const search = opts.search ? el("input", { className: "k-input k-input-sm k-menu-search", type: "search", placeholder: "Search…", ariaLabel: "Search" }) : null;
     const list = el("div");
+    const hasIcon = entries.some((it) => it.icon);
     const render = () => {
       const q = query.toLowerCase();
       const shown = entries.filter((it) => it.sep || it.title || !q || String(it.label).toLowerCase().includes(q));
       list.replaceChildren(...shown.map((it) => {
         if (it.sep) return q ? null : el("div", { className: "k-menu-sep", role: "separator" });
         if (it.title) return q ? null : el("div", { className: "k-menu-title", textContent: it.title });
-        const b = el("button", { type: "button", className: mods("k-menu-item", it.danger ? "danger" : ""), role: it.checked != null ? "menuitemcheckbox" : "menuitem", tabIndex: -1 },
-          it.icon ? icon(it.icon) : null, el("span", { className: "k-grow k-truncate", textContent: it.label }), it.hint ? el("span", { className: "k-menu-hint", textContent: it.hint }) : null);
+        const b = el("button", { type: "button", className: mods("k-menu-item", (it.danger ? "danger " : "") + (it.feature ? "feature" : "")), role: it.checked != null ? "menuitemcheckbox" : "menuitem", tabIndex: -1 },
+          it.icon ? icon(it.icon) : hasIcon ? el("span", { className: "k-icon" }) : null, el("span", { className: "k-grow k-truncate", textContent: it.label }),
+          it.badge ? el("span", { className: "k-menu-badge", textContent: it.badge }) : null, it.hint ? el("span", { className: "k-menu-hint", textContent: it.hint }) : null,
+          it.more || it.sub ? icon("chevronRight", "k-menu-more") : null);
         if (it.checked != null) b.setAttribute("aria-checked", String(!!it.checked));
         if (it.disabled) b.setAttribute("aria-disabled", "true");
-        b.onclick = () => pick(it, b);
-        b.onpointermove = () => activate(b);
+        b.onclick = () => (it.sub ? openSub(it, b) : pick(it, b));
+        b.onpointermove = () => { activate(b); if (it.sub) openSub(it, b); else closeSub(); };
+        if (it.sub) b.setAttribute("aria-haspopup", "menu");
         return b;
       }).filter(Boolean));
       if (!list.querySelector(".k-menu-item")) list.append(el("div", { className: "k-menu-empty", textContent: "No match" }));
@@ -82,10 +97,10 @@ export function menu(anchor, items, opts = {}) {
     let cleanup = () => {};
     const close = (v, restore = true) => {
       if (!box.isConnected) return;
+      closeSub();
       cleanup();
       box.remove();
-      openMenu = null;
-      openAnchor = null;
+      if (!opts.nested) { openMenu = null; openAnchor = null; }
       if (!isPoint && anchor.setAttribute) {
         anchor.setAttribute("aria-expanded", "false");
         if (restore) anchor.focus({ preventScroll: true });
@@ -97,6 +112,8 @@ export function menu(anchor, items, opts = {}) {
       else if (e.key === "ArrowUp") { e.preventDefault(); move(-1); }
       else if (e.key === "Home" || e.key === "End") { e.preventDefault(); const xs = itemsEls(); activate(e.key === "Home" ? xs[0] : xs[xs.length - 1]); }
       else if (e.key === "Enter" || (e.key === " " && document.activeElement !== search)) { const a = list.querySelector("[data-active]"); if (a) { e.preventDefault(); a.click(); } }
+      else if (e.key === "ArrowRight") { const a = list.querySelector("[data-active]"); if (a && a.getAttribute("aria-haspopup")) { e.preventDefault(); a.click(); } }
+      else if (e.key === "ArrowLeft" && opts.nested) { e.preventDefault(); e.stopPropagation(); close(null, true); }
       else if (e.key === "Tab") close(null, false);
       else if (!search && e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) {
         const xs = itemsEls();
@@ -118,8 +135,8 @@ export function menu(anchor, items, opts = {}) {
       anchor.setAttribute("aria-expanded", "true");
     }
     cleanup = closeOn(box, isPoint ? null : anchor, close);
-    openMenu = close;
-    openAnchor = isPoint ? null : anchor;
+    box.addEventListener("k-sub-close", () => close(null, false));
+    if (!opts.nested) { openMenu = close; openAnchor = isPoint ? null : anchor; }
     (search || box).focus({ preventScroll: true });
     if (!search) move(1);
   });
@@ -160,17 +177,19 @@ export function popover(anchor, content, opts = {}) {
   return close;
 }
 
-// ---------- Combobox: searchable, optionally multi-select dropdown ----------
-// combobox({ options: [{ label, value }] | string[], value, multiple, search, placeholder, onChange }) -> <div role="combobox">
-// The returned element has .value (value or array) and fires "change".
-export function combobox({ options = [], value = null, multiple = false, search = true, placeholder = "Select…", onChange, className = "" } = {}) {
+// ---------- Combobox (one value) and Combochip (many values, shown as chips): searchable dropdowns ----------
+// combobox / combochip({ options: [{ label, value }] | string[], value, search, placeholder, onChange }) -> <div role="combobox">
+// The returned element has .value (value, or array for combochip) and fires "change".
+export const combobox = (o = {}) => picker("combobox", false, o);
+export const combochip = (o = {}) => picker("combochip", true, o);
+function picker(kind, multiple, { options = [], value = null, search = true, placeholder = "Select…", onChange, className = "" }) {
   const opts = options.map((o) => (typeof o === "object" ? o : { label: String(o), value: o }));
   let current = multiple ? [...(value || [])] : value;
-  const trigger = el("div", { className: "k-select k-combobox " + className, tabIndex: 0, attrs: { role: "combobox", "aria-haspopup": "listbox", "aria-expanded": "false" } });
+  const trigger = el("div", { className: "k-select k-" + kind + " " + className, tabIndex: 0, attrs: { role: "combobox", "aria-haspopup": "listbox", "aria-expanded": "false" } });
   const labelOf = (v) => (opts.find((o) => o.value === v) || { label: String(v) }).label;
   const paint = () => {
     const vals = multiple ? current : current == null ? [] : [current];
-    if (!vals.length) return trigger.replaceChildren(el("span", { className: "k-combobox-placeholder", textContent: placeholder }));
+    if (!vals.length) return trigger.replaceChildren(el("span", { className: "k-" + kind + "-placeholder", textContent: placeholder }));
     if (!multiple) return trigger.replaceChildren(el("span", { className: "k-truncate", textContent: labelOf(current) }));
     trigger.replaceChildren(...vals.map((v) => {
       const x = el("button", { type: "button", className: "k-chip-remove", textContent: "×", ariaLabel: "Remove " + labelOf(v) });

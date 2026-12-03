@@ -1,0 +1,39 @@
+/* ---------- Window (kit.win / kit.settings): centered, movable (header), resizable (corner), maximizable ---------- */
+.k-win-layer { position: fixed; inset: 0; z-index: 1000; pointer-events: none }
+.k-win-layer[data-modal]::before { content: ""; position: absolute; inset: 0; background: var(--k-backdrop); backdrop-filter: blur(2px); animation: k-fade var(--k-med) }
+.k-win-layer[data-modal] { pointer-events: auto }
+.k-win { position: absolute; display: flex; flex-direction: column; width: min(var(--k-win-w, 60rem), 100% - var(--k-s-4)); height: min(var(--k-win-h, 40rem), 100% - var(--k-s-4)); min-width: 20rem; min-height: 14rem; max-width: 100%; max-height: 100%; overflow: hidden; resize: both; pointer-events: auto; color: var(--k-text); background: var(--k-surface); border: 1px solid var(--k-line); border-radius: var(--k-r-lg); box-shadow: var(--k-shadow-pop); outline: none; animation: k-pop var(--k-med) var(--k-ease) }
+.k-win[data-max] { inset: 0 !important; width: auto !important; height: auto !important; max-width: none; border-radius: 0; border: 0; resize: none }
+.k-win-head { flex: none; display: flex; align-items: center; gap: var(--k-s-1); padding: var(--k-s-2) var(--k-s-2) var(--k-s-2) var(--k-s-4); border-bottom: 1px solid var(--k-line); cursor: grab; user-select: none; touch-action: none }
+.k-win-head:active { cursor: grabbing }
+.k-win[data-max] .k-win-head { cursor: default }
+.k-win-title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--k-fs-lg); font-weight: 650; color: var(--k-ink) }
+.k-win-body { flex: 1; min-height: 0; overflow: auto; padding: var(--k-s-4) }
+.k-win-flush { padding: 0; display: flex }
+
+/* Settings: nav (left, user button pinned at the bottom) + pane (right) */
+.k-win-nav { flex: none; display: flex; flex-direction: column; width: 15rem; background: var(--k-soft); border-right: 1px solid var(--k-line) }
+.k-win-nav-list { flex: 1; min-height: 0; overflow: auto; padding: var(--k-s-2) }
+.k-win-nav-title { padding: var(--k-s-3) var(--k-s-3) var(--k-s-1); font-size: var(--k-fs-xs); font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--k-faint) }
+.k-win-nav-foot { flex: none; padding: var(--k-s-2); border-top: 1px solid var(--k-line) }
+.k-win-user { display: flex; align-items: center; gap: var(--k-s-3); width: 100%; padding: var(--k-s-2); border: 0; border-radius: var(--k-r); background: none; text-align: left; cursor: pointer; color: var(--k-text); transition: background var(--k-fx-speed) }
+.k-win-user:hover, .k-win-user[aria-current="page"] { background: var(--k-accent-soft) }
+.k-win-user-text { display: flex; flex-direction: column; min-width: 0; line-height: 1.3 }
+.k-win-user-name { font-weight: 600; color: var(--k-ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.k-win-user-sub { font-size: var(--k-fs-sm); color: var(--k-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.k-win-pane { flex: 1; min-width: 0; overflow: auto; padding: var(--k-s-5) var(--k-s-6) }
+.k-win-pane > .k-stack { max-width: 48rem }
+@media (max-width: 40em) {
+  .k-win-flush { flex-direction: column }
+  .k-win-nav { width: auto; max-height: 40%; border-right: 0; border-bottom: 1px solid var(--k-line) }
+}
+
+/* Settings content: k-set-group (title + card) > k-set-row (text left, control right) */
+.k-set-group { display: flex; flex-direction: column; gap: var(--k-s-2) }
+.k-set-card { box-shadow: none }
+.k-set-row { display: flex; align-items: center; gap: var(--k-s-4); padding: var(--k-s-3) var(--k-s-4) }
+.k-set-row + .k-set-row { border-top: 1px solid var(--k-line) }
+.k-set-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--k-s-0) }
+.k-set-title { font-weight: 600; color: var(--k-ink) }
+.k-set-desc { font-size: var(--k-fs-md); color: var(--k-muted) }
+.k-set-control { flex: none }

@@ -172,9 +172,11 @@ await kit.dialog({ title, body, buttons: [{ label, value, variants }] });
 await kit.menu(anchorOrPoint, items, { search, align });  // items: { label, value, icon, hint, danger, disabled, checked } | { sep } | { title }
 kit.dropdown(button, items, onSelect); kit.contextMenu(el, items, onSelect);
 kit.popover(anchor, content); kit.drawer({ title, body, side: "right" });
+kit.settings({ sections: [{ id, label, group, render }], user: { name, email, section } }); // kit.win({ title, body }): centered, movable, resizable, maximize, X
 
 // Builders
-kit.combobox({ options, value, multiple, search, placeholder, onChange });  // searchable / multi-select dropdown
+kit.combobox({ options, value, search, placeholder, onChange });  // searchable dropdown, one value
+kit.combochip({ options, value: [], search, placeholder, onChange });  // searchable dropdown, many values as removable chips
 kit.table(columns, rows, { variants: "striped hover compact sticky", sortable: true });
 kit.vtable(columns, rows, { sortable, resize, pin, select: "single"|"multi", rowKey, onSelect, onEdit, onRow });  // virtualized data grid, 100k+ rows; column { editable }; height via --k-vtable-h; .setRows(rows) .scrollToIndex(i) .selected() .clearSelection() .columnWidths()
 kit.tree(nodes, { selected, expanded, load, onSelect, toggleOnClick, icons });  // nav menu or folder view; node { id, label, icon, children | lazy }; keyboard + lazy load; virtualized, 100k+ nodes. Unique ids. Height grows to fit up to --k-tree-h (default 100dvh)
@@ -198,7 +200,7 @@ Some behaviour needs no JS call at all. kit.js handles it by event delegation: t
 | Part | Pattern | Examples |
 |---|---|---|
 | Control | `k-<control>` | `k-btn`, `k-input`, `k-select`, `k-check`, `k-radio`, `k-switch`, `k-range`, `k-menu`, `k-table`, `k-chart` |
-| JS builder | `kit.<control>()` builds `k-<control>` | `kit.table()` → `k-table`, `kit.vtable()` → `k-vtable`, `kit.tree()` → `k-tree`, `kit.combobox()` → `k-combobox`. Parts and CSS variables keep the full name: `k-vtable-row`, `--k-vtable-h`. Menus are the exception: `dropdown`, `contextMenu` and `menu` all render `k-menu`. |
+| JS builder | `kit.<control>()` builds `k-<control>` | `kit.table()` → `k-table`, `kit.vtable()` → `k-vtable`, `kit.tree()` → `k-tree`, `kit.combobox()` → `k-combobox`, `kit.combochip()` → `k-combochip`. Parts and CSS variables keep the full name: `k-vtable-row`, `--k-vtable-h`. Menus are the exception: `dropdown`, `contextMenu` and `menu` all render `k-menu`. |
 | Intent | `k-<control>-<intent>` | `primary success warn danger info neutral`: `k-btn-danger`, `k-badge-success`, `k-alert-warn`, `k-switch-success` |
 | Style | `k-<control>-<style>` | buttons: `outline soft flat link`; badges: `soft outline`; tabs: `pills boxed`; inputs: `flat` |
 | Size | `k-<control>-<size>` | `xs sm lg xl`: `k-btn-sm`, `k-input-lg`, `k-switch-sm`, `k-avatar-xl` |
@@ -249,7 +251,8 @@ Copy the `[data-theme="dark"]` block in `css/tokens.css` and rename it, change t
 | `css/display.css` | card, doc, log, empty, badge, chip, status, dot, avatar (+group, presence), table, data grid (`k-vtable`), tree (`k-tree`) |
 | `css/lists.css` | kbd, stat, list, item, timeline, accordion, fold, chat bubble, markdown view |
 | `css/nav.css` | tabs (+pills, boxed), steps, breadcrumbs, pagination, progress (+indeterminate), radial, spinner, dots, tooltip (`data-tip`) |
-| `css/overlay.css` | menu, combobox, popover, dialog, toast, alert |
+| `css/overlay.css` | menu, combobox, combochip, popover, dialog, toast, alert |
+| `css/window.css` | `k-win*` floating window, settings nav/pane/user button, `k-set-group/row` |
 | `css/chart.css` | chart grid/axes/marks/legend/tooltip/table, sparkline |
 
 Not ported from daisyUI because they're web-page parts, not desktop controls: carousel, hero, footer, device mockups, mask, diff, hover gallery, countdown, calendar grid (native `input[type=date]` is styled instead).

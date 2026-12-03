@@ -24,7 +24,7 @@ $("nav-end").append(inspectBtn, kit.theme.button({ id: "theme-toggle" }), kit.av
 const loading = btn("primary", "refresh", "Save");
 loading.onclick = () => kit.busy(loading, new Promise((r) => setTimeout(r, 1500))).then(() => kit.toast("Saved", "success"));
 const dd = btn("", "caret", "Actions", { id: "demo-dropdown" });
-kit.dropdown(dd, [{ title: "File" }, { label: "Open", value: "open", icon: "folder", hint: "Ctrl+O" }, { label: "Duplicate", value: "dup", icon: "copy" }, { sep: true }, { label: "Delete", value: "del", icon: "trash", danger: true }, { label: "Disabled", value: "x", disabled: true }], (v) => kit.toast("Picked " + v));
+kit.dropdown(dd, [{ title: "File" }, { label: "Your account", value: "acct", icon: "user", badge: "Not signed in", feature: true, sub: [{ label: "Sign in", value: "signin", icon: "user" }, { label: "Create account", value: "signup", icon: "plus" }, { sep: true }, { label: "Manage account", value: "manage", icon: "settings" }] }, { label: "Open", value: "open", icon: "folder", hint: "⌘O" }, { label: "History", value: "hist", icon: "clock", sub: [{ title: "Recent" }, { label: "Run #128", value: "r128", icon: "file" }, { label: "Run #127", value: "r127", icon: "file" }, { label: "Run #126", value: "r126", icon: "file" }, { sep: true }, { label: "Show full history", value: "history", icon: "clock", hint: "⌘Y" }, { label: "Clear history…", value: "clear", icon: "trash", danger: true }] }, { label: "Help", value: "help", icon: "info", sub: [{ label: "About the app", value: "about", icon: "info" }, { label: "What's new", value: "new", icon: "star" }, { label: "Help center", value: "center", icon: "link", hint: "⇧⌘/" }, { sep: true }, { label: "Report an issue…", value: "report", icon: "warn", hint: "⌥⇧⌘I" }] }, { label: "Duplicate", value: "dup", icon: "copy" }, { sep: true }, { label: "Delete", value: "del", icon: "trash", danger: true }, { label: "Disabled", value: "x", disabled: true }], (v) => kit.toast("Picked " + v));
 const ctx = el("div", { className: "k-doc", id: "demo-context", textContent: "Right-click here for a context menu", style: "padding:18px;text-align:center" });
 kit.contextMenu(ctx, [{ label: "Copy", value: "copy", icon: "copy" }, { label: "Rename", value: "rename", icon: "edit" }, { sep: true }, { label: "Delete", value: "delete", icon: "trash", danger: true }], (v) => kit.toast("Context: " + v));
 const seg = html('<div class="k-seg" id="demo-seg"><button class="k-seg-item" aria-pressed="true" data-value="day">Day</button><button class="k-seg-item" aria-pressed="false" data-value="week">Week</button><button class="k-seg-item" aria-pressed="false" data-value="month">Month</button></div>').firstChild;
@@ -70,7 +70,7 @@ $("sections").append(section("Effects (k-fx-*)",
 // ---------- Inputs ----------
 const combo1 = kit.combobox({ options: ["Hanoi", "Ho Chi Minh City", "Da Nang", "Hue", "Can Tho"], placeholder: "City", onChange: (v) => kit.toast("City: " + v) });
 combo1.id = "demo-combo";
-const combo2 = kit.combobox({ options: ["Go", "Rust", "C#", "TypeScript", "Python", "Kotlin"], value: ["Go", "C#"], multiple: true, placeholder: "Languages" });
+const combo2 = kit.combochip({ options: ["Go", "Rust", "C#", "TypeScript", "Python", "Kotlin"], value: ["Go", "C#"], placeholder: "Languages" });
 combo2.id = "demo-combo-multi";
 const rate = kit.rating({ value: 3, onChange: (v) => kit.toast("Rated " + v) });
 rate.id = "demo-rating";
@@ -88,7 +88,7 @@ $("sections").append(section("Inputs",
     el("label", { className: "k-field" }, el("span", { className: "k-field-label", textContent: "Sizes" }), el("div", { className: "k-row" }, el("input", { className: "k-input k-input-sm", placeholder: "sm" }), el("input", { className: "k-input k-input-lg", placeholder: "lg" }))),
     el("label", { className: "k-field" }, el("span", { className: "k-field-label", textContent: "Select (k-select)" }), html('<select class="k-select"><option>Light</option><option>Dark</option><option>System</option></select>')),
     el("div", { className: "k-field" }, el("span", { className: "k-field-label", textContent: "Combobox (search)" }), combo1),
-    el("div", { className: "k-field" }, el("span", { className: "k-field-label", textContent: "Combobox (multiple)" }), combo2),
+    el("div", { className: "k-field" }, el("span", { className: "k-field-label", textContent: "Combochip (multiple)" }), combo2),
     el("label", { className: "k-field" }, el("span", { className: "k-field-label", textContent: "Date / time" }), el("div", { className: "k-row" }, el("input", { className: "k-input", type: "date" }), el("input", { className: "k-input", type: "time" }))),
     el("label", { className: "k-field" }, el("span", { className: "k-field-label", textContent: "Textarea" }), el("textarea", { className: "k-textarea", placeholder: "Notes…" })),
     el("label", { className: "k-field" }, el("span", { className: "k-field-label", textContent: "File (drag & drop)" }), el("input", { className: "k-file", type: "file" })),
@@ -169,6 +169,15 @@ $("sections").append(section("Overlays",
   row("kit.toast", ...["info", "success", "warn", "danger"].map((i) => btn(i + " soft", null, i, { onclick: () => kit.toast("A " + i + " toast", i) }))),
   row("kit.drawer", btn("", "menu", "Left drawer", { id: "demo-drawer", onclick: () => kit.drawer({ title: "Navigation", body: html('<nav class="k-sidenav"><a class="k-sidenav-item" aria-current="page">Dashboard</a><a class="k-sidenav-item">Runs</a><a class="k-sidenav-item">Settings</a></nav>') }) }),
     btn("", "settings", "Right drawer", { onclick: () => kit.drawer({ title: "Settings", side: "right", body: el("div", { className: "k-stack" }, el("label", { className: "k-choice" }, el("input", { type: "checkbox", role: "switch", className: "k-switch", checked: true }), "Auto refresh")) }) })),
+  row("kit.win / kit.settings", btn("", "settings", "Settings window", { id: "demo-settings", onclick: () => kit.settings({
+    sections: [
+      { id: "general", label: "General", group: "Settings", desc: "Basic preferences.", render: () => kit.settingsGroup("General", kit.settingsRow("Enable telemetry", "Share usage data to help improve the app.", el("input", { type: "checkbox", role: "switch", className: "k-switch" })), kit.settingsRow("Marketing emails", "Receive product updates and tips.", el("input", { type: "checkbox", role: "switch", className: "k-switch" }))) },
+      { id: "appearance", label: "Appearance", group: "Settings", render: () => kit.settingsGroup("Theme", kit.settingsRow("Dark mode", "Follow the kit theme.", btn("sm", "moon", "Toggle", { onclick: () => kit.theme && kit.theme() }))) },
+      { id: "account", label: "Account", title: "Account", desc: "Manage your plan and credentials.", render: () => kit.settingsGroup("Account", kit.settingsRow("Email", "you@example.com", btn("sm", null, "Sign out"))) },
+    ],
+    user: { name: "Dao Minh Ngoc", email: "you@example.com", section: "account" },
+  }) }),
+    btn("", "file", "Plain window", { onclick: () => kit.win({ title: "Plain window", body: "Drag the header, resize the corner, toggle maximize, close with X or Esc.", modal: false }) })),
   row("kit.popover", pop),
   row("k-fab (inline here)", btn("primary k-fab", "plus", null, { ariaLabel: "New", style: "position:static" })),
 ));

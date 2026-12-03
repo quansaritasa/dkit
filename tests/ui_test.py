@@ -149,7 +149,8 @@ class Gallery(Server):
         self.page.click("#demo-dropdown")
         self.page.wait_for_selector(".k-menu")
         self.assertEqual(self.page.get_attribute("#demo-dropdown", "aria-expanded"), "true")
-        self.page.keyboard.press("ArrowDown")
+        for _ in range(4):
+            self.page.keyboard.press("ArrowDown")
         self.page.keyboard.press("Enter")
         self.page.wait_for_selector(".k-toast:has-text('Picked dup')")
         self.assertEqual(self.page.locator(".k-menu").count(), 0)
@@ -257,6 +258,47 @@ class Gallery(Server):
         self.page.wait_for_selector(".k-drawer", state="detached")
         self.page.click("#demo-switch")
         self.assertFalse(self.page.is_checked("#demo-switch"))
+
+    def test_dropdown_submenu(self):
+        self.page.locator("#demo-dropdown").scroll_into_view_if_needed()
+        self.page.click("#demo-dropdown")
+        self.page.hover(".k-menu-item:has-text('Help')")
+        self.page.wait_for_selector("[data-k-sub] .k-menu-item:has-text('Help center')")
+        self.page.hover(".k-menu-item:has-text('History')")
+        self.page.wait_for_selector("[data-k-sub] .k-menu-item:has-text('Show full history')")
+        self.page.hover(".k-menu-item:has-text('Your account')")
+        self.page.wait_for_selector("[data-k-sub] .k-menu-item:has-text('Sign in')")
+        self.page.hover(".k-menu-item:has-text('Open')")
+        self.page.wait_for_selector("[data-k-sub]", state="detached")
+        self.page.click(".k-menu-item:has-text('Help')")
+        self.page.click("[data-k-sub] .k-menu-item:has-text('Help center')")
+        self.page.wait_for_selector(".k-toast:has-text('Picked center')")
+        self.assertEqual(self.page.locator(".k-menu").count(), 0)
+
+    def test_settings_window(self):
+        self.page.click("#demo-settings")
+        self.page.wait_for_selector(".k-win .k-win-pane")
+        box = self.page.locator(".k-win")
+        self.page.wait_for_timeout(400)
+        r = box.bounding_box()
+        vw = self.page.viewport_size
+        self.assertAlmostEqual(r["x"] + r["width"] / 2, vw["width"] / 2, delta=2)
+        self.page.click(".k-win-nav .k-sidenav-item:has-text('Appearance')")
+        self.page.wait_for_selector(".k-win-pane h2:has-text('Appearance')")
+        self.page.click(".k-win-user")
+        self.page.wait_for_selector(".k-win-pane h2:has-text('Account')")
+        self.page.mouse.move(r["x"] + 40, r["y"] + 20)
+        self.page.mouse.down()
+        self.page.mouse.move(r["x"] + 140, r["y"] + 70)
+        self.page.mouse.up()
+        r2 = box.bounding_box()
+        self.assertAlmostEqual(r2["x"] - r["x"], 100, delta=2)
+        self.page.click(".k-win-head .k-btn >> nth=0")
+        self.assertTrue(box.evaluate("e => e.hasAttribute('data-max')"))
+        self.page.click(".k-win-head .k-btn >> nth=0")
+        self.assertFalse(box.evaluate("e => e.hasAttribute('data-max')"))
+        self.page.click(".k-win-head .k-btn >> nth=1")
+        self.page.wait_for_selector(".k-win-layer", state="detached")
 
     def test_edge_cases_chart_table_nan_popover_toast_rating_pagination(self):
         out = self.kit("""(() => {

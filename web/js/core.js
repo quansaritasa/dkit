@@ -191,6 +191,8 @@ const ICONS = {
   filter: '<path d="M3 4h14l-5.5 6.5V16l-3-1.5v-4z"/>',
   chart: '<path d="M4 16V9M9 16V4M14 16v-5"/>',
   home: '<path d="M3 9l7-6 7 6v8H3z"/><path d="M8 17v-5h4v5"/>',
+  maximize: '<rect x="4" y="4" width="12" height="12" rx="1.5"/>',
+  restore: '<rect x="4" y="7" width="9" height="9" rx="1.5"/><path d="M7 7V5.5A1.5 1.5 0 0 1 8.5 4h6A1.5 1.5 0 0 1 16 5.5v6a1.5 1.5 0 0 1-1.5 1.5H13"/>',
   logout: '<path d="M8 4H4v12h4M12 6l4 4-4 4M16 10H8"/>',
 };
 export const iconNames = Object.keys(ICONS);
