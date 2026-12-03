@@ -1,0 +1,22 @@
+name: BenchDkit
+options:
+  bundleIdPrefix: dev.dkit.bench
+  deploymentTarget: { iOS: "16.4" }
+targets:
+  BenchDkit:
+    type: application
+    platform: iOS
+    sources:
+      - App
+      - { path: build/www, type: folder, buildPhase: resources }
+    dependencies: [{ framework: build/Kitmobile.xcframework }]
+    info:
+      path: build/Info.plist
+      properties:
+        UILaunchScreen: {}
+        NSAppTransportSecurity: { NSAllowsLocalNetworking: true }
+        NSLocalNetworkUsageDescription: Reports bench timings to the host Mac.
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: dev.dkit.bench.dkit
+      DEVELOPMENT_TEAM: ${DEVELOPMENT_TEAM}
+      CODE_SIGN_STYLE: Automatic

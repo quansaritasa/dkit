@@ -1,0 +1,12 @@
+results/raw.jsonl
+results/collector*
+dkit-ios/build/
+dkit-ios/BenchDkit.xcodeproj/
+flutter/build/
+flutter/.dart_tool/
+flutter/ios/Pods/
+rn/node_modules/
+rn/ios/build/
+rn/ios/Pods/
+swiftui/build/
+rn/ios/build-device/

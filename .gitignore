@@ -5,3 +5,4 @@ go.work.sum
 __pycache__/
 node_modules/
 /templates/wails/desktop/desktop
+/templates/vite-react/dist

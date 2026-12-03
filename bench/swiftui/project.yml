@@ -1,0 +1,19 @@
+name: BenchSwiftUI
+options:
+  bundleIdPrefix: dev.dkit.bench
+  deploymentTarget: { iOS: "16.4" }
+targets:
+  BenchSwiftUI:
+    type: application
+    platform: iOS
+    sources: [App]
+    info:
+      path: build/Info.plist
+      properties:
+        UILaunchScreen: {}
+        NSAppTransportSecurity: { NSAllowsLocalNetworking: true }
+        NSLocalNetworkUsageDescription: Reports bench timings to the host Mac.
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: dev.dkit.bench.swiftui
+      DEVELOPMENT_TEAM: ${DEVELOPMENT_TEAM}
+      CODE_SIGN_STYLE: Automatic

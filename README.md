@@ -76,6 +76,7 @@ flowchart TB
 | `hosts/tauri/` | crate `dkit-tauri` | Tauri 2 (feature `tauri`) | `Router` (`handle`, `bind`), `dkit_call` command |
 | `templates/wails/` | — | — | Go/Wails starter; `web/gallery.html` shows every control, state, effect and chart |
 | `templates/electron/` | — | — | Electron starter, same page as the Wails one |
+| `templates/vite-react/` | — | — | Vite + React page on dkit. Runs in a browser tab on a mock backend; point it at an Electron or Tauri host for real routes |
 
 The repo root is the Go module (`go.mod`), because `go:embed` can't reach parent folders: `web/web.go` embeds the kit for Go hosts. Electron and Tauri ignore the `.go` files. `go/kitwails` is its own module, so Go apps that skip Wails don't need Go 1.26.
 
@@ -96,6 +97,11 @@ The repo root is the Go module (`go.mod`), because `go:embed` can't reach parent
 2. Switch the three in-repo paths in `main.cjs` to the package paths shown in its comments.
 3. `npm start`.
 4. Routes: `new Router().handle("items/add", async ({ text }) => …)`. Throw `Error("message")` to show a message on the page.
+
+**Vite + React**
+1. Copy `templates/vite-react/`, change the `file:../../web` dependency to `@quansaritasa/dkit`, then `npm i && npm run dev`.
+2. CSS classes work as `className`. Builders (`kit.combobox()`, `kit.theme.button()`) mount through `useKit()`. Custom events such as the `change` on `.k-tabs` need `addEventListener`: React's `onChange` does not see them.
+3. Drop `src/transport.js` to use a real host: Electron and Tauri set the transport themselves.
 
 **Tauri**
 1. Rust: add the crate with `dkit-tauri = { version = "0.2", features = ["tauri"] }` and register it:
