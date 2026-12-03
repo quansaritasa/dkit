@@ -4,6 +4,7 @@
 // core:     el, mods, icon, btn, iconBtn, caret, copyBtn, busy, dialog, confirm, theme, markdown, store, fmtDur, fmtNum, statusClass, statusPill
 // toast:    toast, toast.config({ position, ms })
 // controls: menu, dropdown, contextMenu, popover, combobox, combochip, drawer, table, pagination, rating, avatar (+ delegated ripple/toggle/swap/segmented/tabs/sort/range)
+// calendar: calendar (month grid, optional range), datepicker, daterange (select-style trigger + popover calendar); all take min / max / disabled; ISO "YYYY-MM-DD" values
 // window:   win (floating window: centered, movable, resizable, maximize, close), settings (nav + pane + user button), settingsGroup, settingsRow
 // vtable:   vtable (virtualized table, 100k+ rows)
 // sidebar:  sidebar (collapsible left nav: .k-sidebar, [data-k-sidebar-toggle], [data-collapsed] icon rail)
@@ -13,6 +14,8 @@
 export * from "./js/core.js";
 export * from "./js/toast.js";
 export * from "./js/controls.js";
+export * from "./js/calendar.js";
+export * from "./js/datepicker.js";
 export * from "./js/window.js";
 export * from "./js/vtable.js";
 export * from "./js/sidebar.js";

@@ -187,6 +187,7 @@ const ICONS = {
   link: '<path d="M8.5 11.5l3-3M7 13l-1 1a2.8 2.8 0 0 1-4-4l3-3a2.8 2.8 0 0 1 4 0M13 7l1-1a2.8 2.8 0 0 1 4 4l-3 3a2.8 2.8 0 0 1-4 0"/>',
   external: '<path d="M11 4h5v5M16 4l-7 7M14 12v4H4V6h4"/>',
   calendar: '<rect x="3" y="4.5" width="14" height="12" rx="2"/><path d="M3 8.5h14M7 3v3M13 3v3"/>',
+  today: '<rect x="3" y="4.5" width="14" height="12" rx="2"/><path d="M3 8.5h14M7 3v3M13 3v3"/><circle cx="10" cy="12.5" r="1.2" fill="currentColor"/>',
   clock: '<circle cx="10" cy="10" r="7"/><path d="M10 6v4l3 2"/>',
   filter: '<path d="M3 4h14l-5.5 6.5V16l-3-1.5v-4z"/>',
   chart: '<path d="M4 16V9M9 16V4M14 16v-5"/>',

@@ -73,6 +73,12 @@ const combo1 = kit.combobox({ options: ["Hanoi", "Ho Chi Minh City", "Da Nang", 
 combo1.id = "demo-combo";
 const combo2 = kit.combochip({ options: ["Go", "Rust", "C#", "TypeScript", "Python", "Kotlin"], value: ["Go", "C#"], placeholder: "Languages" });
 combo2.id = "demo-combo-multi";
+const date1 = kit.datepicker({ placeholder: "Pick a date", value: "2026-12-03", disabled: [["2026-12-24", "2026-12-26"], "2026-12-31"], onChange: (v) => kit.toast("Date: " + v) });
+date1.id = "demo-datepicker";
+const cal1 = kit.calendar({ value: "2026-12-03", disabled: [["2026-12-24", "2026-12-26"]] });
+cal1.id = "demo-calendar";
+const range1 = kit.daterange({ value: ["2026-12-07", "2026-12-11"], min: "2026-12-01", disabled: [["2026-12-24", "2026-12-26"]], onChange: (v) => kit.toast("Range: " + v.join(" to ")) });
+range1.id = "demo-daterange";
 const rate = kit.rating({ value: 3, onChange: (v) => kit.toast("Rated " + v) });
 rate.id = "demo-rating";
 const checks = (cls) => INTENTS.slice(0, 5).map((i, n) => el("input", { type: cls === "k-radio" ? "radio" : "checkbox", name: cls === "k-radio" ? "rg" : undefined, className: cls + " " + cls + "-" + i, checked: n < 3, ariaLabel: i }));
@@ -90,7 +96,10 @@ $("sections").append(section("Inputs",
     el("label", { className: "k-field" }, el("span", { className: "k-field-label", textContent: "Select (k-select)" }), html('<select class="k-select"><option>Light</option><option>Dark</option><option>System</option></select>')),
     el("div", { className: "k-field" }, el("span", { className: "k-field-label", textContent: "Combobox (search)" }), combo1),
     el("div", { className: "k-field" }, el("span", { className: "k-field-label", textContent: "Combochip (multiple)" }), combo2),
-    el("label", { className: "k-field" }, el("span", { className: "k-field-label", textContent: "Date / time" }), el("div", { className: "k-row" }, el("input", { className: "k-input", type: "date" }), el("input", { className: "k-input", type: "time" }))),
+    el("div", { className: "k-field" }, el("span", { className: "k-field-label", textContent: "Datepicker (disabled: Dec 24-26, 31)" }), date1),
+    el("div", { className: "k-field" }, el("span", { className: "k-field-label", textContent: "Daterange (kit.daterange)" }), range1),
+    el("div", { className: "k-field" }, el("span", { className: "k-field-label", textContent: "Calendar (disabled: Dec 24-26)" }), cal1),
+    el("label", { className: "k-field" }, el("span", { className: "k-field-label", textContent: "Date / time (native)" }), el("div", { className: "k-row" }, el("input", { className: "k-input", type: "date" }), el("input", { className: "k-input", type: "time" }))),
     el("label", { className: "k-field" }, el("span", { className: "k-field-label", textContent: "Textarea" }), el("textarea", { className: "k-textarea", placeholder: "Notes…" })),
     el("label", { className: "k-field" }, el("span", { className: "k-field-label", textContent: "File (drag & drop)" }), el("input", { className: "k-file", type: "file" })),
   ),

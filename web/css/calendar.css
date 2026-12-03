@@ -1,0 +1,27 @@
+/* calendar.css — kit.calendar (month grid) and kit.datepicker (trigger styled in overlay.css next to combobox). */
+.k-calendar { --k-cal-cell: 2.25rem; display: inline-flex; flex-direction: column; gap: var(--k-s-2); width: calc(var(--k-cal-cell) * 7 + var(--k-s-2) * 2); padding: var(--k-s-2); user-select: none }
+.k-popover > .k-calendar { padding: 0 }
+.k-calendar-head { display: grid; grid-template-columns: var(--k-h-sm) 1fr var(--k-h-sm); align-items: center }
+.k-calendar-nav { display: flex; align-items: center; justify-content: center; min-width: 0 }
+.k-calendar-title { height: var(--k-h-sm); padding: 0 var(--k-s-2); border: 0; border-radius: var(--k-r); background: none; color: var(--k-ink); font: inherit; font-size: var(--k-fs-lg); font-weight: 600; cursor: pointer; outline: none }
+.k-calendar-title:hover:not(:disabled) { background: var(--k-soft) }
+.k-calendar-title:focus-visible { box-shadow: var(--k-fx-focus) }
+.k-calendar-title:disabled { cursor: default }
+.k-calendar-grid, .k-calendar-days, .k-calendar-cells { display: grid; grid-template-columns: repeat(7, 1fr) }
+.k-calendar-grid { row-gap: var(--k-s-1) }
+.k-calendar-days { grid-column: 1 / -1 }
+.k-calendar-row { display: contents }
+.k-calendar-cells { grid-template-columns: repeat(3, 1fr); gap: var(--k-s-1) }
+.k-calendar-cells .k-calendar-day { height: calc(var(--k-cal-cell) * 1.5) }
+.k-calendar [hidden] { display: none }
+.k-calendar-wd { text-align: center; font-size: var(--k-fs-sm); color: var(--k-faint) }
+.k-calendar-day { height: var(--k-cal-cell); border: 0; border-radius: var(--k-r); background: none; color: var(--k-text); font-size: var(--k-fs-md); cursor: pointer; outline: none; transition: background var(--k-fx-speed), color var(--k-fx-speed) }
+.k-calendar-day:hover:not([aria-disabled="true"]) { background: var(--k-soft); color: var(--k-ink) }
+.k-calendar-day:focus-visible { box-shadow: var(--k-fx-focus) }
+.k-calendar-day[data-out] { color: var(--k-faint) }
+.k-calendar-day[aria-current="date"] { box-shadow: inset 0 0 0 1px var(--k-accent); color: var(--k-ink) }
+.k-calendar-day[aria-selected="true"] { background: var(--k-accent); color: var(--k-on-accent); font-weight: 600 }
+.k-calendar-day[aria-selected="true"]:focus-visible { box-shadow: var(--k-fx-focus) }
+.k-calendar-day[data-in] { background: var(--k-accent-soft); border-radius: 0; color: var(--k-ink) }
+.k-calendar-day[aria-disabled="true"] { opacity: .35; cursor: not-allowed; text-decoration: line-through }
+.k-daterange { min-width: 15rem }

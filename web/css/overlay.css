@@ -21,9 +21,9 @@
 .k-menu-empty { padding: var(--k-s-3); color: var(--k-faint); font-size: var(--k-fs-md); text-align: center }
 
 /* Combobox (kit.combobox) shows one value, combochip (kit.combochip) shows many as removable chips; both look like a select */
-.k-combobox, .k-combochip { display: flex; align-items: center; flex-wrap: wrap; gap: var(--k-s-1); min-height: var(--k-h); padding: var(--k-s-1) var(--k-s-6) var(--k-s-1) var(--k-s-2); text-align: left; cursor: pointer; height: auto }
-.k-combobox[aria-disabled="true"], .k-combochip[aria-disabled="true"] { opacity: .55; cursor: not-allowed; background: var(--k-soft) }
-.k-combobox-placeholder, .k-combochip-placeholder { color: var(--k-faint) }
+.k-combobox, .k-combochip, .k-datepicker { display: flex; align-items: center; flex-wrap: wrap; gap: var(--k-s-1); min-height: var(--k-h); padding: var(--k-s-1) var(--k-s-6) var(--k-s-1) var(--k-s-2); text-align: left; cursor: pointer; height: auto }
+.k-combobox[aria-disabled="true"], .k-combochip[aria-disabled="true"], .k-datepicker[aria-disabled="true"] { opacity: .55; cursor: not-allowed; background: var(--k-soft) }
+.k-combobox-placeholder, .k-combochip-placeholder, .k-datepicker-placeholder { color: var(--k-faint) }
 
 /* Popover: anchored panel with any content (kit.popover) */
 .k-popover { position: fixed; z-index: 1100; padding: var(--k-s-3) var(--k-s-4); background: var(--k-raised); border: 1px solid var(--k-line); border-radius: var(--k-r); box-shadow: var(--k-shadow-pop); animation: k-drop var(--k-fast) var(--k-ease); max-width: 22.5rem }

@@ -178,6 +178,11 @@ kit.settings({ sections: [{ id, label, group, render }], user: { name, email, se
 // Builders
 kit.combobox({ options, value, search, placeholder, onChange });  // searchable dropdown, one value
 kit.combochip({ options, value: [], search, placeholder, onChange });  // searchable dropdown, many values as removable chips
+kit.calendar({ value, range, min, max, disabled, firstDay: 1, locale, onChange });  // month grid, ISO "YYYY-MM-DD" values; click the title for month and year views; range: true picks [from, to]
+kit.datepicker({ value, min, max, disabled, firstDay, locale, placeholder, onChange });  // select-style trigger, calendar in a popover
+kit.daterange({ value: [from, to], min, max, disabled, firstDay, locale, placeholder, onChange });  // same trigger, picks both ends, popover closes on the second click
+// disabled (all three): ISO day | [from, to] (null = open-ended) | (iso) => bool | an array of those, e.g. [["2026-12-24", "2026-12-26"], "2026-12-31", [null, "2026-01-01"], (d) => isHoliday(d)]
+// A range can't stretch across a disabled day: after the first click, days past the nearest disabled day are disabled too.
 kit.table(columns, rows, { variants: "striped hover compact sticky", sortable: true });
 kit.vtable(columns, rows, { sortable, resize, pin, select: "single"|"multi", rowKey, onSelect, onEdit, onRow });  // virtualized data grid, 100k+ rows; column { editable }; height via --k-vtable-h; .setRows(rows) .scrollToIndex(i) .selected() .clearSelection() .columnWidths()
 kit.tree(nodes, { selected, expanded, load, onSelect, toggleOnClick, icons });  // nav menu or folder view; node { id, label, icon, children | lazy }; keyboard + lazy load; virtualized, 100k+ nodes. Unique ids. Height grows to fit up to --k-tree-h (default 100dvh)
@@ -252,7 +257,8 @@ Copy the `[data-theme="dark"]` block in `css/tokens.css` and rename it, change t
 | `css/display.css` | card, doc, log, empty, badge, chip, status, dot, avatar (+group, presence), table, data grid (`k-vtable`), tree (`k-tree`) |
 | `css/lists.css` | kbd, stat, list, item, timeline, accordion, fold, chat bubble, markdown view |
 | `css/nav.css` | tabs (+pills, boxed), steps, breadcrumbs, pagination, progress (+indeterminate), radial, spinner, dots, tooltip (`data-tip`) |
-| `css/overlay.css` | menu, combobox, combochip, popover, dialog, toast, alert |
+| `css/overlay.css` | menu, combobox, combochip, datepicker trigger, popover, dialog, toast, alert |
+| `css/calendar.css` | calendar, datepicker, daterange popover grid |
 | `css/window.css` | `k-win*` floating window, settings nav/pane/user button, `k-set-group/row` |
 | `css/chart.css` | chart grid/axes/marks/legend/tooltip/table, sparkline |
 
