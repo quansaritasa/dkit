@@ -52,7 +52,7 @@ class Shortcuts(KitPage):
         d.wait_for()
         text = d.inner_text()
         for s in ("Nav", "Edit", "Open palette", "Go to top", "Show keyboard shortcuts"):
-            self.assertIn(s, text)
+            self.assertIn(s.lower(), text.lower())  # headings are upper-cased by CSS
         self.assertNotIn("Gated", text)
         self.page.keyboard.press("Escape")
         self.page.wait_for_selector("dialog.k-shortcuts", state="detached")
