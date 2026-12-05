@@ -14,7 +14,7 @@
 // shortcuts: shortcuts.register({ keys: "mod+k", label, group, run, when, allowInInput }) -> unregister, shortcuts.help() (bound to ?)
 // palette:  palette({ items: [{ id, label, group, hint, icon, run }] | () => items, placeholder, recent }) (command palette, mod+k reopens the last one)
 // dropzone: dropzone(target, { accept, max, maxBytes, onChange }) -> { files, open, clear, destroy } (drag-drop, paste, picker, thumbnail strip)
-// inspector: inspector (optional kit/inspector pack; auto-bound to Ctrl/Cmd + Shift + . on load)
+// inspector: inspector (optional kit/inspector pack; auto-bound to Ctrl/Cmd + Shift + , or Ctrl/Cmd + \ on load)
 export * from "./js/os.js";
 export * from "./js/core.js";
 export * from "./js/toast.js";

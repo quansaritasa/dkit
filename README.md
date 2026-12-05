@@ -69,7 +69,7 @@ flowchart TB
 |---|---|---|---|
 | `web/` | npm `@quansaritasa/dkit`; Go `github.com/quansaritasa/dkit/web` | nothing | The UI kit: `kit.css` + `css/*`, `kit.js` + `js/*` |
 | `web/md/` | Go `…/dkit/web/md`; npm `@quansaritasa/dkit/md/*` | — | Optional markdown pack (md-editor + marked, ~150 KB) |
-| `web/inspector/` | Go `…/dkit/web/inspector`; npm `@quansaritasa/dkit/inspector/*` | — | Optional ui-inspector pack (~325 KB); `kit.js` binds Ctrl/Cmd + Shift + `.` when its script is loaded |
+| `web/inspector/` | Go `…/dkit/web/inspector`; npm `@quansaritasa/dkit/inspector/*` | — | Optional ui-inspector pack (~325 KB); `kit.js` binds Ctrl/Cmd + Shift + `,` or Ctrl/Cmd + `\` when its script is loaded |
 | `go/kit/` | Go `github.com/quansaritasa/dkit/go/kit` | Go 1.24, stdlib | Router, events, asset overlay, browser dev server |
 | `go/kitwails/` | Go module `github.com/quansaritasa/dkit/go/kitwails` | Go 1.26, Wails v3.0.0 | `kitwails.Run(app, opts)`: window, tray, bound `Bridge`, events |
 | `hosts/electron/` | npm `@quansaritasa/dkit-electron` | Electron | `Router`, `attach(router, ipcMain)`, `emitter(webContents)`, `serve()` for `app://`, `preload.cjs` |
@@ -151,7 +151,7 @@ Both are off until mounted. Apps that skip them pay nothing.
 | Pack | Mount | Page |
 |---|---|---|
 | `md` | `"md": md.Files` | Load the CSS and scripts listed in `web/md/md.go`, then `kit.markdown(key, text)` renders markdown. |
-| `inspector` | `"inspector": inspector.Files` | `<script src="/kit/inspector/ui-inspector.js"></script>` **before** the kit module. `kit.js` then binds **Ctrl/Cmd + Shift + `.`** to toggle the inspector: hover a control, click to pin it, copy its selector or styles for an AI prompt. |
+| `inspector` | `"inspector": inspector.Files` | `<script src="/kit/inspector/ui-inspector.js"></script>` **before** the kit module. `kit.js` then binds **Ctrl/Cmd + Shift + `,` or Ctrl/Cmd + `\`** to toggle the inspector: hover a control, click to pin it, copy its selector or styles for an AI prompt. |
 
 Rebind the inspector key with `kit.inspector({ shortcut: "Mod+Shift+I" })`; `shortcut: null` leaves it unbound. Other options (`tree`, `selectors`, `ignore`, `onCopy`, `onToggle`) are in the upstream ui-inspector README. Non-Go hosts serve `web/inspector/` under `/kit/inspector/` themselves (npm: `@quansaritasa/dkit/inspector/ui-inspector.js`).
 
@@ -316,4 +316,4 @@ Not run here:
 
 ## Versioning
 
-Tag `v0.5.0` (root module: web, md, inspector, go/kit) and `go/kitwails/v0.4.0` (Go's submodule tag format). npm packages and the crate use the same version number.
+Tag `v0.5.0` (root module: web, md, inspector, go/kit) and `go/kitwails/v0.5.0` (Go's submodule tag format). npm packages and the crate use the same version number.

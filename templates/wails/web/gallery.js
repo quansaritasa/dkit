@@ -12,7 +12,7 @@ const html = (s) => { const t = document.createElement("template"); t.innerHTML 
 
 const inspectBtn = btn("sm soft primary", "search", "Inspect", {
   id: "demo-inspect",
-  attrs: { "data-tip": "Toggle UI Inspector (Ctrl/Cmd + Shift + .)", "data-tip-pos": "bottom", "data-inspect-toggle": "", "aria-pressed": "false" },
+  attrs: { "data-tip": "Toggle UI Inspector (Ctrl/Cmd + Shift + , or Ctrl/Cmd + \\)", "data-tip-pos": "bottom", "data-inspect-toggle": "", "aria-pressed": "false" },
   onclick: () => window.UIInspector && window.UIInspector.toggle(),
 });
 kit.inspector({

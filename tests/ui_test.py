@@ -426,7 +426,7 @@ class Gallery(Server):
         self.page.keyboard.press("Escape")
         self.assertFalse(self.page.evaluate("window.UIInspector.isOn()"))
         mac = self.page.evaluate("/mac/i.test((navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform)")
-        self.page.keyboard.press(("Meta" if mac else "Control") + "+Shift+Period")  # upstream default shortcut, no kit override
+        self.page.keyboard.press(("Meta" if mac else "Control") + "+Shift+Comma")  # upstream default shortcut, no kit override
         self.assertTrue(self.page.evaluate("window.UIInspector.isOn()"))
         self.page.keyboard.press("Escape")
 
