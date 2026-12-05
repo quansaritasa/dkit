@@ -1,0 +1,106 @@
+// palette.js — command palette: a centered k-dialog.k-palette with a search input and a keyboard list.
+// await palette({ items: [{ id, label, group, hint, icon, run }] | () => items, placeholder, recent: true }) -> chosen item | null
+// Arrows move, Enter runs, Esc closes. Recent ids live in kit.store. mod+k reopens the last palette that was opened.
+import { el, icon, store } from "./core.js";
+import { register } from "./shortcuts.js";
+
+const KEY = "kit-palette-recent";
+let open = false, last = null;
+
+// Returns match positions for a substring first, else an in-order subsequence; null when no match.
+function match(text, q) {
+  const t = text.toLowerCase(), i = t.indexOf(q);
+  if (i >= 0) return { score: i, at: Array.from({ length: q.length }, (_, n) => i + n) };
+  const at = [];
+  let p = 0;
+  for (const c of q) { p = t.indexOf(c, p); if (p < 0) return null; at.push(p++); }
+  return { score: 100 + at[at.length - 1] - at[0], at };
+}
+function mark(text, at) {
+  const out = document.createDocumentFragment(), set = new Set(at || []);
+  let run = "", on = false;
+  const flush = () => { if (run) out.append(on ? el("mark", { className: "k-palette-mark", textContent: run }) : document.createTextNode(run)); run = ""; };
+  [...text].forEach((c, i) => { if (set.has(i) !== on) { flush(); on = !on; } run += c; });
+  flush();
+  return out;
+}
+function filter(items, q, recent) {
+  q = q.trim().toLowerCase();
+  if (!q) {
+    if (!recent.length) return items.map((item) => ({ item }));
+    const ids = recent.map((id) => items.find((x) => x.id === id)).filter(Boolean);
+    return [...ids.map((item) => ({ item, group: "Recent" })), ...items.filter((x) => !ids.includes(x)).map((item) => ({ item }))];
+  }
+  const out = [];
+  for (const item of items) {
+    const a = match(item.label || "", q), g = item.group ? match(item.group, q) : null;
+    if (a || g) out.push({ item, at: a && a.at, score: a ? a.score : 200 + g.score });
+  }
+  return out.sort((x, y) => x.score - y.score);
+}
+
+export function palette({ items = [], placeholder = "Type a command…", recent = true } = {}) {
+  if (open) return Promise.resolve(null);
+  last = { items, placeholder, recent };
+  open = true;
+  return new Promise((resolve) => {
+    const prev = document.activeElement;
+    const all = (typeof items === "function" ? items() : items) || [];
+    const d = el("dialog", { className: "k-dialog k-palette" });
+    const input = el("input", { className: "k-input k-palette-input", type: "text", placeholder, spellcheck: false, autocomplete: "off" });
+    const list = el("div", { className: "k-palette-list", role: "listbox" });
+    input.setAttribute("role", "combobox");
+    let rows = [], idx = 0, done = false;
+    const close = (v) => {
+      if (done) return;
+      done = true; open = false;
+      d.close(); d.remove();
+      if (prev && prev.isConnected && prev.focus) prev.focus({ preventScroll: true });
+      resolve(v);
+      if (v) {
+        if (recent) store.set(KEY, [v.id, ...store.get(KEY, []).filter((x) => x !== v.id)].slice(0, 5));
+        if (typeof v.run === "function") v.run(v);
+      }
+    };
+    const setActive = (n) => {
+      const nodes = list.querySelectorAll(".k-menu-item");
+      if (!nodes.length) return;
+      idx = (n + nodes.length) % nodes.length;
+      nodes.forEach((x, i) => { if (i === idx) { x.setAttribute("data-active", ""); x.scrollIntoView({ block: "nearest" }); } else x.removeAttribute("data-active"); });
+      input.setAttribute("aria-activedescendant", nodes[idx].id);
+    };
+    const render = () => {
+      rows = filter(all, input.value, recent ? store.get(KEY, []) : []);
+      list.replaceChildren();
+      if (!rows.length) list.append(el("div", { className: "k-menu-empty", textContent: "No matches" }));
+      let g;
+      rows.forEach((r, i) => {
+        const grp = r.group || r.item.group || "";
+        if (grp !== g) { g = grp; if (g) list.append(el("div", { className: "k-menu-title", textContent: g })); }
+        const b = el("button", { className: "k-menu-item", type: "button", id: "k-palette-" + i, role: "option" });
+        if (r.item.icon) b.append(icon(r.item.icon));
+        b.append(el("span", { className: "k-palette-label" }, mark(r.item.label || "", r.at)));
+        if (r.item.hint) b.append(el("span", { className: "k-menu-hint", textContent: r.item.hint }));
+        b.onclick = () => close(r.item);
+        b.onmousemove = () => { if (idx !== i) setActive(i); };
+        list.append(b);
+      });
+      setActive(0);
+    };
+    input.oninput = render;
+    d.onkeydown = (e) => {
+      if (e.key === "ArrowDown") { e.preventDefault(); setActive(idx + 1); }
+      else if (e.key === "ArrowUp") { e.preventDefault(); setActive(idx - 1); }
+      else if (e.key === "Enter" && rows[idx] && !e.isComposing) { e.preventDefault(); close(rows[idx].item); }
+    };
+    d.oncancel = (e) => { e.preventDefault(); close(null); };
+    d.onclick = (e) => { if (e.target === d) close(null); };
+    d.append(input, list);
+    document.body.append(d);
+    d.showModal();
+    render();
+    input.focus();
+  });
+}
+
+register({ keys: "mod+k", label: "Open command palette", group: "General", allowInInput: true, when: () => !!last && !open, run: () => palette(last) });

@@ -46,6 +46,13 @@
 .k-shortcuts-then { font-size: var(--k-fs-xs); color: var(--k-faint) }
 .k-shortcuts-empty { color: var(--k-faint); font-size: var(--k-fs-md); text-align: center }
 
+/* ---------- Command palette (kit.palette): rows reuse .k-menu-item / -title / -hint / -empty ---------- */
+.k-palette { --k-dialog-w: 36rem; margin: 12dvh auto auto; overflow: hidden }
+.k-palette-input { border: 0; border-bottom: 1px solid var(--k-line); border-radius: 0; height: var(--k-h-lg); font-size: var(--k-fs-lg) }
+.k-palette-list { max-height: min(24rem, 60dvh); overflow: auto; padding: var(--k-s-2) 0 }
+.k-palette-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.k-palette-mark { background: none; color: var(--k-accent); font-weight: 700 }
+
 /* ---------- Toast (kit.toast) ---------- */
 .k-toasts { position: fixed; right: var(--k-s-4); bottom: var(--k-s-4); display: flex; flex-direction: column; gap: var(--k-s-2); z-index: 1200; pointer-events: none }
 .k-toasts[data-pos^="top"] { top: var(--k-s-4); bottom: auto }

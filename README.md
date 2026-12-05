@@ -180,6 +180,7 @@ kit.dropdown(button, items, onSelect); kit.contextMenu(el, items, onSelect);
 kit.popover(anchor, content); kit.drawer({ title, body, side: "right" });
 kit.shortcuts.register({ keys: "mod+k", label, group, run, when, allowInInput });  // returns unregister; "mod" = Cmd on macOS, Ctrl elsewhere; chords like "g t"; skipped while typing unless allowInInput
 kit.shortcuts.help();                                  // k-dialog.k-shortcuts listing shortcuts by group; bound to ? by default
+await kit.palette({ items: [{ id, label, group, hint, icon, run }] | () => items, placeholder, recent: true }); // command palette: k-dialog.k-palette, fuzzy match on label and group, arrows/Enter/Esc, recent ids kept in kit.store; resolves the chosen item or null; mod+k reopens the last palette
 kit.sidebar(root, collapsed?);  // collapsible left nav: .k-sidebar + [data-k-sidebar-toggle]; [data-collapsed] = icon rail. Top bar: .k-navbar
 kit.settings({ sections: [{ id, label, group, render }], user: { name, email, section } }); // kit.win({ title, body }): centered, movable, resizable, maximize, X
 
