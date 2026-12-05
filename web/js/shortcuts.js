@@ -75,7 +75,8 @@ function chip(keys) {
 export function help() {
   if (helpOpen) return Promise.resolve(null);
   const groups = new Map();
-  for (const x of entries) if (x.label) (groups.get(x.group) || groups.set(x.group, []).get(x.group)).push(x);
+  const ok = (x) => { try { return !x.when || x.when(); } catch { return false; } };
+  for (const x of entries) if (x.label && ok(x)) (groups.get(x.group) || groups.set(x.group, []).get(x.group)).push(x);
   const body = el("div", { className: "k-shortcuts-body" });
   if (!groups.size) body.append(el("div", { className: "k-shortcuts-empty", textContent: "No shortcuts registered" }));
   for (const [g, list] of groups) {
