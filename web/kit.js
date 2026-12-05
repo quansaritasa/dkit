@@ -10,6 +10,7 @@
 // sidebar:  sidebar (collapsible left nav: .k-sidebar, [data-k-sidebar-toggle], [data-collapsed] icon rail)
 // tree:     tree (nav menu / folder view, keyboard, lazy children)
 // charts:   chart, sparkline
+// shortcuts: shortcuts.register({ keys: "mod+k", label, group, run, when, allowInInput }) -> unregister, shortcuts.help() (bound to ?)
 // inspector: inspector (optional kit/inspector pack; auto-bound to Ctrl/Cmd + Shift + . on load)
 export * from "./js/core.js";
 export * from "./js/toast.js";
@@ -21,4 +22,5 @@ export * from "./js/vtable.js";
 export * from "./js/sidebar.js";
 export * from "./js/tree.js";
 export * from "./js/chart.js";
+export * from "./js/shortcuts.js";
 export * from "./js/inspector.js";

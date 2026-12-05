@@ -37,6 +37,15 @@
 .k-dialog-title { font-weight: 700; color: var(--k-ink); margin-bottom: var(--k-s-2); font-size: var(--k-fs-lg) }
 .k-dialog-foot { display: flex; justify-content: flex-end; gap: var(--k-s-2); padding: var(--k-s-4) var(--k-s-5) var(--k-s-4) }
 
+/* ---------- Shortcuts help (kit.shortcuts.help) ---------- */
+.k-shortcuts .k-dialog-body { white-space: normal }
+.k-shortcuts-body { display: grid; gap: var(--k-s-1); max-height: min(28rem, 60dvh); overflow: auto }
+.k-shortcuts-group { margin-top: var(--k-s-3); font-size: var(--k-fs-xs); font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--k-faint) }
+.k-shortcuts-row { display: flex; align-items: center; justify-content: space-between; gap: var(--k-s-4); min-height: var(--k-h-sm, 1.75rem); font-size: var(--k-fs-md); color: var(--k-text) }
+.k-shortcuts-keys { display: inline-flex; align-items: center; gap: var(--k-s-1); flex: none }
+.k-shortcuts-then { font-size: var(--k-fs-xs); color: var(--k-faint) }
+.k-shortcuts-empty { color: var(--k-faint); font-size: var(--k-fs-md); text-align: center }
+
 /* ---------- Toast (kit.toast) ---------- */
 .k-toasts { position: fixed; right: var(--k-s-4); bottom: var(--k-s-4); display: flex; flex-direction: column; gap: var(--k-s-2); z-index: 1200; pointer-events: none }
 .k-toasts[data-pos^="top"] { top: var(--k-s-4); bottom: auto }
