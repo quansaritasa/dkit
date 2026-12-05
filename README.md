@@ -178,6 +178,10 @@ await kit.dialog({ title, body, buttons: [{ label, value, variants }] });
 await kit.menu(anchorOrPoint, items, { search, align });  // items: { label, value, icon, hint, danger, disabled, checked } | { sep } | { title }
 kit.dropdown(button, items, onSelect); kit.contextMenu(el, items, onSelect);
 kit.popover(anchor, content); kit.drawer({ title, body, side: "right" });
+kit.shortcuts.register({ keys: "mod+k", label, group, run, when, allowInInput });  // returns unregister; "mod" = Cmd on macOS, Ctrl elsewhere; chords like "g t"; skipped while typing unless allowInInput
+kit.shortcuts.help();                                  // k-dialog.k-shortcuts listing shortcuts by group; bound to ? by default
+await kit.palette({ items: [{ id, label, group, hint, icon, run }] | () => items, placeholder, recent: true }); // command palette: k-dialog.k-palette, fuzzy match on label and group, arrows/Enter/Esc, recent ids kept in kit.store; resolves the chosen item or null; mod+k reopens the last palette
+const dz = kit.dropzone(target, { accept: "image/*", max: 8, maxBytes: 10e6, onChange(files) {} }); // attach files to a composer: drag-drop onto target (k-dropzone-over), paste, dz.open() picker; thumbnail strip .k-dropzone (-thumb, -remove); dz.files() -> File[], dz.clear(), dz.destroy(); rejects wrong type/size with kit.toast
 kit.sidebar(root, collapsed?);  // collapsible left nav: .k-sidebar + [data-k-sidebar-toggle]; [data-collapsed] = icon rail. Top bar: .k-navbar
 kit.settings({ sections: [{ id, label, group, render }], user: { name, email, section } }); // kit.win({ title, body }): centered, movable, resizable, maximize, X
 
