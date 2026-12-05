@@ -20,5 +20,6 @@ export * from "./js/window.js";
 export * from "./js/vtable.js";
 export * from "./js/sidebar.js";
 export * from "./js/tree.js";
+export * from "./js/folderpicker.js";
 export * from "./js/chart.js";
 export * from "./js/inspector.js";

@@ -49,3 +49,16 @@
 .k-alert {
   display: flex; align-items: center; gap: var(--k-s-2); color: var(--k-c-text); background: var(--k-c-soft); border: 1px solid var(--k-c-line); border-radius: var(--k-r); padding: var(--k-s-2) var(--k-s-3); font-size: var(--k-fs-md); overflow-wrap: anywhere; animation: k-in var(--k-med) var(--k-ease) }
 .k-alert > button { margin-left: auto; background: none; border: 0; color: inherit; font-size: var(--k-fs-xl); line-height: 1; cursor: pointer }
+
+/* ---------- Folder picker (kit.folderpicker): k-folderpicker on the <dialog>; --k-folderpicker-w / -h size it ---------- */
+.k-folderpicker { --k-dialog-w: var(--k-folderpicker-w, 40rem) }
+.k-folderpicker::backdrop { background: color-mix(in srgb, var(--k-backdrop) 45%, transparent); backdrop-filter: none }
+.k-folderpicker-list, .k-folderpicker-tree { max-height: var(--k-folderpicker-h, 20rem); overflow: auto; border: 1px solid var(--k-line); border-radius: var(--k-r-md); background: var(--k-soft) }
+.k-folderpicker-tree { --k-tree-h: var(--k-folderpicker-h, 20rem) }
+.k-folderpicker-list .k-item { display: flex; flex-direction: column; align-items: flex-start; margin: 0; border: 0; border-bottom: 1px solid var(--k-line); border-radius: 0; background: transparent; transform: none }
+.k-folderpicker-list .k-item::before { display: none }
+.k-folderpicker-list .k-item:hover { background: var(--k-sunken); transform: none }
+.k-folderpicker-list .k-item[aria-current="true"] { background: var(--k-accent-soft); box-shadow: none }
+.k-folderpicker-list .k-item strong { font-weight: 600 }
+.k-folderpicker-where { overflow-wrap: anywhere; color: var(--k-muted) }
+.k-folderpicker-path { flex: 1 }
