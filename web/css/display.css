@@ -16,7 +16,7 @@
 .k-empty-title { font-size: var(--k-fs-xl); font-weight: 700; color: var(--k-ink); margin-bottom: var(--k-s-2) }
 
 /* ---------- Badge (counts, labels), chip (tags), status (state word), dot ---------- */
-.k-badge { display: inline-flex; align-items: center; justify-content: center; gap: var(--k-s-1); min-width: 1.25rem; height: 1.25rem; padding: 0 var(--k-s-2); border-radius: var(--k-r-pill); font-size: var(--k-fs-xs); font-weight: 600; background: var(--k-c); color: var(--k-c-ink); white-space: nowrap; line-height: 1 }
+.k-badge { display: inline-flex; align-items: center; justify-content: center; gap: var(--k-s-1); min-width: 1.25rem; height: 1.25rem; padding: 0 var(--k-s-2); border-radius: var(--k-r-pill); font-size: var(--k-fs-xs); font-weight: 600; background: var(--k-c); color: var(--k-c-ink); white-space: nowrap }
 .k-badge-soft { background: var(--k-c-soft); color: var(--k-c-text); box-shadow: inset 0 0 0 1px var(--k-c-line) }
 .k-badge-outline { background: transparent; color: var(--k-c-text); box-shadow: inset 0 0 0 1px var(--k-c-line) }
 .k-badge-sm { height: 1rem; min-width: 1rem; padding: 0 var(--k-s-1); font-size: var(--k-fs-xs) } .k-badge-lg { height: 1.5rem; padding: 0 var(--k-s-3); font-size: var(--k-fs-sm) }

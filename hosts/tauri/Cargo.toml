@@ -1,6 +1,6 @@
 [package]
 name = "dkit-tauri"
-version = "0.4.0"
+version = "0.5.0"
 edition = "2021"
 description = "dkit host for Tauri 2: one command (dkit_call) dispatching to a method router, plus event emit"
 license = "MIT"

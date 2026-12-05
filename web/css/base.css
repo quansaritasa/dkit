@@ -1,6 +1,8 @@
 /* base.css — reset, typography, focus ring, scrollbars, text helpers. */
 *, *::before, *::after { box-sizing: border-box }
 html, body { height: 100% }
+/* macOS native body is 13px; kit body is 15px (--k-fs-lg). 87.5% puts it at 13.1px. Still follows the user's browser font size. */
+html[data-os="mac"] { font-size: 87.5% }
 body {
   margin: 0; background: var(--k-bg-grad); background-attachment: fixed; color: var(--k-text);
   font: var(--k-fs-lg)/1.5 var(--k-font); font-feature-settings: "cv02", "cv03", "cv04", "cv11";
@@ -36,3 +38,8 @@ button, input, select, textarea { font: inherit; color: inherit }
 /* Icons from kit.icon() */
 .k-icon { display: inline-flex; flex: none }
 .k-icon svg { width: 1.05em; height: 1.05em }
+
+/* Single-line boxed controls: an explicit line-height leaves a fractional half-leading that Blink floors, so
+   labels sit up to 1px high. Inter ships line-gap 0, so `normal` has no leading and centres exactly. */
+:is(.k-btn, .k-badge, .k-chip, .k-status, .k-kbd, .k-seg-item, .k-tab, .k-calendar-day, .k-input-addon, .k-avatar,
+  .k-item, .k-tree-label, .k-vtable-cell, .k-vtable-th, .k-sidenav-label, .k-navbar-brand, .k-combobox-placeholder) { line-height: normal }

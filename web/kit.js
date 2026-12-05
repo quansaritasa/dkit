@@ -1,6 +1,7 @@
 // kit.js — page side of the kit framework. One import gives everything:
 //   import * as kit from "/kit/kit.js";
 // backend:  call, on, transportName, setTransport, electronTransport, tauriTransport, wailsTransport, httpTransport
+// os:       os ("mac" | "win" | "linux" | "other"); also sets <html data-os>, which scales the root font on macOS
 // core:     el, mods, icon, btn, iconBtn, caret, copyBtn, busy, dialog, confirm, theme, markdown, store, fmtDur, fmtNum, statusClass, statusPill
 // toast:    toast, toast.config({ position, ms })
 // controls: menu, dropdown, contextMenu, popover, combobox, combochip, drawer, table, pagination, rating, avatar (+ delegated ripple/toggle/swap/segmented/tabs/sort/range)
@@ -14,6 +15,7 @@
 // palette:  palette({ items: [{ id, label, group, hint, icon, run }] | () => items, placeholder, recent }) (command palette, mod+k reopens the last one)
 // dropzone: dropzone(target, { accept, max, maxBytes, onChange }) -> { files, open, clear, destroy } (drag-drop, paste, picker, thumbnail strip)
 // inspector: inspector (optional kit/inspector pack; auto-bound to Ctrl/Cmd + Shift + . on load)
+export * from "./js/os.js";
 export * from "./js/core.js";
 export * from "./js/toast.js";
 export * from "./js/controls.js";

@@ -87,8 +87,8 @@ The repo root is the Go module (`go.mod`), because `go:embed` can't reach parent
 2. Run:
    ```sh
    export GOPRIVATE=github.com/quansaritasa/*
-   go get github.com/quansaritasa/dkit@v0.4.0
-   cd desktop && go get github.com/quansaritasa/dkit/go/kitwails@v0.4.0 && go mod tidy
+   go get github.com/quansaritasa/dkit@v0.5.0
+   cd desktop && go get github.com/quansaritasa/dkit/go/kitwails@v0.5.0 && go mod tidy
    go run ./cmd/web     # browser dev loop;   cd desktop && go run .   # desktop
    ```
 
@@ -316,4 +316,4 @@ Not run here:
 
 ## Versioning
 
-Tag `v0.4.0` (root module: web, md, inspector, go/kit) and `go/kitwails/v0.4.0` (Go's submodule tag format). npm packages and the crate use the same version number.
+Tag `v0.5.0` (root module: web, md, inspector, go/kit) and `go/kitwails/v0.4.0` (Go's submodule tag format). npm packages and the crate use the same version number.

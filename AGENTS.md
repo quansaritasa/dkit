@@ -13,7 +13,7 @@ Applies to `web/css/*`, `templates/*/web/*.css` and any new kit CSS. Not to `web
 | Layout | `%`, `fr`, `minmax()`, `ch`, `min()`, `clamp()` | Fluid, not fixed. |
 | Media queries | `em` | Follows the user's font size. |
 | Full-height shells | `dvh` | `100vh` overflows behind mobile browser bars. |
-| Root font size | `100%` or unset | Never `px`: it overrides the user's browser setting. |
+| Root font size | `%` or unset | Never `px`: it overrides the user's browser setting. `base.css` sets `html[data-os="mac"]` to `87.5%` (14/16, body = 13px); `js/os.js` sets `data-os`. |
 
 Scales (all in `web/css/tokens.css`):
 
