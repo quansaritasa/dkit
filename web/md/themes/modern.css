@@ -8,8 +8,8 @@
     --mermaid-er-header: color-mix(in srgb, var(--accent) 45%, var(--mermaid-bg));
     --bg: #ffffff;
     --surface: #f6f8fa;
-    --text: #1f2328;
-    --text-secondary: #656d76;
+    --text: #161616;
+    --text-secondary: #454545;
     --border: #d0d7de;
     --accent: #0969da;
     --accent-soft: #ddf4ff;

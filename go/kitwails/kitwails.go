@@ -50,6 +50,8 @@ func Run(a kit.App, o Options) error {
 		o.MinHeight = 480
 	}
 	var quitting atomic.Bool
+	var host atomic.Pointer[pickerHost]
+	bindPicker(a.Router, &host)
 	app := application.New(application.Options{
 		Name:        a.Name,
 		Description: a.Title,
@@ -63,6 +65,7 @@ func Run(a kit.App, o Options) error {
 		Title: a.Title, Width: a.Width, Height: a.Height, MinWidth: o.MinWidth, MinHeight: o.MinHeight,
 		URL: "/", DevToolsEnabled: o.DevTools,
 	})
+	host.Store(&pickerHost{app: app, win: win})
 	cancel := a.Events.Subscribe(func(e kit.Event) { app.Event.Emit(e.Name, e.Data) })
 	defer cancel()
 	if o.Tray {
