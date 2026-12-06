@@ -1,6 +1,6 @@
 {
   "name": "@quansaritasa/dkit-electron",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "description": "dkit host for Electron: method router over IPC, event emit, app:// protocol serving /kit/",
   "main": "main.cjs",
   "files": ["main.cjs", "preload.cjs"],

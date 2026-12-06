@@ -107,6 +107,7 @@ export function folderpicker({ title = "Add a repo", exclude = [], git = true } 
     dlg.addEventListener("close", () => { seq++; resolve(null); dlg.remove(); });
     transportName().then((n) => { native.hidden = n !== "wails"; });
     dlg.showModal();
+    filter.focus();
     scan();
   });
 }
