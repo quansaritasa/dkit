@@ -23,7 +23,7 @@
 .k-navbar-end { margin-left: auto; display: flex; align-items: center; gap: var(--k-s-2) }
 
 /* Sidebar nav (vertical menu inside an aside) */
-.k-sidenav { display: flex; flex-direction: column; gap: var(--k-s-0); padding: var(--k-s-2) }
+.k-sidenav { display: flex; flex-direction: column; gap: var(--k-s-0); padding: var(--k-s-2); min-height: 0; overflow: auto }
 .k-sidenav-item { display: flex; align-items: center; gap: var(--k-s-3); padding: var(--k-s-2) var(--k-s-3); border-radius: var(--k-r); color: var(--k-muted); text-decoration: none; cursor: pointer; border: 0; background: none; text-align: left; font-weight: 550; transition: background var(--k-fx-speed), color var(--k-fx-speed) }
 .k-sidenav-item:hover { background: var(--k-soft); color: var(--k-ink) }
 .k-sidenav-item[aria-current="page"], .k-sidenav-item[aria-selected="true"] { background: var(--k-accent-soft); color: var(--k-accent) }
