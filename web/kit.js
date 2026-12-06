@@ -14,6 +14,7 @@
 // shortcuts: shortcuts.register({ keys: "mod+k", label, group, run, when, allowInInput }) -> unregister, shortcuts.help() (bound to ?)
 // palette:  palette({ items: [{ id, label, group, hint, icon, run }] | () => items, placeholder, recent }) (command palette, mod+k reopens the last one)
 // dropzone: dropzone(target, { accept, max, maxBytes, onChange }) -> { files, open, clear, destroy } (drag-drop, paste, picker, thumbnail strip)
+// remote:   remoteconnect (dialog: QR code, address, copy, rotate token; Go side kit.BindRemote), qrSvg(text)
 // inspector: inspector (optional kit/inspector pack; auto-bound to Ctrl/Cmd + Shift + , or Ctrl/Cmd + \ on load)
 export * from "./js/os.js";
 export * from "./js/core.js";
@@ -26,6 +27,7 @@ export * from "./js/vtable.js";
 export * from "./js/sidebar.js";
 export * from "./js/tree.js";
 export * from "./js/folderpicker.js";
+export * from "./js/remoteconnect.js";
 export * from "./js/chart.js";
 export * from "./js/shortcuts.js";
 export * from "./js/palette.js";

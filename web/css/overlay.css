@@ -75,6 +75,12 @@
   display: flex; align-items: center; gap: var(--k-s-2); color: var(--k-c-text); background: var(--k-c-soft); border: 1px solid var(--k-c-line); border-radius: var(--k-r); padding: var(--k-s-2) var(--k-s-3); font-size: var(--k-fs-md); overflow-wrap: anywhere; animation: k-in var(--k-med) var(--k-ease) }
 .k-alert > button { margin-left: auto; background: none; border: 0; color: inherit; font-size: var(--k-fs-xl); line-height: 1; cursor: pointer }
 
+/* ---------- Remote connect (kit.remoteconnect): k-remote on the <dialog>. The QR stays black on white in every theme, or phones cannot scan it ---------- */
+.k-remote { --k-dialog-w: var(--k-remote-w, 24rem) }
+.k-remote-qr { align-self: center; box-sizing: border-box; width: min(100%, var(--k-remote-qr, 16rem)); padding: var(--k-s-4); border-radius: var(--k-r-md); background: #fff }
+.k-remote-qr svg { display: block; width: 100%; height: auto }
+.k-remote-url { flex: 1; min-width: 0 }
+
 /* ---------- Folder picker (kit.folderpicker): k-folderpicker on the <dialog>; --k-folderpicker-w / -h size it ---------- */
 .k-folderpicker { --k-dialog-w: var(--k-folderpicker-w, 40rem) }
 .k-folderpicker::backdrop { background: color-mix(in srgb, var(--k-backdrop) 45%, transparent); backdrop-filter: none }
