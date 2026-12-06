@@ -342,6 +342,18 @@ class Gallery(Server):
         self.page.wait_for_function("document.querySelector('#demo-sidebar').getBoundingClientRect().width > %f" % (full - 2))
         self.assertIsNone(sb.get_attribute("data-collapsed"))
 
+    def test_sidebar_gap_and_resize(self):
+        sb, body = self.page.locator("#demo-sidebar"), self.page.locator("#demo-sidebar ~ .k-card")
+        self.assertGreater(body.bounding_box()["x"] - (sb.bounding_box()["x"] + sb.bounding_box()["width"]), 4)
+        g = self.page.locator("#demo-sidebar .k-sidebar-grip").bounding_box()
+        x, y = g["x"] + g["width"] / 2, g["y"] + g["height"] / 2
+        full = sb.bounding_box()["width"]
+        self.page.mouse.move(x, y); self.page.mouse.down(); self.page.mouse.move(x + 60, y, steps=5); self.page.mouse.up()
+        self.assertGreater(sb.bounding_box()["width"], full + 40)
+        g = self.page.locator("#demo-sidebar .k-sidebar-grip").bounding_box()
+        self.page.mouse.move(g["x"] + 2, y); self.page.mouse.down(); self.page.mouse.move(sb.bounding_box()["x"] + 10, y, steps=5); self.page.mouse.up()
+        self.assertIsNotNone(sb.get_attribute("data-collapsed"))
+
     def test_dropdown_submenu(self):
         self.page.locator("#demo-dropdown").scroll_into_view_if_needed()
         self.page.click("#demo-dropdown")
