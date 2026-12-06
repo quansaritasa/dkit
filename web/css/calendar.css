@@ -3,7 +3,7 @@
 .k-popover > .k-calendar { padding: 0 }
 .k-calendar-head { display: grid; grid-template-columns: var(--k-h-sm) 1fr var(--k-h-sm); align-items: center }
 .k-calendar-nav { display: flex; align-items: center; justify-content: center; min-width: 0 }
-.k-calendar-title { height: var(--k-h-sm); padding: 0 var(--k-s-2); border: 0; border-radius: var(--k-r); background: none; color: var(--k-ink); font: inherit; font-size: var(--k-fs-lg); font-weight: 600; cursor: pointer; outline: none }
+.k-calendar-title { height: var(--k-h-sm); padding: 0 var(--k-s-2); border: 0; border-radius: var(--k-r); background: none; color: var(--k-ink); font: inherit; font-size: var(--k-calendar-title-fs, var(--k-ctl-fs)); font-weight: 600; cursor: pointer; outline: none }
 .k-calendar-title:hover:not(:disabled) { background: var(--k-soft) }
 .k-calendar-title:focus-visible { box-shadow: var(--k-fx-focus) }
 .k-calendar-title:disabled { cursor: default }

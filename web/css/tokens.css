@@ -81,6 +81,10 @@
   /* Control sizes: --k-h-<size> heights, shared by buttons, inputs, selects */
   --k-h-xs: 1.5rem; --k-h-sm: 1.75rem; --k-h: 2.125rem; --k-h-lg: 2.5rem; --k-h-xl: 2.875rem;
 
+  /* Density knobs: the only place a size step is named for menus, palette, tasks and calendar title.
+     An app sets these once on :root; a control overrides its own (--k-menu-fs, --k-task-fs, ...). */
+  --k-ctl-fs: var(--k-fs-lg); --k-ctl-h: var(--k-h-lg); --k-ctl-icon: 1.125rem;
+
   /* Effect tokens: every interactive control reads these. Override per theme, per control
      ([data-theme=x] .k-btn { --k-fx-press: 1 }) or per element with a k-fx-* class. */
   --k-fx-speed: var(--k-fast);  /* transition duration */

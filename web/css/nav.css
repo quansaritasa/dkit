@@ -1,17 +1,18 @@
 /* nav.css — tabs, steps, breadcrumbs, pagination, progress, radial, spinner, dots, tooltip. All sizes follow the units rule in AGENTS.md. */
 
 /* ---------- Tabs: k-tabs [k-tabs-pills | k-tabs-boxed] > k-tab[aria-selected] ---------- */
-.k-tabs { display: flex; gap: var(--k-s-0); border-bottom: 1px solid var(--k-line); flex: none }
-.k-tab { position: relative; border: 0; border-radius: var(--k-r-sm) var(--k-r-sm) 0 0; background: none; padding: var(--k-s-2) var(--k-s-3); font-size: var(--k-fs-md); font-weight: 550; color: var(--k-muted); cursor: pointer; transition: color var(--k-fx-speed), background var(--k-fx-speed) }
+.k-tabs { display: flex; gap: var(--k-s-0); border-bottom: 1px solid var(--k-line); flex: none; max-width: 100%; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none }
+.k-tabs::-webkit-scrollbar { display: none }
+.k-tab { flex: none; white-space: nowrap; position: relative; border: 0; border-radius: var(--k-r-sm) var(--k-r-sm) 0 0; background: none; padding: var(--k-s-2) var(--k-s-3); font-size: var(--k-fs-md); font-weight: 550; color: var(--k-muted); cursor: pointer; transition: color var(--k-fx-speed), background var(--k-fx-speed) }
 .k-tab:hover { background: var(--k-soft); color: var(--k-ink) }
-.k-tab::after { content: ""; position: absolute; left: var(--k-s-2); right: var(--k-s-2); bottom: -1px; height: 2px; border-radius: var(--k-r-pill); background: var(--k-accent); transform: scaleX(0); transition: transform var(--k-med) var(--k-ease) }
+.k-tab::after { content: ""; position: absolute; left: var(--k-s-2); right: var(--k-s-2); bottom: 0; height: 2px; border-radius: var(--k-r-pill); background: var(--k-accent); transform: scaleX(0); transition: transform var(--k-med) var(--k-ease) }
 .k-tab[aria-selected="true"] { color: var(--k-accent); font-weight: 600 }
 .k-tab[aria-selected="true"]::after { transform: scaleX(1) }
 .k-tabs-pills { border: 0; gap: var(--k-s-1) }
 .k-tabs-pills .k-tab { border-radius: var(--k-r-pill); padding: var(--k-s-1) var(--k-s-3) }
 .k-tabs-pills .k-tab::after { display: none }
 .k-tabs-pills .k-tab[aria-selected="true"] { background: var(--k-accent); color: var(--k-on-accent); box-shadow: var(--k-shadow-xs), var(--k-inset-hi) }
-.k-tabs-boxed { border: 1px solid var(--k-line); border-radius: var(--k-r); padding: var(--k-s-0); background: var(--k-sunken); width: fit-content }
+.k-tabs-boxed { border: 1px solid var(--k-line); border-radius: var(--k-r); padding: var(--k-s-0); background: var(--k-sunken); width: fit-content; max-width: 100% }
 .k-tabs-boxed .k-tab { border-radius: var(--k-r-sm) } .k-tabs-boxed .k-tab::after { display: none }
 .k-tabs-boxed .k-tab[aria-selected="true"] { background: var(--k-raised); color: var(--k-ink); box-shadow: var(--k-shadow-sm) }
 
@@ -30,7 +31,7 @@
 
 /* ---------- Tasks: k-tasks > k-task [k-task-done | k-task-active (4 dots chasing)]; plain = pending. Progress panel for agent/CI step lists ---------- */
 .k-tasks { display: flex; flex-direction: column; gap: var(--k-s-3); list-style: none; margin: 0; padding: var(--k-s-4); background: var(--k-surface); border: 1px solid var(--k-line); border-radius: var(--k-r-lg) }
-.k-task { display: flex; align-items: center; gap: var(--k-s-3); font-size: var(--k-fs-lg); color: var(--k-ink) }
+.k-task { display: flex; align-items: center; gap: var(--k-s-3); font-size: var(--k-task-fs, var(--k-ctl-fs)); color: var(--k-ink) }
 .k-task::before { content: ""; flex: none; width: 1.25em; height: 1.25em; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9.5'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9.5'/%3E%3C/svg%3E") center / contain no-repeat; opacity: .6 }
 .k-task-done { color: var(--k-faint) }
 .k-task-done::before { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9.5'/%3E%3Cpath d='m8 12.5 3 3 5-6'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9.5'/%3E%3Cpath d='m8 12.5 3 3 5-6'/%3E%3C/svg%3E") }
@@ -42,7 +43,9 @@
 .k-breadcrumbs > li + li::before { content: "/"; margin-right: var(--k-s-1); color: var(--k-faint) }
 .k-breadcrumbs a { color: var(--k-muted); text-decoration: none } .k-breadcrumbs a:hover { color: var(--k-accent) }
 .k-breadcrumbs [aria-current="page"] { color: var(--k-ink); font-weight: 600 }
-.k-pagination { display: inline-flex; gap: var(--k-s-1) }
+.k-pagination { display: inline-flex; gap: var(--k-s-1); max-width: 100%; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none }
+.k-pagination::-webkit-scrollbar { display: none }
+.k-pagination > * { flex: none }
 .k-pagination > .k-btn { min-width: var(--k-h); padding: 0 var(--k-s-2) }
 .k-pagination > .k-btn[aria-current="page"] { background: var(--k-accent); border-color: var(--k-accent); color: var(--k-on-accent); font-weight: 700 }
 

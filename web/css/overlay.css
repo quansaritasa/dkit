@@ -1,9 +1,9 @@
 /* overlay.css — things that float: menu/dropdown, popover, combobox list, dialog, toast, alert. */
 
 /* ---------- Menu (kit.menu / kit.dropdown) ---------- */
-.k-menu { position: fixed; z-index: 1100; min-width: 15rem; max-width: 22rem; max-height: min(32rem, 80dvh); overflow: auto; padding: var(--k-s-2) 0; background: var(--k-raised); border: 1px solid var(--k-line); border-radius: var(--k-r-lg); box-shadow: var(--k-shadow-pop); animation: k-drop var(--k-fast) var(--k-ease); outline: none }
-.k-menu-item { display: flex; align-items: center; gap: var(--k-s-3); width: calc(100% - var(--k-s-4)); min-height: var(--k-h-lg); margin: 0 var(--k-s-2); padding: var(--k-s-1) var(--k-s-3); border: 0; border-radius: var(--k-r); background: none; color: var(--k-text); font-size: var(--k-fs-lg); text-align: left; cursor: pointer; outline: none; transition: background var(--k-fx-speed), color var(--k-fx-speed) }
-.k-menu-item > .k-icon { flex: none; font-size: 1.125rem; color: var(--k-muted) }
+.k-menu { position: fixed; z-index: 1100; min-width: var(--k-menu-min-w, 15rem); max-width: 22rem; max-height: min(32rem, 80dvh); overflow: auto; padding: var(--k-s-2) 0; background: var(--k-raised); border: 1px solid var(--k-line); border-radius: var(--k-r-lg); box-shadow: var(--k-shadow-pop); animation: k-drop var(--k-fast) var(--k-ease); outline: none }
+.k-menu-item { display: flex; align-items: center; gap: var(--k-s-3); width: calc(100% - var(--k-s-4)); min-height: var(--k-menu-item-h, var(--k-ctl-h)); margin: 0 var(--k-s-2); padding: var(--k-s-1) var(--k-s-3); border: 0; border-radius: var(--k-r); background: none; color: var(--k-text); font-size: var(--k-menu-fs, var(--k-ctl-fs)); text-align: left; cursor: pointer; outline: none; transition: background var(--k-fx-speed), color var(--k-fx-speed) }
+.k-menu-item > .k-icon { flex: none; font-size: var(--k-menu-icon, var(--k-ctl-icon)); color: var(--k-muted) }
 .k-menu-item:hover, .k-menu-item[data-active] { background: var(--k-soft); color: var(--k-ink) }
 .k-menu-item:hover > .k-icon, .k-menu-item[data-active] > .k-icon { color: var(--k-ink) }
 .k-menu-item[aria-checked="true"]::after { content: "✓"; margin-left: auto; color: var(--k-accent); font-weight: 700 }
@@ -46,9 +46,11 @@
 .k-shortcuts-then { font-size: var(--k-fs-xs); color: var(--k-faint) }
 .k-shortcuts-empty { color: var(--k-faint); font-size: var(--k-fs-md); text-align: center }
 
+/* Density: set --k-ctl-fs / --k-ctl-h / --k-ctl-icon on :root (tokens.css) and menus, palette rows, tasks and calendar title follow.
+   Per-control override: --k-menu-fs, --k-menu-item-h, --k-menu-icon, --k-menu-min-w, --k-palette-input-h, --k-palette-input-fs, --k-task-fs, --k-calendar-title-fs. */
 /* ---------- Command palette (kit.palette): rows reuse .k-menu-item / -title / -hint / -empty ---------- */
 .k-palette { --k-dialog-w: 36rem; margin: 12dvh auto auto; overflow: hidden }
-.k-palette-input { border: 0; border-bottom: 1px solid var(--k-line); border-radius: 0; height: var(--k-h-lg); font-size: var(--k-fs-lg) }
+.k-palette-input { border: 0; border-bottom: 1px solid var(--k-line); border-radius: 0; height: var(--k-palette-input-h, var(--k-ctl-h)); font-size: var(--k-palette-input-fs, var(--k-ctl-fs)) }
 .k-palette-list { max-height: min(24rem, 60dvh); overflow: auto; padding: var(--k-s-2) 0 }
 .k-palette-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
 .k-palette-mark { background: none; color: var(--k-accent); font-weight: 700 }
