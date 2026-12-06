@@ -9,9 +9,10 @@
     "./kit.css": "./kit.css",
     "./css/*": "./css/*",
     "./js/*": "./js/*",
+    "./qr/*": "./qr/*",
     "./md/*": "./md/*",
     "./inspector/*": "./inspector/*"
   },
-  "files": ["kit.css", "kit.js", "css", "js", "md/*.js", "md/*.css", "md/themes", "md/LICENSE", "md/marked-LICENSE.md", "inspector/*.js", "inspector/LICENSE"],
+  "files": ["kit.css", "kit.js", "css", "js", "qr", "md/*.js", "md/*.css", "md/themes", "md/LICENSE", "md/marked-LICENSE.md", "inspector/*.js", "inspector/LICENSE"],
   "license": "MIT"
 }

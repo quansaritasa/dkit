@@ -1,11 +1,11 @@
-// Package web is the dkit UI kit (kit.css, kit.js and their css/ and js/ modules) as an fs.FS,
+// Package web is the dkit UI kit (kit.css, kit.js and their css/, js/ and qr/ modules) as an fs.FS,
 // for Go hosts. Non-Go hosts use the same files directly (npm package or a copy under /kit/).
 package web
 
 import "embed"
 
-//go:embed kit.css kit.js css js
+//go:embed kit.css kit.js css js qr
 var files embed.FS
 
-// Files is the kit root: kit.css, kit.js, css/*, js/*. Serve it under /kit/.
+// Files is the kit root: kit.css, kit.js, css/*, js/*, qr/*. Serve it under /kit/.
 var Files = files
