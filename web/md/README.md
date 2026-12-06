@@ -4,7 +4,7 @@ Browser builds copied in unchanged; do not edit by hand. To update, rebuild upst
 
 | File | From |
 |---|---|
-| `md-editor.js`, `md-editor.css` | `md-editor` repo `dist/` (v0.10.54, `npm run build` at `7d40928`) |
+| `md-editor.js`, `md-editor.css` | `md-editor` repo `dist/` (v0.10.55, `npm run build` at `3df9208`) |
 | `base.css` | `md-editor` repo `css/base.css` |
 | `themes/modern.css` | `md-editor` repo `dist/themes/` |
 | `marked.min.js` | `marked` 12.0.2 (peer dependency of md-editor) |

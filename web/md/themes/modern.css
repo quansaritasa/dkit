@@ -214,7 +214,7 @@ html.dark .md-editor .hljs-attr { color: #d97706; }html.dark .md-editor {
 .md-editor code {
     background: var(--code-bg);
     color: var(--code-text);
-    padding: .125rem .5rem;
+    padding: .125rem 0.25em;
     border-radius: var(--radius);
     font-size: 0.88em;
     font-family:
