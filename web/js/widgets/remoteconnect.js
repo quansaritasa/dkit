@@ -1,8 +1,11 @@
 // remoteconnect.js — kit.remoteconnect(): a dialog that shows how a phone opens this app: QR code, URL, copy, rotate token.
 // Needs kit.BindRemote on the Go side ("remote/info", and "remote/rotate" when the app can rotate).
-import { el, btn, call, copyBtn, confirm } from "./core.js";
-import { toast } from "./toast.js";
-import { qrcode } from "../qr/qrcode.js";
+import { btn, el } from "../base/dom.js";
+import { call } from "../base/transport.js";
+import { copyBtn } from "../services/clipboard.js";
+import { confirm } from "../services/dialog.js";
+import { toast } from "../services/toast.js";
+import { qrcode } from "../../qr/qrcode.js";
 
 // qrSvg renders text as an inline SVG string (error correction M, the smallest version that fits).
 export function qrSvg(text) {

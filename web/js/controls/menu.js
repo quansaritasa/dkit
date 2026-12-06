@@ -1,0 +1,139 @@
+// menu.js — menu / dropdown / context menu: keyboard list, search, submenus.
+import { el, icon, mods } from "../base/dom.js";
+import { closeOn, place } from "./float.js";
+
+// ---------- Menu ----------
+// menu(anchor | {x, y}, items, opts) -> Promise<value | null>
+// items: { label, value, icon, hint, badge, more, feature, danger, disabled, checked }  (more: trailing chevron; feature: highlighted row) | { sep: true } | { title: "Group" }
+// opts: { align: "start" | "end", search: bool, keepOpen: bool, onPick(value, item) }
+// item.sub: [items] opens a second list beside the row (hover, click or ArrowRight; ArrowLeft goes back). Picking inside it resolves the whole menu.
+let openMenu = null;
+let openAnchor = null;
+export function menu(anchor, items, opts = {}) {
+  if (openMenu && !opts.nested) openMenu(null, false);
+  return new Promise((resolve) => {
+    const entries = items.map((it) => ({ ...it }));
+    const isPoint = anchor && typeof anchor.x === "number" && !anchor.getBoundingClientRect;
+    const rect = isPoint ? new DOMRect(anchor.x, anchor.y, 0, 0) : anchor.getBoundingClientRect();
+    const box = el("div", { className: "k-menu", role: "menu", tabIndex: -1, attrs: { "data-k-sub": opts.nested } });
+    let subFor = null, closeSub = () => {};
+    const openSub = (it, b) => {
+      if (subFor === b) return;
+      closeSub();
+      subFor = b;
+      menu(b, it.sub, { align: "side", nested: true }).then((v) => { if (subFor === b) subFor = null; if (v != null) close(v, true); });
+      const sub = document.body.lastElementChild;
+      closeSub = () => { subFor = null; closeSub = () => {}; sub.isConnected && sub.dispatchEvent(new Event("k-sub-close")); };
+    };
+    let query = "";
+    const search = opts.search ? el("input", { className: "k-input k-input-sm k-menu-search", type: "search", placeholder: "Search…", ariaLabel: "Search" }) : null;
+    const list = el("div");
+    const hasIcon = entries.some((it) => it.icon);
+    const render = () => {
+      const q = query.toLowerCase();
+      const shown = entries.filter((it) => it.sep || it.title || !q || String(it.label).toLowerCase().includes(q));
+      list.replaceChildren(...shown.map((it) => {
+        if (it.sep) return q ? null : el("div", { className: "k-menu-sep", role: "separator" });
+        if (it.title) return q ? null : el("div", { className: "k-menu-title", textContent: it.title });
+        const b = el("button", { type: "button", className: mods("k-menu-item", (it.danger ? "danger " : "") + (it.feature ? "feature" : "")), role: it.checked != null ? "menuitemcheckbox" : "menuitem", tabIndex: -1 },
+          it.icon ? icon(it.icon) : hasIcon ? el("span", { className: "k-icon" }) : null, el("span", { className: "k-grow k-truncate", textContent: it.label }),
+          it.badge ? el("span", { className: "k-menu-badge", textContent: it.badge }) : null, it.hint ? el("span", { className: "k-menu-hint", textContent: it.hint }) : null,
+          it.more || it.sub ? icon("chevronRight", "k-menu-more") : null);
+        if (it.checked != null) b.setAttribute("aria-checked", String(!!it.checked));
+        if (it.disabled) b.setAttribute("aria-disabled", "true");
+        b.onclick = () => (it.sub ? openSub(it, b) : pick(it, b));
+        b.onpointermove = () => { activate(b); if (it.sub) openSub(it, b); else closeSub(); };
+        if (it.sub) b.setAttribute("aria-haspopup", "menu");
+        return b;
+      }).filter(Boolean));
+      if (!list.querySelector(".k-menu-item")) list.append(el("div", { className: "k-menu-empty", textContent: "No match" }));
+    };
+    const itemsEls = () => [...list.querySelectorAll(".k-menu-item:not([aria-disabled='true'])")];
+    const activate = (b) => { list.querySelectorAll("[data-active]").forEach((x) => x.removeAttribute("data-active")); if (b) { b.setAttribute("data-active", ""); b.scrollIntoView({ block: "nearest" }); } };
+    const move = (d) => { const xs = itemsEls(); if (!xs.length) return; const i = xs.indexOf(list.querySelector("[data-active]")); activate(xs[(i + d + xs.length) % xs.length]); };
+    const pick = (it, b) => {
+      if (it.disabled) return;
+      if (opts.keepOpen) {
+        it.checked = !it.checked;
+        b.setAttribute("aria-checked", String(it.checked));
+        opts.onPick && opts.onPick(it.value, it);
+        return;
+      }
+      opts.onPick && opts.onPick(it.value, it);
+      close(it.value, true);
+    };
+    let cleanup = () => {};
+    const close = (v, restore = true) => {
+      if (!box.isConnected) return;
+      closeSub();
+      cleanup();
+      box.remove();
+      if (!opts.nested) { openMenu = null; openAnchor = null; }
+      if (!isPoint && anchor.setAttribute) {
+        anchor.setAttribute("aria-expanded", "false");
+        if (restore) anchor.focus({ preventScroll: true });
+      }
+      resolve(v);
+    };
+    box.onkeydown = (e) => {
+      if (e.key === "ArrowDown") { e.preventDefault(); move(1); }
+      else if (e.key === "ArrowUp") { e.preventDefault(); move(-1); }
+      else if (e.key === "Home" || e.key === "End") { e.preventDefault(); const xs = itemsEls(); activate(e.key === "Home" ? xs[0] : xs[xs.length - 1]); }
+      else if (e.key === "Enter" || (e.key === " " && document.activeElement !== search)) { const a = list.querySelector("[data-active]"); if (a) { e.preventDefault(); a.click(); } }
+      else if (e.key === "ArrowRight") { const a = list.querySelector("[data-active]"); if (a && a.getAttribute("aria-haspopup")) { e.preventDefault(); a.click(); } }
+      else if (e.key === "ArrowLeft" && opts.nested) { e.preventDefault(); e.stopPropagation(); close(null, true); }
+      else if (e.key === "Tab") close(null, false);
+      else if (!search && e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        const xs = itemsEls();
+        const cur = xs.indexOf(list.querySelector("[data-active]"));
+        const ch = e.key.toLowerCase();
+        for (let k = 1; k <= xs.length; k++) {
+          const hit = xs[(cur + k) % xs.length];
+          if (hit.textContent.trim().toLowerCase().startsWith(ch)) { activate(hit); break; }
+        }
+      }
+    };
+    if (search) { search.oninput = () => { query = search.value; render(); move(1); }; box.append(search); }
+    box.append(list);
+    render();
+    document.body.append(box);
+    place(box, rect, opts.align);
+    if (!isPoint && anchor.setAttribute) {
+      if (!anchor.hasAttribute("aria-haspopup")) anchor.setAttribute("aria-haspopup", "menu");
+      anchor.setAttribute("aria-expanded", "true");
+    }
+    cleanup = closeOn(box, isPoint ? null : anchor, close);
+    box.addEventListener("k-sub-close", () => close(null, false));
+    if (!opts.nested) { openMenu = close; openAnchor = isPoint ? null : anchor; }
+    (search || box).focus({ preventScroll: true });
+    if (!search) move(1);
+  });
+}
+
+// dropdown(button, items | () => items, onSelect, opts): opens a menu under the button on click / ArrowDown.
+// closeIfOpenOn closes the open top-level menu when it belongs to anchor; true when it did.
+export function closeIfOpenOn(anchor, restoreFocus) {
+  if (openAnchor !== anchor) return false;
+  openMenu(null, restoreFocus);
+  return true;
+}
+export function dropdown(button, items, onSelect, opts = {}) {
+  const open = async () => {
+    if (closeIfOpenOn(button, true)) return;
+    const v = await menu(button, typeof items === "function" ? items() : items, opts);
+    if (v != null && onSelect) onSelect(v);
+  };
+  button.addEventListener("click", open);
+  button.addEventListener("keydown", (e) => { if (e.key === "ArrowDown") { e.preventDefault(); open(); } });
+  return button;
+}
+
+// contextMenu(target, items | (event) => items, onSelect): right-click menu at the pointer.
+export function contextMenu(target, items, onSelect) {
+  target.addEventListener("contextmenu", async (e) => {
+    e.preventDefault();
+    const v = await menu({ x: e.clientX, y: e.clientY }, typeof items === "function" ? items(e) : items);
+    if (v != null && onSelect) onSelect(v, e);
+  });
+  return target;
+}

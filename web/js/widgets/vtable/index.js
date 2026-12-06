@@ -2,10 +2,10 @@
 // Every size is rem (--k-vtable-row, column widths), so browser zoom and root font size scale it with no JS.
 // JS measures the rendered row height in px only for the scroll -> row index maths, and re-measures on any resize.
 // Features live in vtable-select.js, vtable-resize.js and vtable-edit.js; they plug into the ctx object below.
-import { el } from "./core.js";
-import { selectable } from "./vtable-select.js";
-import { resizable } from "./vtable-resize.js";
-import { editable } from "./vtable-edit.js";
+import { el } from "../../base/dom.js";
+import { editable } from "./edit.js";
+import { resizable } from "./resize.js";
+import { selectable } from "./select.js";
 
 // vtable(columns, rows, opts) -> element (.setRows(rows), .scrollToIndex(i), .selected(), .clearSelection(), .columnWidths())
 // columns: [{ key, label, num, width, editable, format(value, row) -> string | Node }]

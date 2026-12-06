@@ -1,8 +1,8 @@
 // dropzone.js — kit.dropzone(target, { accept, max, maxBytes, onChange }) attaches files to a composer.
 // Drag-drop onto target (k-dropzone-over), paste from clipboard, dz.open() file picker; thumbnails in .k-dropzone.
 // -> { files() -> File[], open(), clear(), destroy() }. Wrong type, size or count is rejected with kit.toast.
-import { el, iconBtn } from "./core.js";
-import { toast } from "./toast.js";
+import { el, iconBtn } from "../base/dom.js";
+import { toast } from "../services/toast.js";
 
 // accept: "image/*", ".pdf", "image/png,.txt" (comma list, same grammar as <input accept>).
 function accepts(file, accept) {

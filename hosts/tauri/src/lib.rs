@@ -18,7 +18,7 @@ use std::collections::BTreeMap;
 use std::sync::Arc;
 
 // ---------- Config ----------
-/// Name of the Tauri command kit.js invokes (TAURI_COMMAND in web/js/core.js).
+/// Name of the Tauri command kit.js invokes (TAURI_COMMAND in web/js/base/transport.js).
 pub const COMMAND: &str = "dkit_call";
 
 type Handler = Arc<dyn Fn(Value) -> Result<Value, String> + Send + Sync>;

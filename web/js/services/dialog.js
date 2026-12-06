@@ -1,0 +1,31 @@
+// dialog.js — styled async dialog and confirm (native confirm() is unreliable in webviews).
+import { btn, el, mods } from "../base/dom.js";
+
+// dialog({ title, body: Node|string, buttons: [{ label, value, variants }], size: "sm"|"lg" }) -> Promise<value | null>
+export function dialog({ title = "", body = "", buttons = [{ label: "OK", value: true, variants: "primary" }], size = "" } = {}) {
+  return new Promise((resolve) => {
+    const prev = document.activeElement;
+    const d = el("dialog", { className: mods("k-dialog", size) });
+    let settled = false;
+    const done = (v) => {
+      if (settled) return;
+      settled = true;
+      d.close();
+      d.remove();
+      if (prev && prev.isConnected && prev.focus) prev.focus({ preventScroll: true });
+      resolve(v);
+    };
+    const btns = buttons.map((b) => { const x = btn(b.variants || "", b.icon, b.label); x.onclick = () => done(b.value); return x; });
+    d.append(el("div", { className: "k-dialog-body" }, title ? el("div", { className: "k-dialog-title", textContent: title }) : null, body),
+      el("div", { className: "k-dialog-foot" }, ...btns));
+    d.oncancel = (e) => { e.preventDefault(); done(null); };
+    document.body.append(d);
+    d.showModal();
+    (btns[btns.length - 1] || d).focus();
+  });
+}
+export async function confirm(message, opts = {}) {
+  const { title = "", ok = "OK", cancel = "Cancel", danger = false } = opts;
+  const v = await dialog({ title, body: message, buttons: [{ label: cancel, value: false }, { label: ok, value: true, variants: danger ? "danger" : "primary" }] });
+  return v === true;
+}

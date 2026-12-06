@@ -1,0 +1,19 @@
+// rating.js — star rating.
+import { el, mods } from "../base/dom.js";
+
+// ---------- Rating ----------
+// rating({ name, max: 5, value, size: "sm" | "lg", onChange }) -> <div class="k-rating"> with .value
+let ratingUid = 0;
+export function rating({ name = "k-rating-" + (++ratingUid), max = 5, value = 0, size = "", onChange } = {}) {
+  const box = el("div", { className: mods("k-rating", size), role: "radiogroup" });
+  for (let i = 1; i <= max; i++) {
+    const r = el("input", { type: "radio", name, className: "k-rating-star", value: String(i), ariaLabel: i + " of " + max, checked: i === value });
+    r.onchange = () => onChange && onChange(i);
+    box.append(r);
+  }
+  Object.defineProperty(box, "value", {
+    get: () => Number((box.querySelector(":checked") || {}).value || 0),
+    set: (v) => { const n = Number(v) || 0; box.querySelectorAll(".k-rating-star").forEach((r) => { r.checked = Number(r.value) === n; }); },
+  });
+  return box;
+}

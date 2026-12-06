@@ -1,5 +1,5 @@
 // vtable-resize.js — drag (or Left/Right on the focused grip) to resize a column. Widths are stored in rem, so they scale with zoom.
-import { el } from "./core.js";
+import { el } from "../../base/dom.js";
 
 const MIN = 3; // rem
 const STEP = 1; // rem per arrow key

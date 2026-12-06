@@ -1,5 +1,6 @@
 // folderpicker.js — kit.folderpicker(): choose a git repo from a scan list, or browse folders. Needs kit.BindFolderPicker on the Go side.
-import { el, btn, call, transportName } from "./core.js";
+import { btn, el } from "../base/dom.js";
+import { call, transportName } from "../base/transport.js";
 import { tree } from "./tree.js";
 
 const DRIVES = "::drives"; // virtual folder above the Windows drive roots

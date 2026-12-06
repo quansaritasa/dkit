@@ -1,6 +1,6 @@
 // window.js — floating window (win) and settings window (settings): centered, movable, resizable, maximizable.
-import { el, icon, iconBtn } from "./core.js";
-import { avatar } from "./controls.js";
+import { el, icon, iconBtn } from "../base/dom.js";
+import { avatar } from "../controls/avatar.js";
 
 const KEEP = 64; // px of the window that must stay on screen
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));

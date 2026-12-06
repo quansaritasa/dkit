@@ -1,6 +1,6 @@
 // vtable-select.js — row selection for vtable: click, Ctrl/Cmd+click, Shift+click, arrows, Space, Ctrl+A, checkbox column.
 // Selection is kept by row key (rowKey(row), default the row object), so it survives sorting and scrolling.
-import { el } from "./core.js";
+import { el } from "../../base/dom.js";
 
 export function selectable(ctx) {
   const { opts } = ctx, multi = opts.select === "multi";

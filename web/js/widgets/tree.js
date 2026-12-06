@@ -1,7 +1,7 @@
 // tree.js — virtualized tree for a navigation menu or a folder/file browser: only the visible rows are in the DOM, so 100k+ nodes stay fast.
 // ARIA tree (focus stays on the tree, aria-activedescendant names the row), arrow-key navigation, lazy children.
 // Row height is rem (--k-tree-row); JS measures it in px only for the scroll -> row index maths, and re-measures on any resize.
-import { el, icon, caret } from "./core.js";
+import { caret, el, icon } from "../base/dom.js";
 
 let uid = 0;
 

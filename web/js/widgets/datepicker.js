@@ -1,8 +1,8 @@
 // datepicker.js — select-style triggers that open a calendar in a popover: datepicker (one day) and daterange (from + to).
-import { el } from "./core.js";
-import { popover } from "./controls.js";
+import { parse } from "../base/date-util.js";
+import { el } from "../base/dom.js";
+import { popover } from "../controls/popover.js";
 import { calendar } from "./calendar.js";
-import { parse } from "./date-util.js";
 
 // datepicker({ value, min, max, disabled, firstDay, locale, placeholder, onChange }) -> <div class="k-select k-datepicker">
 // Same contract as combobox: .value is an ISO string | null, "change" fires on pick. `disabled` is documented on calendar().

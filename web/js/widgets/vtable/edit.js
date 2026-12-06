@@ -1,7 +1,7 @@
 // vtable-edit.js — cell editing for vtable columns with `editable: true`.
 // Double-click, Enter or F2 opens an editor; Enter or blur commits, Escape cancels.
 // opts.onEdit(row, key, value, old) runs before the row is changed; return false to reject. A `num` column only accepts numbers.
-import { el } from "./core.js";
+import { el } from "../../base/dom.js";
 
 export function editable(ctx) {
   const { opts, cols } = ctx;

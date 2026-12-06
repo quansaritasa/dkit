@@ -1,5 +1,5 @@
 // toast.js — kit.toast(msg, intent, ms) and kit.toast.config({ position, ms }).
-import { el, mods } from "./core.js";
+import { el, mods } from "../base/dom.js";
 
 const POSITIONS = ["top-left", "top-center", "top-right", "bottom-left", "bottom-center", "bottom-right"];
 const cfg = { position: "bottom-right", ms: 3500 };

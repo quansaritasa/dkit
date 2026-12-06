@@ -1,0 +1,35 @@
+// table.js — table builder with sortable headers.
+import { el, mods } from "../base/dom.js";
+
+// ---------- Table builder ----------
+// table(columns, rows, { variants: "striped hover compact sticky", sortable: true, onRow(row, tr) })
+// columns: [{ key, label, num: bool, format(value, row) -> string | Node }]
+export function table(columns, rows, opts = {}) {
+  const head = el("tr", {}, ...columns.map((c) => el("th", { className: c.num ? "k-num" : "", textContent: c.label, attrs: opts.sortable ? { "aria-sort": "none", tabindex: "0" } : null })));
+  const body = el("tbody", {}, ...rows.map((r) => {
+    const tr = el("tr", {}, ...columns.map((c) => {
+      const v = r[c.key];
+      const out = c.format ? c.format(v, r) : v;
+      const td = el("td", { className: c.num ? "k-num" : "" }, out instanceof Node ? out : String(out ?? ""));
+      if (typeof v === "number") td.dataset.sortValue = v;
+      return td;
+    }));
+    if (opts.onRow) { tr.style.cursor = "pointer"; tr.onclick = () => opts.onRow(r, tr); }
+    return tr;
+  }));
+  return el("div", { className: "k-table-wrap" }, el("table", { className: mods("k-table", opts.variants || "hover") }, el("thead", {}, head), body));
+}
+
+const sortCollator = new Intl.Collator(undefined, { numeric: true });
+export function sortBy(th) {
+  const tableEl = th.closest("table"), tbody = tableEl && tableEl.tBodies[0];
+  if (!tbody) return;
+  const col = [...th.parentNode.children].indexOf(th);
+  const dir = th.getAttribute("aria-sort") === "ascending" ? "descending" : "ascending";
+  th.parentNode.querySelectorAll("th[aria-sort]").forEach((x) => x.setAttribute("aria-sort", "none"));
+  th.setAttribute("aria-sort", dir);
+  const val = (tr) => { const td = tr.children[col]; const raw = td.dataset.sortValue ?? td.textContent.trim(); const n = Number(raw); return raw !== "" && Number.isFinite(n) ? n : raw; };
+  const cmp = (x, y) => (typeof x === "number" && typeof y === "number" ? x - y : sortCollator.compare(String(x), String(y)));
+  const rows = [...tbody.rows].sort((a, b) => cmp(val(a), val(b)) * (dir === "ascending" ? 1 : -1));
+  tbody.append(...rows);
+}

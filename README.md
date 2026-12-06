@@ -68,6 +68,7 @@ flowchart TB
 | Path | Package | Needs | What |
 |---|---|---|---|
 | `web/` | npm `@quansaritasa/dkit`; Go `github.com/quansaritasa/dkit/web` | nothing | The UI kit: `kit.css` + `css/*`, `kit.js` + `js/*` |
+| `web/js/` | — | — | Layers, imports point down only (`tests/layers_test.py`): `base/` (transport, dom, format, store) ← `services/` (toast, dialog, theme, shortcuts) ← `controls/` (menu, picker, table…) ← `widgets/` (calendar, vtable, tree, chart…). `kit.js` is the only public entry |
 | `web/md/` | Go `…/dkit/web/md`; npm `@quansaritasa/dkit/md/*` | — | Optional markdown pack (md-editor + marked, ~150 KB) |
 | `web/qr/` | Go `…/dkit/web` (embedded); npm `@quansaritasa/dkit/qr/*` | — | Vendored qrcode-generator 2.0.4 (MIT, ~50 KB) used by `kit.remoteconnect`; fix upstream, never edit here |
 | `web/inspector/` | Go `…/dkit/web/inspector`; npm `@quansaritasa/dkit/inspector/*` | — | Optional ui-inspector pack (~325 KB); `kit.js` binds Ctrl/Cmd + Shift + `,` or Ctrl/Cmd + `\` when its script is loaded |

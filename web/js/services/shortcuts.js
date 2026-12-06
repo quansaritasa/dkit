@@ -1,7 +1,8 @@
 // shortcuts.js — keyboard shortcut registry plus a help sheet.
 // register({ keys: "mod+k" | "g t", label, group, run, when, allowInInput }) -> unregister fn. "mod" = Cmd on macOS, Ctrl elsewhere.
 // help() opens a k-dialog.k-shortcuts listing registered shortcuts by group; bound to "?" by default.
-import { el, dialog } from "./core.js";
+import { el } from "../base/dom.js";
+import { dialog } from "./dialog.js";
 
 const isMac = typeof navigator !== "undefined" && /mac|iphone|ipad/i.test(navigator.platform || navigator.userAgent);
 const ALIAS = { esc: "escape", space: " ", up: "arrowup", down: "arrowdown", left: "arrowleft", right: "arrowright", plus: "+" };

@@ -1,0 +1,89 @@
+// dom.js — el/mods, icons, buttons, caret, busy. No state, no imports.
+
+// ---------- DOM helpers ----------
+// el(tag, props, ...children): props are DOM properties; data-*/aria-* go through "attrs": { "data-x": 1 }.
+export function el(tag, props, ...kids) {
+  const { attrs, ...rest } = props || {};
+  const e = Object.assign(document.createElement(tag), rest);
+  if (attrs) for (const [k, v] of Object.entries(attrs)) if (v != null && v !== false) e.setAttribute(k, v === true ? "" : v);
+  for (const k of kids.flat()) if (k != null && k !== false) e.append(k);
+  return e;
+}
+
+// mods("k-btn", "primary sm round") -> "k-btn k-btn-primary k-btn-sm k-btn-round". Words already starting with "k-" pass through.
+export function mods(base, words) {
+  const out = [base];
+  for (const w of String(words || "").split(/\s+/).filter(Boolean)) out.push(w.startsWith("k-") ? w : base + "-" + w);
+  return out.join(" ");
+}
+
+const ICONS = {
+  plus: '<path d="M10 4v12M4 10h12"/>',
+  minus: '<path d="M4 10h12"/>',
+  edit: '<path d="M4 16l1-4 8-8 3 3-8 8-4 1z"/>',
+  copy: '<rect x="7" y="7" width="9" height="9" rx="2"/><path d="M13 7V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v7a1 1 0 0 0 1 1h2"/>',
+  check: '<path d="M4 10.5l4 4 8-9"/>',
+  x: '<path d="M5 5l10 10M15 5L5 15"/>',
+  play: '<path d="M6 4l10 6-10 6z"/>',
+  pause: '<path d="M7 4v12M13 4v12"/>',
+  stop: '<rect x="5" y="5" width="10" height="10" rx="1.5"/>',
+  trash: '<path d="M4 6h12M8 6V4h4v2M6 6l1 10h6l1-10"/>',
+  caret: '<path d="M5 8l5 5 5-5"/>',
+  chevronRight: '<path d="M8 5l5 5-5 5"/>',
+  chevronLeft: '<path d="M12 5l-5 5 5 5"/>',
+  up: '<path d="M10 16V4M5 9l5-5 5 5"/>',
+  down: '<path d="M10 4v12M5 11l5 5 5-5"/>',
+  sun: '<circle cx="10" cy="10" r="3.5"/><path d="M10 2v2M10 16v2M2 10h2M16 10h2M4.3 4.3l1.4 1.4M14.3 14.3l1.4 1.4M4.3 15.7l1.4-1.4M14.3 5.7l1.4-1.4"/>',
+  moon: '<path d="M16 12.5A6.5 6.5 0 0 1 7.5 4a6.5 6.5 0 1 0 8.5 8.5z"/>',
+  search: '<circle cx="9" cy="9" r="5"/><path d="M13 13l4 4"/>',
+  settings: '<circle cx="10" cy="10" r="2.5"/><path d="M10 2.5v2M10 15.5v2M17.5 10h-2M4.5 10h-2M15.3 4.7l-1.4 1.4M6.1 13.9l-1.4 1.4M15.3 15.3l-1.4-1.4M6.1 6.1L4.7 4.7"/>',
+  more: '<circle cx="5" cy="10" r=".8"/><circle cx="10" cy="10" r=".8"/><circle cx="15" cy="10" r=".8"/>',
+  menu: '<path d="M3 6h14M3 10h14M3 14h14"/>',
+  refresh: '<path d="M16 10a6 6 0 1 1-1.8-4.3M16 4v3h-3"/>',
+  download: '<path d="M10 3v10M6 9l4 4 4-4M4 16h12"/>',
+  upload: '<path d="M10 14V4M6 8l4-4 4 4M4 16h12"/>',
+  folder: '<path d="M3 6a1 1 0 0 1 1-1h4l2 2h6a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/>',
+  file: '<path d="M6 3h5l4 4v10H6z"/><path d="M11 3v4h4"/>',
+  user: '<circle cx="10" cy="7" r="3"/><path d="M4 17c1-3 3.5-4.5 6-4.5s5 1.5 6 4.5"/>',
+  bell: '<path d="M6 13V9a4 4 0 0 1 8 0v4l1.5 2h-11z"/><path d="M8.5 17h3"/>',
+  info: '<circle cx="10" cy="10" r="7"/><path d="M10 9v4M10 6.5v.5"/>',
+  warn: '<path d="M10 3l8 14H2z"/><path d="M10 8v4M10 14.5v.5"/>',
+  star: '<path d="M10 2.5l2.3 4.7 5.2.8-3.8 3.6.9 5.2-4.6-2.4-4.6 2.4.9-5.2L2.5 8l5.2-.8z"/>',
+  heart: '<path d="M10 16s-6-3.6-6-8a3.4 3.4 0 0 1 6-2.2A3.4 3.4 0 0 1 16 8c0 4.4-6 8-6 8z"/>',
+  link: '<path d="M8.5 11.5l3-3M7 13l-1 1a2.8 2.8 0 0 1-4-4l3-3a2.8 2.8 0 0 1 4 0M13 7l1-1a2.8 2.8 0 0 1 4 4l-3 3a2.8 2.8 0 0 1-4 0"/>',
+  external: '<path d="M11 4h5v5M16 4l-7 7M14 12v4H4V6h4"/>',
+  calendar: '<rect x="3" y="4.5" width="14" height="12" rx="2"/><path d="M3 8.5h14M7 3v3M13 3v3"/>',
+  today: '<rect x="3" y="4.5" width="14" height="12" rx="2"/><path d="M3 8.5h14M7 3v3M13 3v3"/><circle cx="10" cy="12.5" r="1.2" fill="currentColor"/>',
+  clock: '<circle cx="10" cy="10" r="7"/><path d="M10 6v4l3 2"/>',
+  filter: '<path d="M3 4h14l-5.5 6.5V16l-3-1.5v-4z"/>',
+  chart: '<path d="M4 16V9M9 16V4M14 16v-5"/>',
+  home: '<path d="M3 9l7-6 7 6v8H3z"/><path d="M8 17v-5h4v5"/>',
+  maximize: '<rect x="4" y="4" width="12" height="12" rx="1.5"/>',
+  restore: '<rect x="4" y="7" width="9" height="9" rx="1.5"/><path d="M7 7V5.5A1.5 1.5 0 0 1 8.5 4h6A1.5 1.5 0 0 1 16 5.5v6a1.5 1.5 0 0 1-1.5 1.5H13"/>',
+  logout: '<path d="M8 4H4v12h4M12 6l4 4-4 4M16 10H8"/>',
+};
+export const iconNames = Object.keys(ICONS);
+export function icon(name, cls) {
+  const s = el("span", { className: "k-icon" + (cls ? " " + cls : "") });
+  s.innerHTML = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONS[name] || "") + "</svg>";
+  return s;
+}
+
+// btn("primary sm round", "play", "Run", props) -> <button class="k-btn k-btn-primary k-btn-sm k-btn-round">
+export function btn(variants, iconName, label, props) {
+  return el("button", { type: "button", ...props, className: mods("k-btn", variants) + (props && props.className ? " " + props.className : "") },
+    iconName ? icon(iconName) : null, label || null);
+}
+// iconBtn("flat", "trash", "Delete") -> square icon-only button with aria-label + tooltip
+export function iconBtn(variants, iconName, label, props) {
+  return btn("square " + (variants || ""), iconName, null, { ariaLabel: label, attrs: { "data-tip": label }, ...props });
+}
+export function caret(open) {
+  return icon("caret", "k-caret" + (open ? "" : " k-caret-closed"));
+}
+
+// busy(button, promise): shows the button's loading state until the promise settles; returns the promise.
+export async function busy(button, promise) {
+  button.setAttribute("aria-busy", "true");
+  try { return await promise; } finally { button.removeAttribute("aria-busy"); }
+}
