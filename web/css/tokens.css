@@ -28,8 +28,8 @@
   --k-chart-grid: #e8ecf2; --k-chart-axis: #64748b;
 }
 
-/* ---------- Theme: dark ---------- */
-[data-theme="dark"] {
+/* ---------- Theme: dark (the presets below start from it and override surfaces and ink) ---------- */
+:is([data-theme="dark"], [data-theme="midnight"], [data-theme="charcoal"]) {
   color-scheme: dark;
   --k-bg: #0b0e14; --k-bg-grad: linear-gradient(180deg, #0d1118 0%, #090c12 100%);
   --k-surface: #121620; --k-soft: #181e2b; --k-sunken: #0e121a; --k-raised: #1a2130;
@@ -55,6 +55,65 @@
   --k-chart-grid: #1e2636; --k-chart-axis: #8496ae;
 }
 
+/* ---------- Theme presets: surfaces, ink and lines only; accent and the intents come from light or dark.
+   Palettes ported from sprints-planner (bg, panel, panel-2, hover, row-sel, border, pill-edge, text, muted). ---------- */
+[data-theme="sage"] {
+  --k-bg: #e6ebe5; --k-bg-grad: linear-gradient(180deg, #e6ebe5 0%, #e6ebe5 100%);
+  --k-surface: #f9faf8; --k-raised: #f9faf8; --k-soft: #f0f3ef; --k-sunken: #dde6d6;
+  --k-ink: #1f2a22; --k-text: color-mix(in srgb, #1f2a22 88%, #f9faf8); --k-muted: #4d5a50; --k-faint: color-mix(in srgb, #4d5a50 80%, #f9faf8);
+  --k-line: #c3ccc2; --k-line-strong: #97a296;
+  --k-accent-soft: #c9dac2; --k-neutral-soft: #f0f3ef; --k-neutral-line: #c3ccc2;
+  --k-scroll-thumb: #97a296; --k-scroll-thumb-hover: #4d5a50; --k-chart-grid: #c3ccc2; --k-chart-axis: #4d5a50;
+}
+[data-theme="mint"] {
+  --k-bg: #d6e8cd; --k-bg-grad: linear-gradient(180deg, #d6e8cd 0%, #d6e8cd 100%);
+  --k-surface: #f9fbf8; --k-raised: #f9fbf8; --k-soft: #eef4ea; --k-sunken: #e1eddb;
+  --k-ink: #1c281b; --k-text: color-mix(in srgb, #1c281b 88%, #f9fbf8); --k-muted: #4a5a47; --k-faint: color-mix(in srgb, #4a5a47 80%, #f9fbf8);
+  --k-line: #bccfb4; --k-line-strong: #8fa686;
+  --k-accent-soft: #c5dbb9; --k-neutral-soft: #eef4ea; --k-neutral-line: #bccfb4;
+  --k-scroll-thumb: #8fa686; --k-scroll-thumb-hover: #4a5a47; --k-chart-grid: #bccfb4; --k-chart-axis: #4a5a47;
+}
+[data-theme="mist"] {
+  --k-bg: #bfdbfe; --k-bg-grad: linear-gradient(180deg, #bfdbfe 0%, #bfdbfe 100%);
+  --k-surface: #fafafa; --k-raised: #fafafa; --k-soft: #edf3fc; --k-sunken: #d3dff1;
+  --k-ink: #1c2636; --k-text: color-mix(in srgb, #1c2636 88%, #fafafa); --k-muted: #4a5669; --k-faint: color-mix(in srgb, #4a5669 80%, #fafafa);
+  --k-line: #bfcbdb; --k-line-strong: #92a1b6;
+  --k-accent-soft: #c0d3ed; --k-neutral-soft: #edf3fc; --k-neutral-line: #bfcbdb;
+  --k-scroll-thumb: #92a1b6; --k-scroll-thumb-hover: #4a5669; --k-chart-grid: #bfcbdb; --k-chart-axis: #4a5669;
+}
+[data-theme="lavender"] {
+  --k-bg: #e8def5; --k-bg-grad: linear-gradient(180deg, #e8def5 0%, #e8def5 100%);
+  --k-surface: #faf8fc; --k-raised: #faf8fc; --k-soft: #efe6fa; --k-sunken: #ded2f0;
+  --k-ink: #251f33; --k-text: color-mix(in srgb, #251f33 88%, #faf8fc); --k-muted: #554d66; --k-faint: color-mix(in srgb, #554d66 80%, #faf8fc);
+  --k-line: #cbc5dc; --k-line-strong: #a199b6;
+  --k-accent-soft: #ccbfea; --k-neutral-soft: #efe6fa; --k-neutral-line: #cbc5dc;
+  --k-scroll-thumb: #a199b6; --k-scroll-thumb-hover: #554d66; --k-chart-grid: #cbc5dc; --k-chart-axis: #554d66;
+}
+[data-theme="blush"] {
+  --k-bg: #f3e6ea; --k-bg-grad: linear-gradient(180deg, #f3e6ea 0%, #f3e6ea 100%);
+  --k-surface: #fcfafa; --k-raised: #fcfafa; --k-soft: #f9f1f3; --k-sunken: #f0dae0;
+  --k-ink: #33232a; --k-text: color-mix(in srgb, #33232a 88%, #fcfafa); --k-muted: #66505a; --k-faint: color-mix(in srgb, #66505a 80%, #fcfafa);
+  --k-line: #dcc8ce; --k-line-strong: #b59ca4;
+  --k-accent-soft: #e5c8d2; --k-neutral-soft: #f9f1f3; --k-neutral-line: #dcc8ce;
+  --k-scroll-thumb: #b59ca4; --k-scroll-thumb-hover: #66505a; --k-chart-grid: #dcc8ce; --k-chart-axis: #66505a;
+}
+[data-theme="midnight"] {
+  --k-bg: #0a1020; --k-bg-grad: linear-gradient(180deg, #0a1020 0%, #0a1020 100%);
+  --k-surface: #182338; --k-raised: #2e3e5f; --k-soft: #1f2c46; --k-sunken: #0a1020;
+  --k-ink: color-mix(in srgb, #dbe3f0 70%, #fff); --k-text: #dbe3f0; --k-muted: #9fb0c8; --k-faint: color-mix(in srgb, #9fb0c8 85%, #0a1020);
+  --k-line: #3a4a6a; --k-line-strong: #5a6d8f;
+  --k-accent-soft: #263655; --k-neutral-soft: #1f2c46; --k-neutral-line: #3a4a6a;
+  --k-scroll-thumb: #3a4a6a; --k-scroll-thumb-hover: #5a6d8f; --k-chart-grid: #3a4a6a; --k-chart-axis: #9fb0c8;
+}
+[data-theme="charcoal"] {
+  --k-bg: #0c0c0d; --k-bg-grad: linear-gradient(180deg, #0c0c0d 0%, #0c0c0d 100%);
+  --k-surface: #1d1d20; --k-raised: #35353a; --k-soft: #23262f; --k-sunken: #0c0c0d;
+  --k-ink: color-mix(in srgb, #d8d8dc 70%, #fff); --k-text: #d8d8dc; --k-muted: #a0a0a8; --k-faint: color-mix(in srgb, #a0a0a8 85%, #0c0c0d);
+  --k-line: #3d3d42; --k-line-strong: #5c5c63;
+  --k-accent-soft: #2a3141; --k-neutral-soft: #23262f; --k-neutral-line: #3d3d42;
+  --k-scroll-thumb: #3d3d42; --k-scroll-thumb-hover: #5c5c63; --k-chart-grid: #3d3d42; --k-chart-axis: #a0a0a8;
+}
+
 /* Inter 4.1 ships with the kit, so every platform draws labels with the same metrics. The overrides pin them:
    ascent - descent equals the 72.75% cap height, which puts capitals in the middle of any line box.
    OFL licence in fonts/LICENSE.txt. */
@@ -63,7 +122,7 @@
 
 /* ---------- Shared (not per theme) ---------- */
 :root {
-  --k-themes: "light dark"; /* every [data-theme] block above; kit.js reads this list */
+  --k-themes: "light sage mint mist lavender blush dark midnight charcoal"; /* every [data-theme] block above; kit.js reads this list */
   --k-font: "k-inter", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
   --k-mono: ui-monospace, SFMono-Regular, "SF Mono", Consolas, Menlo, monospace;
   /* Units: rem for type, spacing, radius, sizes (follows the user's browser font size; never set html font-size in px).
