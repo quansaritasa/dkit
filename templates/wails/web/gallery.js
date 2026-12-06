@@ -1,6 +1,7 @@
 // Gallery: every kit control, its variants, states and effects, plus charts. Open /gallery.html.
 import * as kit from "/kit/kit.js";
 import { shellDemo } from "./gallery-shell.js";
+import { themePicker } from "./gallery-theme.js";
 
 const { el, btn, iconBtn, icon } = kit;
 const $ = (id) => document.getElementById(id);
@@ -19,7 +20,7 @@ kit.inspector({
   ignore: ["[data-inspect-toggle]"],
   onToggle: (on) => document.querySelectorAll("[data-inspect-toggle]").forEach((b) => b.setAttribute("aria-pressed", String(!!on))),
 });
-$("nav-end").append(inspectBtn, kit.theme.button({ id: "theme-toggle" }), kit.avatar({ name: "Ada Lovelace", presence: "online", size: "sm" }));
+$("nav-end").append(inspectBtn, themePicker(), kit.theme.button({ id: "theme-toggle" }), kit.avatar({ name: "Ada Lovelace", presence: "online", size: "sm" }));
 
 // ---------- Buttons ----------
 const loading = btn("primary", "refresh", "Save");
