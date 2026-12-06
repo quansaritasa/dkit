@@ -5,13 +5,12 @@ import { caret, el, icon } from "../base/dom.js";
 
 let uid = 0;
 
-// tree(nodes, { selected, expanded: [id], load(node) -> Promise<node[]>, onSelect(node, rowEl), toggleOnClick: true, icons: true, overscan }) -> element
+// tree(nodes, { selected, expanded: [id], load(node) -> Promise<node[]>, onSelect(node, rowEl), actions(node) -> element[], toggleOnClick: true, icons: true, overscan }) -> element
 // node: { id, label, icon?, children?: node[], lazy?: true }; ids must be unique.
-// children => branch. lazy => branch whose children come from opts.load on first open. Anything else is a leaf.
-// Branches default to the folder icon and leaves to the file icon; icons: false hides them (menu navigation).
+// children => branch. lazy => branch whose children come from opts.load on first open. Anything else is a leaf. Branches default to the folder icon, leaves to the file icon; icons: false hides them.
 // toggleOnClick: false makes a click only select a branch; the caret, double-click and Left/Right toggle it (folder view).
-// Keyboard: arrows, Home/End, PageUp/Down, Enter/Space. Height: grows to fit, capped by --k-tree-h (default 100dvh), or fill a flex parent.
-// The element has .setNodes(nodes), .select(id), .expand(id) and .collapse(id).
+// actions: elements (icon buttons) shown at the row's right edge on hover, focus or selection; clicking one never selects or toggles the row. Each row also carries data-id (the node id).
+// Keyboard: arrows, Home/End, PageUp/Down, Enter/Space. Height: grows to fit, capped by --k-tree-h (default 100dvh), or fill a flex parent. The element has .setNodes(nodes), .select(id), .expand(id), .collapse(id).
 export function tree(nodes, opts = {}) {
   const prefix = `k-tree-${++uid}-`, overscan = opts.overscan ?? 6;
   const open = new Set(opts.expanded || []);
@@ -22,8 +21,7 @@ export function tree(nodes, opts = {}) {
   const probe = el("div", { className: "k-tree-probe", attrs: { "aria-hidden": "true" } });
   const root = el("div", { className: "k-tree", attrs: { role: "tree", tabindex: "0" } }, probe, sizer);
 
-  const isBranch = (n) => !!(n.children || n.lazy);
-  const isOpen = (m) => open.has(m.n.id);
+  const isBranch = (n) => !!(n.children || n.lazy), isOpen = (m) => open.has(m.n.id);
 
   function index(list, level, parent) {
     list.forEach((n, k) => {
@@ -38,12 +36,14 @@ export function tree(nodes, opts = {}) {
     const row = el("div", { className: "k-tree-item" + (n.id === act ? " k-tree-active" : ""), attrs: {
       role: "treeitem", id: m.dom, "aria-level": m.level, "aria-setsize": m.size, "aria-posinset": m.pos,
       "aria-selected": String(n.id === sel), "aria-expanded": branch ? String(isOpen(m)) : null, "aria-busy": m.busy || null } });
-    row.dataset.i = m.i;
+    row.dataset.i = m.i; row.dataset.id = n.id;
     row.style.setProperty("--lvl", m.level - 1);
     row.style.setProperty("--k-tree-i", m.i);
     row.append(branch ? caret(isOpen(m)) : el("span", { className: "k-tree-gap" }));
     if (opts.icons !== false) row.append(icon(n.icon || (branch ? "folder" : "file")));
     row.append(el("span", { className: "k-tree-label", textContent: n.label }));
+    const acts = opts.actions?.(n);
+    if (acts?.length) row.append(el("span", { className: "k-tree-actions" }, ...acts));
     return row;
   }
 
@@ -162,7 +162,7 @@ export function tree(nodes, opts = {}) {
   }, { passive: true });
   sizer.addEventListener("click", (e) => {
     const row = e.target.closest(".k-tree-item");
-    if (!row) return;
+    if (!row || e.target.closest(".k-tree-actions")) return;
     const m = flat[+row.dataset.i];
     if (e.target.closest(".k-caret")) { act = m.n.id; toggle(m); } else activate(m);
   });

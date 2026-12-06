@@ -142,6 +142,18 @@ class BigTree(KitPage):
                     self.assertLessEqual(above, 1, (height, size, at))
                     self.assertLessEqual(below, 1, (height, size, at))
 
+    def test_row_actions_and_ids(self):
+        self.page.evaluate("""async () => {
+          const kit = await import('/kit/kit.js');
+          window.hits = 0;
+          window.t2 = kit.tree([{ id: 'a', label: 'A' }], { onSelect: () => window.hits += 100,
+            actions: (n) => [kit.iconBtn('flat sm', 'plus', 'Add', { onclick: () => window.hits++ })] });
+          document.body.replaceChildren(t2);
+        }""")
+        self.page.wait_for_selector("[data-id=a] .k-tree-actions button")
+        self.page.click("[data-id=a] .k-tree-actions button")
+        self.assertEqual(self.page.evaluate("hits"), 1)
+
 
 if __name__ == "__main__":
     unittest.main()

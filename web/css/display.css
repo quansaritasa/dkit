@@ -96,3 +96,6 @@
 .k-tree-item[aria-busy="true"] { opacity: .6 }
 .k-tree-gap { width: .875rem; flex: none }
 .k-tree-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.k-tree-actions { margin-inline-start: auto; flex: none; display: flex; gap: var(--k-s-1); opacity: 0 }
+.k-tree-item:hover .k-tree-actions, .k-tree-item:focus-within .k-tree-actions, .k-tree-item[aria-selected="true"] .k-tree-actions { opacity: 1 }
+@media (hover: none) { .k-tree-actions { opacity: 1 } }
