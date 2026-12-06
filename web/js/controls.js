@@ -2,6 +2,7 @@
 // drawer, tabs, sortable table, table builder, pagination, rating, avatar; plus delegated effects
 // (ripple, toggle buttons, swap, segmented, range fill, file drop). Everything is keyboard accessible.
 import { el, icon, mods, btn } from "./core.js";
+import { centerItem, installSegDrag } from "./segscroll.js";
 
 // ---------- Floating placement ----------
 function place(node, anchorRect, align = "start", gap = 6) {
@@ -376,6 +377,7 @@ export function install(root = document) {
   if (installed) return;
   installed = true;
   root.addEventListener("pointerdown", ripple);
+  installSegDrag(root);
   const isOff = (n) => n.disabled || n.getAttribute("aria-disabled") === "true";
   root.addEventListener("click", (e) => {
     const toggle = e.target.closest(".k-btn-toggle, .k-swap");
@@ -387,6 +389,7 @@ export function install(root = document) {
     if (seg && !isOff(seg)) {
       const group = seg.closest(".k-seg");
       group.querySelectorAll(".k-seg-item").forEach((x) => x.setAttribute("aria-pressed", String(x === seg)));
+      centerItem(seg);
       group.dispatchEvent(new CustomEvent("change", { detail: seg.dataset.value ?? seg.textContent.trim() }));
     }
     const tab = e.target.closest(".k-tabs .k-tab");
