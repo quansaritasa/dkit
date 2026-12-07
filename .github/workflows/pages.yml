@@ -1,0 +1,40 @@
+name: Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      # Gallery assumes it is served at "/" with the kit at "/kit/"; Pages serves under /dkit/, so make those paths relative.
+      - name: Assemble site
+        run: |
+          mkdir _site
+          cp -r templates/wails/web/. _site/
+          cp -r web _site/kit
+          cp _site/gallery.html _site/index.html
+          sed -i -E 's#(href|src)="/(kit/|gallery|app)#\1="./\2#g' _site/*.html
+          sed -i -E 's#^import (.*) from "/kit/#import \1 from "./kit/#' _site/*.js
+          sed -i 's#href="/">Home#href="./">Home#' _site/gallery.html _site/index.html
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deploy
+        uses: actions/deploy-pages@v4
