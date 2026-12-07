@@ -199,6 +199,7 @@ kit.daterange({ value: [from, to], min, max, disabled, firstDay, locale, placeho
 kit.table(columns, rows, { variants: "striped hover compact sticky", sortable: true });
 kit.vtable(columns, rows, { sortable, resize, pin, select: "single"|"multi", rowKey, onSelect, onEdit, onRow });  // virtualized data grid, 100k+ rows; column { editable }; height via --k-vtable-h; .setRows(rows) .scrollToIndex(i) .selected() .clearSelection() .columnWidths()
 kit.tree(nodes, { selected, expanded, load, onSelect, actions, toggleOnClick, icons });  // nav menu or folder view; node { id, label, icon, children | lazy }; actions(node) -> buttons shown at the row end; rows carry data-id; keyboard + lazy load; virtualized, 100k+ nodes. Unique ids. Height grows to fit up to --k-tree-h (default 100dvh)
+kit.decisiontree(nodes, { whenLabel, thenLabel, maxDepth, onChange });  // editable if-this-then-that tree; node { label, text, children }; each row has two inputs, a collapse caret, add-branch-below and remove; .value() reads the nodes back, .setNodes(nodes) replaces them
 await kit.folderpicker({ title, exclude: [paths], git: true });  // dialog: scanned git repos or a folder tree -> chosen path | null. Go side: kit.BindFolderPicker(router) adds folderpicker/ls + /scan; kitwails adds folderpicker/pick (native dialog, shown on Wails only)
 await kit.remoteconnect({ title });  // dialog for opening the app from a phone: QR code, address, Copy, New token (confirmed). Go side: kit.BindRemote(router, kit.Remote{Info, Rotate}) adds remote/info + remote/rotate; build the URL with [dremote](https://github.com/quansaritasa/dremote) (Tailscale-only bind, persistent token). kit.qrSvg(text) is the bare QR as an SVG string
 kit.pagination({ pages, page, onChange }); kit.rating({ max, value, onChange }); kit.avatar({ name, src, presence });
@@ -270,6 +271,7 @@ Copy the `[data-theme="dark"]` block in `css/tokens.css` and rename it, change t
 | `css/fx.css` | effect classes, skeleton, ripple, keyframes, reduced motion |
 | `css/controls.css` | button (intents × styles × sizes × shapes, toggle, loading), swap, FAB, segmented, input / textarea / select / input group / icon input, checkbox, radio, switch, range, file, rating, field, fieldset |
 | `css/display.css` | card, doc, log, empty, badge, chip, status, dot, avatar (+group, presence), table, data grid (`k-vtable`), tree (`k-tree`) |
+| `css/dtree.css` | decision tree (`k-dtree`) |
 | `css/lists.css` | kbd, stat, list, item, timeline, accordion, fold, chat bubble, markdown view |
 | `css/nav.css` | tabs (+pills, boxed), steps, breadcrumbs, pagination, progress (+indeterminate), radial, spinner, dots, tooltip (`data-tip`) |
 | `css/overlay.css` | menu, combobox, combochip, datepicker trigger, popover, dialog, toast, alert |

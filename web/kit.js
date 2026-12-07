@@ -10,6 +10,7 @@
 // vtable:   vtable (virtualized table, 100k+ rows)
 // sidebar:  sidebar (collapsible left nav: .k-sidebar, [data-k-sidebar-toggle], [data-collapsed] icon rail)
 // tree:     tree (nav menu / folder view, keyboard, lazy children)
+// decisiontree: decisiontree(nodes, { whenLabel, thenLabel, maxDepth, onChange }) (editable if-this-then-that tree; .value(), .setNodes())
 // charts:   chart, sparkline
 // shortcuts: shortcuts.register({ keys: "mod+k", label, group, run, when, allowInInput }) -> unregister, shortcuts.help() (bound to ?)
 // palette:  palette({ items: [{ id, label, group, hint, icon, run }] | () => items, placeholder, recent }) (command palette, mod+k reopens the last one)
@@ -42,6 +43,7 @@ export * from "./js/widgets/window.js";
 export * from "./js/widgets/vtable/index.js";
 export * from "./js/widgets/sidebar.js";
 export * from "./js/widgets/tree.js";
+export * from "./js/widgets/decisiontree.js";
 export * from "./js/widgets/folderpicker.js";
 export * from "./js/widgets/remoteconnect.js";
 export * from "./js/widgets/chart/index.js";
