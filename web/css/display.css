@@ -12,7 +12,7 @@
 .k-card-foot { display: flex; justify-content: flex-end; gap: var(--k-s-2); padding: var(--k-s-3) var(--k-s-4); border-top: 1px solid var(--k-line) }
 .k-doc { background: var(--k-soft); border: 1px solid var(--k-line); border-radius: var(--k-r); padding: var(--k-s-3) var(--k-s-4); overflow: auto }
 .k-log { background: var(--k-sunken); border-radius: var(--k-r); padding: var(--k-s-3) var(--k-s-4); color: var(--k-ink); font: var(--k-fs-sm)/1.7 var(--k-mono); white-space: pre-wrap; overflow-wrap: anywhere; overflow: auto }
-.k-empty { color: var(--k-muted); text-align: center; padding: var(--k-s-6) var(--k-s-5); margin: auto; max-width: 26.25rem }
+.k-empty { color: var(--k-muted); text-align: center; padding: var(--k-s-6) var(--k-s-5); margin: auto }
 .k-empty-title { font-size: var(--k-fs-xl); font-weight: 700; color: var(--k-ink); margin-bottom: var(--k-s-2) }
 
 /* ---------- Badge (counts, labels), chip (tags), status (state word), dot ---------- */

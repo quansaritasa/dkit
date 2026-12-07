@@ -22,7 +22,6 @@
 .k-win-user-name { font-weight: 600; color: var(--k-ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
 .k-win-user-sub { font-size: var(--k-fs-sm); color: var(--k-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
 .k-win-pane { flex: 1; min-width: 0; overflow: auto; padding: var(--k-s-5) var(--k-s-6) }
-.k-win-pane > .k-stack { max-width: 48rem }
 @media (max-width: 40em) {
   .k-win-flush { flex-direction: column }
   .k-win-nav { width: auto; max-height: 40%; border-right: 0; border-bottom: 1px solid var(--k-line) }

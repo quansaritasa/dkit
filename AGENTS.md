@@ -23,3 +23,7 @@ Scales (all in `web/css/tokens.css`):
 - Component sizes that need a number the scale lacks use a `--k-<name>` override var with a rem default.
 
 `.k-gap-N` sets `--k-gap` on its own element only: `@property --k-gap` in `layout.css` turns inheritance off. Keep it, or nested rows and stacks inherit the parent's gap.
+
+## No fixed max width
+
+Controls and panels never get an absolute `max-width` (no `rem`/`px` cap). Users may want them to stretch edge to edge on a big screen. `max-width: 100%` is fine; so are `min-width` and `fit-content`. Floating overlays (menu, popover, toast) and `.k-bubble` (a % cap) keep their caps: they size to content, not to the screen.
