@@ -1,8 +1,9 @@
 // dialog.js — styled async dialog and confirm (native confirm() is unreliable in webviews).
 import { btn, el, mods } from "../base/dom.js";
+import { windowize } from "./dialogwin.js";
 
-// dialog({ title, body: Node|string, buttons: [{ label, value, variants }], size: "sm"|"lg" }) -> Promise<value | null>
-export function dialog({ title = "", body = "", buttons = [{ label: "OK", value: true, variants: "primary" }], size = "" } = {}) {
+// dialog({ title, body: Node|string, buttons: [{ label, value, variants }], size: "sm"|"lg", movable: bool }) -> Promise<value | null>
+export function dialog({ title = "", body = "", buttons = [{ label: "OK", value: true, variants: "primary" }], size = "", movable = false } = {}) {
   return new Promise((resolve) => {
     const prev = document.activeElement;
     const d = el("dialog", { className: mods("k-dialog", size) });
@@ -16,7 +17,8 @@ export function dialog({ title = "", body = "", buttons = [{ label: "OK", value:
       resolve(v);
     };
     const btns = buttons.map((b) => { const x = btn(b.variants || "", b.icon, b.label); x.onclick = () => done(b.value); return x; });
-    d.append(el("div", { className: "k-dialog-body" }, title ? el("div", { className: "k-dialog-title", textContent: title }) : null, body),
+    const head = movable ? windowize(d, title) : null;
+    d.append(el("div", { className: "k-dialog-body" }, head || (title ? el("div", { className: "k-dialog-title", textContent: title }) : null), body),
       el("div", { className: "k-dialog-foot" }, ...btns));
     d.oncancel = (e) => { e.preventDefault(); done(null); };
     document.body.append(d);

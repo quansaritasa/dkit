@@ -39,7 +39,7 @@
 .k-accordion > summary::after { content: ""; margin-left: auto; width: 0.4375rem; height: 0.4375rem; border: solid var(--k-faint); border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform var(--k-med) var(--k-ease) }
 .k-accordion[open] > summary::after { transform: rotate(-135deg) }
 .k-accordion > summary:hover { background: var(--k-soft) }
-.k-accordion > :not(summary) { padding: 0 var(--k-s-3) var(--k-s-3); animation: k-in var(--k-med) var(--k-ease) }
+.k-accordion > :not(summary) { padding: var(--k-s-3); animation: k-in var(--k-med) var(--k-ease) }
 .k-fold { display: flex; align-items: center; gap: var(--k-s-1); cursor: pointer; user-select: none }
 .k-caret { width: 0.875rem; height: 0.875rem; flex: none; color: var(--k-faint); transition: transform var(--k-med) var(--k-ease) }
 .k-caret-closed { transform: rotate(-90deg) }
