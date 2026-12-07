@@ -11,7 +11,7 @@ function themeList() {
 
 const themeBtns = new Set();
 let themeListening = false;
-function paintThemeBtn(b) { b.replaceChildren(icon(theme.get() === "dark" ? "sun" : "moon")); }
+function paintThemeBtn(b) { b.replaceChildren(icon(theme.isDark ? "sun" : "moon")); }
 function onThemeChange() {
   for (const ref of themeBtns) {
     const b = ref.deref();
@@ -22,11 +22,13 @@ function onThemeChange() {
 export const theme = {
   get list() { return themeList(); },
   get: () => document.documentElement.dataset.theme || "light",
+  // Reads the theme's CSS color-scheme, so tokens.css stays the one source of truth.
+  get isDark() { return getComputedStyle(document.documentElement).colorScheme === "dark"; },
   set(name) {
     if (!themeList().includes(name)) return;
     applyTheme(name);
     try { localStorage.setItem(THEME_KEY, name); } catch { /* storage may be unavailable */ }
-    document.dispatchEvent(new CustomEvent("kit:theme", { detail: name }));
+    document.dispatchEvent(new CustomEvent("kit:theme", { detail: { name, dark: theme.isDark } }));
   },
   next() { const list = themeList(); theme.set(list[(list.indexOf(theme.get()) + 1) % list.length]); },
   button(props) {
@@ -44,8 +46,8 @@ export const theme = {
   const sys = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
   applyTheme(themeList().includes(saved) ? saved : sys);
 })();
-// html.dark is what vendored widgets (md-editor) key on.
+// html.dark follows color-scheme (so midnight/charcoal count); vendored widgets (md-editor) key on it.
 function applyTheme(name) {
   document.documentElement.dataset.theme = name;
-  document.documentElement.classList.toggle("dark", name === "dark");
+  document.documentElement.classList.toggle("dark", theme.isDark);
 }
