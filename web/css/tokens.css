@@ -147,8 +147,8 @@
   /* Effect tokens: every interactive control reads these. Override per theme, per control
      ([data-theme=x] .k-btn { --k-fx-press: 1 }) or per element with a k-fx-* class. */
   --k-fx-speed: var(--k-fast);  /* transition duration */
-  --k-fx-press: .97;            /* scale while pressed (1 = off) */
-  --k-fx-lift: 0px;             /* translateY on hover (negative = up) */
+  --k-fx-press: 1;              /* scale while pressed (1 = off; opt in with k-fx-press) */
+  --k-fx-lift: 0px;             /* translateY on hover (0 = off; opt in with k-fx-lift) */
   --k-fx-shadow: 0 0 0 0 transparent; /* box-shadow on hover (a shadow list, never "none") */
   --k-fx-glow: 0 0 0 0 transparent; /* extra ring on hover */
   --k-fx-ripple: 0;             /* 1 = click ripple (kit.js reads it) */

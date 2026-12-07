@@ -1,325 +1,86 @@
 # dkit
 
-A desktop UI kit with a host for each runtime: themes, controls, effects and SVG charts in plain CSS/JS. The same page runs on **Wails (Go)**, **Electron** or **Tauri (Rust)**, and a browser dev server.
+A desktop UI kit in plain CSS and JavaScript: themes, controls, effects and SVG charts, with no framework and no build step. One page runs unchanged on **Wails (Go)**, **Electron**, **Tauri (Rust)** and a plain browser dev server.
 
-```
-page (web/: kit.css + kit.js)  ── kit.call("method", args) / kit.on("event", fn) ──┐
-                                                                                    │ one contract:
-  Go     go/kit       router + HTTP/SSE dev server ─┐                               │ call(method, argsJSON) -> resultJSON | error
-         go/kitwails  Wails v3 window, tray        ─┤                               │ emit(event, data)
-  Node   hosts/electron  Router over IPC + app://  ─┤ <──────────────────────────────┘
-  Rust   hosts/tauri     Router + dkit_call command ┘
-```
+## Demo
 
-kit.js finds its backend by itself, in this order:
-1. `kit.setTransport()` if the app set one
-2. Electron preload (`window.dkit`)
-3. Tauri (`window.__TAURI__`)
-4. the Go host's `/kit/transport.js` (Wails or the HTTP dev server)
+The gallery shows every control, state, effect, theme and chart on one page: [`templates/wails/web/gallery.html`](templates/wails/web/gallery.html).
 
-Pages never change between hosts.
-
-## Layout
-
-```mermaid
-flowchart TB
-  APP(["App page<br/>index.html + app.js"])
-
-  subgraph WEB["web/ — UI kit, plain CSS/JS (npm @quansaritasa/dkit)"]
-    direction LR
-    CSS["kit.css<br/>tokens · base · layout · fx<br/>controls · display · lists · nav · overlay · chart"]
-    JS["kit.js<br/>core · controls · vtable · tree · chart · inspector"]
-    MD["md/<br/>optional markdown pack"]
-    INS["inspector/<br/>optional ui-inspector pack"]
-  end
-
-  T{"kit.call / kit.on<br/>transport detect"}
-
-  subgraph HOSTS["Hosts — one contract: call(method, argsJSON) → resultJSON or error · emit(event, data)"]
-    direction LR
-    subgraph GO["Go module github.com/quansaritasa/dkit"]
-      direction TB
-      EMB["web/web.go<br/>go:embed"]
-      KIT["go/kit<br/>Router · Hub · HTTP/SSE dev server"]
-      KW["go/kitwails<br/>Wails v3 window · tray · Bridge"]
-      EMB --> KIT --> KW
-    end
-    EL["hosts/electron<br/>Router over IPC · preload.cjs · app://"]
-    TA["hosts/tauri<br/>crate dkit-tauri · dkit_call"]
-    CU["custom<br/>kit.setTransport()"]
-  end
-
-  APP --> WEB --> T
-  T -- "1 · setTransport" --> CU
-  T -- "2 · window.dkit" --> EL
-  T -- "3 · window.__TAURI__" --> TA
-  T -- "4 · /kit/transport.js" --> KIT
-  WEB -. "embedded" .-> EMB
-
-  subgraph TPL["templates/ — copy to start"]
-    direction LR
-    TW["wails/<br/>starter + gallery.html"]
-    TE["electron/<br/>starter"]
-  end
-  TW -. uses .-> KW
-  TE -. uses .-> EL
-```
-
-| Path | Package | Needs | What |
-|---|---|---|---|
-| `web/` | npm `@quansaritasa/dkit`; Go `github.com/quansaritasa/dkit/web` | nothing | The UI kit: `kit.css` + `css/*`, `kit.js` + `js/*` |
-| `web/js/` | — | — | Layers, imports point down only (`tests/layers_test.py`): `base/` (transport, dom, format, store) ← `services/` (toast, dialog, theme, shortcuts) ← `controls/` (menu, picker, table…) ← `widgets/` (calendar, vtable, tree, chart…). `kit.js` is the only public entry |
-| `web/md/` | Go `…/dkit/web/md`; npm `@quansaritasa/dkit/md/*` | — | Optional markdown pack (md-editor + marked, ~150 KB) |
-| `web/qr/` | Go `…/dkit/web` (embedded); npm `@quansaritasa/dkit/qr/*` | — | Vendored qrcode-generator 2.0.4 (MIT, ~50 KB) used by `kit.remoteconnect`; fix upstream, never edit here |
-| `web/inspector/` | Go `…/dkit/web/inspector`; npm `@quansaritasa/dkit/inspector/*` | — | Optional ui-inspector pack (~325 KB); `kit.js` binds Ctrl/Cmd + Shift + `,` or Ctrl/Cmd + `\` when its script is loaded |
-| `go/kit/` | Go `github.com/quansaritasa/dkit/go/kit` | Go 1.24, stdlib | Router, events, asset overlay, browser dev server |
-| `go/kitwails/` | Go module `github.com/quansaritasa/dkit/go/kitwails` | Go 1.26, Wails v3.0.0 | `kitwails.Run(app, opts)`: window, tray, bound `Bridge`, events |
-| `hosts/electron/` | npm `@quansaritasa/dkit-electron` | Electron | `Router`, `attach(router, ipcMain)`, `emitter(webContents)`, `serve()` for `app://`, `preload.cjs` |
-| `hosts/tauri/` | crate `dkit-tauri` | Tauri 2 (feature `tauri`) | `Router` (`handle`, `bind`), `dkit_call` command |
-| `templates/wails/` | — | — | Go/Wails starter; `web/gallery.html` shows every control, state, effect and chart |
-| `templates/electron/` | — | — | Electron starter, same page as the Wails one |
-| `templates/vite-react/` | — | — | Vite + React page on dkit. Runs in a browser tab on a mock backend; point it at an Electron or Tauri host for real routes |
-
-The repo root is the Go module (`go.mod`), because `go:embed` can't reach parent folders: `web/web.go` embeds the kit for Go hosts. Electron and Tauri ignore the `.go` files. `go/kitwails` is its own module, so Go apps that skip Wails don't need Go 1.26.
-
-## Start an app
-
-**Wails / Go**
-1. Copy `templates/wails/`, rename `example.com/myapp`, and delete the in-repo `replace` lines.
-2. Run:
-   ```sh
-   export GOPRIVATE=github.com/quansaritasa/*
-   go get github.com/quansaritasa/dkit@v0.5.1
-   cd desktop && go get github.com/quansaritasa/dkit/go/kitwails@v0.5.1 && go mod tidy
-   go run ./cmd/web     # browser dev loop;   cd desktop && go run .   # desktop
-   ```
-
-**Electron**
-1. Copy `templates/electron/`, then `npm i @quansaritasa/dkit @quansaritasa/dkit-electron electron`.
-2. Switch the three in-repo paths in `main.cjs` to the package paths shown in its comments.
-3. `npm start`.
-4. Routes: `new Router().handle("items/add", async ({ text }) => …)`. Throw `Error("message")` to show a message on the page.
-
-**Vite + React**
-1. Copy `templates/vite-react/`, change the `file:../../web` dependency to `@quansaritasa/dkit`, then `npm i && npm run dev`.
-2. CSS classes work as `className`. Builders (`kit.combobox()`, `kit.theme.button()`) mount through `useKit()`. Custom events such as the `change` on `.k-tabs` need `addEventListener`: React's `onChange` does not see them.
-3. Drop `src/transport.js` to use a real host: Electron and Tauri set the transport themselves.
-
-**Tauri**
-1. Rust: add the crate with `dkit-tauri = { version = "0.2", features = ["tauri"] }` and register it:
-   ```rust
-   let mut router = dkit_tauri::Router::new();
-   router.bind("items/add", |a: AddArgs| -> Result<Vec<Item>, String> { … });
-   tauri::Builder::default().manage(router).invoke_handler(tauri::generate_handler![dkit_tauri::dkit_call])
-   ```
-2. In `tauri.conf.json`, set `"app": { "withGlobalTauri": true }`.
-3. Copy `web/` into your frontend output as `kit/` (e.g. `dist/kit/`), so `/kit/kit.js` resolves.
-4. Events: `app.emit("items:changed", n)` (`tauri::Emitter`) reaches `kit.on("items:changed", fn)`.
-
-**Vendoring**
-- Go: `go mod vendor` copies `web/**` too, because it's embedded.
-- npm: install the package, or copy `web/` into the app.
-- Any host: `git subtree add --prefix third_party/dkit <repo> main`.
-- To work on dkit and an app together: `go work init . /path/to/dkit` (don't commit `go.work`).
-
-## Go host API (`go/kit`, `go/kitwails`)
-
-```go
-app := kit.App{Name: "myapp", Title: "My App", Web: files} // files: fs.FS with index.html at the root
-app.Mount = map[string]fs.FS{"md": md.Files, "inspector": inspector.Files} // optional packs, served under /kit/<name>/
-app.Defaults()                                             // Width 1280, Height 820, Router, Events
-
-kit.Bind(app.Router, "items/add", func(ctx context.Context, in struct{ Text string }) (any, error) {
-    if in.Text == "" { return nil, kit.Errorf("text is empty") } // message shown to the user
-    app.Events.Emit("items:changed", 1)                         // page: kit.on("items:changed", fn)
-    return items, nil                                           // any JSON-encodable value
-})
-app.Router.Handle("raw", func(ctx context.Context, args json.RawMessage) (any, error) { … })
-
-kit.Serve(ctx, app, "127.0.0.1:8765", "", os.Stdout) // browser dev server; token is printed in the URL #fragment
-kitwails.Run(app, kitwails.Options{Tray: true})    // desktop
-```
-
-- Errors: every error reaches the page as `Error(message)`. Use `kit.Errorf` for messages written for users.
-- Dev server: `POST /kit/call {method, args}` (Bearer token) and `GET /kit/events?token=` (SSE). It binds to localhost by default.
-- Phone access: serve with `kit.Serve` on a Tailscale or loopback address only, and bind `kit.BindRemote` so the page can show the address and a QR code (`kit.remoteconnect`). [dremote](https://github.com/quansaritasa/dremote) picks the address, keeps the token and refuses public binds. The page runs commands as the user, so never expose it publicly.
-- Desktop: one Wails service, `kitwails.Bridge.Call(ctx, method, argsJSON) (resultJSON, error)`. JSON is encoded by `encoding/json` on both transports, so result shapes are identical.
-- Electron and Tauri hosts mirror the router: a method name maps to a handler taking JSON args; an error's message goes to the page.
-- `/kit/transport.js` is generated by Go: `mode` (`http` | `wails`) and `bridge` (the Wails method name, derived from the `Bridge` type by reflection). Forks and vendored copies under another module path keep working.
-
-### Optional packs
-
-Both are off until mounted. Apps that skip them pay nothing.
-
-| Pack | Mount | Page |
-|---|---|---|
-| `md` | `"md": md.Files` | Load the CSS and scripts listed in `web/md/md.go`, then `kit.markdown(key, text)` renders markdown. |
-| `inspector` | `"inspector": inspector.Files` | `<script src="/kit/inspector/ui-inspector.js"></script>` **before** the kit module. `kit.js` then binds **Ctrl/Cmd + Shift + `,` or Ctrl/Cmd + `\`** to toggle the inspector: hover a control, click to pin it, copy its selector or styles for an AI prompt. |
-
-Rebind the inspector key with `kit.inspector({ shortcut: "Mod+Shift+I" })`; `shortcut: null` leaves it unbound. Other options (`tree`, `selectors`, `ignore`, `onCopy`, `onToggle`) are in the upstream ui-inspector README. Non-Go hosts serve `web/inspector/` under `/kit/inspector/` themselves (npm: `@quansaritasa/dkit/inspector/ui-inspector.js`).
-
-## Page API (`/kit/kit.js`, ES module)
-
-```js
-import * as kit from "/kit/kit.js";
-await kit.call("items/add", { text });                 // Go route; throws Error(message) on failure
-const stop = kit.on("items:changed", (data) => …);     // Go events; stop() really stops delivery
-
-// DOM
-kit.el("div", { className: "k-card", attrs: { "data-x": 1 } }, child, …);
-kit.btn("primary sm round", "play", "Run");            // modifiers are prefixed for you: k-btn-primary k-btn-sm k-btn-round
-kit.iconBtn("flat", "trash", "Delete");                // square icon button + aria-label + tooltip
-kit.mods("k-badge", "soft success");                   // "k-badge k-badge-soft k-badge-success"
-kit.icon("search"); kit.iconNames;                      // ~45 stroke icons
-kit.copyBtn("Copy ID", text); kit.busy(button, promise);
-
-// Overlays
-kit.toast("Saved", "success" | "warn" | "danger" | "info", 5000);  // 3rd arg: ms, default 3500; 0 = stay until clicked
-kit.toast.config({ position: "top-center", ms: 6000 });          // defaults: top|bottom-left|center|right, bottom-right
-await kit.confirm("Delete?", { ok: "Delete", danger: true });
-await kit.dialog({ title, body, buttons: [{ label, value, variants }] });
-await kit.menu(anchorOrPoint, items, { search, align });  // items: { label, value, icon, hint, danger, disabled, checked } | { sep } | { title }
-kit.dropdown(button, items, onSelect); kit.contextMenu(el, items, onSelect);
-kit.popover(anchor, content); kit.drawer({ title, body, side: "right" });
-kit.shortcuts.register({ keys: "mod+k", label, group, run, when, allowInInput });  // returns unregister; "mod" = Cmd on macOS, Ctrl elsewhere; chords like "g t"; skipped while typing unless allowInInput
-kit.shortcuts.help();                                  // k-dialog.k-shortcuts listing shortcuts by group; bound to ? by default
-await kit.palette({ items: [{ id, label, group, hint, icon, run }] | () => items, placeholder, recent: true }); // command palette: k-dialog.k-palette, fuzzy match on label and group, arrows/Enter/Esc, recent ids kept in kit.store; resolves the chosen item or null; mod+k reopens the last palette
-const dz = kit.dropzone(target, { accept: "image/*", max: 8, maxBytes: 10e6, onChange(files) {} }); // attach files to a composer: drag-drop onto target (k-dropzone-over), paste, dz.open() picker; thumbnail strip .k-dropzone (-thumb, -remove); dz.files() -> File[], dz.clear(), dz.destroy(); rejects wrong type/size with kit.toast
-kit.sidebar(root, collapsed?);  // collapsible left nav: .k-sidebar + [data-k-sidebar-toggle]; [data-collapsed] = icon rail; optional .k-sidebar-grip child = drag to resize, dblclick to toggle. Top bar: .k-navbar
-kit.settings({ sections: [{ id, label, group, render }], user: { name, email, section } }); // kit.win({ title, body }): centered, movable, resizable, maximize, X
-
-// Builders
-kit.combobox({ options, value, search, placeholder, onChange });  // searchable dropdown, one value
-kit.combochip({ options, value: [], search, placeholder, onChange });  // searchable dropdown, many values as removable chips
-kit.calendar({ value, range, min, max, disabled, firstDay: 1, locale, onChange });  // month grid, ISO "YYYY-MM-DD" values; click the title for month and year views; range: true picks [from, to]
-kit.datepicker({ value, min, max, disabled, firstDay, locale, placeholder, onChange });  // select-style trigger, calendar in a popover
-kit.daterange({ value: [from, to], min, max, disabled, firstDay, locale, placeholder, onChange });  // same trigger, picks both ends, popover closes on the second click
-// disabled (all three): ISO day | [from, to] (null = open-ended) | (iso) => bool | an array of those, e.g. [["2026-12-24", "2026-12-26"], "2026-12-31", [null, "2026-01-01"], (d) => isHoliday(d)]
-// A range can't stretch across a disabled day: after the first click, days past the nearest disabled day are disabled too.
-kit.table(columns, rows, { variants: "striped hover compact sticky", sortable: true });
-kit.vtable(columns, rows, { sortable, resize, pin, select: "single"|"multi", rowKey, onSelect, onEdit, onRow });  // virtualized data grid, 100k+ rows; column { editable }; height via --k-vtable-h; .setRows(rows) .scrollToIndex(i) .selected() .clearSelection() .columnWidths()
-kit.tree(nodes, { selected, expanded, load, onSelect, actions, toggleOnClick, icons });  // nav menu or folder view; node { id, label, icon, children | lazy }; actions(node) -> buttons shown at the row end; rows carry data-id; keyboard + lazy load; virtualized, 100k+ nodes. Unique ids. Height grows to fit up to --k-tree-h (default 100dvh)
-kit.decisiontree(nodes, { whenLabel, thenLabel, maxDepth, onChange });  // editable if-this-then-that tree; node { label, text, children }; each row has two inputs, a collapse caret, add-branch-below and remove; .value() reads the nodes back, .setNodes(nodes) replaces them
-await kit.folderpicker({ title, exclude: [paths], git: true });  // dialog: scanned git repos or a folder tree -> chosen path | null. Go side: kit.BindFolderPicker(router) adds folderpicker/ls + /scan; kitwails adds folderpicker/pick (native dialog, shown on Wails only)
-await kit.remoteconnect({ title });  // dialog for opening the app from a phone: QR code, address, Copy, New token (confirmed). Go side: kit.BindRemote(router, kit.Remote{Info, Rotate}) adds remote/info + remote/rotate; build the URL with [dremote](https://github.com/quansaritasa/dremote) (Tailscale-only bind, persistent token). kit.qrSvg(text) is the bare QR as an SVG string
-kit.pagination({ pages, page, onChange }); kit.rating({ max, value, onChange }); kit.avatar({ name, src, presence });
-kit.chart(el, spec); kit.sparkline(data, { slot, area });
-
-// Backend
-await kit.transportName();                             // "electron" | "tauri" | "wails" | "http"
-kit.setTransport({ name, call: async (method, args) => result, listen(event, cb) {} });  // custom host or tests
-
-// Theme and utils
-kit.theme.button(); kit.theme.set("dark"); kit.theme.next(); kit.theme.list;  // list = --k-themes: light, sage, mint, mist, lavender, blush, dark, midnight, charcoal
-kit.statusPill("blocked"); kit.statusClass("failed");  // done/running→success, blocked→warn, fail/stop/error→danger, inbox/doing/new→info
-kit.markdown(cacheKey, text); kit.inspector(opts); kit.store.get/set; kit.fmtDur(s); kit.fmtNum(n);
-```
-
-Some behaviour needs no JS call at all. kit.js handles it by event delegation: toggle buttons (`.k-btn-toggle`), `.k-swap`, `.k-seg` (fires `change`), `.k-tabs` (click and arrow keys, shows the `aria-controls` panel, fires `change`), sortable tables (`th[aria-sort]`), range fill, file drag-over, and ripple.
-
-## Naming: how to pick a control and an effect
-
-| Part | Pattern | Examples |
-|---|---|---|
-| Control | `k-<control>` | `k-btn`, `k-input`, `k-select`, `k-check`, `k-radio`, `k-switch`, `k-range`, `k-menu`, `k-table`, `k-chart` |
-| JS builder | `kit.<control>()` builds `k-<control>` | `kit.table()` → `k-table`, `kit.vtable()` → `k-vtable`, `kit.tree()` → `k-tree`, `kit.combobox()` → `k-combobox`, `kit.combochip()` → `k-combochip`. Parts and CSS variables keep the full name: `k-vtable-row`, `--k-vtable-h`. Menus are the exception: `dropdown`, `contextMenu` and `menu` all render `k-menu`. |
-| Intent | `k-<control>-<intent>` | `primary success warn danger info neutral`: `k-btn-danger`, `k-badge-success`, `k-alert-warn`, `k-switch-success` |
-| Style | `k-<control>-<style>` | buttons: `outline soft flat link`; badges: `soft outline`; tabs: `pills boxed`; inputs: `flat` |
-| Size | `k-<control>-<size>` | `xs sm lg xl`: `k-btn-sm`, `k-input-lg`, `k-switch-sm`, `k-avatar-xl` |
-| Shape | `k-btn-<shape>` | `round` (pill), `circle` (round icon), `square` (square icon), `block` (full width) |
-| Effect | `k-fx-<effect>` | `lift press ripple glow pulse shine bounce spin shake slow none` |
-| State | native / ARIA only | `:hover :active :focus-visible :disabled [aria-pressed] [aria-busy] [aria-invalid] [aria-selected] [aria-current] [aria-sort] [open]` |
-| Token | `--k-<group>-<name>` | `--k-accent`, `--k-danger-soft`, `--k-h-sm`, `--k-r-lg`, `--k-fx-press`, `--k-chart-3` |
-
-### Effects: defaults, per theme, per control, per element
-
-Every interactive control reads the same effect tokens:
-
-| Token | Default | Meaning |
-|---|---|---|
-| `--k-fx-speed` | `.12s` | transition duration |
-| `--k-fx-press` | `.97` | scale while pressed (`1` = off) |
-| `--k-fx-lift` | `0px` | translateY on hover |
-| `--k-fx-shadow` | none | shadow on hover |
-| `--k-fx-glow` | none | ring on hover |
-| `--k-fx-ripple` | `0` | `1` = click ripple |
-| `--k-fx-focus` | accent ring | focus ring on inputs |
-
-```css
-/* 1. a theme default for everything */
-[data-theme="ocean"] { --k-fx-ripple: 1; --k-fx-press: .95 }
-/* 2. one control type in one theme */
-[data-theme="ocean"] .k-btn { --k-fx-lift: -2px; --k-fx-shadow: var(--k-shadow) }
-[data-theme="ocean"] .k-item { --k-item-y: 0px }       /* no raise on list rows; k-item-slide / k-item-raise-left pick other hovers */
-```
-```html
-<!-- 3. one element: k-fx-* beats theme and control rules (!important on purpose) -->
-<button class="k-btn k-btn-primary k-fx-lift k-fx-ripple">Save</button>
-<button class="k-btn k-fx-none">No effects at all</button>
-```
-
-### Add a theme
-Copy the `[data-theme="dark"]` block in `css/tokens.css` and rename it, change the values, then add the name to `--k-themes`. Every control, effect and chart picks it up. Chart colours (`--k-chart-1..8`) must stay colour-blind safe; check them with a palette validator before shipping.
-
-## CSS files (`/kit/kit.css` imports them in this order)
-
-| File | Contents |
-|---|---|
-| `css/tokens.css` | themes (light, dark), shared sizes/radii/speeds, effect tokens, chart palette |
-| `css/base.css` | reset, focus ring, typography (`k-h1..3 k-label k-link k-mono k-muted k-small k-truncate k-clamp-2 k-sr-only`), icons |
-| `css/layout.css` | `k-screen k-stack k-row k-wrap k-gap-0..5 k-grow k-fill k-scroll k-grid k-cols-2..4/auto k-split k-pad*`, navbar, side nav, drawer, divider, indicator, join |
-| `css/fx.css` | effect classes, skeleton, ripple, keyframes, reduced motion |
-| `css/controls.css` | button (intents × styles × sizes × shapes, toggle, loading), swap, FAB, segmented, input / textarea / select / input group / icon input, checkbox, radio, switch, range, file, rating, field, fieldset |
-| `css/display.css` | card, doc, log, empty, badge, chip, status, dot, avatar (+group, presence), table, data grid (`k-vtable`), tree (`k-tree`) |
-| `css/dtree.css` | decision tree (`k-dtree`) |
-| `css/lists.css` | kbd, stat, list, item, timeline, accordion, fold, chat bubble, markdown view |
-| `css/nav.css` | tabs (+pills, boxed), steps, breadcrumbs, pagination, progress (+indeterminate), radial, spinner, dots, tooltip (`data-tip`) |
-| `css/overlay.css` | menu, combobox, combochip, datepicker trigger, popover, dialog, toast, alert |
-| `css/calendar.css` | calendar, datepicker, daterange popover grid |
-| `css/window.css` | `k-win*` floating window, settings nav/pane/user button, `k-set-group/row/line` |
-| `css/chart.css` | chart grid/axes/marks/legend/tooltip/table, sparkline |
-
-Not ported from daisyUI because they're web-page parts, not desktop controls: carousel, hero, footer, device mockups, mask, diff, hover gallery, countdown, calendar grid (native `input[type=date]` is styled instead).
-
-## Charts (`kit.chart`)
-
-```js
-kit.chart("#sales", { type: "line", labels: months, series: [{ name: "Revenue", data: […] }, { name: "Cost", data: […] }],
-                      format: (v) => "$" + v, axisFormat: (v) => "$" + v + "k", height: 260 });
-kit.chart(el, { type: "donut", series: [{ name: "Done", value: 64 }, …], center: { value: "90", label: "runs" } });
-```
-
-| Type | Data | Hover |
-|---|---|---|
-| `line`, `area` | `labels` + `series[].data` | crosshair snaps to the nearest x and lists every series |
-| `bar` (grouped), `stacked`, `hbar` | `labels` + `series[].data` | per-bar tooltip; others dim |
-| `donut`, `pie` | `series[].value` | per-slice tooltip with % |
-| `scatter` | `series[].data: [{x, y}]` | nearest point within 24px |
-| `sparkline()` | `number[]` | none (inline trend) |
-
-Built in:
-- one y-axis
-- fixed colour order: series `i` gets `--k-chart-(i+1)`, or set `series.slot` so a colour follows the entity when series are filtered
-- legend for 2+ series, click to hide/show
-- table view under each chart (accessibility, and values without hovering)
-- 2px lines, 4px rounded bar ends, 2px gaps between fills
-- draw-in animation (off under reduced motion), redraw on resize
-
-Colours are CSS variables, so switching theme recolours charts without a redraw. Past 8 series, fold the rest into "Other" instead of adding colours. Scatter stays readable up to 3 series.
-
-## Tests
+Run it locally:
 
 ```sh
-go test ./...                                             # Go: router, dev server auth, assets, mounts, SSE, md pack
-python3 -m unittest discover -s tests -p "*_test.py"      # 79 Chromium tests: controls, effects, charts, Electron/Tauri/custom transports (needs playwright)
-node --test hosts/electron/test/*.test.cjs                # Electron host: router, IPC wiring, app:// path guard
-(cd hosts/tauri && cargo test)                            # Tauri host: router
+git clone git@github.com:quansaritasa/dkit.git
+cd dkit/templates/wails
+go run ./cmd/web        # then open the address it prints
 ```
-Not run here:
-- `go/kitwails`: needs Go 1.26 and Wails.
-- `cargo check --features tauri`: needs the Tauri system libraries (GTK/WebKitGTK on Linux).
-- Real Electron and Tauri windows: the browser tests replace them with stand-ins that follow the same contract.
 
-## Versioning
+## Features
 
-Tag `v0.5.1` (root module: web, md, inspector, go/kit) and `go/kitwails/v0.5.1` (Go's submodule tag format). npm packages and the crate use the same version number.
+| Area | What you get |
+|---|---|
+| Controls | Buttons, inputs, menus, tabs, tables and virtual tables, trees, steps, timeline, calendar, date and range pickers, command palette, shortcuts, dropzone, folder picker, decision tree |
+| Surfaces | Dialogs (movable, maximizable), drawers, popovers, toasts, collapsible sidebar with icon rail |
+| Theming | Light and dark, plus presets: sage, mint, mist, lavender, blush, midnight, charcoal. Colours are CSS variables, so charts recolour without a redraw |
+| Charts | Line, area, bar, donut, pie and more as SVG, with draw-in animation (off under reduced motion) |
+| Hosts | One transport contract (`kit.call`, `kit.on`) for Go, Electron and Tauri; the page never changes between them |
+| Extras | Optional markdown pack, optional UI inspector, QR code dialog to open the app from a phone |
+| Accessibility | Reduced-motion support, rem-based type and spacing that follow the user's font size |
+
+## Quick start
+
+| Runtime | Start from | Run |
+|---|---|---|
+| Wails / Go | `templates/wails/` | `go run ./cmd/web` (browser) or `cd desktop && go run .` |
+| Electron | `templates/electron/` | `npm i && npm start` |
+| Vite + React | `templates/vite-react/` | `npm i && npm run dev` |
+| Tauri | add the `dkit-tauri` crate | see [the reference](docs/reference.md#start-an-app) |
+
+Use it from a page:
+
+```html
+<link rel="stylesheet" href="/kit/kit.css">
+<script type="module">
+  import * as kit from "/kit/kit.js";
+  kit.toast("Saved", "success");
+  const items = await kit.call("items/add", { text: "hi" });   // routed to the Go, Electron or Tauri host
+</script>
+```
+
+Packages:
+
+| Package | Name |
+|---|---|
+| npm (UI kit) | `@quansaritasa/dkit` |
+| npm (Electron host) | `@quansaritasa/dkit-electron` |
+| Go | `github.com/quansaritasa/dkit`, `github.com/quansaritasa/dkit/go/kit`, `github.com/quansaritasa/dkit/go/kitwails` |
+| Rust | `dkit-tauri` |
+
+## Repository layout
+
+| Path | What |
+|---|---|
+| `web/` | The kit: `kit.css`, `kit.js`, layered `css/` and `js/` |
+| `web/md/`, `web/inspector/`, `web/qr/` | Vendored packs. Fix upstream, never edit here |
+| `go/kit/`, `go/kitwails/` | Go router, dev server, and Wails v3 window |
+| `hosts/electron/`, `hosts/tauri/` | Electron and Tauri hosts |
+| `templates/` | Starters for Wails, Electron and Vite + React |
+| `bench/`, `tests/` | Cross-runtime benchmarks and Chromium tests |
+
+## Documentation
+
+The full reference lives in [`docs/reference.md`](docs/reference.md): architecture, host APIs, the page API, naming of controls and effects, adding a theme, charts, tests and versioning.
+
+## Development
+
+```sh
+go test ./...                                          # Go: router, dev server, assets, SSE, md pack
+python3 -m unittest discover -s tests -p "*_test.py"   # Chromium tests (needs playwright)
+node --test hosts/electron/test/*.test.cjs             # Electron host
+(cd hosts/tauri && cargo test)                         # Tauri host
+```
+
+Conventions are in [`AGENTS.md`](AGENTS.md): rem-based CSS units, token scales, no fixed max widths.
+
+## License
+
+MIT. See the `license` field in [`web/package.json`](web/package.json).

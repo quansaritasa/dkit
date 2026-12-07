@@ -4,7 +4,7 @@
 /* ---------- Card ---------- */
 .k-card { background: var(--k-surface); border: 1px solid var(--k-line); border-radius: var(--k-r-lg); box-shadow: var(--k-shadow-sm) }
 .k-card-flat { box-shadow: none }
-.k-card-hover { cursor: pointer; --k-fx-lift: -2px; --k-fx-shadow: var(--k-shadow); transition: transform var(--k-fx-speed) var(--k-ease), box-shadow var(--k-fx-speed), border-color var(--k-fx-speed) }
+.k-card-hover { cursor: pointer; --k-fx-shadow: var(--k-shadow); transition: transform var(--k-fx-speed) var(--k-ease), box-shadow var(--k-fx-speed), border-color var(--k-fx-speed) }
 .k-card-hover:hover { transform: translateY(var(--k-fx-lift)); box-shadow: var(--k-fx-shadow); border-color: var(--k-line-strong) }
 .k-card-head { display: flex; align-items: center; gap: var(--k-s-3); padding: var(--k-s-3) var(--k-s-4); border-bottom: 1px solid var(--k-line) }
 .k-card-title { margin: 0; font-size: var(--k-fs-lg); font-weight: 650; letter-spacing: -.01em; color: var(--k-ink) }
