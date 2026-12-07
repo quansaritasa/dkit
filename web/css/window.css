@@ -36,3 +36,9 @@
 .k-set-title { font-weight: 600; color: var(--k-ink) }
 .k-set-desc { font-size: var(--k-fs-md); color: var(--k-muted) }
 .k-set-control { flex: none }
+/* Free content in a settings card (a grid, a list) gets the row's inline padding; k-set-line is a one-line row: name never wraps, last cell truncates */
+.k-set-card > :not(.k-set-row, .k-set-line) { padding: var(--k-s-3) var(--k-s-4) }
+.k-set-line { display: flex; align-items: baseline; gap: var(--k-s-2); padding: var(--k-s-3) var(--k-s-4) }
+.k-set-line + .k-set-line { border-top: 1px solid var(--k-line) }
+.k-set-line > :first-child { flex: none; white-space: nowrap }
+.k-set-line > :last-child:not(:first-child) { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
