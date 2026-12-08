@@ -103,6 +103,8 @@ export function folderpicker({ title = "Add a repo", exclude = [], git = true } 
     pathIn.onkeydown = (e) => { if (e.key === "Enter") { e.preventDefault(); browse(pathIn.value); } };
     pathIn.oninput = () => { ok.disabled = true; ok.title = "press Go to open the typed path"; };
     filter.oninput = renderList;
+    // Enter takes the only match, so typing a name then Enter adds it without reaching for the mouse.
+    filter.onkeydown = (e) => { if (e.key === "Enter" && list.children.length === 1) { e.preventDefault(); finish(list.children[0].title); } };
     rescan.onclick = scan;
     dlg.addEventListener("close", () => { seq++; resolve(null); dlg.remove(); });
     transportName().then((n) => { native.hidden = n !== "wails"; });
