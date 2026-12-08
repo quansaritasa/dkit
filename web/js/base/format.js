@@ -18,7 +18,8 @@ export function statusClass(s) {
   if (s === "done" || s === "running" || s === "ok" || s === "success") return "success";
   if (s === "blocked" || s === "needs you" || s === "warn" || s === "warning") return "warn";
   if (/fail|stop|error/.test(s)) return "danger";
-  if (s === "inbox" || s === "doing" || s === "new" || s === "info") return "info";
+  if (s === "to ship") return "primary";
+  if (s === "inbox" || s === "backlog" || s === "doing" || s === "new" || s === "info") return "info";
   return "";
 }
 export function statusPill(s) {

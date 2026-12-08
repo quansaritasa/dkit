@@ -211,7 +211,7 @@ kit.setTransport({ name, call: async (method, args) => result, listen(event, cb)
 
 // Theme and utils
 kit.theme.button(); kit.theme.set("dark"); kit.theme.next(); kit.theme.list;  // list = --k-themes: light, sage, mint, mist, lavender, blush, dark, midnight, charcoal
-kit.statusPill("blocked"); kit.statusClass("failed");  // done/running→success, blocked→warn, fail/stop/error→danger, inbox/doing/new→info
+kit.statusPill("blocked"); kit.statusClass("failed");  // done/running→success, blocked→warn, fail/stop/error→danger, to ship→primary, inbox/backlog/doing/new→info
 kit.markdown(cacheKey, text); kit.inspector(opts); kit.store.get/set; kit.fmtDur(s); kit.fmtNum(n);
 ```
 
