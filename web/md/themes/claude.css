@@ -1,0 +1,457 @@
+
+/* theme-claude.css — Book-like document theme with dark mode */
+.md-editor {
+    /* Long-form reading surface for EPUB/MOBI. Deliberately NOT --surface:
+       a book wants paper, not a document card. */
+    --book-bg: #F7F3E8;
+    /* Was #F5F4F0 — flat and read as plain light gray. Warm ivory ties the
+       page to the theme's own book-reading paper tone (--book-bg above). */
+    --bg: #FBF7ED;
+    --surface: #EDECEA;
+    --surface-2: #E5E3DF;
+    --text: #161616;
+    /* Bold runs take the derived ink, not --text: same colour as the paragraph
+       means only weight separates emphasis, which is invisible on a font whose
+       semibold falls back to regular. */
+    --strong: color-mix(in srgb, var(--accent) 42%, var(--text));
+    --strong-ink: var(--strong);
+    --muted: #454545;
+    --text-secondary: var(--muted);
+    --border: #D8D6D0;
+    --accent: #3B6EA5;
+    --accent-soft: #EAF1F9;
+    --heading-ink: color-mix(in srgb, var(--accent) 60%, var(--text));
+    --link-ink: var(--accent);
+    --warning: #7C5C00;
+    --shadow: 0 2px 8px rgba(0,0,0,0.06);
+    --radius: .3125rem;
+    --max-w: 56.25rem;
+    --title: #1C2333;
+    --sub-title: #4A5568;
+    --th-bg: var(--table-head-bg);
+    --th-title: #1C2333;
+    /* The table's header band: the body ink over --surface — muted, no accent
+       hue, and one solid step off both the page and the striped row. Light
+       block only; the mix re-reads --text/--surface where it is used. */
+    --table-head-bg: color-mix(in srgb, var(--accent) 20%, var(--surface));
+    --h2-border-line: #D8D6D0;
+    --table-even-row: #F5F4F0;
+    --table-border: #D8D6D0;
+    --pre-bg: #ECEAE4;
+    --pre-text: #1C2333;
+    --code-bg: #FBF6AE;
+    --code-text: #1C2333;
+    --block-card-bg: #EDECEA;
+    --header-bg-start: #F5F4F0;
+    --header-bg-end: #EDECEA;
+    --table-bg: #F5F4F0;
+    --mermaid-bg: #ffffff;
+    --mermaid-er-header: color-mix(in srgb, var(--accent) 45%, var(--mermaid-bg));
+    --copy-btn-bg: rgba(28, 35, 51, 0.85);
+    --copy-btn-border: rgba(28, 35, 51, 0.15);
+    --copy-btn-text: #F5F4F0;
+    --note-amber: #7C5C00;
+    --note-amber-lt: #FEF8E7;
+    --note-amber-border: #E6A817;
+    --info-blue: #3B6EA5;
+    --info-blue-lt: #EAF1F9;
+    --info-blue-border: #5B9BD5;
+    --fields-key: #2D6A4F;
+}.md-editor .hljs-string { color: #0e4bb9; }.md-editor .hljs-attr { color: #9E5704; }
+html.dark .md-editor .hljs-attr { color: #d97706; }html.dark .md-editor {
+    /* Warm charcoal, not the cool purple-gray it used to be — dark is the
+       same ivory theme with the lights off, so every neutral sits on the
+       light block's brown axis. Border (#453F3A) is deliberately 1.4:1
+       against the page: pre, tables and hr are outlined by it and used to
+       vanish at 1.1:1. Accent is Claude's terracotta, lifted to #E08A6A so
+       a body-size link clears AA (5.7:1) on this page. */
+    --book-bg: #221F1C;
+    --bg: #2A2724;
+    --surface: #211F1C;
+    --surface-2: #35312D;
+    --text: #EDE8E3;
+    --strong: color-mix(in srgb, var(--accent) 42%, var(--text));
+    --muted: #A69F97;
+    --border: #453F3A;
+    --accent: #E08A6A;
+    --accent-soft: #3A2A23;
+    --warning: #D4A853;
+    --shadow: 0 2px 12px rgba(0,0,0,0.3);
+    --title: #EDE8E3;
+    --sub-title: #A69F97;
+    --th-bg: var(--table-head-bg);
+    --th-title: #EDE8E3;
+    --h2-border-line: #453F3A;
+    --table-even-row: #262320;
+    --table-border: #453F3A;
+    --pre-bg: #1E1C1A;
+    --pre-text: #EDE8E3;
+    --code-bg: #1E1C1A;
+    --code-text: #EDE8E3;
+    --block-card-bg: #211F1C;
+    --header-bg-start: #211F1C;
+    --header-bg-end: #2A2724;
+    --table-bg: #242220;
+    --mermaid-bg: #ffffff;
+    --copy-btn-bg: rgba(33, 31, 28, 0.9);
+    --copy-btn-border: rgba(166, 159, 151, 0.25);
+    --copy-btn-text: #EDE8E3;
+    --note-amber: #D4A853;
+    --note-amber-lt: #2E2415;
+    --note-amber-border: #D4A853;
+    --info-blue: #7EB3D8;
+    --info-blue-lt: #232A30;
+    --info-blue-border: #7EB3D8;
+    --fields-key: #7DC4A0;
+}html.dark .md-editor .hljs-string { color: #98c379; }.md-editor *::before, .md-editor *::after { box-sizing: border-box; }.md-editor html { font-size: 1rem; }.md-editor {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 1rem;
+    color: var(--text);
+    background: var(--bg);
+    line-height: 1.7;
+}.md-editor strong { color: var(--strong); }.md-editor {
+    max-width: var(--max-w);
+    margin: 0 auto;
+    padding: 3rem 1.25rem 4.5rem;
+}.md-editor .md-header {
+    border-bottom: 2px solid var(--text);
+    padding-bottom: 1.5rem;
+    margin-bottom: 2.5rem;
+}.md-editor .md-eyebrow {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.5rem;
+}.md-editor h1 {
+    margin: 0 0 0.75rem;
+    font-family: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--text);
+    text-wrap: balance;
+}.md-editor .md-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem 1.25rem;
+    margin-top: 1rem;
+}.md-editor .md-meta-item {
+    font-size: 0.85rem;
+    color: var(--muted);
+}.md-editor .md-meta-label {
+    font-weight: 600;
+    color: var(--text);
+    margin-right: .25rem;
+}.md-editor .md-meta-label::after { content: ":"; }.md-editor .md-section {
+    margin-bottom: 1rem;
+}.md-editor h2 {
+    margin: 2.5rem 0 0.75rem;
+    font-family: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    /* --title is the body ink in both modes, which left the section heading
+       the same colour as the prose under it. The derived ink keeps the
+       terracotta/ivory hue of the accent instead. */
+    color: var(--heading-ink);
+    border-bottom: 2px solid var(--h2-border-line);
+}.md-editor h3 {
+    margin: 1.5rem 0 0.5rem;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--sub-title);
+}.md-editor h4 {
+    color: var(--title);
+    font-weight: 600;
+    margin: 1.5rem 0 0.5rem;
+}.md-editor p { margin: 0 0 0.9rem; }.md-editor a { color: var(--link-ink); text-decoration: none; }.md-editor h1 { color: var(--accent); text-decoration: none; }.md-editor a:hover { text-decoration: underline; }.md-editor ul, .md-editor ol { margin: .25rem 0 1em 0; padding-left: 2rem; }.md-editor li > ul, .md-editor li > ol { padding-left: 1.25rem; }.md-editor li { margin-bottom: .5rem; }.md-editor table {
+    width: 100%;
+    border-collapse: collapse;
+    /* Chrome ignores border-radius on a collapsed table: clip the corner and
+       redraw the outline over the clipped border. */
+    border-radius: .25rem;
+    clip-path: inset(0 round .25rem);
+    outline: 1px solid var(--border);
+    outline-offset: -1px;
+    border: 1px solid var(--table-border);
+    background: var(--table-bg);
+    margin: 0.75rem 0 1rem;
+    font-size: 0.9em;
+}.md-editor th, .md-editor td {
+    border-bottom: 1px solid var(--table-border);
+    text-align: left;
+    padding: .75rem 1rem;
+}.md-editor th {
+    background: var(--th-bg);
+    font-weight: 600;
+    color: var(--th-title);
+    font-size: 0.91em;
+}.md-editor tr:last-child td, .md-editor tr:last-child th { border-bottom: none; }.md-editor tbody tr:nth-child(even) td { background: var(--table-even-row); }.md-editor td ul { margin: 0; padding-left: 1rem; }.md-editor td li { margin: .125rem 0; }.md-editor table.md-fields { font-variant-numeric: tabular-nums; }.md-editor table.md-fields th {
+    font-size: 0.8em;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+}.md-editor table.md-fields td { color: var(--text); }.md-editor table.md-fields td:first-child {
+    font-family: "Cascadia Code", "Fira Code", ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Courier New", monospace;
+    font-size: 0.85em;
+    color: var(--fields-key);
+    white-space: nowrap;
+    padding-right: 1.2rem;
+}.md-editor pre {
+    font-size: var(--pre-font-size, 0.9em);
+    margin: 0 0 1rem;
+    padding: 1rem 1.1rem;
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--pre-bg);
+    color: var(--pre-text);
+}.md-editor pre.mermaid {
+    background: var(--mermaid-bg);
+    color: #1C2333;
+}.md-editor .md-code-block { position: relative; margin: .75rem 0 1rem; }.md-editor .md-code-block pre { margin: 0; padding-top: 2.25rem; }.md-editor .md-code-copy-btn {
+    position: absolute;
+    top: .5rem;
+    right: .5rem;
+    height: 1.375rem;
+    min-width: 3.5rem;
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+    border: 1px solid var(--copy-btn-border);
+    border-radius: var(--radius);
+    background: var(--copy-btn-bg);
+    color: var(--copy-btn-text);
+    font-size: 0.7rem;
+    font-weight: 600;
+    font-family: inherit;
+    line-height: 1;
+    padding: 0 .5rem;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+}.md-editor .md-code-copy-btn:hover, .md-editor .md-code-copy-btn.md-copied {
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-color: var(--accent);
+}.md-editor .md-code-full-btn {
+    position: absolute;
+    top: .5rem;
+    right: 13.625rem;
+    height: 1.375rem;
+    min-width: 3.5rem;
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+    border: 1px solid var(--copy-btn-border);
+    border-radius: var(--radius);
+    background: var(--copy-btn-bg);
+    color: var(--copy-btn-text);
+    font-size: 0.7rem;
+    font-weight: 600;
+    font-family: inherit;
+    line-height: 1;
+    padding: 0 .5rem;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+}.md-editor .md-code-full-btn:hover, .md-editor .md-code-full-btn.md-copied {
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-color: var(--accent);
+}.md-editor .md-code-wrap-btn, .md-editor .md-code-beautify-btn {
+    position: absolute;
+    top: .5rem;
+    right: 4.375rem;
+    height: 1.375rem;
+    min-width: 3.5rem;
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+    border: 1px solid var(--copy-btn-border);
+    border-radius: var(--radius);
+    background: var(--copy-btn-bg);
+    color: var(--copy-btn-text);
+    font-size: 0.7rem;
+    font-weight: 600;
+    font-family: inherit;
+    line-height: 1;
+    padding: 0 .5rem;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+}.md-editor .md-code-wrap-btn:hover, .md-editor .md-code-beautify-btn:hover {
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-color: var(--accent);
+}
+.md-editor .md-code-beautify-btn { right: 8.25rem; width: 5rem; padding: 0 .25rem; white-space: nowrap; }.md-editor code {
+    background: var(--code-bg);
+    color: var(--code-text);
+    padding: .125em 0.25em 0.1em 0.3em;
+    border-radius: .1875rem;
+    font-size: 0.88em;
+    font-family: "Cascadia Code", "Fira Code", ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Courier New", monospace;
+    border: 1px solid var(--border);
+}.md-editor pre code, .md-editor p pre code, .md-editor li pre code, .md-editor td pre code {
+    color: inherit;
+    background: transparent;
+    padding: 0;
+    border-radius: 0;
+    font-size: inherit;
+    border: none;
+}.md-editor .md-block-card {
+    border: 1px solid var(--border);
+    background: var(--block-card-bg);
+    border-radius: var(--radius);
+    padding: .75rem 1rem;
+}.md-editor .md-block-grid { display: grid; gap: .75rem; }.md-editor .md-q { font-weight: 700; margin: 0 0 .5rem; color: var(--text); }.md-editor .md-a { color: var(--muted); margin: 0; }.md-editor .md-example-box {
+    border: 1px solid var(--border);
+    background: var(--block-card-bg);
+    border-radius: var(--radius);
+    padding: .75rem 1rem;
+    margin: .75rem 0;
+}.md-editor .md-example-box p { margin: 0; }.md-editor .md-example-box.md-good-box { border-left: .25rem solid #2D6A4F; }.md-editor .md-example-box.md-bad-box { border-left: .25rem solid #7C5C00; }.md-editor .md-blockquotes {
+    border: 1px solid var(--border);
+    background: var(--block-card-bg);
+    border-radius: var(--radius);
+    padding: .75rem 1rem;
+    margin: .75rem 0;
+    border-left: .25rem solid var(--accent);
+}.md-editor .md-blockquotes p { margin: 0; }.md-editor .md-blockquotes.md-note {
+    border-left-color: var(--note-amber-border);
+    background: var(--note-amber-lt);
+}.md-editor .md-blockquotes.md-note strong, .md-editor .md-blockquotes.md-note p { color: var(--note-amber); }.md-editor .md-blockquotes.md-info {
+    border-left-color: var(--info-blue-border);
+    background: var(--info-blue-lt);
+}.md-editor .md-blockquotes.md-info strong, .md-editor .md-blockquotes.md-info p { color: var(--info-blue); }.md-editor img { max-width: 100%; height: auto; }.md-editor select {
+    padding: .25rem .75rem;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 0.9rem;
+    font-family: inherit;
+    cursor: pointer;
+}@media (max-width: 42.5em) {
+.md-editor { padding: 1.75rem 1rem 3rem; }.md-editor h1 { font-size: 1.5rem; }.md-editor h2 { font-size: 1.05rem; }
+}
+/* ── Mermaid ── */
+.md-editor .mermaid-wrapper {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--mermaid-bg);
+    margin: 0 0 1rem;
+    min-height: 6.25rem;
+    cursor: grab;
+    user-select: none;
+}.md-editor .mermaid-wrapper .mermaid {
+    margin: 0;
+    border: none;
+    border-radius: 0;
+    padding: 2.75rem 1.25rem 1.25rem;
+    color: #1C2333;
+}.md-editor .mermaid-wrapper .mermaid svg, .md-editor .mermaid-fullscreen-canvas .mermaid svg { overflow: visible; }.md-editor .mermaid-wrapper .mermaid text, .md-editor .mermaid-fullscreen-canvas .mermaid text { font-size: 14px !important; }.md-editor .mermaid-wrapper .mermaid p, .md-editor .mermaid-fullscreen-canvas .mermaid p {
+    margin: 0;
+    padding-left: 0;
+    padding-right: 0;
+    font-size: 14px !important;
+    line-height: 1.25;
+}.md-editor .mermaid-wrapper .mermaid foreignObject, .md-editor .mermaid-fullscreen-canvas .mermaid foreignObject { overflow: visible; }.md-editor .mermaid-wrapper .mermaid .edgeLabel foreignObject, .md-editor .mermaid-fullscreen-canvas .mermaid .edgeLabel foreignObject {
+    box-sizing: content-box;
+    padding: 0 .125rem;
+}.md-editor .mermaid-wrapper .mermaid p, .md-editor .mermaid-wrapper .mermaid div, .md-editor .mermaid-wrapper .mermaid span { color: #1C2333; }.md-editor .mermaid-wrapper .mermaid .nodeLabel, .md-editor .mermaid-fullscreen-canvas .mermaid .nodeLabel {
+    display: block;
+    width: 100%;
+    text-align: center;
+}.md-editor .mermaid-wrapper .mermaid .nodeLabel p, .md-editor .mermaid-fullscreen-canvas .mermaid .nodeLabel p {
+    text-align: center;
+    transform: translateX(-10px);
+}.md-editor .mermaid-zoom-controls {
+    position: absolute;
+    top: .5rem;
+    right: .5rem;
+    display: flex;
+    gap: .25rem;
+    z-index: 10;
+}.md-editor .mermaid-zoom-btn {
+    width: 1.75rem;
+    height: 1.75rem;
+    border: 1px solid var(--border);
+    border-radius: .25rem;
+    background: var(--surface);
+    color: var(--text);
+    font-size: .9375rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    line-height: 1;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    transition: background 0.15s;
+}.md-editor .mermaid-zoom-btn:hover { background: var(--accent-soft); color: var(--accent); }.md-editor .mermaid-zoom-label {
+    min-width: 2.75rem;
+    height: 1.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: .75rem;
+    font-weight: 600;
+    color: var(--muted);
+    background: var(--surface-2);
+    border-radius: .25rem;
+}.md-editor .mermaid-fullscreen-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.85);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}.md-editor .mermaid-fullscreen-canvas .mermaid p, .md-editor .mermaid-fullscreen-canvas .mermaid div, .md-editor .mermaid-fullscreen-canvas .mermaid span { color: #1C2333; }.md-editor .mermaid-fullscreen-canvas {
+    width: 90vw;
+    height: 90dvh;
+    overflow: hidden;
+    background: var(--mermaid-bg);
+    border-radius: var(--radius);
+    position: relative;
+    cursor: grab;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* See the section-rhythm note in the other themes: the h2 top margin was
+   stacking on top of .md-section's own 1rem, so one gap was being paid twice.
+   .md-section keeps the gap; the h2 rule stays as the outside-a-section
+   fallback. */
+.md-editor .md-section > h2:first-child { margin-top: 0; }
+/* Heading ladder: h1 strongest, h2 accent, h3 quieter; each >= 5:1 on the page. */
+.md-editor {
+    --h1-ink: #1b4f8f;
+    --h2-ink: #2f72bb;
+    --h3-ink: #1f6f78;
+    --link-ink: #1f63b5;
+}
+html.dark .md-editor {
+    --h1-ink: #ff9f7a;
+    --h2-ink: #e8c07a;
+    --h3-ink: #8fc7d6;
+    --link-ink: #ff9b73;
+}
+.md-editor h1, html.dark .md-editor h1 { color: var(--h1-ink); }
+.md-editor h2, html.dark .md-editor h2 { color: var(--h2-ink); }
+.md-editor h3, html.dark .md-editor h3 { color: var(--h3-ink); }
+/* Blockquote tint: a share of the accent over the page, so the quote reads as its own block in every theme. */
+.md-editor blockquote:not(.md-note):not(.md-info), .md-editor .md-blockquotes:not(.md-note):not(.md-info) { background: color-mix(in srgb, var(--accent) 10%, var(--bg)); }
+html.dark .md-editor blockquote:not(.md-note):not(.md-info), html.dark .md-editor .md-blockquotes:not(.md-note):not(.md-info) { background: color-mix(in srgb, var(--accent) 14%, var(--bg)); }

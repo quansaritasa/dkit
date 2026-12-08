@@ -1,0 +1,745 @@
+/* ===================== DOC THEME — md-to-html "card", scoped to .md-editor ===================== */
+.md-editor {
+    /* Long-form reading surface for EPUB/MOBI. Deliberately NOT --surface:
+       a book wants paper, not a document card. */
+    --book-bg: #F5EFE0;
+--bg: #e2e8f0;
+    --surface: #ffffff;
+    --surface-2: #f1f4f8;
+    --text: #161616;
+    --strong: #1e3a5f;
+    --strong-ink: var(--strong);
+    --muted: #454545;
+    --text-secondary: var(--muted);
+    --border: #d9e0e7;
+    --accent: #0f766e;
+    --accent-soft: #e6f4f1;
+    --heading-ink: var(--title);
+    --link-ink: var(--accent);
+    --warning: #9a3412;
+    --shadow: 0 6px 15px rgba(15, 23, 42, 0.2);
+    --radius: .375rem;
+    --max-w: 56.25rem;
+    --title: #1e3a5f;
+    --sub-title: #12488c;
+    --th-bg: var(--table-head-bg);
+    --th-title: #1e3a5f;
+    /* The table's header band: the body ink over --surface — muted, no accent
+       hue, and one solid step off both the page and the striped row. Light
+       block only; the mix re-reads --text/--surface where it is used. */
+    --table-head-bg: #E0F2FE;
+    --h2-border-line: rgb(13, 148, 136);
+    --table-even-row: #f8fafc;
+    --table-border: #cbd5e1;
+    /* Was #0f172a (dark navy, matching dark mode's own --pre-bg exactly),
+       then #1e293b (lighter navy). Now flipped to a light block — same tint
+       as inline --code-bg — differentiated from the page by --border below
+       rather than by a dark fill; --pre-text goes dark to match. */
+    --pre-bg: #eef3f7;
+    --pre-text: #1e293b;
+    --code-bg: #FBF6AE;
+    --code-text: #AE375F;
+    --block-card-bg: #fbfcfd;
+    --header-bg-start: #ffffff;
+    --header-bg-end: #f7fbfb;
+    --table-bg: #fff;
+    --mermaid-bg: #f6f8fa;
+    --mermaid-er-blue: #0ea5e9;
+    --mermaid-er-ink: color-mix(in srgb, var(--mermaid-er-blue) 70%, #1f2937);
+    --mermaid-er-header: color-mix(in srgb, var(--mermaid-er-blue) 45%, var(--mermaid-bg));
+    /* Degree scale: a table's title band says how many other tables it links to.
+       The middle bucket is the sky blue above, so an ordinary table is unchanged
+       and only the two ends read as special — slate for one nothing references,
+       amber for a hub. Both are mixed against the same paper as the header. */
+    --mermaid-er-deg-0: color-mix(in srgb, #64748b 30%, var(--mermaid-bg));
+    --mermaid-er-deg-low: var(--mermaid-er-header);
+    --mermaid-er-deg-high: color-mix(in srgb, #f59e0b 55%, var(--mermaid-bg));
+    --copy-btn-bg: rgba(30, 41, 59, 0.9);
+    --copy-btn-border: rgba(229, 238, 252, 0.2);
+    --note-amber: #7c5c00;
+    --note-amber-lt: #fef8e7;
+    --note-amber-border: #e6a817;
+    --info-blue: #3b6ea5;
+    --info-blue-lt: #eaf1f9;
+    --info-blue-border: #5b9bd5;
+    --fields-key: #2d6a4f;
+  font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 1rem;
+  color: var(--text);
+  line-height: 1.7;
+}
+html.dark .md-editor {
+    --book-bg: #1B2231;
+--bg: #131e30;
+    --surface: #233044;
+    --surface-2: #2a3a50;
+    --text: #e2e8f0;
+    --strong: #93c5fd;
+    --muted: #94a3b8;
+    --border: #334155;
+    --accent: #2dd4bf;
+    --accent-soft: #134e4a;
+    --warning: #fbbf24;
+    --shadow: 0 6px 15px rgba(0, 0, 0, 0.5);
+    --title: color-mix(in srgb, var(--accent) 60%, var(--text));
+    --sub-title: #cbd5e1;
+    --th-bg: var(--table-head-bg);
+    --th-title: #cbd5e1;
+    --h2-border-line: #2dd4bf;
+    --table-even-row: #273549;
+    --table-border: #475569;
+    --pre-bg: #0f172a;
+    --pre-text: #e5eefc;
+    --code-bg: #22303f;
+    --code-text: #e695b0;
+    --block-card-bg: #1e293b;
+    --header-bg-start: #1e293b;
+    --header-bg-end: #162032;
+    --table-bg: #1e293b;
+    --mermaid-bg: #f6f8fa;
+    --copy-btn-bg: rgba(30, 41, 59, 0.9);
+    --copy-btn-border: rgba(148, 163, 184, 0.2);
+    --note-amber: #fde68a;
+    --note-amber-lt: #3d2e0a;
+    --note-amber-border: #ca8a04;
+    --info-blue: #93c5fd;
+    --info-blue-lt: #172554;
+    --info-blue-border: #3b82f6;
+    --fields-key: #6ee7b7;
+}
+
+/* syntax highlight colours. Light mode is scoped (.md-editor .hljs-string, not
+   bare .hljs-string) to out-specificity github-dark.min.css's own equal-weight
+   rule, which otherwise wins the load-order tie and silently overrides it. */
+.md-editor .hljs-string { color: #0e4bb9; }
+html.dark .md-editor .hljs-string { color: #98c379; }
+.md-editor .hljs-attr { color: #A55A05; }
+html.dark .md-editor .hljs-attr { color: #d97706; }
+.md-editor ::selection { background: #0f766e; color: #ffffff; }
+html.dark .md-editor ::selection { background: #2dd4bf; color: #0f172a; }
+
+/* plain-markdown extras the theme's own post-processor normally adds */
+.md-editor img { max-width: 100%; border-radius: var(--radius); }
+.md-editor hr { border: none; border-top: 1px solid var(--border); margin: 2em 0; }
+.md-editor blockquote { border: 1px solid var(--border); background: var(--block-card-bg); border-radius: .5625rem; padding: 1rem 1rem; margin: .75rem 0; border-left: .25rem solid #e67e22; }
+.md-editor blockquote p { margin: 0; }
+.md-editor .mermaid-diagram { margin: 0 0 1.4em; padding: 1rem; background: var(--mermaid-bg); border: 1px solid var(--border); border-radius: .5625rem; overflow-x: auto; text-align: center; }
+
+/* theme.css element + component rules, scoped to content */
+.md-editor strong{
+    color: var(--strong);
+}
+.md-editor{
+    max-width: var(--max-w);
+    margin: 0 auto;
+    padding: 2rem 1.25rem 3.5rem;
+}
+.md-editor .md-header{
+    background: linear-gradient(
+        180deg,
+        var(--header-bg-start) 0%,
+        var(--header-bg-end) 100%
+    );
+    border: 1px solid var(--border);
+    border-radius: .5625rem;
+    box-shadow: var(--shadow);
+    padding: 1.75rem;
+    margin-bottom: 1.75rem;
+    overflow: hidden;
+}
+.md-editor .md-eyebrow{
+    display: inline-block;
+    padding: .5rem .75rem;
+    border-radius: .5625rem;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: .75rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-bottom: .75rem;
+}
+.md-editor h1{
+    margin: 0 0 .75rem;
+    font-size: 2rem;
+    line-height: 1.15;
+    color: var(--title);
+}
+.md-editor .md-meta{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(11.25rem, 1fr));
+    gap: .75rem;
+    margin-top: 1.25rem;
+}
+.md-editor .md-meta-item{
+    font-size: 0.85rem;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: .5625rem;
+    padding: .75rem 1rem;
+}
+.md-editor .md-meta-label{
+    display: block;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+    margin-bottom: .25rem;
+    font-weight: 700;
+}
+.md-editor .md-section{
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: .5625rem;
+    box-shadow: var(--shadow);
+    padding: 1.5rem;
+    margin-bottom: 1.75rem;
+    overflow: hidden;
+}
+.md-editor h2{
+    margin: 0 0 1rem;
+    font-size: 1.625rem;
+    color: var(--title);
+    border-bottom: 2px solid var(--h2-border-line);
+}
+.md-editor h3{
+    margin: 2.5rem 0 .75rem;
+    font-size: 1.05rem;
+    color: var(--sub-title);
+}
+.md-editor h4{
+    margin: 1.75rem 0 .5rem;
+    font-size: 0.95rem;
+    color: var(--title);
+}
+.md-editor p.md-note{
+    margin: 0 0 1rem;
+    color: var(--muted);
+}
+
+/* Same list spacing as every other theme: a list opens 6px below whatever comes
+   before it, and its items sit 8px apart. Card used to pull up 5px to hug the
+   paragraph above and leave its items flush, so the same document read as a
+   denser, differently aligned list here than under modern or nord. The
+   `h4 + ul/ol { margin-top: 0 }` rule that went with it is gone too — it existed
+   only to cancel that negative pull, and the gap it produced (h4's 8px bottom
+   margin) is what a 6px top margin collapses to anyway. */
+.md-editor ul,
+.md-editor ol{
+    margin: .5rem 0 1em 0;
+    padding-left: 2rem;
+}
+/* Nested lists step in 20px per level (level 1 sits 32px from the edge). */
+.md-editor li > ul, .md-editor li > ol { padding-left: 1.25rem; }
+.md-editor li{
+  margin-bottom: .5rem;
+  line-height: 1.7;
+}
+.md-editor p {
+    margin: 0 0 1em;
+}
+
+.md-editor table{
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    border: 1px solid var(--table-border);
+    border-radius: .5625rem;
+    overflow: hidden;
+    background: var(--table-bg);
+    font-size: 0.9em;
+}
+.md-editor th,
+.md-editor td{
+    border-bottom: 1px solid var(--table-border);
+    border-right: 1px solid var(--table-border);
+    vertical-align: top;
+    text-align: left;
+    padding: .75rem 1rem;
+    line-height: 1.4;
+}
+.md-editor th{
+    background: var(--th-bg);
+    font-size: 0.91em;
+    color: var(--th-title);
+}
+.md-editor tr:last-child td,
+.md-editor tr:last-child th{
+    border-bottom: none;
+}
+.md-editor td:last-child,
+.md-editor th:last-child{
+    border-right: none;
+}
+.md-editor tbody tr:nth-child(even) td{
+    background: var(--table-even-row);
+}
+.md-editor td ul{
+    margin: 0;
+    padding-left: 1.25rem;
+}
+.md-editor table.md-fields{
+    font-variant-numeric: tabular-nums;
+}
+.md-editor table.md-fields th{
+    font-size: 0.8em;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    border-bottom: 1px solid var(--border);
+}
+.md-editor table.md-fields td{
+    color: var(--text);
+}
+.md-editor table.md-fields td:first-child{
+    font-family: "Cascadia Code", "SFMono-Regular", Consolas, monospace;
+    font-size: 0.85em;
+    color: var(--fields-key);
+    white-space: nowrap;
+}
+.md-editor td li{
+    margin: .25rem 0;
+}
+.md-editor pre{
+    font-size: var(--pre-font-size, 0.9em);
+    margin: 0 0 1.25rem;
+    padding: 1rem;
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: .5625rem;
+    background: var(--pre-bg);
+    color: var(--pre-text);
+}
+.md-editor pre.mermaid{
+    background: var(--mermaid-bg);
+    color: #1f2937;
+}
+.md-editor .md-code-block{
+    position: relative;
+    margin: .75rem 0 1.25rem;
+}
+.md-editor .md-code-block pre{
+    margin: 0;
+    padding-top: 2.25rem; /* buttons: top 8px + height 22px = 30px, leaving a tight 4px gap */
+}
+.md-editor .md-code-copy-btn {
+    position: absolute;
+    top: .5rem;
+    right: .5rem;
+    height: 1.375rem;
+    min-width: 3.5rem;
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text-secondary);
+    padding: 0 .5rem;
+    border-radius: var(--radius);
+    font-size: 0.7rem;
+    font-weight: 600;
+    font-family: inherit;
+    line-height: 1;
+    cursor: pointer;
+    transition: background 0.12s;
+}
+.md-editor .md-code-copy-btn:hover {
+    background: var(--border);
+    color: var(--text);
+}
+.md-editor .md-code-copy-btn.md-copied {
+    color: var(--accent);
+    border-color: var(--accent);
+}
+.md-editor .md-code-full-btn {
+    position: absolute;
+    top: .5rem;
+    right: 13.625rem;
+    height: 1.375rem;
+    min-width: 3.5rem;
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text-secondary);
+    padding: 0 .5rem;
+    border-radius: var(--radius);
+    font-size: 0.7rem;
+    font-weight: 600;
+    font-family: inherit;
+    line-height: 1;
+    cursor: pointer;
+    transition: background 0.12s;
+}
+.md-editor .md-code-full-btn:hover, .md-editor .md-code-full-btn.md-copied {
+    background: var(--border);
+    color: var(--text);
+}
+.md-editor .md-code-wrap-btn, .md-editor .md-code-beautify-btn {
+    position: absolute;
+    top: .5rem;
+    right: 4.375rem;
+    height: 1.375rem;
+    min-width: 3.5rem;
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text-secondary);
+    padding: 0 .5rem;
+    border-radius: var(--radius);
+    font-size: 0.7rem;
+    font-weight: 600;
+    font-family: inherit;
+    line-height: 1;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+}
+.md-editor .md-code-wrap-btn:hover, .md-editor .md-code-beautify-btn:hover {
+    background: var(--border);
+    color: var(--text);
+}
+.md-editor .md-code-beautify-btn { right: 8.25rem; width: 5rem; padding: 0 .25rem; white-space: nowrap; margin-right: .25rem; }
+.md-editor .md-code-block pre code[contenteditable="true"]::selection{
+    background: transparent;
+}
+.md-editor .md-code-block pre code[contenteditable="true"]::-moz-selection{
+    background: transparent;
+}
+.md-editor .md-code-block pre code[contenteditable="true"]:focus{
+    outline: none;
+}
+.md-editor code{
+    background: var(--code-bg);
+    color: var(--code-text);
+    padding: .125em 0.25em 0.1em 0.3em;
+    border-radius: var(--radius);
+    font-size: 0.88em;
+    font-family:
+        "Cascadia Code", "SFMono-Regular", Consolas, "Liberation Mono", Menlo,
+        monospace;
+}
+.md-editor pre code,
+.md-editor p li pre code,
+.md-editor p pre code,
+.md-editor li pre code,
+.md-editor td pre code{
+    color: inherit;
+    background: transparent;
+    padding: 0;
+    border-radius: 0;
+    font-size: inherit;
+}
+.md-editor p code,
+.md-editor li code,
+.md-editor td code{
+    background: var(--code-bg);
+    color: var(--code-text);
+    padding: .125rem .5rem;
+    border-radius: var(--radius);
+    font-size: 0.88em;
+}
+.md-editor p li pre code,
+.md-editor p pre code,
+.md-editor li pre code,
+.md-editor td pre code{
+    background: transparent;
+    padding: 0;
+}
+.md-editor .md-block-card{
+    border: 1px solid var(--border);
+    background: var(--block-card-bg);
+    border-radius: .5625rem;
+    padding: 1rem 1rem;
+    overflow: hidden;
+}
+.md-editor .md-example-box{
+    border: 1px solid var(--border);
+    background: var(--block-card-bg);
+    border-radius: .5625rem;
+    padding: 1rem 1rem;
+    margin: .75rem 0;
+}
+.md-editor .md-example-box p{
+    margin: 0;
+}
+.md-editor .md-example-box.md-good-box{
+    border-left: .25rem solid #0f766e;
+}
+.md-editor .md-example-box.md-bad-box{
+    border-left: .25rem solid #9a3412;
+}
+.md-editor .md-blockquotes{
+    border: 1px solid var(--border);
+    background: var(--block-card-bg);
+    border-radius: .5625rem;
+    padding: 1rem 1rem;
+    margin: .75rem 0;
+    border-left: .25rem solid #e67e22;
+}
+.md-editor .md-blockquotes p{
+    margin: 0;
+}
+.md-editor .md-blockquotes.md-note{
+    border-left-color: var(--note-amber-border);
+    background: var(--note-amber-lt);
+}
+.md-editor .md-blockquotes.md-note strong,
+.md-editor .md-blockquotes.md-note p{
+    color: var(--note-amber);
+}
+.md-editor .md-blockquotes.md-info{
+    border-left-color: var(--info-blue-border);
+    background: var(--info-blue-lt);
+}
+.md-editor .md-blockquotes.md-info strong,
+.md-editor .md-blockquotes.md-info p{
+    color: var(--info-blue);
+}
+.md-editor .md-block-grid{
+    display: grid;
+    gap: 1rem;
+}
+.md-editor .md-q{
+    font-weight: 700;
+    margin: 0 0 .5rem;
+    color: var(--text);
+}
+.md-editor .md-a{
+    color: var(--muted);
+    margin: 0;
+}
+.md-editor h2,
+.md-editor h4{
+    color: var(--title);
+}
+.md-editor a{
+    color: var(--link-ink);
+    text-decoration: none;
+}
+.md-editor h1{
+    color: var(--accent);
+    text-decoration: none;
+}
+.md-editor a:hover{
+    text-decoration: underline;
+}
+
+
+.md-editor select{
+    padding: .5rem .75rem;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 0.9rem;
+    font-family: inherit;
+    cursor: pointer;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+@media (max-width: 47.5em) {
+    .md-editor{
+        padding: 1.25rem .75rem 2.25rem;
+    }
+    .md-editor .md-header,
+.md-editor .md-section{
+        padding: 1rem;
+    }
+    .md-editor h1{
+        font-size: 1.5rem;
+    }
+    .md-editor h2{
+        font-size: 1.1rem;
+    }
+    .md-editor table{
+        font-size: 0.82rem;
+    }
+    .md-editor table,
+.md-editor thead,
+.md-editor tbody,
+.md-editor th,
+.md-editor td,
+.md-editor tr{
+        display: block;
+    }
+    .md-editor thead{
+        display: none;
+    }
+    .md-editor tr{
+        border: 1px solid var(--table-border);
+        padding: .75rem 0;
+    }
+    .md-editor td{
+        border: none;
+        padding: .5rem 0;
+    }
+    .md-editor td::before{
+        content: attr(data-label);
+        display: block;
+        font-size: .75rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-bottom: .25rem;
+    }
+}
+.md-editor .mermaid-wrapper{
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: .5625rem;
+    background: var(--mermaid-bg);
+    margin: 0 0 1.25rem;
+    min-height: 6.25rem;
+    cursor: grab;
+    user-select: none;
+}
+.md-editor .mermaid-wrapper .mermaid{
+    margin: 0;
+    border: none;
+    border-radius: 0;
+    padding: 2.75rem 1.25rem 1.25rem;
+    color: #1f2937;
+}
+.md-editor .mermaid-wrapper .mermaid svg,
+.md-editor .mermaid-fullscreen-canvas .mermaid svg{
+    overflow: visible;
+}
+.md-editor .mermaid-wrapper .mermaid text,
+.md-editor .mermaid-fullscreen-canvas .mermaid text{
+    font-size: 14px !important;
+}
+.md-editor .mermaid-wrapper .mermaid p,
+.md-editor .mermaid-fullscreen-canvas .mermaid p{
+    margin: 0;
+    padding-left: 0;
+    padding-right: 0;
+    font-size: 14px !important;
+    line-height: 1.25;
+}
+.md-editor .mermaid-wrapper .mermaid foreignObject,
+.md-editor .mermaid-fullscreen-canvas .mermaid foreignObject{
+    overflow: visible;
+}
+.md-editor .mermaid-wrapper .mermaid .edgeLabel foreignObject,
+.md-editor .mermaid-fullscreen-canvas .mermaid .edgeLabel foreignObject{
+    box-sizing: content-box;
+    padding: 0 .125rem;
+}
+.md-editor .mermaid-wrapper .mermaid p,
+.md-editor .mermaid-wrapper .mermaid div,
+.md-editor .mermaid-wrapper .mermaid span{
+    color: #1f2937;
+}
+.md-editor .mermaid-wrapper .mermaid .nodeLabel,
+.md-editor .mermaid-fullscreen-canvas .mermaid .nodeLabel{
+    display: block;
+    width: 100%;
+    text-align: center;
+}
+.md-editor .mermaid-wrapper .mermaid .nodeLabel p,
+.md-editor .mermaid-fullscreen-canvas .mermaid .nodeLabel p{
+    text-align: center;
+    transform: translateX(-10px);
+}
+.md-editor .mermaid-zoom-controls{
+    position: absolute;
+    top: .5rem;
+    right: .5rem;
+    display: flex;
+    gap: .25rem;
+    z-index: 10;
+}
+.md-editor .mermaid-zoom-btn{
+    width: 1.75rem;
+    height: 1.75rem;
+    border: 1px solid var(--border);
+    border-radius: .375rem;
+    background: var(--surface);
+    color: var(--text);
+    font-size: .9375rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    line-height: 1;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    transition: background 0.15s;
+}
+.md-editor .mermaid-zoom-btn:hover{
+    background: var(--accent-soft);
+    color: var(--accent);
+}
+.md-editor .mermaid-zoom-label{
+    min-width: 2.75rem;
+    height: 1.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: .75rem;
+    font-weight: 600;
+    color: var(--muted);
+    background: var(--surface-2);
+    border-radius: .375rem;
+}
+.md-editor .mermaid-fullscreen-overlay{
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.85);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.md-editor .mermaid-fullscreen-canvas .mermaid p,
+.md-editor .mermaid-fullscreen-canvas .mermaid div,
+.md-editor .mermaid-fullscreen-canvas .mermaid span{
+    color: #1f2937;
+}
+.md-editor .mermaid-fullscreen-canvas{
+    width: 90vw;
+    height: 90dvh;
+    overflow: hidden;
+    background: var(--mermaid-bg);
+    border-radius: .5625rem;
+    position: relative;
+    cursor: grab;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ===================== ER tables — sky, not the theme's teal =====================
+   mermaid builds an ER table's whole palette from --accent, and Card's accent
+   is teal, so the title band and the grid inside a table read green. The rules
+   below repaint the ER table alone; flowchart, sequence and class diagrams keep
+   the accent.
+
+   --mermaid-er-blue is a fixed colour rather than a tint of --accent because a
+   diagram's paper stays light in dark mode too — one value serves both. The
+   mixes copy the formulas in features/mermaid-theme.js, so the band, the rows
+   and the rules keep the same order of depth as the rest of a diagram.
+
+   The row fills need !important: mermaid draws them with rough.js, which writes
+   the colour onto the path itself (and, for even rows, into an inline style),
+   where an ordinary rule cannot reach. The stroke rule only has to out-specify
+   the one in css/base.css, hence the svg.erDiagram in front of it. */
+.md-editor .mermaid svg.erDiagram g.node .row-rect-odd path[stroke="none"] {
+    fill: color-mix(in srgb, var(--mermaid-er-ink) 3%, var(--mermaid-bg)) !important;
+}
+.md-editor .mermaid svg.erDiagram g.node .row-rect-even path[stroke="none"] {
+    fill: color-mix(in srgb, var(--mermaid-er-ink) 8%, var(--mermaid-bg)) !important;
+}
+.md-editor .mermaid svg.erDiagram .row-rect-odd path[fill="none"],
+.md-editor .mermaid svg.erDiagram .row-rect-even path[fill="none"],
+.md-editor .mermaid svg.erDiagram .divider path[fill="none"] {
+    stroke: color-mix(in srgb, color-mix(in srgb, var(--mermaid-er-blue) 60%, #1f2937) 30%, var(--mermaid-bg));
+}
+.md-editor strong { color: #3730a3; }
+html.dark .md-editor strong { color: var(--strong); }
