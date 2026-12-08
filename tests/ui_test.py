@@ -8,6 +8,7 @@ Covers the http transport only; the Wails transport needs a real desktop build.
 import os
 import re
 import subprocess
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -22,7 +23,11 @@ class Server(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.srv = subprocess.Popen(["go", "run", "./cmd/web", "-addr", "127.0.0.1:0"], cwd=TEMPLATE,
+        # Build, then run the binary: killing `go run` on Windows leaves its child server running.
+        cls.bin = tempfile.TemporaryDirectory()
+        exe = str(Path(cls.bin.name) / ("web.exe" if os.name == "nt" else "web"))
+        subprocess.run(["go", "build", "-o", exe, "./cmd/web"], cwd=TEMPLATE, check=True)
+        cls.srv = subprocess.Popen([exe, "-addr", "127.0.0.1:0"], cwd=TEMPLATE,
                                    stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, env={**os.environ})
         line = cls.srv.stdout.readline()
         m = re.search(r"(http://\S+)", line)
@@ -40,6 +45,7 @@ class Server(unittest.TestCase):
         cls.srv.kill()
         cls.srv.wait()
         cls.srv.stdout.close()
+        cls.bin.cleanup()
 
     def tearDown(self):
         self.page.close()
@@ -82,9 +88,10 @@ class KitUI(Server):
         self.assertEqual(self.page.locator(".k-item").count(), 3)
 
     def test_theme_list_toggle_and_persist(self):
-        self.assertEqual(self.kit("kit.theme.list"), ["light", "dark"])
-        self.kit("kit.theme.set('light')")
-        self.page.click("button[aria-label='Switch theme']")
+        self.assertEqual(self.kit("kit.theme.list"),
+                         ["light", "sage", "mint", "mist", "lavender", "blush", "dark", "midnight", "charcoal"])
+        self.kit("kit.theme.set('blush')")
+        self.page.click("button[aria-label='Switch theme']")  # cycles to the next listed theme: blush -> dark
         self.assertEqual(self.page.evaluate("document.documentElement.dataset.theme"), "dark")
         self.assertTrue(self.page.evaluate("document.documentElement.classList.contains('dark')"))
         self.page.reload()
@@ -344,6 +351,7 @@ class Gallery(Server):
 
     def test_sidebar_gap_and_resize(self):
         sb, body = self.page.locator("#demo-sidebar"), self.page.locator("#demo-sidebar ~ .k-card")
+        sb.scroll_into_view_if_needed()  # mouse events only land inside the viewport
         self.assertGreater(body.bounding_box()["x"] - (sb.bounding_box()["x"] + sb.bounding_box()["width"]), 4)
         g = self.page.locator("#demo-sidebar .k-sidebar-grip").bounding_box()
         x, y = g["x"] + g["width"] / 2, g["y"] + g["height"] / 2

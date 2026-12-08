@@ -9,6 +9,8 @@ import (
 	"io/fs"
 	"net/http"
 	"net/http/httptest"
+	"regexp"
+	"slices"
 	"strings"
 	"testing"
 	"testing/fstest"
@@ -182,9 +184,19 @@ func TestAssetsWailsTransportAndThemeList(t *testing.T) {
 		t.Fatalf("nil Web must return fs.ErrNotExist, got %v", err)
 	}
 	css, _ := fs.ReadFile(web.Files, "css/tokens.css")
+	m := regexp.MustCompile(`--k-themes: "([^"]*)"`).FindStringSubmatch(string(css))
+	if m == nil {
+		t.Fatal("tokens.css must declare --k-themes")
+	}
+	themes := strings.Fields(m[1])
 	for _, th := range []string{"light", "dark"} {
-		if !strings.Contains(string(css), `[data-theme="`+th+`"]`) || !strings.Contains(string(css), `--k-themes: "light dark"`) {
-			t.Fatalf("theme %s must have a [data-theme] block and be listed in --k-themes", th)
+		if !slices.Contains(themes, th) {
+			t.Fatalf("--k-themes %q must list %s", m[1], th)
+		}
+	}
+	for _, th := range themes {
+		if !strings.Contains(string(css), `[data-theme="`+th+`"]`) {
+			t.Fatalf("theme %s is listed in --k-themes but has no [data-theme] block", th)
 		}
 	}
 }

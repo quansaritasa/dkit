@@ -17,6 +17,7 @@ class DialogWin(KitPage):
         self.page.evaluate(OPEN)
         d = self.page.locator("dialog.k-dialog-win[open]")
         d.wait_for()
+        d.evaluate("e => Promise.all(e.getAnimations().map(a => a.finished))")  # k-pop scales the box while it runs
         g = self.page.locator(".k-dialog-grip").bounding_box()
         before = d.bounding_box()
         self.page.mouse.move(g["x"] + 10, g["y"] + 5)

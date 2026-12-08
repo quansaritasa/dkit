@@ -25,7 +25,10 @@ class KitPage(unittest.TestCase):
                 pass
 
         handler = functools.partial(Quiet, directory=cls.tmp.name)
-        cls.srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
+        class Server(http.server.ThreadingHTTPServer):
+            request_queue_size = 128  # default 5 overflows when the browser fetches kit.js's module graph; Windows then resets connections
+
+        cls.srv = Server(("127.0.0.1", 0), handler)
         threading.Thread(target=cls.srv.serve_forever, daemon=True).start()
         cls.url = "http://127.0.0.1:%d/" % cls.srv.server_port
         cls.pw = sync_playwright().start()
