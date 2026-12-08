@@ -169,7 +169,30 @@ $("sections").append(section("Display",
       el("div", { className: "k-divider", textContent: "today" }),
       el("button", { className: "k-item k-item-warn", attrs: { "aria-current": "true" } }, el("div", { className: "k-strong", textContent: "Selected item (k-item-warn)" }), el("div", { className: "k-small k-muted", textContent: "aria-current=true" }))),
   ),
+  row("kit.bubble tip", ...[
+    { text: "bottom", tip: "bottom" }, { text: "top · center", tip: "top", at: "center" }, { text: "left · 30%", tip: "left", at: "30%" },
+    { text: "right · end", tip: "right", end: true, me: true }, { text: "end · 2rem", tip: "bottom", at: "2rem", end: true, me: true },
+  ].map((o) => el("div", { style: "flex:1;padding:var(--k-s-2)" }, kit.bubble(o)))),  // flex:1 gives each cell a real width for the bubble's 70% cap
+  bubbleThread(),
 ));
+
+// Chat panel: each message slides in, the other side types first, Replay restarts it. The tip points at the avatar's center (1.75rem avatar -> .875rem from the bottom).
+function bubbleThread() {
+  const box = el("div", { className: "k-stack k-gap-3", style: "min-height:15rem", attrs: { "aria-live": "polite" } });
+  const lines = [
+    { at: 0, name: "Ada Lovelace", text: "Can you ship the build tonight?" },
+    { at: 700, name: "Alan Turing", me: true, text: "Checking the gate…", typing: 1200 },
+    { at: 2400, name: "Alan Turing", me: true, text: "Gate is green. Shipping now.", typing: 1200 },
+    { at: 4200, name: "Ada Lovelace", text: "Great, thank you!", typing: 900 },
+  ];
+  const say = ({ name, me, text, typing }) => box.append(el("div", { className: "k-row k-gap-2", style: "align-items:flex-end" + (me ? ";flex-direction:row-reverse" : "") },
+    kit.avatar({ name, size: "sm" }), kit.bubble({ text, me, typing, tip: me ? "right" : "left", end: true, at: ".875rem" })));
+  let timers = [];
+  const play = () => { timers.forEach(clearTimeout); box.replaceChildren(); timers = lines.map((l) => setTimeout(() => say(l), l.at)); };
+  play();
+  return row("kit.bubble typing + in", el("div", { className: "k-card k-stack k-gap-3", style: "flex:1;padding:var(--k-s-3) var(--k-s-4)" },
+    el("div", { className: "k-row k-between" }, el("span", { className: "k-small k-muted", textContent: "Typing dots, then the text grows in from its tip" }), btn("sm", null, "Replay", { onclick: play })), box));
+}
 
 // ---------- Overlays ----------
 const pop = btn("", "filter", "Popover", { id: "demo-popover" });

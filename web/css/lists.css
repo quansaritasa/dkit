@@ -44,10 +44,34 @@
 .k-caret { width: 0.875rem; height: 0.875rem; flex: none; color: var(--k-faint); transition: transform var(--k-med) var(--k-ease) }
 .k-caret-closed { transform: rotate(-90deg) }
 
-/* ---------- Chat bubble ---------- */
-.k-bubble { max-width: 70%; padding: var(--k-s-2) var(--k-s-3); border-radius: 0.875rem 0.875rem 0.875rem 0.25rem; background: var(--k-soft); border: 1px solid var(--k-line); color: var(--k-ink); width: fit-content; overflow-wrap: anywhere }
-.k-bubble-me { margin-left: auto; border-radius: 0.875rem 0.875rem 0.25rem 0.875rem; background: var(--k-accent); border-color: var(--k-accent); color: var(--k-on-accent) }
+/* ---------- Chat bubble: k-bubble [k-bubble-me] [k-bubble-tip-top|bottom|left|right [k-bubble-tip-center|end]] [k-bubble-in] [k-bubble-typing]
+   Tip spot: --k-bubble-at = center of the tip along its edge, from the top/left (k-bubble-tip-end: from the bottom/right). Any length or %. ---------- */
+.k-bubble { --k-bubble-r: var(--k-r-lg); --k-bubble-tip: var(--k-s-3); --k-bubble-at: 0px; --k-bubble-pos: var(--k-bubble-at);
+  --k-bubble-edge: calc(var(--k-bubble-r) + var(--k-bubble-tip) * .7072); --k-bubble-spot: clamp(var(--k-bubble-edge), var(--k-bubble-pos), 100% - var(--k-bubble-edge)); --k-bubble-from: 0 100%;
+  position: relative; max-width: 70%; padding: var(--k-s-2) var(--k-s-3); border-radius: var(--k-bubble-r) var(--k-bubble-r) var(--k-bubble-r) var(--k-r-xs); background: var(--k-soft); border: 1px solid var(--k-line); color: var(--k-ink); width: fit-content; overflow-wrap: anywhere }
+.k-bubble-me { --k-bubble-from: 100% 100%; margin-left: auto; border-radius: var(--k-bubble-r) var(--k-bubble-r) var(--k-r-xs) var(--k-bubble-r); background: var(--k-accent); border-color: var(--k-accent); color: var(--k-on-accent) }
 .k-bubble-meta { font-size: var(--k-fs-xs); color: var(--k-faint); margin: var(--k-s-0) var(--k-s-1) }
+/* Tip: a square turned 45deg, half outside the edge; it borrows the bubble's fill and border and draws only its two outer sides.
+   --k-bubble-spot clamps the tip off the rounded corners; the min size keeps a straight run that long, so a one-line side tip still fits. */
+.k-bubble:is(.k-bubble-tip-top, .k-bubble-tip-bottom, .k-bubble-tip-left, .k-bubble-tip-right) { border-radius: var(--k-bubble-r) }
+.k-bubble:is(.k-bubble-tip-top, .k-bubble-tip-bottom, .k-bubble-tip-left, .k-bubble-tip-right)::before { content: ""; position: absolute; width: var(--k-bubble-tip); height: var(--k-bubble-tip); background: inherit; border: inherit; border-width: 0 1px 1px 0; border-radius: 0 0 var(--k-r-xs) 0; transform: translate(-50%, -50%) rotate(var(--k-bubble-turn)) }
+.k-bubble:is(.k-bubble-tip-top, .k-bubble-tip-bottom) { min-width: calc(2 * var(--k-bubble-edge) + 2px) }
+.k-bubble:is(.k-bubble-tip-left, .k-bubble-tip-right) { min-height: calc(2 * var(--k-bubble-edge) + 2px); align-content: center }
+.k-bubble-tip-bottom { --k-bubble-from: var(--k-bubble-spot) 100% } .k-bubble-tip-bottom::before { --k-bubble-turn: 45deg; top: calc(100% + 1px); left: var(--k-bubble-spot) }
+.k-bubble-tip-top { --k-bubble-from: var(--k-bubble-spot) 0 } .k-bubble-tip-top::before { --k-bubble-turn: 225deg; top: -1px; left: var(--k-bubble-spot) }
+.k-bubble-tip-left { --k-bubble-from: 0 var(--k-bubble-spot) } .k-bubble-tip-left::before { --k-bubble-turn: 135deg; left: -1px; top: var(--k-bubble-spot) }
+.k-bubble-tip-right { --k-bubble-from: 100% var(--k-bubble-spot) } .k-bubble-tip-right::before { --k-bubble-turn: -45deg; left: calc(100% + 1px); top: var(--k-bubble-spot) }
+.k-bubble-tip-center { --k-bubble-at: 50% }
+.k-bubble-tip-end { --k-bubble-pos: calc(100% - var(--k-bubble-at)) }
+/* Show: grows out of its tip (or its tail corner). Stagger with --k-bubble-delay. */
+.k-bubble-in { transform-origin: var(--k-bubble-from); animation: k-bubble-in var(--k-slow) cubic-bezier(.2, .9, .3, 1.25) var(--k-bubble-delay, 0s) both }
+@keyframes k-bubble-in { from { opacity: 0; transform: translateY(8px) scale(.8) } }
+/* Typing: <div class="k-bubble k-bubble-typing"><i></i><i></i><i></i></div>. The zero-width ::after keeps one text line of height. */
+.k-bubble-typing { display: flex; align-items: center; gap: var(--k-s-1) }
+.k-bubble-typing::after { content: "\200b" }
+.k-bubble-typing > i { width: .5em; height: .5em; border-radius: 50%; background: currentColor; opacity: .4; animation: k-bubble-dot 1.2s ease-in-out infinite }
+.k-bubble-typing > i:nth-child(2) { animation-delay: .15s } .k-bubble-typing > i:nth-child(3) { animation-delay: .3s }
+@keyframes k-bubble-dot { 30% { transform: translateY(-4px); opacity: 1 } 60%, 100% { transform: none; opacity: .4 } }
 
 /* ---------- Markdown view (kit.markdown + kit/md pack) ---------- */
 .k-doc:has(.md-view) { padding: 0; background: var(--k-surface); border-radius: var(--k-r-lg) }
