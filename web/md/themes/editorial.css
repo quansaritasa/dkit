@@ -10,7 +10,8 @@
     --border: #C9C4BA;
     --accent: #A31621;
     --accent-soft: #F8E9EA;
-    --table-head-bg: color-mix(in srgb, var(--accent) 20%, var(--surface));
+    --table-head-bg: #c7dbf4;
+    --table-even-row: #f6f8fa;
     --heading-ink: color-mix(in srgb, var(--accent) 60%, var(--text));
     --strong-ink: color-mix(in srgb, var(--accent) 42%, var(--text));
     --link-ink: var(--accent);
@@ -37,6 +38,8 @@ html.dark .md-editor {
     --border: #3B3834;
     --accent: #E0616B;
     --accent-soft: #3A2224;
+    --table-head-bg: #283d59;
+    --table-even-row: #1c2330;
     --code-bg: #24221F;
     --code-text: #ECE7DD;
     --note-amber: #F0D27A;
@@ -162,7 +165,7 @@ html.dark .md-editor .hljs-attr { color: #E0616B; }
     margin: .75rem 0 1.25rem;
     font-size: 0.9em;
 }.md-editor th, .md-editor td {
-    padding: .5rem 1rem;
+    padding: .5rem .5rem .4rem;
     text-align: left;
     border: 1px solid var(--border);
     line-height: 1.4;
@@ -174,7 +177,7 @@ html.dark .md-editor .hljs-attr { color: #E0616B; }
 }.md-editor td {
     color: var(--text);
 }.md-editor tr:nth-child(even) td {
-    background: var(--surface);
+    background: var(--table-even-row);
 }.md-editor table.md-fields {
     font-variant-numeric: tabular-nums;
 }.md-editor table.md-fields th {
@@ -542,7 +545,7 @@ html.dark .md-editor pre {
 .md-editor table { font-size: 0.92em; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif; }
 .md-editor th, .md-editor td { border-left: none; border-right: none; }
 .md-editor th { background: var(--table-head-bg); border-top: 2px solid var(--text); border-bottom: 1px solid var(--text); text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.815em; }
-.md-editor tr:nth-child(even) td { background: color-mix(in srgb, var(--text) 5%, transparent); }
+.md-editor tr:nth-child(even) td { background: var(--table-even-row); }
 
 .md-editor pre { font-size: 0.82rem; border: none; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); border-radius: 0; }
 .md-editor hr { border: none; text-align: center; margin: 2.25rem 0; }

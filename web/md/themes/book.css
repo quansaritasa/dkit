@@ -10,7 +10,8 @@
     --border: #D9CFB8;
     --accent: #7A3E1D;
     --accent-soft: #EADFCB;
-    --table-head-bg: color-mix(in srgb, var(--accent) 20%, var(--surface));
+    --table-head-bg: #D5C4AF;
+    --table-even-row: #ECE5D3;
     --heading-ink: #003C97;
     --strong-ink: #094299;
     --link-ink: var(--accent);
@@ -37,6 +38,8 @@ html.dark .md-editor {
     --border: #3A342A;
     --accent: #D9A066;
     --accent-soft: #3A3128;
+    --table-head-bg: #4D3E2C;
+    --table-even-row: #2A251E;
     --heading-ink: #8ADBA8;
     --strong-ink: #A1DEB4;
     --code-bg: #2A251E;
@@ -164,7 +167,7 @@ html.dark .md-editor .hljs-attr { color: #E0B060; }
     margin: .75rem 0 1.25rem;
     font-size: 0.9em;
 }.md-editor th, .md-editor td {
-    padding: .5rem 1rem;
+    padding: .5rem .5rem .4rem;
     text-align: left;
     border: 1px solid var(--border);
     line-height: 1.4;
@@ -176,7 +179,7 @@ html.dark .md-editor .hljs-attr { color: #E0B060; }
 }.md-editor td {
     color: var(--text);
 }.md-editor tr:nth-child(even) td {
-    background: var(--surface);
+    background: var(--table-even-row);
 }.md-editor table.md-fields {
     font-variant-numeric: tabular-nums;
 }.md-editor table.md-fields th {

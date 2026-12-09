@@ -21,6 +21,8 @@
        Declared light-only like --heading-ink below: the mix re-reads --text and
        --surface where it is used. */
     --table-head-bg: color-mix(in srgb, var(--accent) 20%, var(--surface));
+    /* The alternate row has its own token, separate from the header band. */
+    --table-even-row: var(--surface);
     /* See tools/gen_themes.py: accent pulled toward the body ink. Declared in
        the light block only — the mix re-reads --accent/--text where it is used,
        so dark mode gets its own pair without a second declaration. */
@@ -174,7 +176,7 @@ html.dark .md-editor .hljs-attr { color: #d97706; }html.dark .md-editor {
     margin: .75rem 0 1.25rem;
     font-size: 0.9em;
 }.md-editor th, .md-editor td {
-    padding: .5rem 1rem;
+    padding: .5rem .5rem .4rem;
     text-align: left;
     border: 1px solid var(--border);
     line-height: 1.4;
@@ -186,7 +188,7 @@ html.dark .md-editor .hljs-attr { color: #d97706; }html.dark .md-editor {
 }.md-editor td {
     color: var(--text);
 }.md-editor tr:nth-child(even) td {
-    background: var(--surface);
+    background: var(--table-even-row);
 }.md-editor table.md-fields {
     font-variant-numeric: tabular-nums;
 }.md-editor table.md-fields th {

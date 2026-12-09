@@ -254,7 +254,7 @@ html.dark .md-editor ::selection { background: #2dd4bf; color: #0f172a; }
     border-right: 1px solid var(--table-border);
     vertical-align: top;
     text-align: left;
-    padding: .75rem 1rem;
+    padding: .5rem .5rem .4rem;
     line-height: 1.4;
 }
 .md-editor th{

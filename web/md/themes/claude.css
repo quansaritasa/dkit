@@ -33,9 +33,9 @@
     /* The table's header band: the body ink over --surface — muted, no accent
        hue, and one solid step off both the page and the striped row. Light
        block only; the mix re-reads --text/--surface where it is used. */
-    --table-head-bg: color-mix(in srgb, var(--accent) 20%, var(--surface));
+    --table-head-bg: #BCE2E6CC;
     --h2-border-line: #D8D6D0;
-    --table-even-row: #F5F4F0;
+    --table-even-row: #EDECEA;
     --table-border: #D8D6D0;
     --pre-bg: #ECEAE4;
     --pre-text: #1C2333;
@@ -79,10 +79,11 @@ html.dark .md-editor .hljs-attr { color: #d97706; }html.dark .md-editor {
     --shadow: 0 2px 12px rgba(0,0,0,0.3);
     --title: #EDE8E3;
     --sub-title: #A69F97;
+    --table-head-bg: #443630;
     --th-bg: var(--table-head-bg);
     --th-title: #EDE8E3;
     --h2-border-line: #453F3A;
-    --table-even-row: #262320;
+    --table-even-row: #211F1C;
     --table-border: #453F3A;
     --pre-bg: #1E1C1A;
     --pre-text: #EDE8E3;
@@ -183,7 +184,7 @@ html.dark .md-editor .hljs-attr { color: #d97706; }html.dark .md-editor {
 }.md-editor th, .md-editor td {
     border-bottom: 1px solid var(--table-border);
     text-align: left;
-    padding: .75rem 1rem;
+    padding: .5rem .5rem .4rem;
 }.md-editor th {
     background: var(--th-bg);
     font-weight: 600;
