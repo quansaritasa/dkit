@@ -154,6 +154,21 @@ class BigTree(KitPage):
         self.page.click("[data-id=a] .k-tree-actions button")
         self.assertEqual(self.page.evaluate("hits"), 1)
 
+    def test_row_template_fixes_the_layout(self):
+        self.page.evaluate("""async () => {
+          const kit = await import('/kit/kit.js');
+          const tpl = document.createElement('template');
+          tpl.innerHTML = '<span data-slot="caret"></span><span class="k-tree-label" data-slot="label"></span><span class="k-tree-actions" data-slot="actions"></span>';
+          window.t3 = kit.tree([{ id: 'a', label: 'A', children: [{ id: 'a1', label: 'A1' }] }], { row: tpl, expanded: ['a'],
+            actions: (n) => (n.id === 'a' ? [kit.iconBtn('flat sm', 'plus', 'Add')] : []) });
+          document.body.replaceChildren(t3);
+        }""")
+        self.page.wait_for_selector("[data-id=a1]")
+        self.assertEqual(self.page.evaluate("t3.querySelectorAll('[data-id=a] .k-tree-actions button').length"), 1)
+        self.assertEqual(self.page.evaluate("t3.querySelectorAll('[data-id=a1] .k-tree-actions').length"), 0)  # no actions: the slot is removed
+        self.assertEqual(self.page.evaluate("t3.querySelector('[data-id=a1] .k-tree-label').textContent"), "A1")
+        self.assertEqual(self.page.evaluate("t3.querySelectorAll('.k-tree-item svg').length"), 2)  # a caret and a plus; no icon slot, so no icon
+
 
 if __name__ == "__main__":
     unittest.main()

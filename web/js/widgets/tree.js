@@ -8,6 +8,7 @@ let uid = 0;
 // tree(nodes, { selected, expanded: [id], load(node) -> Promise<node[]>, onSelect(node, rowEl), actions(node) -> element[], toggleOnClick: true, icons: true, overscan }) -> element
 // node: { id, label, icon?, children?: node[], lazy?: true }; ids must be unique.
 // children => branch. lazy => branch whose children come from opts.load on first open. Anything else is a leaf. Branches default to the folder icon, leaves to the file icon; icons: false hides them.
+// row: a <template> that fixes the layout inside every row (the markup stays in the page, code only fills it). Slots, all optional: [data-slot=caret], [data-slot=icon], [data-slot=label] (gets the text), [data-slot=actions] (gets the actions(node) elements, removed when there are none). Without it the row is built as described above.
 // toggleOnClick: false makes a click only select a branch; the caret, double-click and Left/Right toggle it (folder view).
 // actions: elements (icon buttons) shown at the row's right edge on hover, focus or selection; clicking one never selects or toggles the row. Each row also carries data-id (the node id).
 // Keyboard: arrows, Home/End, PageUp/Down, Enter/Space. Height: grows to fit, capped by --k-tree-h (default 100dvh), or fill a flex parent. The element has .setNodes(nodes), .select(id), .expand(id), .collapse(id).
@@ -39,11 +40,26 @@ export function tree(nodes, opts = {}) {
     row.dataset.i = m.i; row.dataset.id = n.id;
     row.style.setProperty("--lvl", m.level - 1);
     row.style.setProperty("--k-tree-i", m.i);
+    const acts = opts.actions?.(n);
+    if (opts.row) return layoutRow(row, m, branch, acts);
     row.append(branch ? caret(isOpen(m)) : el("span", { className: "k-tree-gap" }));
     if (opts.icons !== false) row.append(icon(n.icon || (branch ? "folder" : "file")));
     row.append(el("span", { className: "k-tree-label", textContent: n.label }));
-    const acts = opts.actions?.(n);
     if (acts?.length) row.append(el("span", { className: "k-tree-actions" }, ...acts));
+    return row;
+  }
+
+  // layoutRow clones opts.row into the row and fills its slots.
+  function layoutRow(row, m, branch, acts) {
+    const kids = opts.row.content.cloneNode(true), n = m.n;
+    const slot = (name, node) => { const s = kids.querySelector(`[data-slot="${name}"]`); if (s) node ? s.replaceWith(node) : s.remove(); return s; };
+    slot("caret", branch ? caret(isOpen(m)) : el("span", { className: "k-tree-gap" }));
+    slot("icon", opts.icons !== false ? icon(n.icon || (branch ? "folder" : "file")) : null);
+    const label = kids.querySelector('[data-slot="label"]');
+    if (label) label.textContent = n.label;
+    const box = kids.querySelector('[data-slot="actions"]');
+    if (box) acts?.length ? box.append(...acts) : box.remove();
+    row.append(kids);
     return row;
   }
 
