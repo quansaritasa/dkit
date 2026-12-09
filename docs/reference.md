@@ -209,6 +209,7 @@ kit.decisiontree(nodes, { whenLabel, thenLabel, maxDepth, onChange });  // edita
 await kit.folderpicker({ title, exclude: [paths], git: true });  // dialog: scanned git repos or a folder tree -> chosen path | null. Go side: kit.BindFolderPicker(router) adds folderpicker/ls + /scan; kitwails adds folderpicker/pick (native dialog, shown on Wails only)
 await kit.remoteconnect({ title });  // dialog for opening the app from a phone: QR code, address, Copy, New token (confirmed). Go side: kit.BindRemote(router, kit.Remote{Info, Rotate}) adds remote/info + remote/rotate; build the URL with [dremote](https://github.com/quansaritasa/dremote) (Tailscale-only bind, persistent token). kit.qrSvg(text) is the bare QR as an SVG string
 kit.pagination({ pages, page, onChange }); kit.rating({ max, value, onChange }); kit.avatar({ name, src, presence });
+kit.bounce.attach(document, ".k-btn", { scale: .92, over: .06 }); // opt-in press spring -> detach(); kit.bounce.play(el) for a change no pointer caused
 kit.bubble({ text, me, tip: "top"|"bottom"|"left"|"right", at: "30%"|"2rem"|"center", end, typing: true|ms, delay });  // chat bubble; the tip sits at `at` along its edge (end: from the far end; default and too-near spots clamp to the straight part, off the rounded corners); typing shows dots, a number swaps to text after that many ms; grows in from its tip; .say(text) swaps text and replays. CSS: k-bubble-tip-<side> + --k-bubble-at, k-bubble-in, k-bubble-typing
 kit.chart(el, spec); kit.sparkline(data, { slot, area });
 

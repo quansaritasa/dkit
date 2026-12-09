@@ -4,7 +4,7 @@
 // os:       os ("mac" | "win" | "linux" | "other"); also sets <html data-os>, which scales the root font on macOS
 // core:     el, mods, icon, btn, iconBtn, caret, copyBtn, busy, dialog, confirm, theme, markdown, store, fmtDur, fmtNum, statusClass, statusPill
 // toast:    toast, toast.config({ position, ms })
-// controls: menu, dropdown, contextMenu, popover, combobox, combochip, drawer, table, pagination, rating, avatar, bubble (+ delegated ripple/toggle/swap/segmented/tabs/sort/range)
+// controls: menu, dropdown, contextMenu, popover, combobox, combochip, drawer, table, pagination, rating, avatar, bubble, bounce (opt-in press spring) (+ delegated ripple/toggle/swap/segmented/tabs/sort/range)
 // calendar: calendar (month grid, optional range), datepicker, daterange (select-style trigger + popover calendar); all take min / max / disabled; ISO "YYYY-MM-DD" values
 // window:   win (floating window: centered, movable, resizable, maximize, close), settings (nav + pane + user button), settingsGroup, settingsRow
 // vtable:   vtable (virtualized table, 100k+ rows)
@@ -37,6 +37,7 @@ export * from "./js/controls/pagination.js";
 export * from "./js/controls/rating.js";
 export * from "./js/controls/avatar.js";
 export * from "./js/controls/bubble.js";
+export * from "./js/controls/bounce.js";
 export * from "./js/controls/delegated.js";
 export * from "./js/widgets/calendar.js";
 export * from "./js/widgets/datepicker.js";
