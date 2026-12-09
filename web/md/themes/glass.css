@@ -17,6 +17,7 @@
        muted step with no accent hue, so the header does not compete with the
        links and headings the indigo already paints. */
     --table-head-bg: color-mix(in srgb, var(--accent) 20%, var(--surface));
+    --table-even-row: color-mix(in srgb, var(--text) 5%, transparent);
     /* Headings and bold runs: the accent pulled toward the body ink, so neither
        reads as the same colour as the paragraph it sits in. Light block only —
        the mix re-reads --accent/--text at the use site. */
@@ -233,7 +234,7 @@ html.dark .md-editor .hljs-attr { color: #d97706; }html.dark .md-editor {
         0 4px 20px rgba(0, 0, 0, 0.04),
         inset 0 1px 0 rgba(255, 255, 255, 0.5);
 }.md-editor th, .md-editor td {
-    padding: .75rem 1rem;
+    padding: .5rem .5rem .4rem;
     text-align: left;
     border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }.md-editor th {
@@ -578,7 +579,7 @@ html.dark .md-editor .hljs-attr { color: #d97706; }html.dark .md-editor {
 .md-editor h2 { padding-block: 1rem; }
 .md-editor .md-section > h2:first-child { margin-top: 0; }
 
-.md-editor tbody tr:nth-child(even) td { background: color-mix(in srgb, var(--text) 5%, transparent); }
+.md-editor tbody tr:nth-child(even) td { background: var(--table-even-row); }
 /* Heading ladder: h1 strongest, h2 accent, h3 quieter; each >= 5:1 on the page. */
 .md-editor {
     --h1-ink: #3a3b84;

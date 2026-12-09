@@ -10,7 +10,8 @@
     --border: #D8DEE9;
     --accent: #5E81AC;
     --accent-soft: #DFE6EF;
-    --table-head-bg: color-mix(in srgb, var(--accent) 20%, var(--surface));
+    --table-head-bg: #C5DBE9;
+    --table-even-row: #E5E9F0;
     --heading-ink: #2F4A6B;
     --strong-ink: color-mix(in srgb, var(--accent) 42%, var(--text));
     --link-ink: #516F94;
@@ -37,6 +38,8 @@ html.dark .md-editor {
     --border: #434C5E;
     --accent: #88C0D0;
     --accent-soft: #3B4A5A;
+    --table-head-bg: #4A5B6B;
+    --table-even-row: #3B4252;
     --heading-ink: #D8EAF2;
     --link-ink: var(--accent);
     --code-bg: #3B4252;
@@ -164,7 +167,7 @@ html.dark .md-editor .hljs-attr { color: #EBCB8B; }
     margin: .75rem 0 1.25rem;
     font-size: 0.9em;
 }.md-editor th, .md-editor td {
-    padding: .5rem 1rem;
+    padding: .5rem .5rem .4rem;
     text-align: left;
     border: 1px solid var(--border);
     line-height: 1.4;
@@ -176,7 +179,7 @@ html.dark .md-editor .hljs-attr { color: #EBCB8B; }
 }.md-editor td {
     color: var(--text);
 }.md-editor tr:nth-child(even) td {
-    background: var(--surface);
+    background: var(--table-even-row);
 }.md-editor table.md-fields {
     font-variant-numeric: tabular-nums;
 }.md-editor table.md-fields th {
@@ -528,7 +531,7 @@ html.dark .md-editor strong { color: var(--strong-ink); }
    rather than repainting the accent everywhere it is used. */
 .md-editor .md-eyebrow { background: #4C6A94; color: #ECEFF4; }
 html.dark .md-editor .md-eyebrow { background: #88C0D0; color: #2E3440; }
-.md-editor th { color: var(--heading-ink); }
+.md-editor th { color: var(--strong-ink); }
 .md-editor .md-example-box.md-good-box { border-left-color: #A3BE8C; }
 .md-editor .md-example-box.md-bad-box { border-left-color: #BF616A; }
 .md-editor { --h1-ink: #1e4f8a; --h2-ink: #2a5a96; --h3-ink: #35704f; }
