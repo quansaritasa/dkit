@@ -1,5 +1,6 @@
 // Gallery: big-data and hierarchy controls (kit.vtable, kit.tree). Imported by gallery.js.
 import * as kit from "/kit/kit.js";
+import ColorPicker from "/kit/color/color-picker.js";
 
 const { el } = kit;
 const section = (title, ...kids) => el("section", { className: "k-card g-sec k-enter" }, el("h2", { className: "k-h2", textContent: title }), ...kids);
@@ -52,7 +53,7 @@ document.getElementById("sections").append(
       el("div", { className: "k-stack" }, label("kit.tree: navigation menu (arrow keys, click toggles branches)"), nav),
       el("div", { className: "k-stack" }, label("kit.tree: folder view, lazy children (caret / double-click / → to open)"), files))));
 
-// ---------- Optional packs: md-editor + ui-inspector ----------
+// ---------- Optional packs: md-editor + ui-inspector + color-picker ----------
 const sampleMd = [
   "## Markdown Pack (`md-editor`)",
   "",
@@ -85,6 +86,15 @@ const inspCard = el("div", { className: "k-card k-card-flat k-pad-lg k-stack k-g
       el("span", { className: "k-kbd", textContent: "Ctrl / ⌘" }), "+", el("span", { className: "k-kbd", textContent: "\\" }),
       kit.btn("primary sm", "search", "Toggle Inspector", { attrs: { "data-inspect-toggle": "", "aria-pressed": "false" }, onclick: () => window.UIInspector && window.UIInspector.toggle() }))));
 
+const colorHost = el("div", { id: "demo-color-host" });
+const colorSample = el("p", { id: "demo-color-sample", className: "k-doc", textContent: "This sentence takes the picked color." });
+new ColorPicker({ triggers: colorHost, initialColors: { color: "#0f766e" }, onChange: (c) => { colorSample.style.color = c.color; } });
+colorSample.style.color = "#0f766e";
+const colorCard = el("div", { className: "k-card k-card-flat k-pad-lg k-stack k-gap-3" },
+  el("div", { className: "k-h3", textContent: "Color picker (`color-picker`)" }),
+  el("span", { className: "k-small k-muted", textContent: "Click the square: 360 text and 360 background presets, HEX / RGB / HSL, opacity. Mount with app.Mount {\"color\": color.Files}." }),
+  colorHost, colorSample);
+
 document.getElementById("sections").append(
-  section("Optional Packs (kit.markdown · kit.inspector)",
-    el("div", { className: "k-stack k-gap-4" }, inspCard, mdHost)));
+  section("Optional Packs (kit.markdown · kit.inspector · color picker)",
+    el("div", { className: "k-stack k-gap-4" }, inspCard, colorCard, mdHost)));

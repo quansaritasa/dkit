@@ -1,7 +1,9 @@
 MD ?= ../md-editor
 MD_DIR := web/md
+CP ?= ../color-picker
+CP_DIR := web/color
 
-.PHONY: sync-md test
+.PHONY: sync-md sync-color test
 
 # Rebuild md-editor and copy its browser build into web/md. Usage: make sync-md [MD=path/to/md-editor]
 sync-md:
@@ -13,6 +15,14 @@ sync-md:
 	cp $(MD)/dist/themes/*.css $(MD_DIR)/themes/
 	echo "v$$(node -p "require('$(MD)/package.json').version") ($$(git -C $(MD) rev-parse --short HEAD))" > $(MD_DIR)/VERSION
 	cat $(MD_DIR)/VERSION
+
+# Rebuild color-picker and copy its ES module + CSS into web/color. Usage: make sync-color [CP=path/to/color-picker]
+sync-color:
+	npm --prefix $(CP) run build
+	sed '/sourceMappingURL/d' $(CP)/dist/color-picker.esm.min.js > $(CP_DIR)/color-picker.js
+	sed '/sourceMappingURL/d' $(CP)/dist/color-picker.min.css > $(CP_DIR)/color-picker.css
+	echo "v$$(node -p "require('$(CP)/package.json').version") ($$(git -C $(CP) rev-parse --short HEAD))" > $(CP_DIR)/VERSION
+	cat $(CP_DIR)/VERSION
 
 test:
 	go test ./...

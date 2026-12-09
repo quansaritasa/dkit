@@ -1,0 +1,15 @@
+/* color.css — paints the optional kit/color pack (color-picker) with kit tokens, so it follows the active theme.
+   Needs nothing when the pack is not loaded. :root:root outranks the pack's own .cp-root[data-theme="dark"] block. */
+:root:root :is(.cp-root, .cp-triggers) {
+  --cp-accent: var(--k-accent); --cp-accent-strong: var(--k-accent); --cp-accent-soft: var(--k-accent-soft);
+  --cp-accent-line: color-mix(in srgb, var(--k-accent) 35%, var(--k-surface));
+  --cp-ink: var(--k-ink); --cp-muted: var(--k-muted); --cp-subtle: var(--k-faint);
+  --cp-line: var(--k-line); --cp-line-soft: var(--k-line);
+  --cp-surface: var(--k-surface); --cp-surface-alt: var(--k-soft); --cp-field-alt: var(--k-sunken);
+  --cp-track: var(--k-sunken); --cp-pill-bg: var(--k-soft); --cp-pill-ink: var(--k-muted);
+  --cp-btn-line: var(--k-line-strong); --cp-btn-ink: var(--k-text);
+  --cp-hover: var(--k-soft); --cp-canvas: var(--k-bg); --cp-field: var(--k-line-strong);
+  --cp-danger: var(--k-danger-text); --cp-radius: var(--k-r-lg); --cp-shadow: var(--k-shadow-pop);
+  --cpt-surface: var(--k-surface); --cpt-ink: var(--k-text); --cpt-muted: var(--k-muted); --cpt-line: var(--k-line-strong);
+  --cpt-accent: var(--k-accent); --cpt-accent-soft: var(--k-accent-soft);
+}

@@ -31,6 +31,7 @@ flowchart TB
     JS["kit.js<br/>core · controls · vtable · tree · chart · inspector"]
     MD["md/<br/>optional markdown pack"]
     INS["inspector/<br/>optional ui-inspector pack"]
+    CLR["color/<br/>optional color-picker pack"]
   end
 
   T{"kit.call / kit.on<br/>transport detect"}
@@ -71,6 +72,7 @@ flowchart TB
 | `web/js/` | — | — | Layers, imports point down only (`tests/layers_test.py`): `base/` (transport, dom, format, store) ← `services/` (toast, dialog, theme, shortcuts) ← `controls/` (menu, picker, table…) ← `widgets/` (calendar, vtable, tree, chart…). `kit.js` is the only public entry |
 | `web/md/` | Go `…/dkit/web/md`; npm `@quansaritasa/dkit/md/*` | — | Optional markdown pack (md-editor + marked, ~150 KB) |
 | `web/qr/` | Go `…/dkit/web` (embedded); npm `@quansaritasa/dkit/qr/*` | — | Vendored qrcode-generator 2.0.4 (MIT, ~50 KB) used by `kit.remoteconnect`; fix upstream, never edit here |
+| `web/color/` | Go `…/dkit/web/color`; npm `@quansaritasa/dkit/color/*` | — | Optional color-picker pack (~73 KB) |
 | `web/inspector/` | Go `…/dkit/web/inspector`; npm `@quansaritasa/dkit/inspector/*` | — | Optional ui-inspector pack (~325 KB); `kit.js` binds Ctrl/Cmd + Shift + `,` or Ctrl/Cmd + `\` when its script is loaded |
 | `go/kit/` | Go `github.com/quansaritasa/dkit/go/kit` | Go 1.24, stdlib | Router, events, asset overlay, browser dev server |
 | `go/kitwails/` | Go module `github.com/quansaritasa/dkit/go/kitwails` | Go 1.26, Wails v3.0.0 | `kitwails.Run(app, opts)`: window, tray, bound `Bridge`, events |
@@ -149,14 +151,17 @@ kitwails.Run(app, kitwails.Options{Tray: true})    // desktop
 
 ### Optional packs
 
-Both are off until mounted. Apps that skip them pay nothing.
+All are off until mounted. Apps that skip them pay nothing.
 
 | Pack | Mount | Page |
 |---|---|---|
 | `md` | `"md": md.Files` | Load the CSS and scripts listed in `web/md/md.go`, then `kit.markdown(key, text)` renders markdown. |
 | `inspector` | `"inspector": inspector.Files` | `<script src="/kit/inspector/ui-inspector.js"></script>` **before** the kit module. `kit.js` then binds **Ctrl/Cmd + Shift + `,` or Ctrl/Cmd + `\`** to toggle the inspector: hover a control, click to pin it, copy its selector or styles for an AI prompt. |
+| `color` | `"color": color.Files` | `<link rel="stylesheet" href="/kit/color/color-picker.css">`, then `import ColorPicker from "/kit/color/color-picker.js"` and `new ColorPicker({ triggers: "#host", onChange })`. |
 
 Rebind the inspector key with `kit.inspector({ shortcut: "Mod+Shift+I" })`; `shortcut: null` leaves it unbound. Other options (`tree`, `selectors`, `ignore`, `onCopy`, `onToggle`) are in the upstream ui-inspector README. Non-Go hosts serve `web/inspector/` under `/kit/inspector/` themselves (npm: `@quansaritasa/dkit/inspector/ui-inspector.js`).
+
+The color picker's options and API are in the upstream color-picker README. Non-Go hosts serve `web/color/` under `/kit/color/` themselves (npm: `@quansaritasa/dkit/color/color-picker.js`).
 
 ## Page API (`/kit/kit.js`, ES module)
 
@@ -279,6 +284,7 @@ Copy the `[data-theme="dark"]` block in `css/tokens.css` and rename it, change t
 | `css/calendar.css` | calendar, datepicker, daterange popover grid |
 | `css/window.css` | `k-win*` floating window, settings nav/pane/user button, `k-set-group/row/line` |
 | `css/chart.css` | chart grid/axes/marks/legend/tooltip/table, sparkline |
+| `css/color.css` | maps the optional color pack's `--cp-*` colors to kit tokens |
 
 Not ported from daisyUI because they're web-page parts, not desktop controls: carousel, hero, footer, device mockups, mask, diff, hover gallery, countdown, calendar grid (native `input[type=date]` is styled instead).
 

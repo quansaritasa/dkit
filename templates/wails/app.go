@@ -10,6 +10,7 @@ import (
 	"sync"
 
 	"github.com/quansaritasa/dkit/go/kit"
+	"github.com/quansaritasa/dkit/web/color"
 	"github.com/quansaritasa/dkit/web/inspector"
 	"github.com/quansaritasa/dkit/web/md"
 )
@@ -28,7 +29,7 @@ func New() kit.App {
 	files, _ := fs.Sub(web, "web")
 	app := kit.App{
 		Name: "myapp", Title: "My App", Web: files,
-		Mount: map[string]fs.FS{"md": md.Files, "inspector": inspector.Files},
+		Mount: map[string]fs.FS{"md": md.Files, "inspector": inspector.Files, "color": color.Files},
 	}
 	app.Defaults()
 
