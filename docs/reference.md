@@ -176,6 +176,7 @@ kit.btn("primary sm round", "play", "Run");            // modifiers are prefixed
 kit.iconBtn("flat", "trash", "Delete");                // square icon button + aria-label + tooltip
 kit.mods("k-badge", "soft success");                   // "k-badge k-badge-soft k-badge-success"
 kit.icon("search"); kit.iconNames;                      // ~45 stroke icons
+btn.querySelector("[data-icon]").prepend(kit.icon("caret")); // markup-first button: <button class="k-btn"><span>Label</span><span data-icon></span></button>; the slot is centred for you, fill it yourself
 kit.copyBtn("Copy ID", text); kit.busy(button, promise);
 
 // Overlays
