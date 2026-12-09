@@ -40,6 +40,7 @@ const ICONS = {
   more: '<circle cx="5" cy="10" r=".8"/><circle cx="10" cy="10" r=".8"/><circle cx="15" cy="10" r=".8"/>',
   menu: '<path d="M3 6h14M3 10h14M3 14h14"/>',
   refresh: '<path d="M16 10a6 6 0 1 1-1.8-4.3M16 4v3h-3"/>',
+  undo: '<path d="M7 4L3 8l4 4M3 8h9a5 5 0 0 1 0 10H8"/>',
   download: '<path d="M10 3v10M6 9l4 4 4-4M4 16h12"/>',
   upload: '<path d="M10 14V4M6 8l4-4 4 4M4 16h12"/>',
   folder: '<path d="M3 6a1 1 0 0 1 1-1h4l2 2h6a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/>',
