@@ -1,15 +1,27 @@
 // drawer.js — side panel with focus trap.
-import { btn, el, mods } from "../base/dom.js";
+import { btn, el } from "../base/dom.js";
 
 // ---------- Drawer ----------
-// drawer({ title, body, side: "left" | "right", width }) -> { el, close }
+// drawer({ title, body, side: "left" | "right" | "top" | "bottom", width, height, resize, onresize }) -> { el, close, setSide }
+// width sizes a left/right drawer, height a top/bottom one. resize adds a drag grip on the inner edge (arrows resize too, dblclick resets);
+// onresize(rem) fires when a drag or key press ends, so the app can remember the size. setSide moves an open drawer to another edge.
+const SIDES = ["left", "right", "top", "bottom"], RANGE = { min: 12, max: 90 }; // rem; CSS also caps the panel at 90vw / 90vh
 const FOCUSABLE = 'a[href], button:not(:disabled), input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex]:not([tabindex="-1"])';
-export function drawer({ title = "", body = "", side = "left", width } = {}) {
+export function drawer({ title = "", body = "", side = "left", width, height, resize = false, onresize } = {}) {
   const closeBtn = btn("flat square sm", "x", null, { ariaLabel: "Close" });
   const panel = el("aside", { className: "k-drawer-panel", role: "dialog", ariaModal: "true", tabIndex: -1 },
     el("div", { className: "k-row k-between k-drawer-head" }, el("div", { className: "k-h3", textContent: title }), closeBtn), body);
-  const root = el("div", { className: mods("k-drawer", side === "right" ? "right" : "") }, panel);
+  const root = el("div", { className: "k-drawer" }, panel);
   if (width) root.style.setProperty("--k-drawer-w", width);
+  if (height) root.style.setProperty("--k-drawer-h", height);
+  const setSide = (s) => {
+    side = SIDES.includes(s) ? s : "left";
+    for (const x of SIDES) root.classList.toggle("k-drawer-" + x, x === side);
+    if (grip) grip.setAttribute("aria-orientation", side === "top" || side === "bottom" ? "horizontal" : "vertical");
+  };
+  const grip = resize ? el("div", { className: "k-drawer-grip", role: "separator", tabIndex: 0 }) : null;
+  if (grip) panel.append(grip);
+  setSide(side);
   document.body.append(root);
   const prev = document.activeElement;
   let closed = false;
@@ -30,9 +42,37 @@ export function drawer({ title = "", body = "", side = "left", width } = {}) {
     setTimeout(() => root.remove(), 250);
     prev && prev.focus && prev.focus();
   };
+  if (grip) attachGrip(grip, panel, root, () => side, onresize, { ...RANGE, ...(resize === true ? {} : resize) });
   root.onclick = (e) => { if (e.target === root) close(); };
   closeBtn.onclick = close;
   document.addEventListener("keydown", key);
   requestAnimationFrame(() => { root.setAttribute("open", ""); panel.focus(); });
-  return { el: root, close };
+  return { el: root, close, setSide };
+}
+
+// attachGrip drags the panel's inner edge. The size lives in --k-drawer-w (left/right) or --k-drawer-h (top/bottom) on the drawer root.
+function attachGrip(grip, panel, root, side, onresize, { min, max }) {
+  const rem = () => parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+  const vert = () => side() === "top" || side() === "bottom";
+  const prop = () => (vert() ? "--k-drawer-h" : "--k-drawer-w");
+  const size = () => { const r = panel.getBoundingClientRect(); return (vert() ? r.height : r.width) / rem(); };
+  const set = (v) => root.style.setProperty(prop(), Math.min(max, Math.max(min, v)) + "rem");
+  const done = () => onresize && onresize(size(), side());
+  grip.onpointerdown = (e) => {
+    grip.setPointerCapture(e.pointerId);
+    grip.onpointermove = (m) => {
+      const r = panel.getBoundingClientRect(), s = side();
+      set((s === "left" ? m.clientX - r.left : s === "right" ? r.right - m.clientX : s === "top" ? m.clientY - r.top : r.bottom - m.clientY) / rem());
+    };
+    grip.onpointerup = () => { grip.onpointermove = grip.onpointerup = null; done(); };
+  };
+  grip.ondblclick = () => { root.style.removeProperty(prop()); done(); };
+  grip.onkeydown = (e) => {
+    const grow = { left: "ArrowRight", right: "ArrowLeft", top: "ArrowDown", bottom: "ArrowUp" }[side()];
+    const shrink = { left: "ArrowLeft", right: "ArrowRight", top: "ArrowUp", bottom: "ArrowDown" }[side()];
+    if (e.key !== grow && e.key !== shrink) return;
+    e.preventDefault();
+    set(size() + (e.key === grow ? 1 : -1));
+    done();
+  };
 }

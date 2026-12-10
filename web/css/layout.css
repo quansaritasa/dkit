@@ -53,6 +53,18 @@
 .k-drawer-panel { position: absolute; top: 0; bottom: 0; left: 0; width: min(var(--k-drawer-w, 22.5rem), 90vw); background: var(--k-surface); border-right: 1px solid var(--k-line); box-shadow: var(--k-shadow-pop); transform: translateX(-100%); transition: transform var(--k-med) var(--k-ease); overflow: auto; padding: var(--k-s-4) }
 .k-drawer-head { margin-bottom: var(--k-s-3) }
 .k-drawer-right .k-drawer-panel { left: auto; right: 0; border-right: 0; border-left: 1px solid var(--k-line); transform: translateX(100%) }
+.k-drawer-top .k-drawer-panel, .k-drawer-bottom .k-drawer-panel { left: 0; right: 0; width: auto; height: min(var(--k-drawer-h, 22.5rem), 90dvh); border-left: 0; border-right: 0 }
+.k-drawer-top .k-drawer-panel { bottom: auto; border-bottom: 1px solid var(--k-line); transform: translateY(-100%) }
+.k-drawer-bottom .k-drawer-panel { top: auto; bottom: 0; border-top: 1px solid var(--k-line); transform: translateY(100%) }
+.k-drawer-panel { overflow-x: clip } /* the grip sits on the inner edge, inside the panel */
+.k-drawer-grip { position: absolute; z-index: 1; touch-action: none; background: transparent }
+.k-drawer-grip:hover, .k-drawer-grip:focus-visible, .k-drawer-grip:active { background: var(--k-accent) }
+.k-drawer-left .k-drawer-grip, .k-drawer-right .k-drawer-grip { top: 0; bottom: 0; width: .25rem; cursor: col-resize }
+.k-drawer-left .k-drawer-grip { right: 0 }
+.k-drawer-right .k-drawer-grip { left: 0 }
+.k-drawer-top .k-drawer-grip, .k-drawer-bottom .k-drawer-grip { left: 0; right: 0; height: .25rem; cursor: row-resize }
+.k-drawer-top .k-drawer-grip { bottom: 0 }
+.k-drawer-bottom .k-drawer-grip { top: 0 }
 .k-drawer[open] { pointer-events: auto }
 .k-drawer[open]::before { opacity: 1 }
 .k-drawer[open] .k-drawer-panel { transform: none }
