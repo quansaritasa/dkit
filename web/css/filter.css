@@ -1,0 +1,12 @@
+/* filter.css — kit.filter: label + wrapping toggle pills per row, selected pills mirrored as chips in the footer */
+.k-filter { display: flex; flex-direction: column; min-width: 0; background: var(--k-surface); color: var(--k-ink) }
+.k-filter-body { display: flex; flex-direction: column; overflow: auto; min-height: 0 }
+.k-filter-row { display: grid; grid-template-columns: minmax(6rem, 12%) 1fr; gap: var(--k-s-3); align-items: start; padding: var(--k-s-3) var(--k-s-4); border-bottom: 1px solid var(--k-line) }
+.k-filter-label { font-size: var(--k-fs-md); font-weight: 600; color: var(--k-muted); padding-block: var(--k-s-1) }
+.k-filter-pills { display: flex; flex-wrap: wrap; gap: var(--k-s-2); min-width: 0 }
+.k-filter-more { border-style: dashed; color: var(--k-muted) }
+.k-filter-dot { width: .5em; height: .5em }
+.k-filter-foot { display: flex; align-items: center; gap: var(--k-s-3); padding: var(--k-s-3) var(--k-s-4); border-top: 1px solid var(--k-line) }
+.k-filter-chips { display: flex; flex-wrap: wrap; gap: var(--k-s-2); flex: 1; min-width: 0 }
+.k-filter-chips .k-chip { border-radius: var(--k-r-pill); background: var(--k-accent-soft); color: var(--k-accent); box-shadow: inset 0 0 0 1px var(--k-accent) }
+@media (max-width: 40em) { .k-filter-row { grid-template-columns: 1fr; gap: var(--k-s-1) } }

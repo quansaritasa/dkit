@@ -197,6 +197,7 @@ kit.settings({ sections: [{ id, label, group, render }], user: { name, email, se
 // Builders
 kit.combobox({ options, value, search, placeholder, onChange });  // searchable dropdown, one value
 kit.combochip({ options, value: [], search, placeholder, onChange });  // searchable dropdown, many values as removable chips
+kit.filter({ groups: [{ id, label, options: [{ label, value, color? }] | string[], collapse }], value: { id: [values] }, onChange, onDone });  // filter panel: a row of toggle pills per group (collapse = pills shown before a dashed "+N more"), selected ones mirrored as removable chips in the footer with Clear all / Done; .value, "change"; host it in kit.popover / kit.dialog
 kit.calendar({ value, range, min, max, disabled, firstDay: 1, locale, onChange });  // month grid, ISO "YYYY-MM-DD" values; click the title for month and year views; range: true picks [from, to]
 kit.datepicker({ value, min, max, disabled, firstDay, locale, placeholder, onChange });  // select-style trigger, calendar in a popover
 kit.daterange({ value: [from, to], min, max, disabled, firstDay, locale, placeholder, onChange });  // same trigger, picks both ends, popover closes on the second click
@@ -282,6 +283,7 @@ Copy the `[data-theme="dark"]` block in `css/tokens.css` and rename it, change t
 | `css/dtree.css` | decision tree (`k-dtree`) |
 | `css/lists.css` | kbd, stat, list, item, timeline, accordion, fold, chat bubble (tip, typing, grow-in), markdown view |
 | `css/nav.css` | tabs (+pills, boxed), steps, breadcrumbs, pagination, progress (+indeterminate), radial, spinner, dots, tooltip (`data-tip`) |
+| `css/filter.css` | filter panel (`kit.filter`) |
 | `css/overlay.css` | menu, combobox, combochip, datepicker trigger, popover, dialog, toast, alert |
 | `css/calendar.css` | calendar, datepicker, daterange popover grid |
 | `css/window.css` | `k-win*` floating window, settings nav/pane/user button, `k-set-group/row/line` |

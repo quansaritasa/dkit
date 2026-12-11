@@ -1,6 +1,7 @@
 // Gallery: every kit control, its variants, states and effects, plus charts. Open /gallery.html.
 import * as kit from "/kit/kit.js";
 import { shellDemo } from "./gallery-shell.js";
+import { filterDemo } from "./gallery-filter.js";
 import { themePicker } from "./gallery-theme.js";
 
 const { el, btn, iconBtn, icon } = kit;
@@ -197,6 +198,7 @@ function bubbleThread() {
 // ---------- Overlays ----------
 const pop = btn("", "filter", "Popover", { id: "demo-popover" });
 pop.onclick = () => { const close = kit.popover(pop, el("div", { className: "k-stack" }, el("span", { className: "k-label", textContent: "Filter" }), el("label", { className: "k-choice" }, el("input", { type: "checkbox", className: "k-check", checked: true }), "Open only"), btn("primary sm", null, "Apply", { onclick: () => close() }))); };
+$("sections").append(section("Filter", filterDemo()));
 $("sections").append(section("App shell (navbar + k-sidebar)", row("kit.sidebar", el("span", { className: "g-name", textContent: "Click the menu icon to collapse to a rail" })), shellDemo()));
 $("sections").append(section("Overlays",
   row("kit.dialog / confirm", btn("", null, "Dialog", { id: "demo-dialog", onclick: async () => { const v = await kit.dialog({ title: "Export", body: "Choose a format.", buttons: [{ label: "Cancel", value: null }, { label: "CSV", value: "csv" }, { label: "Excel", value: "xlsx", variants: "primary" }] }); if (v) kit.toast("Export " + v, "success"); } }),
