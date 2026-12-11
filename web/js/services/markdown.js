@@ -13,7 +13,7 @@ export function markdown(key, text, props) {
   const node = el("div", { className: "md-view", ...props });
   if (mdCache.size >= MD_CACHE_MAX) mdCache.delete(mdCache.keys().next().value);
   mdCache.set(key, { text, node });
-  if (window.MdEditor) window.MdEditor.mount(node, text, { docPath: location.href }).catch(() => { node.textContent = text; });
+  if (window.MdEditor) window.MdEditor.mount(node, text, { docPath: location.href }).catch((e) => { console.error("markdown render failed", e); node.textContent = text; });
   else node.textContent = text;
   return node;
 }
