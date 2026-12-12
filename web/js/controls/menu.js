@@ -5,7 +5,7 @@ import { closeOn, place } from "./float.js";
 // ---------- Menu ----------
 // menu(anchor | {x, y}, items, opts) -> Promise<value | null>
 // items: { label, value, icon, hint, badge, more, feature, danger, disabled, checked }  (more: trailing chevron; feature: highlighted row) | { sep: true } | { title: "Group" }
-// opts: { align: "start" | "end", search: bool, keepOpen: bool, onPick(value, item) }
+// opts: { align: "start" | "end", search: bool, keepOpen: bool, title: string | Node, onPick(value, item) }  (title: a read-only header on top, e.g. what was right-clicked)
 // item.sub: [items] opens a second list beside the row (hover, click or ArrowRight; ArrowLeft goes back). Picking inside it resolves the whole menu.
 let openMenu = null;
 let openAnchor = null;
@@ -93,6 +93,7 @@ export function menu(anchor, items, opts = {}) {
         }
       }
     };
+    if (opts.title) box.append(el("div", { className: "k-menu-head" }, opts.title));
     if (search) { search.oninput = () => { query = search.value; render(); move(1); }; box.append(search); }
     box.append(list);
     render();
@@ -128,11 +129,12 @@ export function dropdown(button, items, onSelect, opts = {}) {
   return button;
 }
 
-// contextMenu(target, items | (event) => items, onSelect): right-click menu at the pointer.
-export function contextMenu(target, items, onSelect) {
+// contextMenu(target, items | (event) => items, onSelect, { title: string | Node | (event) => string | Node }): right-click menu at the pointer.
+export function contextMenu(target, items, onSelect, opts = {}) {
   target.addEventListener("contextmenu", async (e) => {
     e.preventDefault();
-    const v = await menu({ x: e.clientX, y: e.clientY }, typeof items === "function" ? items(e) : items);
+    const v = await menu({ x: e.clientX, y: e.clientY }, typeof items === "function" ? items(e) : items,
+      { title: typeof opts.title === "function" ? opts.title(e) : opts.title });
     if (v != null && onSelect) onSelect(v, e);
   });
   return target;

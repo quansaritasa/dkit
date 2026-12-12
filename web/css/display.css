@@ -23,6 +23,14 @@
 .k-chip { display: inline-flex; align-items: center; gap: var(--k-s-1); font-size: var(--k-fs-xs); font-weight: 550; border-radius: var(--k-r-sm); padding: var(--k-s-0) var(--k-s-2); background: var(--k-neutral-soft); box-shadow: inset 0 0 0 1px var(--k-line); color: var(--k-ink); white-space: nowrap }
 .k-chip-remove { border: 0; background: none; padding: 0; margin-left: var(--k-s-0); color: var(--k-muted); cursor: pointer; opacity: .7; line-height: 1 }
 .k-chip-remove:hover { opacity: 1; color: var(--k-ink) }
+/* Meter: usage chip. Header cell left (5h), value right (6% · resets 2h). --k-pct (0-100%) draws a bar along the bottom edge. */
+.k-meter { --k-pct: 0%; position: relative; display: inline-flex; align-items: stretch; overflow: hidden; border-radius: var(--k-r); background: var(--k-surface); border: 1px solid var(--k-line); font-size: var(--k-fs-sm); white-space: nowrap; font-variant-numeric: tabular-nums }
+.k-meter-h { display: inline-flex; align-items: center; padding: var(--k-s-1) var(--k-s-2); background: var(--k-c-soft, var(--k-neutral-soft)); color: var(--k-c-text, var(--k-muted)); font-weight: 650; border-right: 1px solid var(--k-line) }
+.k-meter-v { display: inline-flex; align-items: center; gap: var(--k-s-1); padding: var(--k-s-1) var(--k-s-3) var(--k-s-1) var(--k-s-2); color: var(--k-ink) }
+.k-meter-v b { font-weight: 650 } .k-meter-v small { font-size: inherit; color: var(--k-muted) }
+.k-meter::after { content: ""; position: absolute; left: 0; bottom: 0; height: 2px; width: var(--k-pct); background: var(--k-c, var(--k-faint)); transition: width var(--k-med) }
+button.k-meter, a.k-meter { padding: 0; font: inherit; font-size: var(--k-fs-sm); color: inherit; text-decoration: none; cursor: pointer; transition: border-color var(--k-fast), box-shadow var(--k-fast) }
+button.k-meter:hover, a.k-meter:hover { border-color: var(--k-line-strong); box-shadow: var(--k-shadow-xs) }
 .k-status { display: inline-flex; align-items: center; gap: var(--k-s-1); background: var(--k-neutral-soft); color: var(--k-muted); box-shadow: inset 0 0 0 1px var(--k-line); border-radius: var(--k-r-pill); padding: var(--k-s-0) var(--k-s-2); font-size: var(--k-fs-xs); font-weight: 600; white-space: nowrap }
 .k-status::before { content: ""; width: .375rem; height: .375rem; border-radius: 50%; background: var(--k-faint) }
 .k-status:is([class*="-success"], [class*="-warn"], [class*="-danger"], [class*="-info"], [class*="-primary"]) { background: var(--k-c-soft); color: var(--k-c-text); box-shadow: inset 0 0 0 1px var(--k-c-line) }

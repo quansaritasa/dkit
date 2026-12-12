@@ -1,5 +1,7 @@
 # dkit
 
+**Live demo: <https://quansaritasa.github.io/dkit/>**
+
 A desktop UI kit in plain CSS and JavaScript: themes, controls, effects and SVG charts, with no framework and no build step. One page runs unchanged on **Wails (Go)**, **Electron**, **Tauri (Rust)** and a plain browser dev server.
 
 ## Demo

@@ -2,8 +2,8 @@
 
 /* ---------- Menu (kit.menu / kit.dropdown) ---------- */
 .k-menu { position: fixed; z-index: 1100; min-width: var(--k-menu-min-w, 15rem); max-width: 22rem; max-height: min(32rem, 80dvh); overflow: auto; padding: var(--k-s-2) 0; background: var(--k-raised); border: 1px solid var(--k-line); border-radius: var(--k-r-lg); box-shadow: var(--k-shadow-pop); animation: k-drop var(--k-fast) var(--k-ease); outline: none }
-.k-menu-item { display: flex; align-items: center; gap: var(--k-s-3); width: calc(100% - var(--k-s-4)); min-height: var(--k-menu-item-h, var(--k-ctl-h)); margin: 0 var(--k-s-2); padding: var(--k-s-1) var(--k-s-3); border: 0; border-radius: var(--k-r); background: none; color: var(--k-text); font-size: var(--k-menu-fs, var(--k-ctl-fs)); text-align: left; cursor: pointer; outline: none; transition: background var(--k-fx-speed), color var(--k-fx-speed) }
-.k-menu-item > .k-icon { flex: none; font-size: var(--k-menu-icon, var(--k-ctl-icon)); color: var(--k-muted) }
+.k-menu-item { display: flex; align-items: center; gap: var(--k-s-3); width: calc(100% - var(--k-s-4)); min-height: var(--k-menu-item-h, var(--k-h)); margin: 0 var(--k-s-2); padding: var(--k-s-1) var(--k-s-3); border: 0; border-radius: var(--k-r); background: none; color: var(--k-text); font-size: var(--k-menu-fs, var(--k-fs-md)); text-align: left; cursor: pointer; outline: none; transition: background var(--k-fx-speed), color var(--k-fx-speed) }
+.k-menu-item > .k-icon { flex: none; font-size: var(--k-menu-icon, 1rem); color: var(--k-muted) }
 .k-menu-item:hover, .k-menu-item[data-active] { background: var(--k-soft); color: var(--k-ink) }
 .k-menu-item:hover > .k-icon, .k-menu-item[data-active] > .k-icon { color: var(--k-ink) }
 .k-menu-item[aria-checked="true"]::after { content: "✓"; margin-left: auto; color: var(--k-accent); font-weight: 700 }
@@ -15,6 +15,7 @@
 .k-menu-badge { margin-left: auto; padding: var(--k-s-0) var(--k-s-3); border-radius: var(--k-r-pill); background: var(--k-accent-soft); color: var(--k-accent); font-size: var(--k-fs-md); white-space: nowrap }
 .k-menu-badge + .k-menu-hint { margin-left: 0 }
 .k-menu-more { flex: none; margin-left: auto; font-size: 1rem; color: var(--k-faint) } .k-menu-badge + .k-menu-more { margin-left: 0 }
+.k-menu-head { margin: calc(-1 * var(--k-s-2)) 0 var(--k-s-2); padding: var(--k-s-3) var(--k-s-4); border-bottom: 1px solid var(--k-line); font-size: var(--k-fs-sm); font-weight: 600; color: var(--k-ink); overflow-wrap: anywhere }
 .k-menu-sep { height: 1px; margin: var(--k-s-2) 0; background: var(--k-line) }
 .k-menu-title { padding: var(--k-s-2) var(--k-s-4) var(--k-s-1); font-size: var(--k-fs-xs); font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--k-faint) }
 .k-menu-search { display: block; margin: var(--k-s-0) var(--k-s-2) var(--k-s-2); width: calc(100% - var(--k-s-4)) }

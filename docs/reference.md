@@ -184,8 +184,8 @@ kit.toast("Saved", "success" | "warn" | "danger" | "info", 5000);  // 3rd arg: m
 kit.toast.config({ position: "top-center", ms: 6000 });          // defaults: top|bottom-left|center|right, bottom-right
 await kit.confirm("Delete?", { ok: "Delete", danger: true });
 await kit.dialog({ title, body, buttons: [{ label, value, variants }] });
-await kit.menu(anchorOrPoint, items, { search, align });  // items: { label, value, icon, hint, danger, disabled, checked } | { sep } | { title }
-kit.dropdown(button, items, onSelect); kit.contextMenu(el, items, onSelect);
+await kit.menu(anchorOrPoint, items, { search, align, title });  // title: string | Node, read-only header on top. items: { label, value, icon, hint, danger, disabled, checked } | { sep } | { title }
+kit.dropdown(button, items, onSelect); kit.contextMenu(el, items, onSelect, { title: string | Node | (event) => string | Node });
 kit.popover(anchor, content); kit.drawer({ title, body, side: "left" | "right" | "top" | "bottom", width, height, resize, onresize });
 kit.shortcuts.register({ keys: "mod+k", label, group, run, when, allowInInput });  // returns unregister; "mod" = Cmd on macOS, Ctrl elsewhere; chords like "g t"; skipped while typing unless allowInInput
 kit.shortcuts.help();                                  // k-dialog.k-shortcuts listing shortcuts by group; bound to ? by default
