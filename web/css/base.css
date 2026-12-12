@@ -43,5 +43,7 @@ button, input, select, textarea { font: inherit; color: inherit }
 
 /* Single-line boxed controls: an explicit line-height leaves a fractional half-leading that Blink floors, so
    labels sit up to 1px high. Inter ships line-gap 0, so `normal` has no leading and centres exactly. */
-:is(.k-btn, .k-badge, .k-chip, .k-status, .k-kbd, .k-seg-item, .k-tab, .k-calendar-day, .k-input-addon, .k-avatar,
-  .k-item, .k-tree-label, .k-vtable-cell, .k-vtable-th, .k-sidenav-label, .k-navbar-brand, .k-combobox-placeholder) { line-height: normal }
+:is(.k-btn, .k-badge, .k-chip, .k-status, .k-kbd, .k-select, .k-seg-item, .k-tab, .k-calendar-day, .k-input-addon, .k-avatar,
+  .k-item, .k-tree-label, .k-vtable-cell, .k-vtable-th, .k-sidenav-label, .k-navbar-brand, .k-combobox-placeholder,
+  .k-combochip-placeholder, .k-datepicker-placeholder, .k-calendar-title) { line-height: normal }
+.k-file::file-selector-button { line-height: normal }
