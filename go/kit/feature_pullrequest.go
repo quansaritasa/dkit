@@ -40,7 +40,10 @@ func CreatePR(ctx context.Context, a PRArgs) (PRResult, error) {
 	if strings.TrimSpace(a.Title) == "" {
 		return PRResult{}, Errorf("title is required")
 	}
-	head := strings.TrimSpace(a.Head)
+	head, base := strings.TrimSpace(a.Head), strings.TrimSpace(a.Base)
+	if strings.HasPrefix(head, "-") || strings.HasPrefix(base, "-") {
+		return PRResult{}, Errorf("invalid branch name") // head/base reach git and gh as positional args; a leading "-" would be read as an option
+	}
 	if head == "" {
 		out, err := runIn(ctx, dir, "git", "rev-parse", "--abbrev-ref", "HEAD")
 		if err != nil || out == "HEAD" {
@@ -48,15 +51,16 @@ func CreatePR(ctx context.Context, a PRArgs) (PRResult, error) {
 		}
 		head = out
 	}
-	if url, err := runIn(ctx, dir, "gh", "pr", "view", head, "--json", "url", "--jq", ".url"); err == nil && url != "" {
+	// pr list --state open: pr view would also return a merged or closed PR and block a new one on a reused branch.
+	if url, err := runIn(ctx, dir, "gh", "pr", "list", "--head", head, "--state", "open", "--json", "url", "--jq", ".[0].url"); err == nil && url != "" {
 		return PRResult{URL: url, Existing: true}, nil
 	}
 	if _, err := runIn(ctx, dir, "git", "push", "-u", "origin", head); err != nil {
 		return PRResult{}, err
 	}
 	args := []string{"pr", "create", "--head", head, "--title", a.Title, "--body", a.Body}
-	if a.Base != "" {
-		args = append(args, "--base", a.Base)
+	if base != "" {
+		args = append(args, "--base", base)
 	}
 	if a.Draft {
 		args = append(args, "--draft")
