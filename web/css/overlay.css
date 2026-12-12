@@ -89,8 +89,6 @@
 .k-remote-qr svg { display: block; width: 100%; height: auto }
 .k-remote-url { flex: 1; min-width: 0 }
 
-/* ---------- Pull request (kit.pullrequest): k-pullrequest on the <dialog> ---------- */
-.k-pullrequest-repo { overflow-wrap: anywhere }
 
 /* ---------- Folder picker (kit.folderpicker): k-folderpicker on the <dialog>; --k-folderpicker-w / -h size it ---------- */
 .k-folderpicker { --k-dialog-w: var(--k-folderpicker-w, 40rem); margin: 12dvh auto auto } /* top-anchored: a shorter list must not re-centre the dialog */

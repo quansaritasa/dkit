@@ -16,7 +16,6 @@
 // palette:  palette({ items: [{ id, label, group, hint, icon, run }] | () => items, placeholder, recent }) (command palette, mod+k reopens the last one)
 // dropzone: dropzone(target, { accept, max, maxBytes, onChange }) -> { files, open, clear, destroy } (drag-drop, paste, picker, thumbnail strip)
 // remote:   remoteconnect (dialog: QR code, address, copy, rotate token; Go side kit.BindRemote), qrSvg(text)
-// pullrequest: pullrequest({ repo, title, body, base, head, draft }) (dialog: push + open a GitHub PR for any local repo; Go side kit.BindPullRequest)
 // inspector: inspector (optional kit/inspector pack; auto-bound to Ctrl/Cmd + Shift + , or Ctrl/Cmd + \ on load)
 export * from "./js/base/os.js";
 export * from "./js/base/transport.js";
@@ -50,7 +49,6 @@ export * from "./js/widgets/tree.js";
 export * from "./js/widgets/decisiontree.js";
 export * from "./js/widgets/folderpicker.js";
 export * from "./js/widgets/remoteconnect.js";
-export * from "./js/widgets/pullrequest.js";
 export * from "./js/widgets/chart/index.js";
 export * from "./js/widgets/palette.js";
 export * from "./js/widgets/dropzone.js";
