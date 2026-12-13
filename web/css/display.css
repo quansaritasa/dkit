@@ -70,7 +70,7 @@ button.k-meter:hover, a.k-meter:hover { border-color: var(--k-line-strong); box-
 .k-table tr[aria-selected="true"] td { background: var(--k-accent-soft) }
 .k-table th[aria-sort], .k-vtable-th[aria-sort] { cursor: pointer; user-select: none }
 .k-table th[aria-sort]:hover, .k-vtable-th[aria-sort]:hover { color: var(--k-ink) }
-.k-table th[aria-sort]::after, .k-vtable-th[aria-sort]::after { content: "↕"; margin-left: var(--k-s-2); opacity: .35 }
+.k-table th[aria-sort]::after, .k-vtable-th[aria-sort]::after { content: "↕"; display: inline-block; width: 1em; text-align: center; margin-left: var(--k-s-2); opacity: .35 } /* fixed box: ↕ ↑ ↓ differ in width, and the header text must not move when the sort state changes */
 .k-table th[aria-sort="ascending"]::after, .k-vtable-th[aria-sort="ascending"]::after { content: "↑"; opacity: 1; color: var(--k-accent) }
 .k-table th[aria-sort="descending"]::after, .k-vtable-th[aria-sort="descending"]::after { content: "↓"; opacity: 1; color: var(--k-accent) }
 
