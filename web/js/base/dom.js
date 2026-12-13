@@ -83,6 +83,13 @@ export function caret(open) {
   return icon("caret", "k-caret" + (open ? "" : " k-caret-closed"));
 }
 
+// focusInput(root): focuses the first text field inside root; returns whether one was found.
+export function focusInput(root) {
+  const f = root.querySelector('textarea:not(:disabled), input:not(:disabled):not([type="hidden"]):not([type="checkbox"]):not([type="radio"]):not([type="button"]):not([type="submit"]):not([type="range"]):not([type="file"]):not([type="color"])');
+  if (f) f.focus({ preventScroll: true });
+  return !!f;
+}
+
 // busy(button, promise): shows the button's loading state until the promise settles; returns the promise.
 export async function busy(button, promise) {
   button.setAttribute("aria-busy", "true");

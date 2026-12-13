@@ -1,13 +1,14 @@
 // drawer.js — side panel with focus trap.
-import { btn, el } from "../base/dom.js";
+import { btn, el, focusInput } from "../base/dom.js";
 
 // ---------- Drawer ----------
-// drawer({ title, body, side: "left" | "right" | "top" | "bottom", width, height, resize, onresize }) -> { el, close, setSide }
+// drawer({ title, body, side: "left" | "right" | "top" | "bottom", width, height, resize, onresize, focusInput }) -> { el, close, setSide }
+// Nothing is focused on open; focusInput: true focuses the first text field.
 // width sizes a left/right drawer, height a top/bottom one. resize adds a drag grip on the inner edge (arrows resize too, dblclick resets);
 // onresize(rem) fires when a drag or key press ends, so the app can remember the size. setSide moves an open drawer to another edge.
 const SIDES = ["left", "right", "top", "bottom"], RANGE = { min: 12, max: 90 }; // rem; CSS also caps the panel at 90vw / 90vh
 const FOCUSABLE = 'a[href], button:not(:disabled), input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex]:not([tabindex="-1"])';
-export function drawer({ title = "", body = "", side = "left", width, height, resize = false, onresize } = {}) {
+export function drawer({ title = "", body = "", side = "left", width, height, resize = false, onresize, focusInput: focusFirst = false } = {}) {
   const closeBtn = btn("flat square sm", "x", null, { ariaLabel: "Close" });
   const panel = el("aside", { className: "k-drawer-panel", role: "dialog", ariaModal: "true", tabIndex: -1 },
     el("div", { className: "k-row k-between k-drawer-head" }, el("div", { className: "k-h3", textContent: title }), closeBtn), body);
@@ -46,7 +47,7 @@ export function drawer({ title = "", body = "", side = "left", width, height, re
   root.onclick = (e) => { if (e.target === root) close(); };
   closeBtn.onclick = close;
   document.addEventListener("keydown", key);
-  requestAnimationFrame(() => { root.setAttribute("open", ""); panel.focus(); });
+  requestAnimationFrame(() => { root.setAttribute("open", ""); if (focusFirst) focusInput(panel); });
   return { el: root, close, setSide };
 }
 

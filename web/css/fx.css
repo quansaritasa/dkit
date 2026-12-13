@@ -1,15 +1,28 @@
 /* fx.css — effects. Controls read the --k-fx-* tokens (tokens.css); k-fx-* classes set them per element.
-   Default per theme: set tokens in the theme block, or per control: [data-theme=x] .k-btn { --k-fx-lift: -2px }. */
+   Default per theme: set tokens in the theme block, or per control: [data-theme=x] .k-btn { --k-fx-shadow: var(--k-shadow) }.
+   Lift and press only move an element that also carries k-fx-lift / k-fx-press. */
 
 /* Interactive base used by buttons, rows, chips, cards with k-fx-*; the effect is all token-driven. */
 .k-btn, .k-fx-lift, .k-fx-press, .k-fx-glow, .k-fx-ripple {
   transition: background var(--k-fx-speed), border-color var(--k-fx-speed), color var(--k-fx-speed),
               transform var(--k-fx-speed) var(--k-ease), box-shadow var(--k-fx-speed);
 }
-.k-btn:hover:not(:disabled, [aria-disabled="true"]), .k-fx-lift:hover, .k-fx-glow:hover {
-  transform: translateY(var(--k-fx-lift)); box-shadow: var(--k-fx-shadow), var(--k-fx-glow);
+.k-btn:hover:not(:disabled, [aria-disabled="true"]) { box-shadow: var(--k-btn-shadow), var(--k-fx-shadow), var(--k-fx-glow) }
+.k-fx-lift:not(.k-btn):hover, .k-fx-glow:not(.k-btn):hover { box-shadow: var(--k-fx-shadow), var(--k-fx-glow) }
+/* Movement is opt-in: a plain button emits no transform at all, because even translateY(0) promotes the button to its own layer
+   and re-rasterises its icon and text off the pixel grid, so the glyph appears to jump on hover. */
+.k-fx-lift:hover:not(:disabled, [aria-disabled="true"]) { transform: translateY(var(--k-fx-lift)) }
+.k-fx-press:active:not(:disabled, [aria-disabled="true"]) { transform: translateY(var(--k-fx-lift)) scale(var(--k-fx-press)) }
+
+/* Ring mode is the default. Put data-fx="no-ring" on :root, a theme or any container to go back to the plain strong-border hover inside it. Every control gets a soft 2px ring on hover and keeps its
+   resting border colour, so the ring is not framed by a darker edge. The ring colour is the control's --k-ring-line: its border colour, or the accent when the border is transparent. A control joins by declaring --k-rest-line and using it as its border-color.
+   The doubled class and the :not() lift the specificity above each variant's own hover rule. */
+[data-fx~="no-ring"] { --k-fx-ring-w: 0px }
+.k-btn.k-btn:hover:not(:disabled, [aria-disabled="true"], [data-fx~="no-ring"], [data-fx~="no-ring"] *) {
+  border-color: var(--k-rest-line);
+  box-shadow: var(--k-btn-shadow), var(--k-fx-shadow), 0 0 0 var(--k-fx-ring-w) rgb(from var(--k-ring-line) r g b / .55);
 }
-.k-btn:active:not(:disabled, [aria-disabled="true"]), .k-fx-press:active { transform: translateY(var(--k-fx-lift)) scale(var(--k-fx-press)) }
+.k-item.k-item:hover:not([data-fx~="no-ring"], [data-fx~="no-ring"] *) { border-color: var(--k-line) }
 
 /* Effect classes: each one only sets tokens, so they combine (k-fx-lift k-fx-ripple).
    They use !important on purpose: an effect put on one element beats any theme or control default. */

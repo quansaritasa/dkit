@@ -1,13 +1,13 @@
 // window.js — floating window (win) and settings window (settings): centered, movable, resizable, maximizable.
-import { el, icon, iconBtn } from "../base/dom.js";
+import { el, focusInput, icon, iconBtn } from "../base/dom.js";
 import { avatar } from "../controls/avatar.js";
 
 const KEEP = 64; // px of the window that must stay on screen
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
 
-// win({ title, body, modal = true, flush, onClose }) -> { el, body, close, toggleMax }
-// Size via --k-win-w / --k-win-h on el. Move: drag the header. Resize: bottom-right corner. Esc or X closes.
-export function win({ title = "", body = "", modal = true, flush = false, onClose } = {}) {
+// win({ title, body, modal = true, flush, onClose, focusInput }) -> { el, body, close, toggleMax }
+// Size via --k-win-w / --k-win-h on el. Move: drag the header. Resize: bottom-right corner. Esc or X closes. Nothing is focused on open; focusInput: true focuses the first text field.
+export function win({ title = "", body = "", modal = true, flush = false, onClose, focusInput: focusFirst = false } = {}) {
   const maxBtn = iconBtn("flat sm", "maximize", "Maximize");
   const closeBtn = iconBtn("flat sm", "x", "Close");
   const head = el("div", { className: "k-win-head" }, el("div", { className: "k-win-title", textContent: title }), maxBtn, closeBtn);
@@ -46,13 +46,15 @@ export function win({ title = "", body = "", modal = true, flush = false, onClos
     if (closed) return;
     closed = true;
     removeEventListener("resize", keep);
+    document.removeEventListener("keydown", esc);
     root.remove();
     if (prev && prev.focus) prev.focus();
     if (onClose) onClose();
   };
   closeBtn.onclick = close;
-  box.onkeydown = (e) => { if (e.key === "Escape") close(); };
-  box.focus();
+  const esc = (e) => { if (e.key === "Escape") close(); };
+  document.addEventListener("keydown", esc); // nothing is focused, so Esc is heard on the document
+  if (focusFirst) focusInput(box);
   return { el: box, body: bodyEl, close, toggleMax };
 }
 

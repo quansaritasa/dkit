@@ -1,9 +1,10 @@
 // popover.js — anchored floating content.
-import { el } from "../base/dom.js";
+import { el, focusInput } from "../base/dom.js";
 import { closeOn, place } from "./float.js";
 
 // ---------- Popover ----------
-// popover(anchor, content, opts) -> close(). Any content (forms, pickers) anchored to an element.
+// popover(anchor, content, { align, onClose, focusInput }) -> close(). Any content (forms, pickers) anchored to an element.
+// Nothing is focused on open; focusInput: true focuses the first text field.
 export function popover(anchor, content, opts = {}) {
   const box = el("div", { className: "k-popover", role: "dialog", tabIndex: -1 }, content);
   document.body.append(box);
@@ -11,6 +12,6 @@ export function popover(anchor, content, opts = {}) {
   let cleanup = () => {};
   const close = () => { if (!box.isConnected) return; cleanup(); box.remove(); opts.onClose && opts.onClose(); };
   cleanup = closeOn(box, anchor, close);
-  (box.querySelector("input, button, select, textarea") || box).focus({ preventScroll: true });
+  if (opts.focusInput) focusInput(box);
   return close;
 }

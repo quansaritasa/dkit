@@ -183,7 +183,7 @@ kit.copyBtn("Copy ID", text); kit.busy(button, promise);
 kit.toast("Saved", "success" | "warn" | "danger" | "info", 5000);  // 3rd arg: ms, default 3500; 0 = stay until clicked
 kit.toast.config({ position: "top-center", ms: 6000 });          // defaults: top|bottom-left|center|right, bottom-right
 await kit.confirm("Delete?", { ok: "Delete", danger: true });
-await kit.dialog({ title, body, buttons: [{ label, value, variants }] });
+await kit.dialog({ title, body, buttons: [{ label, value, variants }], focusInput });  // popups focus nothing on open; focusInput: true focuses the first text field (same on popover, drawer, win)
 await kit.menu(anchorOrPoint, items, { search, align, title });  // title: string | Node, read-only header on top. items: { label, value, icon, hint, danger, disabled, checked } | { sep } | { title }
 kit.dropdown(button, items, onSelect); kit.contextMenu(el, items, onSelect, { title: string | Node | (event) => string | Node });
 kit.popover(anchor, content); kit.drawer({ title, body, side: "left" | "right" | "top" | "bottom", width, height, resize, onresize });
@@ -247,10 +247,11 @@ Every interactive control reads the same effect tokens:
 | Token | Default | Meaning |
 |---|---|---|
 | `--k-fx-speed` | `.12s` | transition duration |
-| `--k-fx-press` | `.97` | scale while pressed (`1` = off) |
-| `--k-fx-lift` | `0px` | translateY on hover |
+| `--k-fx-press` | `1` | scale while pressed (`1` = off); only on elements with `k-fx-press` |
+| `--k-fx-lift` | `0px` | translateY on hover, only on elements with `k-fx-lift` |
 | `--k-fx-shadow` | none | shadow on hover |
-| `--k-fx-glow` | none | ring on hover |
+| `--k-fx-glow` | none | extra ring on hover |
+| `--k-fx-ring-w` | `2px` | hover ring width. The ring is on by default: every control keeps its resting border colour on hover and gets a ring coloured from its border (`--k-ring-line`, the accent when the border is transparent). `data-fx="no-ring"` on `:root`, a theme or a container turns it off inside, back to the strong-border hover. A control joins by declaring `--k-rest-line` and `--k-ring-line` |
 | `--k-fx-ripple` | `0` | `1` = click ripple |
 | `--k-fx-focus` | accent ring | focus ring on inputs |
 
@@ -258,8 +259,8 @@ Every interactive control reads the same effect tokens:
 /* 1. a theme default for everything */
 [data-theme="ocean"] { --k-fx-ripple: 1; --k-fx-press: .95 }
 /* 2. one control type in one theme */
-[data-theme="ocean"] .k-btn { --k-fx-lift: -2px; --k-fx-shadow: var(--k-shadow) }
-[data-theme="ocean"] .k-item { --k-item-y: 0px }       /* no raise on list rows; k-item-slide / k-item-raise-left pick other hovers */
+[data-theme="ocean"] .k-btn { --k-fx-lift: -2px; --k-fx-shadow: var(--k-shadow) } /* the lift only moves buttons that also carry k-fx-lift */
+[data-theme="ocean"] .k-item { --k-item-y: -1px }      /* with k-item-raise / k-item-slide / k-item-raise-left, rows move on hover; plain rows never do */
 ```
 ```html
 <!-- 3. one element: k-fx-* beats theme and control rules (!important on purpose) -->

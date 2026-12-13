@@ -43,6 +43,12 @@
 .k-dialog-body { padding: var(--k-s-4) var(--k-s-5) var(--k-s-2); white-space: pre-wrap; overflow-wrap: anywhere }
 .k-dialog-title { font-weight: 700; color: var(--k-ink); margin-bottom: var(--k-s-2); font-size: var(--k-fs-lg) }
 .k-dialog-foot { display: flex; justify-content: flex-end; gap: var(--k-s-2); padding: var(--k-s-4) var(--k-s-5) var(--k-s-4) }
+/* Phone width: small margin and padding, and the width cap leaves 4px each side, so a dialog (max included) uses the screen. */
+@media (max-width: 40em) {
+  .k-dialog { width: min(var(--k-dialog-w, 28.75rem), calc(100vw - 8px)); max-width: none }
+  .k-dialog-max { width: calc(100vw - 8px); height: calc(100dvh - 8px) }
+  .k-dialog-body, .k-dialog-foot { padding: 4px }
+}
 
 /* ---------- Shortcuts help (kit.shortcuts.help) ---------- */
 .k-shortcuts .k-dialog-body { white-space: normal }

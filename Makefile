@@ -3,7 +3,7 @@ MD_DIR := web/md
 CP ?= ../color-picker
 CP_DIR := web/color
 
-.PHONY: sync-md sync-color test
+.PHONY: sync-md sync-color test gallery
 
 # Rebuild md-editor and copy its browser build into web/md. Usage: make sync-md [MD=path/to/md-editor]
 sync-md:
@@ -27,3 +27,10 @@ sync-color:
 test:
 	go test ./...
 	cd go/kitwails && go test ./...
+
+# Serve the gallery on a fixed port no other local app uses, and open it. Usage: make gallery [GALLERY_PORT=47821]
+GALLERY_PORT ?= 47821
+gallery:
+	@lsof -nP -iTCP:$(GALLERY_PORT) -sTCP:LISTEN >/dev/null && { echo "port $(GALLERY_PORT) is busy: set GALLERY_PORT=..."; exit 1; } || true
+	@(sleep 2; open http://127.0.0.1:$(GALLERY_PORT)/gallery.html) &
+	cd templates/wails && go run ./cmd/web -addr 127.0.0.1:$(GALLERY_PORT)

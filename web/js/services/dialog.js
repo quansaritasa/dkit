@@ -1,9 +1,10 @@
 // dialog.js — styled async dialog and confirm (native confirm() is unreliable in webviews).
-import { btn, el, mods } from "../base/dom.js";
+import { btn, el, focusInput, mods } from "../base/dom.js";
 import { windowize } from "./dialogwin.js";
 
-// dialog({ title, body: Node|string, buttons: [{ label, value, variants }], size: "sm"|"lg", movable: bool }) -> Promise<value | null>
-export function dialog({ title = "", body = "", buttons = [{ label: "OK", value: true, variants: "primary" }], size = "", movable = false } = {}) {
+// dialog({ title, body: Node|string, buttons: [{ label, value, variants }], size: "sm"|"lg", movable: bool, focusInput: bool })
+// Nothing is focused on open; focusInput: true focuses the first text field. -> Promise<value | null>
+export function dialog({ title = "", body = "", buttons = [{ label: "OK", value: true, variants: "primary" }], size = "", movable = false, focusInput: focusFirst = false } = {}) {
   return new Promise((resolve) => {
     const prev = document.activeElement;
     const d = el("dialog", { className: mods("k-dialog", size) });
@@ -23,7 +24,8 @@ export function dialog({ title = "", body = "", buttons = [{ label: "OK", value:
     d.oncancel = (e) => { e.preventDefault(); done(null); };
     document.body.append(d);
     d.showModal();
-    (btns[btns.length - 1] || d).focus();
+    document.activeElement.blur(); // showModal() focuses the first control; keep focus off the buttons
+    if (focusFirst) focusInput(d);
   });
 }
 export async function confirm(message, opts = {}) {
