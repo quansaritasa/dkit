@@ -11,7 +11,8 @@
 .k-chart-slice { transition: opacity var(--k-fx-speed), transform var(--k-fx-speed) var(--k-ease); transform-origin: center; stroke: var(--k-surface); stroke-width: 2 }
 .k-chart-dot { stroke: var(--k-surface); stroke-width: 2; transition: r var(--k-fx-speed) }
 .k-chart-hit { fill: transparent; cursor: crosshair }
-.k-chart:has(.k-chart-bar:hover) .k-chart-bar:not(:hover), .k-chart:has(.k-chart-hbar:hover) .k-chart-hbar:not(:hover), .k-chart:has(.k-chart-slice:hover) .k-chart-slice:not(:hover) { opacity: .45 }
+.k-chart:has(.k-chart-slice:hover) .k-chart-slice:not(:hover) { opacity: .45 }
+.k-chart-bar:hover, .k-chart-hbar:hover { filter: brightness(1.15) }
 .k-chart-slice:hover { transform: scale(1.03) }
 .k-chart-cross { stroke: var(--k-line-strong); stroke-width: 1; pointer-events: none }
 .k-chart-center { fill: var(--k-ink); font-size: var(--k-fs-2xl); font-weight: 750; font-variant-numeric: tabular-nums }
