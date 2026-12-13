@@ -8,8 +8,8 @@ const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
 // win({ title, body, modal = true, flush, onClose, focusInput }) -> { el, body, close, toggleMax }
 // Size via --k-win-w / --k-win-h on el. Move: drag the header. Resize: bottom-right corner. Esc or X closes. Nothing is focused on open; focusInput: true focuses the first text field.
 export function win({ title = "", body = "", modal = true, flush = false, onClose, focusInput: focusFirst = false } = {}) {
-  const maxBtn = iconBtn("flat sm", "maximize", "Maximize");
-  const closeBtn = iconBtn("flat sm", "x", "Close");
+  const maxBtn = iconBtn("flat sm", "maximize", "Maximize", { attrs: { "data-tip": "Maximize", "data-tip-pos": "bottom" } });
+  const closeBtn = iconBtn("flat sm", "x", "Close", { attrs: { "data-tip": "Close", "data-tip-pos": "bottom" } });
   const head = el("div", { className: "k-win-head" }, el("div", { className: "k-win-title", textContent: title }), maxBtn, closeBtn);
   const bodyEl = el("div", { className: "k-win-body" + (flush ? " k-win-flush" : "") }, body);
   const box = el("div", { className: "k-win", role: "dialog", ariaLabel: title, tabIndex: -1 }, head, bodyEl);

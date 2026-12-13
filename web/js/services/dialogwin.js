@@ -6,10 +6,10 @@ export function windowize(d, title) {
   d.classList.add("k-dialog-win");
   let x = 0, y = 0;
   const grip = el("span", { className: "k-dialog-grip", textContent: title });
-  const toggle = iconBtn("flat xs", "maximize", "Maximize");
+  const toggle = iconBtn("flat xs", "maximize", "Maximize", { attrs: { "data-tip": "Maximize", "data-tip-pos": "bottom" } });
   toggle.onclick = () => {
     const max = d.classList.toggle("k-dialog-max");
-    toggle.title = toggle.ariaLabel = max ? "Restore" : "Maximize";
+    toggle.dataset.tip = toggle.ariaLabel = max ? "Restore" : "Maximize";
   };
   grip.onpointerdown = (e) => {
     if (d.classList.contains("k-dialog-max") || e.button) return;
