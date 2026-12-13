@@ -30,7 +30,7 @@
 .k-popover { position: fixed; z-index: 1100; padding: var(--k-s-3) var(--k-s-4); background: var(--k-raised); border: 1px solid var(--k-line); border-radius: var(--k-r); box-shadow: var(--k-shadow-pop); animation: k-drop var(--k-fast) var(--k-ease); max-width: 22.5rem }
 
 /* ---------- Dialog (kit.confirm / kit.dialog / <dialog class="k-dialog">) ---------- */
-.k-dialog { height: var(--k-dialog-h, auto); border: 1px solid var(--k-line); border-radius: var(--k-r-lg); padding: 0; width: min(var(--k-dialog-w, 28.75rem), 92vw); color: var(--k-text); background: var(--k-surface); box-shadow: var(--k-shadow-pop) }
+.k-dialog { height: var(--k-dialog-h, fit-content); border: 1px solid var(--k-line); border-radius: var(--k-r-lg); padding: 0; width: min(var(--k-dialog-w, 28.75rem), 92vw); color: var(--k-text); background: var(--k-surface); box-shadow: var(--k-shadow-pop) }
 .k-dialog[open] { animation: k-pop var(--k-med) var(--k-ease) }
 .k-dialog::backdrop { background: var(--k-backdrop); backdrop-filter: blur(2px); animation: k-fade var(--k-med) }
 .k-dialog-tall { --k-dialog-h: 80dvh } .k-dialog-tall[open] { display: flex; flex-direction: column }
