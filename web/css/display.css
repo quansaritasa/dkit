@@ -50,7 +50,7 @@ button.k-meter:hover, a.k-meter:hover { border-color: var(--k-line-strong); box-
 .k-avatar-group > .k-avatar { margin-left: calc(var(--k-avatar, 2.25rem) * -.3); box-shadow: 0 0 0 2px var(--k-surface) }
 .k-avatar-group > .k-avatar:first-child { margin-left: 0 }
 
-/* ---------- Table: k-table [k-table-striped] [k-table-hover] [k-table-compact] [k-table-sticky]; th[aria-sort] for sortable ---------- */
+/* ---------- Table: k-table [k-table-striped] [k-table-hover] [k-table-compact] [k-table-sticky] (bounds its k-table-wrap to --k-table-h, default 70dvh, so the header has a scroller to stick to); th[aria-sort] for sortable ---------- */
 .k-table-wrap { overflow: auto; border: 1px solid var(--k-line); border-radius: var(--k-r-lg); background: var(--k-surface); box-shadow: var(--k-shadow-xs) }
 .k-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: var(--k-fs-md); color: var(--k-text) }
 .k-table th { text-align: left; font-size: var(--k-fs-xs); font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--k-ink); background: color-mix(in srgb, var(--k-accent-soft) 35%, var(--k-soft)); padding: calc(var(--k-s-2) + .15rem) var(--k-s-3) var(--k-s-2); border-bottom: 1px solid var(--k-line); white-space: nowrap; height: var(--k-head-h); box-sizing: border-box }
@@ -61,6 +61,7 @@ button.k-meter:hover, a.k-meter:hover { border-color: var(--k-line-strong); box-
 .k-table-hover tbody tr { transition: background var(--k-fx-speed) }
 .k-table-hover tbody tr:hover td { background: var(--k-soft) }
 .k-table-compact th, .k-table-compact td { padding: calc(var(--k-s-1) + .15rem) var(--k-s-3) var(--k-s-1) }
+.k-table-wrap:has(.k-table-sticky) { max-height: var(--k-table-h, 70dvh) }
 .k-table-sticky thead th { position: sticky; top: 0; z-index: 1 }
 .k-table tr[aria-selected="true"] td { background: var(--k-accent-soft) }
 .k-table th[aria-sort], .k-vtable-th[aria-sort] { cursor: pointer; user-select: none }
