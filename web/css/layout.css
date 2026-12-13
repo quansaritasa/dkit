@@ -38,7 +38,7 @@
 .k-sidebar-grip::after { content: ""; position: absolute; inset-block: 0; inset-inline-end: 0; width: 2px; background: transparent; transition: background var(--k-fast) }
 .k-sidebar-grip:hover::after, .k-sidebar-grip:focus-visible::after, .k-sidebar[data-resizing] .k-sidebar-grip::after { background: var(--k-accent) }
 .k-sidebar[data-collapsed] .k-sidebar-grip { display: none }
-.k-sidebar-head { display: flex; align-items: center; justify-content: space-between; gap: var(--k-s-2); min-height: var(--k-h-lg) }
+.k-sidebar-head { display: flex; align-items: center; justify-content: space-between; gap: var(--k-s-2); min-height: var(--k-head-h) }
 .k-sidebar .k-sidenav { padding: 0 }
 .k-sidenav-item { white-space: nowrap }
 .k-sidenav-item > .k-icon { font-size: 1.125rem }

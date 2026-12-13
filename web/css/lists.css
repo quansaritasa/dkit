@@ -36,7 +36,7 @@
 /* ---------- Accordion / collapse: <details class="k-accordion"><summary>Title</summary><div>…</div></details> ---------- */
 .k-accordion { border: 1px solid var(--k-line); border-radius: var(--k-r); background: var(--k-surface); overflow: hidden }
 .k-accordion + .k-accordion { margin-top: var(--k-s-1) }
-.k-accordion > summary { list-style: none; display: flex; align-items: center; gap: var(--k-s-2); padding: var(--k-s-2) var(--k-s-3); cursor: pointer; font-weight: 600; color: var(--k-ink); user-select: none; transition: background var(--k-fx-speed) }
+.k-accordion > summary { list-style: none; display: flex; align-items: center; box-sizing: border-box; min-height: var(--k-head-h); gap: var(--k-s-2); padding: var(--k-s-2) var(--k-s-3); cursor: pointer; font-weight: 600; color: var(--k-ink); user-select: none; transition: background var(--k-fx-speed) }
 .k-accordion > summary::-webkit-details-marker { display: none }
 .k-accordion > summary::after { content: ""; margin-left: auto; width: 0.4375rem; height: 0.4375rem; border: solid var(--k-faint); border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform var(--k-med) var(--k-ease) }
 .k-accordion[open] > summary::after { transform: rotate(-135deg) }

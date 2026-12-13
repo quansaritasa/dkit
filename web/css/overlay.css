@@ -15,7 +15,7 @@
 .k-menu-badge { margin-left: auto; padding: var(--k-s-0) var(--k-s-3); border-radius: var(--k-r-pill); background: var(--k-accent-soft); color: var(--k-accent); font-size: var(--k-fs-md); white-space: nowrap }
 .k-menu-badge + .k-menu-hint { margin-left: 0 }
 .k-menu-more { flex: none; margin-left: auto; font-size: 1rem; color: var(--k-faint) } .k-menu-badge + .k-menu-more { margin-left: 0 }
-.k-menu-head { margin: calc(-1 * var(--k-s-2)) 0 var(--k-s-2); padding: var(--k-s-3) var(--k-s-4); border-bottom: 1px solid var(--k-line); font-size: var(--k-fs-sm); font-weight: 600; color: var(--k-ink); overflow-wrap: anywhere }
+.k-menu-head { display: flex; align-items: center; box-sizing: border-box; min-height: var(--k-head-h); margin: calc(-1 * var(--k-s-2)) 0 var(--k-s-2); padding: var(--k-s-3) var(--k-s-4); border-bottom: 1px solid var(--k-line); font-size: var(--k-fs-sm); font-weight: 600; color: var(--k-ink); overflow-wrap: anywhere }
 .k-menu-sep { height: 1px; margin: var(--k-s-2) 0; background: var(--k-line) }
 .k-menu-title { padding: var(--k-s-2) var(--k-s-4) var(--k-s-1); font-size: var(--k-fs-xs); font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--k-faint) }
 .k-menu-search { display: block; margin: var(--k-s-0) var(--k-s-2) var(--k-s-2); width: calc(100% - var(--k-s-4)) }

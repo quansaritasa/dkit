@@ -4,7 +4,7 @@
 .k-win-layer[data-modal] { pointer-events: auto }
 .k-win { position: absolute; display: flex; flex-direction: column; width: min(var(--k-win-w, 60rem), 100% - var(--k-s-4)); height: min(var(--k-win-h, 40rem), 100% - var(--k-s-4)); min-width: 20rem; min-height: 14rem; max-width: 100%; max-height: 100%; overflow: hidden; resize: both; pointer-events: auto; color: var(--k-text); background: var(--k-surface); border: 1px solid var(--k-line); border-radius: var(--k-r-lg); box-shadow: var(--k-shadow-pop); outline: none; animation: k-pop var(--k-med) var(--k-ease) }
 .k-win[data-max] { inset: 0 !important; width: auto !important; height: auto !important; max-width: none; border-radius: 0; border: 0; resize: none }
-.k-win-head { flex: none; display: flex; align-items: center; gap: var(--k-s-1); padding: var(--k-s-2) var(--k-s-2) var(--k-s-2) var(--k-s-4); border-bottom: 1px solid var(--k-line); cursor: grab; user-select: none; touch-action: none }
+.k-win-head { flex: none; display: flex; align-items: center; box-sizing: border-box; min-height: var(--k-head-h); gap: var(--k-s-1); padding: var(--k-s-2) var(--k-s-2) var(--k-s-2) var(--k-s-4); border-bottom: 1px solid var(--k-line); cursor: grab; user-select: none; touch-action: none }
 .k-win-head:active { cursor: grabbing }
 .k-win[data-max] .k-win-head { cursor: default }
 .k-win-title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--k-fs-lg); font-weight: 650; color: var(--k-ink) }
