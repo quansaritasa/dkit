@@ -6,7 +6,7 @@
 .k-card-flat { box-shadow: none }
 .k-card-hover { cursor: pointer; --k-fx-shadow: var(--k-shadow); transition: transform var(--k-fx-speed) var(--k-ease), box-shadow var(--k-fx-speed), border-color var(--k-fx-speed) }
 .k-card-hover:hover { box-shadow: var(--k-fx-shadow); border-color: var(--k-line-strong) } /* add k-fx-lift to also lift it */
-.k-card-head { display: flex; align-items: center; gap: var(--k-s-3); padding: var(--k-s-3) var(--k-s-4); border-bottom: 1px solid var(--k-line) }
+.k-card-head { display: flex; align-items: center; gap: var(--k-s-3); box-sizing: border-box; min-height: var(--k-h-lg); padding: 0 var(--k-s-4); border-bottom: 1px solid var(--k-line) }
 .k-card-title { margin: 0; font-size: var(--k-fs-lg); font-weight: 650; letter-spacing: -.01em; color: var(--k-ink) }
 .k-card-body { padding: var(--k-s-4) var(--k-s-4) }
 .k-card-foot { display: flex; justify-content: flex-end; gap: var(--k-s-2); padding: var(--k-s-3) var(--k-s-4); border-top: 1px solid var(--k-line) }
@@ -53,7 +53,7 @@ button.k-meter:hover, a.k-meter:hover { border-color: var(--k-line-strong); box-
 /* ---------- Table: k-table [k-table-striped] [k-table-hover] [k-table-compact] [k-table-sticky]; th[aria-sort] for sortable ---------- */
 .k-table-wrap { overflow: auto; border: 1px solid var(--k-line); border-radius: var(--k-r-lg); background: var(--k-surface); box-shadow: var(--k-shadow-xs) }
 .k-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: var(--k-fs-md); color: var(--k-text) }
-.k-table th { text-align: left; font-size: var(--k-fs-xs); font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--k-ink); background: color-mix(in srgb, var(--k-accent-soft) 35%, var(--k-soft)); padding: calc(var(--k-s-2) + .15rem) var(--k-s-3) var(--k-s-2); border-bottom: 1px solid var(--k-line); white-space: nowrap }
+.k-table th { text-align: left; font-size: var(--k-fs-xs); font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--k-ink); background: color-mix(in srgb, var(--k-accent-soft) 35%, var(--k-soft)); padding: calc(var(--k-s-2) + .15rem) var(--k-s-3) var(--k-s-2); border-bottom: 1px solid var(--k-line); white-space: nowrap; height: var(--k-h-lg); box-sizing: border-box }
 .k-table td { padding: calc(var(--k-s-2) + .15rem) var(--k-s-3) var(--k-s-2); border-bottom: 1px solid var(--k-line) }
 .k-table tr:last-child td { border-bottom: 0 }
 .k-table .k-num { text-align: right; font-variant-numeric: tabular-nums }
