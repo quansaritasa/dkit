@@ -25,11 +25,13 @@ export function sortBy(th) {
   const tableEl = th.closest("table"), tbody = tableEl && tableEl.tBodies[0];
   if (!tbody) return;
   const col = [...th.parentNode.children].indexOf(th);
-  const dir = th.getAttribute("aria-sort") === "ascending" ? "descending" : "ascending";
+  const cur = th.getAttribute("aria-sort");
+  const dir = cur === "descending" ? "ascending" : cur === "ascending" ? "none" : "descending"; // DESC, then ASC, then unsorted
   th.parentNode.querySelectorAll("th[aria-sort]").forEach((x) => x.setAttribute("aria-sort", "none"));
   th.setAttribute("aria-sort", dir);
+  [...tbody.rows].forEach((tr, i) => { tr.dataset.i ??= i; });
   const val = (tr) => { const td = tr.children[col]; const raw = td.dataset.sortValue ?? td.textContent.trim(); const n = Number(raw); return raw !== "" && Number.isFinite(n) ? n : raw; };
   const cmp = (x, y) => (typeof x === "number" && typeof y === "number" ? x - y : sortCollator.compare(String(x), String(y)));
-  const rows = [...tbody.rows].sort((a, b) => cmp(val(a), val(b)) * (dir === "ascending" ? 1 : -1));
+  const rows = [...tbody.rows].sort((a, b) => (dir === "none" ? a.dataset.i - b.dataset.i : cmp(val(a), val(b)) * (dir === "ascending" ? 1 : -1)));
   tbody.append(...rows);
 }

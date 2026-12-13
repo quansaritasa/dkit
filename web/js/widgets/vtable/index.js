@@ -113,7 +113,7 @@ export function vtable(columns, rows, opts = {}) {
 
   function sortBy(node) {
     const key = cols[node.dataset.col].key;
-    const dir = !sort || sort.key !== key ? 1 : sort.dir === 1 ? -1 : 0;
+    const dir = !sort || sort.key !== key ? -1 : sort.dir === -1 ? 1 : 0; // DESC, then ASC, then unsorted
     sort = dir ? { key, dir } : null;
     head.querySelectorAll("[aria-sort]").forEach((x) => x.setAttribute("aria-sort", "none"));
     if (dir) node.setAttribute("aria-sort", dir === 1 ? "ascending" : "descending");
