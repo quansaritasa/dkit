@@ -18,7 +18,7 @@ export { chatBackend };
 export function chatbox(node, opts = {}) {
   const backend = opts.backend || chatBackend;
   let args = opts.args || {}, mode = opts.mode || "", modes = [];
-  let thread = "", key = "", busy = false, ready = false, seq = 0;
+  let thread = "", key = "", busy = false, ready = false, seq = 0, loaded = null, destroyed = false, resetting = false;
 
   const tabs = el("div", { className: "k-row k-gap-1 k-grow", attrs: { role: "group", "aria-label": "Chat mode" } });
   const promptBtn = iconBtn("flat sm", "settings", "System prompt");
@@ -41,7 +41,7 @@ export function chatbox(node, opts = {}) {
     busy = on;
     send.hidden = on;
     stop.hidden = !on;
-    newBtn.disabled = on || !ready;
+    newBtn.disabled = on || !ready || resetting;
   };
   const argsOf = () => (typeof args === "function" ? args(mode) : args);
   const paintTabs = () => tabs.replaceChildren(...(modes.length > 1 ? modes : []).map((m) => {
@@ -54,6 +54,8 @@ export function chatbox(node, opts = {}) {
   async function load() {
     const mine = ++seq, a = argsOf();
     thread = "";
+    loaded = null;
+    resetting = false;
     ready = false;
     setBusy(false);
     paintTabs();
@@ -65,9 +67,10 @@ export function chatbox(node, opts = {}) {
       const c = await backend.open(mode, a);
       if (mine !== seq) return; // the subject changed while this one loaded
       thread = c.thread;
+      loaded = { mode, args: a };
       ready = true;
       input.disabled = send.disabled = false;
-      for (const row of c.rows) log.add(row);
+      for (const row of c.rows || []) log.add(row);
       setBusy(c.busy);
     } catch (e) {
       if (mine !== seq) return;
@@ -88,13 +91,13 @@ export function chatbox(node, opts = {}) {
 
   async function submit() {
     const text = input.value;
-    if (busy || !ready || !text.trim()) return;
-    const mine = seq;
+    if (busy || !ready || resetting || !loaded || !text.trim()) return;
+    const mine = seq, sent = loaded;
     input.value = "";
     log.add({ role: "user", text });
     setBusy(true);
     try {
-      await backend.send(mode, argsOf(), text);
+      await backend.send(sent.mode, sent.args, text);
     } catch (e) {
       if (mine !== seq) return;
       setBusy(false);
@@ -125,22 +128,42 @@ export function chatbox(node, opts = {}) {
     e.preventDefault();
     submit();
   });
-  newBtn.onclick = () => backend.reset(mode, argsOf()).then(() => { log.clear(); input.focus(); }, fail);
+  const setResetting = (on) => {
+    resetting = on;
+    input.disabled = send.disabled = on || !ready;
+    newBtn.disabled = on || busy || !ready;
+  };
+  newBtn.onclick = () => {
+    if (!loaded || resetting) return;
+    const mine = seq;
+    setResetting(true);
+    backend.reset(loaded.mode, loaded.args).then(() => {
+      if (mine !== seq) return;
+      log.clear();
+      setResetting(false);
+      input.focus();
+    }, (e) => {
+      if (mine !== seq) return;
+      setResetting(false);
+      fail(e);
+    });
+  };
   promptBtn.onclick = async () => {
     const m = modes.find((x) => x.id === mode);
     const text = m && await editPrompt(m);
     if (text === null || text === undefined) return;
-    try { modes = await backend.setPrompt(mode, text); } catch (e) { fail(e); }
+    try { modes = await backend.setPrompt(m.id, text); } catch (e) { fail(e); }
   };
 
   promptBtn.disabled = true;
   input.disabled = send.disabled = newBtn.disabled = true;
   Promise.resolve(backend.modes()).then((m) => {
+    if (destroyed) return;
     modes = m;
     if (!modes.some((x) => x.id === mode)) mode = modes[0]?.id || "";
     promptBtn.disabled = !mode;
     show();
-  }, (e) => log.add({ role: "error", text: e.message || String(e) }));
+  }, (e) => { if (!destroyed) log.add({ role: "error", text: e.message || String(e) }); });
 
-  return { show, destroy: () => { seq++; off?.(); node.classList.remove("k-chat"); node.replaceChildren(); } };
+  return { show, destroy: () => { destroyed = true; seq++; log.clear(); off?.(); node.classList.remove("k-chat"); node.replaceChildren(); } };
 }
