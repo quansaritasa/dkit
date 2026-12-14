@@ -296,10 +296,14 @@ class Gallery(Server):
         self.assertEqual(lift, "-2px")
 
     def test_item_hover_variants(self):
-        get = lambda c: self.page.evaluate("c => { const e = document.querySelector(c); const s = getComputedStyle(e); return [s.getPropertyValue('--k-item-x').trim() || '0px', s.getPropertyValue('--k-item-y').trim() || '-2px'] }", c)
-        self.assertEqual(get("button.k-item:not([class*=k-item-])"), ["0px", "-2px"])
+        get = lambda c: self.page.evaluate("c => { const s = getComputedStyle(document.querySelector(c)); return [s.getPropertyValue('--k-item-x').trim() || '0px', s.getPropertyValue('--k-item-y').trim() || '0px'] }", c)
+        plain = "button.k-item:not([class*=k-item-])"
+        self.assertEqual(get(plain), ["0px", "0px"])
+        self.assertEqual(get(".k-item-raise"), ["0px", "-2px"])
         self.assertEqual(get(".k-item-slide"), ["2px", "0px"])
         self.assertEqual(get(".k-item-raise-left"), ["-2px", "-2px"])
+        self.page.hover(plain)  # movement is opt-in: a plain row gets no transform at all
+        self.assertEqual(self.page.evaluate("c => getComputedStyle(document.querySelector(c)).transform", plain), "none")
 
     def test_busy_state(self):
         b = self.page.locator("button:has-text('Save')").first
@@ -315,11 +319,11 @@ class Gallery(Server):
         self.assertEqual(self.page.evaluate("document.getElementById('demo-rating').value"), 5)
 
     def test_table_sort_and_tabs(self):
-        self.page.click("#demo-table th:has-text('Runs')")
-        self.assertEqual(self.page.get_attribute("#demo-table th:has-text('Runs')", "aria-sort"), "ascending")
-        self.assertIn("Linus", self.page.inner_text("#demo-table tbody tr >> nth=0"))
-        self.page.click("#demo-table th:has-text('Runs')")
-        self.assertIn("Grace", self.page.inner_text("#demo-table tbody tr >> nth=0"))
+        runs = "#demo-table th:has-text('Runs')"
+        for sort, first in (("descending", "Grace"), ("ascending", "Linus"), ("none", "Ada")):
+            self.page.click(runs)
+            self.assertEqual(self.page.get_attribute(runs, "aria-sort"), sort)
+            self.assertIn(first, self.page.inner_text("#demo-table tbody tr >> nth=0"))
         tab = self.page.locator(".k-tabs:not(.k-tabs-pills):not(.k-tabs-boxed) .k-tab >> nth=1")
         tab.click()
         self.assertEqual(tab.get_attribute("aria-selected"), "true")

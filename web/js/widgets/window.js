@@ -1,12 +1,12 @@
 // window.js — floating window (win) and settings window (settings): centered, movable, resizable, maximizable.
-import { el, focusInput, icon, iconBtn } from "../base/dom.js";
+import { closeOutside, el, focusInput, icon, iconBtn } from "../base/dom.js";
 import { avatar } from "../controls/avatar.js";
 
 const KEEP = 64; // px of the window that must stay on screen
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
 
 // win({ title, body, modal = true, flush, onClose, focusInput }) -> { el, body, close, toggleMax }
-// Size via --k-win-w / --k-win-h on el. Move: drag the header. Resize: bottom-right corner. Esc or X closes. Nothing is focused on open; focusInput: true focuses the first text field.
+// Size via --k-win-w / --k-win-h on el. Move: drag the header. Resize: bottom-right corner. Esc or X closes, and so does a click on a modal window's dimmed background. Nothing is focused on open; focusInput: true focuses the first text field.
 export function win({ title = "", body = "", modal = true, flush = false, onClose, focusInput: focusFirst = false } = {}) {
   const maxBtn = iconBtn("flat sm", "maximize", "Maximize", { attrs: { "data-tip": "Maximize", "data-tip-pos": "bottom" } });
   const closeBtn = iconBtn("flat sm", "x", "Close", { attrs: { "data-tip": "Close", "data-tip-pos": "bottom" } });
@@ -52,6 +52,7 @@ export function win({ title = "", body = "", modal = true, flush = false, onClos
     if (onClose) onClose();
   };
   closeBtn.onclick = close;
+  closeOutside(root, close); // a non-modal layer takes no pointer events, so only modal windows close this way
   const esc = (e) => { if (e.key === "Escape") close(); };
   document.addEventListener("keydown", esc); // nothing is focused, so Esc is heard on the document
   if (focusFirst) focusInput(box);

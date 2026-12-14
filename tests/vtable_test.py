@@ -39,11 +39,12 @@ class VTable(KitPage):
         idx = [r[0] for r in self.info()["rows"]]
         self.assertEqual(max(idx), 99999)
 
-    def test_sort_descending(self):
-        self.page.click(".k-vtable-th[aria-sort] >> nth=0")
-        self.page.click(".k-vtable-th[aria-sort] >> nth=0")
-        first = self.page.inner_text(".k-vtable-row >> nth=0")
-        self.assertTrue(first.startswith("99999"), first)
+    def test_sort_cycle(self):
+        head = ".k-vtable-th[aria-sort] >> nth=0"
+        for sort, first in (("descending", "99999"), ("ascending", "0"), ("none", "0")):
+            self.page.click(head)
+            self.assertEqual(self.page.get_attribute(head, "aria-sort"), sort)
+            self.assertEqual(self.page.inner_text(".k-vtable-row >> nth=0").split()[0], first, sort)
 
     def test_rows_contiguous_after_font_size_and_viewport_change(self):
         self.page.evaluate("t.scrollToIndex(50000)")

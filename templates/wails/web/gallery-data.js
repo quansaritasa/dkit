@@ -48,14 +48,14 @@ files.id = "demo-tree-files";
 
 document.getElementById("sections").append(
   section("Data (kit.vtable, kit.tree)",
-    el("div", { className: "k-stack" }, el("div", { className: "k-row k-gap-3" }, label("kit.vtable: 100,000 rows. Sort, multi-select, drag column edges, pinned columns, Enter/double-click to edit"), jump, status), vt),
+    el("div", { className: "k-stack" }, el("div", { className: "k-row k-gap-3" }, label("Virtual table (kit.vtable): 100,000 rows. Sort, multi-select, drag column edges, pinned columns, Enter/double-click to edit"), jump, status), vt),
     el("div", { className: "k-grid k-cols-2", style: "margin-top:1rem" },
-      el("div", { className: "k-stack" }, label("kit.tree: navigation menu (arrow keys, click toggles branches)"), nav),
-      el("div", { className: "k-stack" }, label("kit.tree: folder view, lazy children (caret / double-click / → to open)"), files))));
+      el("div", { className: "k-stack" }, label("Tree menu (kit.tree) (arrow keys, click toggles branches)"), nav),
+      el("div", { className: "k-stack" }, label("Folder tree (kit.tree), lazy children (caret / double-click / → to open)"), files))));
 
 // ---------- Optional packs: md-editor + ui-inspector + color-picker ----------
 const sampleMd = [
-  "## Markdown Pack (`md-editor`)",
+  "## Markdown viewer / editor (`md-editor`, `kit.markdown`)",
   "",
   "Rendered live via `kit.markdown(key, text)` with the vendored **md-editor** pack — switches seamlessly between light and dark themes.",
   "",
@@ -80,7 +80,7 @@ const mdHost = el("div", { className: "k-doc", id: "demo-markdown" }, kit.markdo
 const inspCard = el("div", { className: "k-card k-card-flat k-pad-lg k-stack k-gap-3" },
   el("div", { className: "k-row k-between k-wrap" },
     el("div", { className: "k-stack k-gap-1" },
-      el("div", { className: "k-h3", textContent: "UI Inspector (`ui-inspector`)" }),
+      el("div", { className: "k-h3", textContent: "UI Inspector (`ui-inspector`, `kit.inspector`)" }),
       el("span", { className: "k-small k-muted", textContent: "Hover any control, click to pin, edit CSS vars live, press M for Match last, or copy a prompt for an AI agent." })),
     el("div", { className: "k-row k-gap-2" },
       el("span", { className: "k-kbd", textContent: "Ctrl / ⌘" }), "+", el("span", { className: "k-kbd", textContent: "\\" }),

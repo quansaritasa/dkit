@@ -183,7 +183,7 @@ kit.copyBtn("Copy ID", text); kit.busy(button, promise);
 kit.toast("Saved", "success" | "warn" | "danger" | "info", 5000);  // 3rd arg: ms, default 3500; 0 = stay until clicked
 kit.toast.config({ position: "top-center", ms: 6000 });          // defaults: top|bottom-left|center|right, bottom-right
 await kit.confirm("Delete?", { ok: "Delete", danger: true });
-await kit.dialog({ title, body, buttons: [{ label, value, variants }], focusInput });  // popups focus nothing on open; focusInput: true focuses the first text field (same on popover, drawer, win)
+await kit.dialog({ title, body, buttons: [{ label, value, variants }], focusInput });  // popups focus nothing on open; focusInput: true focuses the first text field (same on popover, drawer, win). A click on the dimmed background closes a dialog (resolves null), like Esc
 await kit.menu(anchorOrPoint, items, { search, align, title });  // title: string | Node, read-only header on top. items: { label, value, icon, hint, danger, disabled, checked } | { sep } | { title }
 kit.dropdown(button, items, onSelect); kit.contextMenu(el, items, onSelect, { title: string | Node | (event) => string | Node });
 kit.popover(anchor, content); kit.drawer({ title, body, side: "left" | "right" | "top" | "bottom", width, height, resize, onresize });
@@ -284,7 +284,7 @@ Copy the `[data-theme="dark"]` block in `css/tokens.css` and rename it, change t
 | `css/display.css` | card, doc, log, empty, badge, chip, status, dot, avatar (+group, presence), table, data grid (`k-vtable`), tree (`k-tree`) |
 | `css/dtree.css` | decision tree (`k-dtree`) |
 | `css/lists.css` | kbd, stat, list, item, timeline, accordion, fold, chat bubble (tip, typing, grow-in), markdown view |
-| `css/nav.css` | tabs (+pills, boxed), steps, breadcrumbs, pagination, progress (+indeterminate), radial, spinner, dots, tooltip (`data-tip`) |
+| `css/nav.css` | tabs (+pills, boxed), steps, breadcrumbs, pagination, progress (+indeterminate), radial, spinner, dots, tooltip (`data-tip`; with `kit.js` it is drawn above popups and scrollers) |
 | `css/filter.css` | filter panel (`kit.filter`) |
 | `css/overlay.css` | menu, combobox, combochip, datepicker trigger, popover, dialog, toast, alert |
 | `css/calendar.css` | calendar, datepicker, daterange popover grid |

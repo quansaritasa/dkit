@@ -1,4 +1,4 @@
-/*! ui-inspector v0.19.17 — Press a shortcut, hover any control, click to see its name, colors, font and matching CSS rules — then copy a summary for an AI to edit it.
+/*! ui-inspector v0.19.19 — Press a shortcut, hover any control, click to see its name, colors, font and matching CSS rules — then copy a summary for an AI to edit it.
  * https://github.com/quansaritasa/ui-inspector  (MIT)
  * Built from src/ by build.js — edit the sources, not this file. */
 (function (global) {
@@ -4267,7 +4267,7 @@ function uiiMount() {
   S.spv = mk('spv');
   S.badge = mk('badge');
   S.badge.innerHTML = 'Inspect — click to pin, <kbd>Shift</kbd>+click to pick several, <kbd>C</kbd> copies it for an AI, <kbd>A</kbd> copies all changes,'
-    + ' <kbd>V</kbd> normal view, <kbd>P</kbd> page variables, <kbd>I</kbd> color picker, <kbd>T</kbd> DOM tree, <kbd>Ctrl/Cmd+Z</kbd> undo, <kbd>Alt</kbd> for exact element, <kbd>↑↓←→</kbd> to walk, <kbd>Esc</kbd> to quit';
+    + ' <kbd>V</kbd> normal view, <kbd>P</kbd> page variables, <kbd>I</kbd> color picker, <kbd>T</kbd> DOM tree, <kbd>Ctrl/Cmd+Z</kbd> undo, <kbd>Alt</kbd>+click to copy the exact element, <kbd>↑↓←→</kbd> to walk, <kbd>Esc</kbd> to quit';
   S.badgeHtml = S.badge.innerHTML;
   S.ptrToast = mk('ptrtoast off');
   S.scratch = mk('scratch');
@@ -4282,7 +4282,13 @@ function uiiMount() {
     Bounce.attach(sh, '.tr', { scale: 0.97, over: 0.02 }), // DOM-tree rows: full width, so a shallow dip
     uiiAutoId(sh),
   );
+  // A popover, so it can join the top layer; the reset undoes the browser's popover box.
+  if (host.showPopover) {
+    host.popover = 'manual';
+    host.style.cssText = 'all:initial;display:block;position:fixed;inset:0;width:0;height:0;overflow:visible';
+  }
   document.documentElement.appendChild(host);
+  if (host.showPopover) host.showPopover();
   S.host = host;
   S.shadow = sh;
 }
@@ -4442,6 +4448,31 @@ function uiiScheduleDraw() {
   };
   const wait = (S.drawEnd || 0) + 3 * (S.drawMs || 0) - performance.now();
   if (wait > 0) { S.raf = -1; S.drawTimer = setTimeout(go, wait); } else go();
+}
+
+// A modal <dialog> sits in the top layer, above any z-index, and makes the rest
+// of the page inert. The panel stays on top and usable only as a popover inside
+// that dialog, so the host follows the dialog that is open and comes back after.
+
+function uiiHome() {
+  let open = [];
+  try { open = document.querySelectorAll('dialog:modal'); } catch (err) { /* no :modal, no top layer */ }
+  return open.length ? open[open.length - 1] : document.documentElement;
+}
+
+function uiiRaise() {
+  const host = uiiState.host;
+  if (!host || !host.showPopover) return;
+  const home = uiiHome();
+  if (host.parentNode === home && host.isConnected) return;
+  home.appendChild(host); // moving it closes the popover
+  host.showPopover();
+}
+
+function uiiWatchTopLayer() {
+  uiiRaise();
+  uiiState.topMo = new MutationObserver(uiiRaise);
+  uiiState.topMo.observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ['open'] });
 }
 
 // Say something in the badge for a moment, then let it fade back out. The
@@ -4625,7 +4656,7 @@ function uiiSetHover(el, raw) {
     + ' · ' + getComputedStyle(el).fontSize;
   if (raw && raw !== el && raw.nodeType === 1) {
     const hint = document.createElement('i');
-    hint.textContent = 'Hold Alt to pick the <' + raw.tagName.toLowerCase() + '> inside';
+    hint.textContent = 'Alt+click to pick and copy the <' + raw.tagName.toLowerCase() + '> inside';
     S.tip.appendChild(hint);
   }
   // A parent its children cover edge to edge (a row of cells) has no spot to
@@ -4694,11 +4725,11 @@ function uiiPickFrom(e) {
   // typing in a picked field must stay typing, not fire the C/V/A shortcuts.
   if (!e.shiftKey && uiiInEditable(e.target) && !e.target.disabled) e.target.focus({ preventScroll: true });
   if (e.shiftKey) { uiiTogglePick(el, ready); return; }
-  // Cmd/Ctrl+click (or any click with Auto copy ticked) pins and copies the
+  // Cmd/Ctrl+click, Alt+click (or any click with Auto copy ticked) pins and copies the
   // Copy ID line in one go. It waits for the script scan so the line names
   // the script files, as the button would.
   // (Ctrl+click on macOS arrives as contextmenu, which also lands here.)
-  if (e.metaKey || e.ctrlKey || uiiState.autoCopy) ready.then((info) => uiiCopy(uiiFormatForAI(info)));
+  if (e.metaKey || e.ctrlKey || e.altKey || uiiState.autoCopy) ready.then((info) => uiiCopy(uiiFormatForAI(info)));
 }
 
 // Every pin (click, arrow walk, tree row, the shortcut) makes el pick 1 and
@@ -4767,6 +4798,7 @@ function uiiBindEvents() {
   window.addEventListener('scroll', uiiScheduleDraw, true);
   window.addEventListener('resize', uiiScheduleDraw);
   uiiState.mo = new MutationObserver(() => { uiiScheduleDraw(); uiiTreeTouch(); });
+  uiiWatchTopLayer();
   uiiState.mo.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'style', 'hidden'] });
 }
 
@@ -4776,6 +4808,8 @@ function uiiUnbindEvents() {
   window.removeEventListener('resize', uiiScheduleDraw);
   if (uiiState.mo) uiiState.mo.disconnect();
   uiiState.mo = null;
+  if (uiiState.topMo) uiiState.topMo.disconnect();
+  uiiState.topMo = null;
 }
 
 /* ================= live editing: state =================

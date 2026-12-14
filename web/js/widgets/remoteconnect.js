@@ -1,6 +1,6 @@
 // remoteconnect.js — kit.remoteconnect(): a dialog that shows how a phone opens this app: QR code, URL, copy, rotate token.
 // Needs kit.BindRemote on the Go side ("remote/info", and "remote/rotate" when the app can rotate).
-import { btn, el } from "../base/dom.js";
+import { btn, closeOutside, el } from "../base/dom.js";
 import { call } from "../base/transport.js";
 import { copyBtn } from "../services/clipboard.js";
 import { confirm } from "../services/dialog.js";
@@ -48,6 +48,7 @@ export function remoteconnect({ title = "Open on your phone" } = {}) {
     };
     input.onfocus = () => input.select();
     dlg.addEventListener("close", () => { resolve(); dlg.remove(); });
+    closeOutside(dlg, () => dlg.close());
     dlg.showModal();
     call("remote/info").then(show, fail);
   });

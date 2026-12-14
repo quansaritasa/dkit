@@ -28,6 +28,7 @@ export * from "./js/services/clipboard.js";
 export * from "./js/services/markdown.js";
 export * from "./js/services/toast.js";
 export * from "./js/services/shortcuts.js";
+import "./js/services/tooltip.js";
 export { menu, dropdown, contextMenu } from "./js/controls/menu.js";
 export * from "./js/controls/popover.js";
 export * from "./js/controls/picker.js";
