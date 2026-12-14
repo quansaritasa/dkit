@@ -127,7 +127,7 @@ class Chatbox(KitPage):
         self.page.evaluate("""() => { window.MdEditor = { mount: async (n, text) => {
           await new Promise((r) => setTimeout(r, 50));
           n.innerHTML = text.split('\\n').map((l) => '<p style="height:60px">' + l + '</p>').join(''); } }; }""")
-        lines = "\\n".join(f"line {i}" for i in range(40))
+        lines = "\n".join(f"line {i}" for i in range(40))
         self.emit(kind="delta", text=lines)
         self.page.wait_for_timeout(400)
         gap = self.page.evaluate("() => { const l = document.querySelector('.k-chat-log'); return l.scrollHeight - l.scrollTop - l.clientHeight; }")
