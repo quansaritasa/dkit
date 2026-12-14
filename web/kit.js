@@ -15,6 +15,7 @@
 // shortcuts: shortcuts.register({ keys: "mod+k", label, group, run, when, allowInInput }) -> unregister, shortcuts.help() (bound to ?)
 // palette:  palette({ items: [{ id, label, group, hint, icon, run }] | () => items, placeholder, recent }) (command palette, mod+k reopens the last one)
 // dropzone: dropzone(target, { accept, max, maxBytes, onChange }) -> { files, open, clear, destroy } (drag-drop, paste, picker, thumbnail strip)
+// chat:     chatbox (embeddable AI chat: streaming reply, tool lines, approvals, system prompt editor; Go side kit.BindChat)
 // remote:   remoteconnect (dialog: QR code, address, copy, rotate token; Go side kit.BindRemote), qrSvg(text)
 // inspector: inspector (optional kit/inspector pack; auto-bound to Ctrl/Cmd + Shift + , or Ctrl/Cmd + \ on load)
 export * from "./js/base/os.js";
@@ -54,3 +55,4 @@ export * from "./js/widgets/chart/index.js";
 export * from "./js/widgets/palette.js";
 export * from "./js/widgets/dropzone.js";
 export * from "./js/widgets/inspector.js";
+export * from "./js/widgets/chatbox/index.js";

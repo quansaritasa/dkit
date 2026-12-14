@@ -291,6 +291,7 @@ Copy the `[data-theme="dark"]` block in `css/tokens.css` and rename it, change t
 | `css/window.css` | `k-win*` floating window, settings nav/pane/user button, `k-set-group/row/line` |
 | `css/chart.css` | chart grid/axes/marks/legend/tooltip/table, sparkline |
 | `css/color.css` | maps the optional color pack's `--cp-*` colors to kit tokens |
+| `css/chatbox.css` | `kit.chatbox`: head, message list, approval card, composer (`k-chat*`) |
 
 Not ported from daisyUI because they're web-page parts, not desktop controls: carousel, hero, footer, device mockups, mask, diff, hover gallery, countdown, calendar grid (native `input[type=date]` is styled instead).
 
@@ -336,3 +337,31 @@ Not run here:
 ## Versioning
 
 Tag `v0.5.1` (root module: web, md, inspector, go/kit) and `go/kitwails/v0.5.1` (Go's submodule tag format). npm packages and the crate use the same version number.
+
+## Chat box (`kit.chatbox`)
+
+An AI chat to drop into any app. It fills its parent.
+
+```js
+const chat = kit.chatbox(node, {
+  args: (mode) => repo ? { repo } : "Pick a repo first.",  // object, or function; a string blocks the mode
+});
+chat.show();   // call again when the subject changes; the same subject is not reloaded
+chat.destroy();
+```
+
+Go side:
+
+```go
+hub, err := chat.New(chat.Config{                 // github.com/quansaritasa/dagent/chat
+    Dir:   dataDir,
+    Modes: []chat.Mode{{ID: "repo", Label: "Repo", Prompt: "...", Access: chat.AccessAsk}},
+    Resolve: func(mode string, args map[string]string) (chat.Target, error) { /* check args */ },
+})
+kit.BindChat(app.Router, app.Events.Emit, hub)    // routes chat/*, event chat:event
+```
+
+- **System prompt:** each mode has a default in Go; the user can edit it in the box, and the edit is saved in `Dir`.
+- **Access:** `ask` (default, every tool call shows an approval card), `read`, `full`.
+- **Markdown:** load `marked.min.js`, `purify.min.js` and `md-editor.js` from `/kit/md/`; without them replies are plain text.
+- **Other backends:** pass `backend` with the shape of `kit.chatBackend` (`modes, open, send, stop, approve, reset, setPrompt, subscribe`).
