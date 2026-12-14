@@ -1,7 +1,8 @@
 // tree.js — virtualized tree for a navigation menu or a folder/file browser: only the visible rows are in the DOM, so 100k+ nodes stay fast.
 // ARIA tree (focus stays on the tree, aria-activedescendant names the row), arrow-key navigation, lazy children.
 // Row height is rem (--k-tree-row); JS measures it in px only for the scroll -> row index maths, and re-measures on any resize.
-import { caret, el, icon } from "../base/dom.js";
+import { el } from "../base/dom.js";
+import { isBranch, treeRow } from "./tree-row.js";
 
 let uid = 0;
 
@@ -22,7 +23,8 @@ export function tree(nodes, opts = {}) {
   const probe = el("div", { className: "k-tree-probe", attrs: { "aria-hidden": "true" } });
   const root = el("div", { className: "k-tree", attrs: { role: "tree", tabindex: "0" } }, probe, sizer);
 
-  const isBranch = (n) => !!(n.children || n.lazy), isOpen = (m) => open.has(m.n.id);
+  const isOpen = (m) => open.has(m.n.id);
+  const rowEl = (m) => treeRow(m, { active: m.n.id === act, selected: m.n.id === sel, expanded: isOpen(m) }, opts);
 
   function index(list, level, parent) {
     list.forEach((n, k) => {
@@ -30,37 +32,6 @@ export function tree(nodes, opts = {}) {
       if (n.children) index(n.children, level + 1, meta.get(n.id));
       else if (n.lazy && open.delete(n.id)) later.push(meta.get(n.id));
     });
-  }
-
-  function rowEl(m) {
-    const { n } = m, branch = isBranch(n);
-    const row = el("div", { className: "k-tree-item" + (n.id === act ? " k-tree-active" : ""), attrs: {
-      role: "treeitem", id: m.dom, "aria-level": m.level, "aria-setsize": m.size, "aria-posinset": m.pos,
-      "aria-selected": String(n.id === sel), "aria-expanded": branch ? String(isOpen(m)) : null, "aria-busy": m.busy || null } });
-    row.dataset.i = m.i; row.dataset.id = n.id;
-    row.style.setProperty("--lvl", m.level - 1);
-    row.style.setProperty("--k-tree-i", m.i);
-    const acts = opts.actions?.(n);
-    if (opts.row) return layoutRow(row, m, branch, acts);
-    row.append(branch ? caret(isOpen(m)) : el("span", { className: "k-tree-gap" }));
-    if (opts.icons !== false) row.append(icon(n.icon || (branch ? "folder" : "file")));
-    row.append(el("span", { className: "k-tree-label", textContent: n.label }));
-    if (acts?.length) row.append(el("span", { className: "k-tree-actions" }, ...acts));
-    return row;
-  }
-
-  // layoutRow clones opts.row into the row and fills its slots.
-  function layoutRow(row, m, branch, acts) {
-    const kids = opts.row.content.cloneNode(true), n = m.n;
-    const slot = (name, node) => { const s = kids.querySelector(`[data-slot="${name}"]`); if (s) node ? s.replaceWith(node) : s.remove(); return s; };
-    slot("caret", branch ? caret(isOpen(m)) : el("span", { className: "k-tree-gap" }));
-    slot("icon", opts.icons !== false ? icon(n.icon || (branch ? "folder" : "file")) : null);
-    const label = kids.querySelector('[data-slot="label"]');
-    if (label) label.textContent = n.label;
-    const box = kids.querySelector('[data-slot="actions"]');
-    if (box) acts?.length ? box.append(...acts) : box.remove();
-    row.append(kids);
-    return row;
   }
 
   function render(force) {
