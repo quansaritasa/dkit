@@ -36,6 +36,10 @@ type Options struct {
 	MinWidth  int    // default 720
 	MinHeight int    // default 480
 	DevTools  bool   // enable the webview inspector
+	// SingleInstanceID makes a second launch hand its arguments to the first and exit; "" allows many instances.
+	SingleInstanceID string
+	// OnSecondLaunch gets the second launch's arguments (os.Args, program first), e.g. a custom-scheme link.
+	OnSecondLaunch func(args []string)
 	// OnReady runs after the window is created, before the event loop starts.
 	OnReady func(app *application.App, win *application.WebviewWindow)
 }
@@ -52,14 +56,23 @@ func Run(a kit.App, o Options) error {
 	var quitting atomic.Bool
 	var host atomic.Pointer[pickerHost]
 	bindPicker(a.Router, &host)
+	var single *application.SingleInstanceOptions
+	if o.SingleInstanceID != "" {
+		single = &application.SingleInstanceOptions{UniqueID: o.SingleInstanceID, OnSecondInstanceLaunch: func(d application.SecondInstanceData) {
+			if o.OnSecondLaunch != nil {
+				o.OnSecondLaunch(d.Args)
+			}
+		}}
+	}
 	app := application.New(application.Options{
-		Name:        a.Name,
-		Description: a.Title,
-		Services:    []application.Service{application.NewService(&Bridge{router: a.Router})},
-		Assets:      application.AssetOptions{Handler: application.BundledAssetFileServer(kit.Assets(a, kit.Transport{Mode: "wails", Bridge: BridgeMethod()}))},
-		Mac:         application.MacOptions{ApplicationShouldTerminateAfterLastWindowClosed: !o.Tray},
-		ShouldQuit:  func() bool { quitting.Store(true); return true },
-		OnShutdown:  func() { quitting.Store(true) },
+		SingleInstance: single,
+		Name:           a.Name,
+		Description:    a.Title,
+		Services:       []application.Service{application.NewService(&Bridge{router: a.Router})},
+		Assets:         application.AssetOptions{Handler: application.BundledAssetFileServer(kit.Assets(a, kit.Transport{Mode: "wails", Bridge: BridgeMethod()}))},
+		Mac:            application.MacOptions{ApplicationShouldTerminateAfterLastWindowClosed: !o.Tray},
+		ShouldQuit:     func() bool { quitting.Store(true); return true },
+		OnShutdown:     func() { quitting.Store(true) },
 	})
 	win := app.Window.NewWithOptions(application.WebviewWindowOptions{
 		Title: a.Title, Width: a.Width, Height: a.Height, MinWidth: o.MinWidth, MinHeight: o.MinHeight,
