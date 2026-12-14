@@ -1,7 +1,7 @@
 // palette.js — command palette: a centered k-dialog.k-palette with a search input and a keyboard list.
 // await palette({ items: [{ id, label, group, hint, icon, run }] | () => items, placeholder, recent: true }) -> chosen item | null
 // Arrows move, Enter runs, Esc closes. Recent ids live in kit.store. mod+k reopens the last palette that was opened.
-import { el, icon } from "../base/dom.js";
+import { closeOutside, el, icon } from "../base/dom.js";
 import { store } from "../base/store.js";
 import { register } from "../services/shortcuts.js";
 
@@ -95,7 +95,7 @@ export function palette({ items = [], placeholder = "Type a command…", recent 
       else if (e.key === "Enter" && rows[idx] && !e.isComposing) { e.preventDefault(); close(rows[idx].item); }
     };
     d.oncancel = (e) => { e.preventDefault(); close(null); };
-    d.onclick = (e) => { if (e.target === d) close(null); };
+    closeOutside(d, () => close(null));
     d.append(input, list);
     document.body.append(d);
     d.showModal();

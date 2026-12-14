@@ -1,5 +1,5 @@
 // drawer.js — side panel with focus trap.
-import { btn, el, focusInput } from "../base/dom.js";
+import { btn, closeOutside, el, focusInput } from "../base/dom.js";
 
 // ---------- Drawer ----------
 // drawer({ title, body, side: "left" | "right" | "top" | "bottom", width, height, resize, onresize, focusInput }) -> { el, close, setSide }
@@ -44,7 +44,7 @@ export function drawer({ title = "", body = "", side = "left", width, height, re
     prev && prev.focus && prev.focus();
   };
   if (grip) attachGrip(grip, panel, root, () => side, onresize, { ...RANGE, ...(resize === true ? {} : resize) });
-  root.onclick = (e) => { if (e.target === root) close(); };
+  closeOutside(root, close);
   closeBtn.onclick = close;
   document.addEventListener("keydown", key);
   requestAnimationFrame(() => { root.setAttribute("open", ""); if (focusFirst) focusInput(panel); });

@@ -90,6 +90,20 @@ export function focusInput(root) {
   return !!f;
 }
 
+// closeOutside(root, close): a click on the dimmed area calls close. root is a modal <dialog> or a full-screen layer.
+// The press must start there too, so dragging a text selection out of the box keeps it open.
+export function closeOutside(root, close) {
+  const outside = (e) => {
+    if (e.target !== root) return false;
+    if (root.tagName !== "DIALOG") return true;
+    const r = root.getBoundingClientRect(); // a dialog's own padding also targets it
+    return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+  };
+  let pressed = false;
+  root.addEventListener("pointerdown", (e) => { pressed = outside(e); });
+  root.addEventListener("click", (e) => { if (pressed && outside(e)) close(); pressed = false; });
+}
+
 // busy(button, promise): shows the button's loading state until the promise settles; returns the promise.
 export async function busy(button, promise) {
   button.setAttribute("aria-busy", "true");

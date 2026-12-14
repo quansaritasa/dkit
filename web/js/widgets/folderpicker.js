@@ -1,5 +1,5 @@
 // folderpicker.js — kit.folderpicker(): choose a git repo from a scan list, or browse folders. Needs kit.BindFolderPicker on the Go side.
-import { btn, el } from "../base/dom.js";
+import { btn, closeOutside, el } from "../base/dom.js";
 import { call, transportName } from "../base/transport.js";
 import { tree } from "./tree.js";
 
@@ -108,6 +108,7 @@ export function folderpicker({ title = "Add a repo", exclude = [], git = true } 
     rescan.onclick = scan;
     dlg.addEventListener("close", () => { seq++; resolve(null); dlg.remove(); });
     transportName().then((n) => { native.hidden = n !== "wails"; });
+    closeOutside(dlg, () => dlg.close());
     dlg.showModal();
     filter.focus();
     scan();

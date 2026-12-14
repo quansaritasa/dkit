@@ -4,7 +4,7 @@ Browser build copied in unchanged; do not edit by hand. To update, rebuild upstr
 
 | File | From |
 |---|---|
-| `ui-inspector.js` | `ui-inspector` repo `dist/` (v0.19.17, `node build.js` at `1a1422f`) |
+| `ui-inspector.js` | `ui-inspector` repo `dist/` (v0.19.19, `node build.js` at `bd42e8f`) |
 | `LICENSE` | `ui-inspector` repo `LICENSE` |
 
 `kit.js` starts it on load with upstream's default shortcut, Ctrl/Cmd + Shift + `,` or Ctrl/Cmd + `\` when the script is on the page (`web/js/inspector.js`).

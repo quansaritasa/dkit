@@ -1,5 +1,5 @@
 // dialog.js — styled async dialog and confirm (native confirm() is unreliable in webviews).
-import { btn, el, focusInput, mods } from "../base/dom.js";
+import { btn, closeOutside, el, focusInput, mods } from "../base/dom.js";
 import { windowize } from "./dialogwin.js";
 
 // dialog({ title, body: Node|string, buttons: [{ label, value, variants }], size: "sm"|"lg", movable: bool, focusInput: bool })
@@ -22,6 +22,7 @@ export function dialog({ title = "", body = "", buttons = [{ label: "OK", value:
     d.append(el("div", { className: "k-dialog-body" }, head || (title ? el("div", { className: "k-dialog-title", textContent: title }) : null), body),
       el("div", { className: "k-dialog-foot" }, ...btns));
     d.oncancel = (e) => { e.preventDefault(); done(null); };
+    closeOutside(d, () => done(null));
     document.body.append(d);
     d.showModal();
     document.activeElement.blur(); // showModal() focuses the first control; keep focus off the buttons
