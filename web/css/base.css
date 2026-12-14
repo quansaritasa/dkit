@@ -1,11 +1,11 @@
 /* base.css — reset, typography, focus ring, scrollbars, text helpers. */
 *, *::before, *::after { box-sizing: border-box }
 html, body { height: 100% }
-/* macOS native body is 13px; kit body is 15px (--k-fs-lg). 87.5% puts it at 13.1px. Still follows the user's browser font size. */
+/* Kit body is --k-fs-md; set --k-fs-lg or --k-fs-xs where a larger or smaller size is wanted. html[data-os="mac"] scales the root to 87.5%. Still follows the user's browser font size. */
 html[data-os="mac"] { font-size: 87.5% }
 body {
   margin: 0; background: var(--k-bg-grad); background-attachment: fixed; color: var(--k-text);
-  font: var(--k-fs-lg)/1.5 var(--k-font); font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  font: var(--k-fs-md)/1.5 var(--k-font); font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility;
   transition: background-color var(--k-med), color var(--k-med);
 }
