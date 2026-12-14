@@ -123,6 +123,26 @@ class Chatbox(KitPage):
         self.assertLessEqual(over, 1)
         self.assertGreaterEqual(head, 0)
 
+    def test_null_rows_and_prompt_id(self):
+        self.page.evaluate("""() => { backend.open = async () => ({ thread: 'a:x', busy: false, rows: null }); }""")
+        self.page.evaluate("() => { chat.show({ args: { repo: 'n' } }); }")
+        self.page.wait_for_selector(".k-chat-input:not([disabled])")
+        self.assertEqual(self.page.locator(".k-chat-error, [role=alert]").count(), 0)
+
+    def test_send_uses_the_loaded_args(self):
+        self.page.evaluate("() => { window.cur = { repo: 'x' }; chat.show({ args: () => cur }); }")
+        self.page.wait_for_selector(".k-chat-input:not([disabled])")
+        self.page.evaluate("() => { cur = { repo: 'changed' }; }")
+        self.say("hi")
+        self.assertEqual(self.page.evaluate("sent"), [["a", "x", "hi"]])
+
+    def test_new_chat_disables_controls_while_resetting(self):
+        self.page.evaluate("() => { backend.reset = () => new Promise((r) => { window.done = r; }); }")
+        self.page.click("[aria-label='New chat']")
+        self.assertTrue(self.page.locator(".k-chat-input").is_disabled())
+        self.page.evaluate("() => done()")
+        self.page.wait_for_selector(".k-chat-input:not([disabled])")
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -43,6 +43,9 @@ func BindChat(r *Router, emit func(name string, data any), b ChatBackend) {
 	Bind(r, "chat/modes", func(context.Context, chatIn) (any, error) { return b.Modes(), nil })
 	Bind(r, "chat/open", func(_ context.Context, in chatIn) (any, error) {
 		thread, rows, busy, err := b.Open(in.Mode, in.Args)
+		if rows == nil {
+			rows = []map[string]string{}
+		}
 		return map[string]any{"thread": thread, "rows": rows, "busy": busy}, chatErr(err)
 	})
 	Bind(r, "chat/send", func(_ context.Context, in chatIn) (any, error) {

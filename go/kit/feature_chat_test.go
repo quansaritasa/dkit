@@ -60,3 +60,12 @@ func TestBindChat(t *testing.T) {
 		t.Errorf("want a user error, got %v", err)
 	}
 }
+
+func TestBindChatOpenNilRows(t *testing.T) {
+	r := NewRouter()
+	BindChat(r, func(string, any) {}, &fakeChat{})
+	out, err := r.CallJSON(context.Background(), "chat/open", `{"mode":"a"}`)
+	if err != nil || !strings.Contains(out, `"rows":[]`) {
+		t.Errorf("want empty rows array, got %s %v", out, err)
+	}
+}
