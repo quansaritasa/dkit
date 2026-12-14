@@ -5,13 +5,13 @@ const PAINT_MS = 100;
 
 // Agent text is markdown when the app loads the kit/md pack (marked, DOMPurify, md-editor), else plain.
 // The new render is built aside and swapped in whole, so a streaming reply does not flash.
-function paint(row) {
+function paint(row, was, stick) {
   const version = ++row.version;
-  const plain = () => { row.node.textContent = row.text; };
+  const plain = () => { row.node.textContent = row.text; stick(was); };
   if (!window.MdEditor) return plain();
   const next = el("div", { className: "md-view" });
   window.MdEditor.mount(next, row.text, { docPath: location.href })
-    .then(() => { if (row.version === version) row.node.replaceChildren(next); })
+    .then(() => { if (row.version === version) { row.node.replaceChildren(next); stick(was); } })
     .catch((e) => { console.error("markdown render failed", e); if (row.version === version) plain(); });
 }
 
@@ -41,7 +41,7 @@ export function chatLog(node, { onApprove, onLink, empty }) {
   function endReply() {
     if (!reply) return;
     clearTimeout(reply.timer);
-    paint(reply);
+    paint(reply, pinned(), stick);
     reply = null;
   }
 
@@ -53,8 +53,7 @@ export function chatLog(node, { onApprove, onLink, empty }) {
     row.timer = setTimeout(() => {
       const was = pinned();
       row.timer = 0;
-      paint(row);
-      requestAnimationFrame(() => stick(was));
+      paint(row, was, stick);
     }, PAINT_MS);
   }
 
@@ -87,7 +86,7 @@ export function chatLog(node, { onApprove, onLink, empty }) {
   }
 
   function clear(note = empty) {
-    clearTimeout(reply?.timer);
+    if (reply) { clearTimeout(reply.timer); reply.version++; }
     reply = null;
     tools.clear();
     node.replaceChildren(el("div", { className: "k-empty k-chat-empty", textContent: note }));

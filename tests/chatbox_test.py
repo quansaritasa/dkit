@@ -123,6 +123,17 @@ class Chatbox(KitPage):
         self.assertLessEqual(over, 1)
         self.assertGreaterEqual(head, 0)
 
+    def test_scroll_stays_pinned_after_async_markdown(self):
+        self.page.evaluate("""() => { window.MdEditor = { mount: async (n, text) => {
+          await new Promise((r) => setTimeout(r, 50));
+          n.innerHTML = text.split('\\n').map((l) => '<p style="height:60px">' + l + '</p>').join(''); } }; }""")
+        lines = "\\n".join(f"line {i}" for i in range(40))
+        self.emit(kind="delta", text=lines)
+        self.page.wait_for_timeout(400)
+        gap = self.page.evaluate("() => { const l = document.querySelector('.k-chat-log'); return l.scrollHeight - l.scrollTop - l.clientHeight; }")
+        self.assertGreater(self.page.evaluate("document.querySelector('.k-chat-log').scrollHeight"), 600)
+        self.assertLess(gap, 5)
+
     def test_null_rows_and_prompt_id(self):
         self.page.evaluate("""() => { backend.open = async () => ({ thread: 'a:x', busy: false, rows: null }); }""")
         self.page.evaluate("() => { chat.show({ args: { repo: 'n' } }); }")
