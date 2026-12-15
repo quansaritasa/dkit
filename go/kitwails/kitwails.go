@@ -36,6 +36,9 @@ type Options struct {
 	MinWidth  int    // default 720
 	MinHeight int    // default 480
 	DevTools  bool   // enable the webview inspector
+	// BrowserArgs are extra WebView2 flags on Windows, e.g. "--remote-debugging-port=9222" for a perf trace.
+	// Wails loads WebView2 itself, so WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS and the Edge policy never reach it. Other platforms ignore it.
+	BrowserArgs []string
 	// SingleInstanceID makes a second launch hand its arguments to the first and exit; "" allows many instances.
 	SingleInstanceID string
 	// OnSecondLaunch gets the second launch's arguments (os.Args, program first), e.g. a custom-scheme link.
@@ -110,4 +113,9 @@ func addTray(app *application.App, win *application.WebviewWindow, title string,
 		win.Hide()
 		e.Cancel()
 	})
+}
+
+// windowsOptions copies the Windows-only settings into the Wails options.
+func windowsOptions(o Options) application.WindowsOptions {
+	return application.WindowsOptions{AdditionalBrowserArgs: o.BrowserArgs}
 }

@@ -1,0 +1,23 @@
+package kitwails
+
+import (
+	"slices"
+	"testing"
+)
+
+func TestWindowsOptions(t *testing.T) {
+	for _, tc := range []struct {
+		name string
+		args []string
+	}{
+		{"none", nil},
+		{"debug port", []string{"--remote-debugging-port=9222"}},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			got := windowsOptions(Options{BrowserArgs: tc.args}).AdditionalBrowserArgs
+			if !slices.Equal(got, tc.args) {
+				t.Fatalf("AdditionalBrowserArgs = %v, want %v", got, tc.args)
+			}
+		})
+	}
+}
