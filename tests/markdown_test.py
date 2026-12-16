@@ -1,4 +1,4 @@
-"""kit.markdown frontmatter option: a leading --- block as a yaml code block, not md-editor's header.
+"""kit.markdown frontmatter option: a leading --- block as a yaml code block, not a rule and a heading.
 
 Run: cd tests && python3 -m unittest markdown_test   (needs playwright; no Go needed)
 """
@@ -31,9 +31,11 @@ class MarkdownFrontmatter(KitPage):
         self.assertEqual(self.page.locator(".md-view .md-header").count(), 0)
         self.assertIn("Body text here.", self.page.inner_text(".md-view"))
 
-    def test_default_keeps_the_header_look(self):
-        self.show("default", None)
-        self.page.wait_for_selector(".md-view .md-header")
+    def test_default_is_unchanged(self):
+        self.show("default", None)  # md-editor reads the block as a rule and a heading: the reason the option exists
+        self.page.wait_for_selector(".md-view h2")
+        self.assertIn("name: a-skill", self.page.inner_text(".md-view h2"))
+        self.assertEqual(self.page.locator(".md-view pre").count(), 0)
 
     def test_option_is_not_an_element_attribute(self):
         self.show("attr", {"frontmatter": "block", "id": "x"})
