@@ -84,3 +84,7 @@ func addAppSwitch(win *application.WebviewWindow, apps []App) {
 	defer C.free(unsafe.Pointer(b))
 	C.addAppSwitch(p, n, b)
 }
+
+// The title bar holds the switcher on macOS, so there is no window menu and the bundle declares nothing to register.
+func switchMenu([]App, int) *application.Menu { return nil }
+func registerSelf([]App, int)                 {}
