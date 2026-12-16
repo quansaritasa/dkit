@@ -4,10 +4,10 @@ import { el } from "../base/dom.js";
 const MD_CACHE_MAX = 64;
 const MATTER = /^\uFEFF?---\r?\n([\s\S]*?)\r?\n---[ \t]*(?:\r?\n|$)/;
 
-// frontmatterBlock turns a leading --- block into a yaml code fence. md-editor otherwise reads it as a document header (title plus a flat meta list), which mangles SKILL.md-style notes.
+// frontmatterBlock turns a leading --- block into a yaml code fence. md-editor otherwise reads it as a rule and a heading, which mangles SKILL.md-style notes.
 export const frontmatterBlock = (text) => text.replace(MATTER, (_, y) => "```yaml\n" + y + "\n```\n\n");
 
-// props.frontmatter: "block" shows a leading --- block as a yaml code block; the default keeps md-editor's header look. The rest of props goes to the element.
+// props.frontmatter: "block" shows a leading --- block as a yaml code block; the default leaves the text to md-editor. The rest of props goes to the element.
 const mdCache = new Map();
 export function markdown(key, text, props) {
   const { frontmatter, ...rest } = props || {};

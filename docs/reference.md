@@ -155,7 +155,7 @@ All are off until mounted. Apps that skip them pay nothing.
 
 | Pack | Mount | Page |
 |---|---|---|
-| `md` | `"md": md.Files` | Load the CSS and scripts listed in `web/md/md.go`, then `kit.markdown(key, text, props)` renders markdown. `props.frontmatter: "block"` shows a leading `---` block as a yaml code block instead of md-editor's header look. |
+| `md` | `"md": md.Files` | Load the CSS and scripts listed in `web/md/md.go`, then `kit.markdown(key, text, props)` renders markdown. `props.frontmatter: "block"` shows a leading `---` block as a yaml code block instead of md-editor's rule-and-heading reading. |
 | `inspector` | `"inspector": inspector.Files` | `<script src="/kit/inspector/ui-inspector.js"></script>` **before** the kit module. `kit.js` then binds **Ctrl/Cmd + Shift + `,` or Ctrl/Cmd + `\`** to toggle the inspector: hover a control, click to pin it, copy its selector or styles for an AI prompt. |
 | `color` | `"color": color.Files` | `<link rel="stylesheet" href="/kit/color/color-picker.css">`, then `import ColorPicker from "/kit/color/color-picker.js"` and `new ColorPicker({ triggers: "#host", onChange })`. |
 
