@@ -43,6 +43,9 @@ type Options struct {
 	SingleInstanceID string
 	// OnSecondLaunch gets the second launch's arguments (os.Args, program first), e.g. a custom-scheme link.
 	OnSecondLaunch func(args []string)
+	// Apps lists sibling apps in the window's title bar, in place of the title, to switch between them (macOS only;
+	// two or more entries needed). Include the running app itself; its entry is shown selected.
+	Apps []App
 	// OnReady runs after the window is created, before the event loop starts.
 	OnReady func(app *application.App, win *application.WebviewWindow)
 }
@@ -89,6 +92,9 @@ func Run(a kit.App, o Options) error {
 	}
 	if o.OnReady != nil {
 		o.OnReady(app, win)
+	}
+	if len(o.Apps) > 1 { // window calls must wait until the app runs
+		app.Event.OnApplicationEvent(events.Common.ApplicationStarted, func(*application.ApplicationEvent) { addAppSwitch(win, o.Apps) })
 	}
 	return app.Run()
 }
