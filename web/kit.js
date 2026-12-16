@@ -17,6 +17,7 @@
 // dropzone: dropzone(target, { accept, max, maxBytes, onChange }) -> { files, open, clear, destroy } (drag-drop, paste, picker, thumbnail strip)
 // chat:     chatbox (embeddable AI chat: streaming reply, tool lines, approvals, system prompt editor; Go side kit.BindChat)
 // remote:   remoteconnect (dialog: QR code, address, copy, rotate token; Go side kit.BindRemote), qrSvg(text)
+// hud:      hudFrame(panel) (draws the edge and corner dots of a .k-hud-panel; returns { destroy }; CSS: k-hud-panel / -tag / -lead / -link, recolour with --k-hud-c)
 // inspector: inspector (optional kit/inspector pack; auto-bound to Ctrl/Cmd + Shift + , or Ctrl/Cmd + \ on load)
 export * from "./js/base/os.js";
 export * from "./js/base/transport.js";
@@ -56,3 +57,4 @@ export * from "./js/widgets/palette.js";
 export * from "./js/widgets/dropzone.js";
 export * from "./js/widgets/inspector.js";
 export * from "./js/widgets/chatbox/index.js";
+export * from "./js/widgets/hud.js";
