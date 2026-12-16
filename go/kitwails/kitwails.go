@@ -43,8 +43,8 @@ type Options struct {
 	SingleInstanceID string
 	// OnSecondLaunch gets the second launch's arguments (os.Args, program first), e.g. a custom-scheme link.
 	OnSecondLaunch func(args []string)
-	// Apps lists sibling apps in the window's title bar, in place of the title, to switch between them (macOS only;
-	// two or more entries needed). Include the running app itself; its entry is shown selected.
+	// Apps lists sibling apps to switch between: buttons in the title bar on macOS, a "Switch app" menu on Windows
+	// (two or more entries needed). Include the running app itself; on Windows it is found by SingleInstanceID.
 	Apps []App
 	// OnReady runs after the window is created, before the event loop starts.
 	OnReady func(app *application.App, win *application.WebviewWindow)
@@ -84,9 +84,11 @@ func Run(a kit.App, o Options) error {
 		ShouldQuit:     func() bool { quitting.Store(true); return true },
 		OnShutdown:     func() { quitting.Store(true) },
 	})
+	self := selfIndex(o.Apps, o.SingleInstanceID)
+	registerSelf(o.Apps, self)
 	win := app.Window.NewWithOptions(application.WebviewWindowOptions{
 		Title: a.Title, Width: a.Width, Height: a.Height, MinWidth: o.MinWidth, MinHeight: o.MinHeight,
-		URL: "/", DevToolsEnabled: o.DevTools,
+		URL: "/", DevToolsEnabled: o.DevTools, Windows: application.WindowsWindow{Menu: switchMenu(o.Apps, self)},
 	})
 	host.Store(&pickerHost{app: app, win: win})
 	cancel := a.Events.Subscribe(func(e kit.Event) { app.Event.Emit(e.Name, e.Data) })

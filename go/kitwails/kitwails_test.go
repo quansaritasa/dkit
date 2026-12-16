@@ -21,3 +21,15 @@ func TestWindowsOptions(t *testing.T) {
 		})
 	}
 }
+
+func TestSelfIndex(t *testing.T) {
+	apps := OwnerApps()
+	for _, tc := range []struct {
+		id   string
+		want int
+	}{{"com.quansaritasa.dcoder", 0}, {"com.quansaritasa.dgo", 1}, {"", -1}, {"other", -1}} {
+		if got := selfIndex(apps, tc.id); got != tc.want {
+			t.Errorf("selfIndex(%q) = %d, want %d", tc.id, got, tc.want)
+		}
+	}
+}
