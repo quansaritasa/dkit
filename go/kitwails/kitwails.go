@@ -65,6 +65,10 @@ func Run(a kit.App, o Options) error {
 	var single *application.SingleInstanceOptions
 	if o.SingleInstanceID != "" {
 		single = &application.SingleInstanceOptions{UniqueID: o.SingleInstanceID, OnSecondInstanceLaunch: func(d application.SecondInstanceData) {
+			if h := host.Load(); h != nil { // a tray app hides on close: surface it
+				h.win.Show()
+				h.win.Focus()
+			}
 			if o.OnSecondLaunch != nil {
 				o.OnSecondLaunch(d.Args)
 			}
