@@ -28,7 +28,9 @@
     <span class="k-navbar-brand"><span class="g-brand-mark" aria-hidden="true">dk</span>dkit Gallery</span>
     <span class="k-divider k-divider-vertical" aria-hidden="true"></span>
     <ul class="k-breadcrumbs"><li><a href="/">Home</a></li><li><a href="#">Kit</a></li><li aria-current="page">Gallery</li></ul>
-    <span class="k-navbar-end" id="nav-end"></span>
+    <span class="k-navbar-end" id="nav-end">
+      <select id="skin-select" class="k-select k-select-sm" aria-label="Skin"><option value="">classic</option><option value="geo">geo</option></select>
+    </span>
   </nav>
   <div id="sections" class="k-stack k-gap-4"></div>
 </main>
@@ -55,6 +57,7 @@
 <script src="/kit/md/purify.min.js"></script>
 <script src="/kit/md/md-editor.js"></script>
 <script src="/kit/inspector/ui-inspector.js"></script>
+<script type="module" src="/gallery-skin.js"></script>
 <script type="module" src="/gallery.js"></script>
 </body>
 </html>

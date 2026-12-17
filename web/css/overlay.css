@@ -1,8 +1,8 @@
 /* overlay.css — things that float: menu/dropdown, popover, combobox list, dialog, toast, alert. */
 
 /* ---------- Menu (kit.menu / kit.dropdown) ---------- */
-.k-menu { position: fixed; z-index: 1100; min-width: var(--k-menu-min-w, 15rem); max-width: 22rem; max-height: min(32rem, 80dvh); overflow: auto; padding: var(--k-s-2) 0; background: var(--k-raised); border: 1px solid var(--k-line); border-radius: var(--k-r-lg); box-shadow: var(--k-shadow-pop); animation: k-drop var(--k-fast) var(--k-ease); outline: none }
-.k-menu-item { display: flex; align-items: center; gap: var(--k-s-3); width: calc(100% - var(--k-s-4)); min-height: var(--k-menu-item-h, var(--k-h)); margin: 0 var(--k-s-2); padding: var(--k-s-1) var(--k-s-3); border: 0; border-radius: var(--k-r); background: none; color: var(--k-text); font-size: var(--k-menu-fs, var(--k-fs-md)); text-align: left; cursor: pointer; outline: none; transition: background var(--k-fx-speed), color var(--k-fx-speed) }
+.k-menu { position: fixed; z-index: 1100; min-width: var(--k-menu-min-w, 15rem); max-width: 22rem; max-height: min(32rem, 80dvh); overflow: auto; padding: var(--k-s-2) 0; background: var(--k-raised); border: var(--k-bw) solid var(--k-border); border-radius: var(--k-r-lg); box-shadow: var(--k-shadow-pop); animation: k-drop var(--k-fast) var(--k-ease); outline: none }
+.k-menu-item { display: flex; align-items: center; gap: var(--k-s-3); width: calc(100% - var(--k-s-4)); min-height: var(--k-menu-item-h, var(--k-h)); margin: 0 var(--k-s-2); padding: var(--k-s-1) var(--k-s-3); border: 0; border-radius: var(--k-r); background: none; color: var(--k-text); font-size: var(--k-menu-fs, var(--k-fs-md)); text-align: left; cursor: pointer; outline: none; transition: background var(--k-fx-speed) var(--k-ease-ctl), color var(--k-fx-speed) var(--k-ease-ctl) }
 .k-menu-item > .k-icon { flex: none; font-size: var(--k-menu-icon, 1rem); color: var(--k-muted) }
 .k-menu-item:hover, .k-menu-item[data-active] { background: var(--k-soft); color: var(--k-ink) }
 .k-menu-item:hover > .k-icon, .k-menu-item[data-active] > .k-icon { color: var(--k-ink) }
@@ -15,7 +15,7 @@
 .k-menu-badge { margin-left: auto; padding: var(--k-s-0) var(--k-s-3); border-radius: var(--k-r-pill); background: var(--k-accent-soft); color: var(--k-accent); font-size: var(--k-fs-md); white-space: nowrap }
 .k-menu-badge + .k-menu-hint { margin-left: 0 }
 .k-menu-more { flex: none; margin-left: auto; font-size: 1rem; color: var(--k-faint) } .k-menu-badge + .k-menu-more { margin-left: 0 }
-.k-menu-head { display: flex; align-items: center; box-sizing: border-box; min-height: var(--k-head-h); margin: calc(-1 * var(--k-s-2)) 0 var(--k-s-2); padding: var(--k-s-3) var(--k-s-4); border-bottom: 1px solid var(--k-line); font-size: var(--k-fs-sm); font-weight: 600; color: var(--k-ink); overflow-wrap: anywhere }
+.k-menu-head { display: flex; align-items: center; box-sizing: border-box; min-height: var(--k-head-h); margin: calc(-1 * var(--k-s-2)) 0 var(--k-s-2); padding: var(--k-s-3) var(--k-s-4); border-bottom: var(--k-bw) solid var(--k-border); font-size: var(--k-fs-sm); font-weight: 600; color: var(--k-ink); overflow-wrap: anywhere }
 .k-menu-sep { height: 1px; margin: var(--k-s-2) 0; background: var(--k-line) }
 .k-menu-title { padding: var(--k-s-2) var(--k-s-4) var(--k-s-1); font-size: var(--k-fs-xs); font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--k-faint) }
 .k-menu-search { display: block; margin: var(--k-s-0) var(--k-s-2) var(--k-s-2); width: calc(100% - var(--k-s-4)) }
@@ -27,10 +27,10 @@
 .k-combobox-placeholder, .k-combochip-placeholder, .k-datepicker-placeholder { color: var(--k-faint) }
 
 /* Popover: anchored panel with any content (kit.popover) */
-.k-popover { position: fixed; z-index: 1100; padding: var(--k-s-3) var(--k-s-4); background: var(--k-raised); border: 1px solid var(--k-line); border-radius: var(--k-r); box-shadow: var(--k-shadow-pop); animation: k-drop var(--k-fast) var(--k-ease); max-width: 22.5rem }
+.k-popover { position: fixed; z-index: 1100; padding: var(--k-s-3) var(--k-s-4); background: var(--k-raised); border: var(--k-bw) solid var(--k-border); border-radius: var(--k-r); box-shadow: var(--k-shadow-pop); animation: k-drop var(--k-fast) var(--k-ease); max-width: 22.5rem }
 
 /* ---------- Dialog (kit.confirm / kit.dialog / <dialog class="k-dialog">) ---------- */
-.k-dialog { height: var(--k-dialog-h, fit-content); border: 1px solid var(--k-line); border-radius: var(--k-r-lg); padding: 0; width: min(var(--k-dialog-w, 28.75rem), 92vw); color: var(--k-text); background: var(--k-surface); box-shadow: var(--k-shadow-pop) }
+.k-dialog { height: var(--k-dialog-h, fit-content); border: var(--k-bw) solid var(--k-border); border-radius: var(--k-r-lg); padding: 0; width: min(var(--k-dialog-w, 28.75rem), 92vw); color: var(--k-text); background: var(--k-surface); box-shadow: var(--k-shadow-pop) }
 .k-dialog[open] { animation: k-pop var(--k-med) var(--k-ease) }
 .k-dialog::backdrop { background: var(--k-backdrop); backdrop-filter: blur(2px); animation: k-fade var(--k-med) }
 .k-dialog-tall { --k-dialog-h: 80dvh } .k-dialog-tall[open] { display: flex; flex-direction: column }
@@ -64,7 +64,7 @@
    Per-control override: --k-menu-fs, --k-menu-item-h, --k-menu-icon, --k-menu-min-w, --k-palette-input-h, --k-palette-input-fs, --k-task-fs, --k-calendar-title-fs. */
 /* ---------- Command palette (kit.palette): rows reuse .k-menu-item / -title / -hint / -empty ---------- */
 .k-palette { --k-dialog-w: 36rem; margin: 12dvh auto auto; overflow: hidden }
-.k-palette-input { border: 0; border-bottom: 1px solid var(--k-line); border-radius: 0; height: var(--k-palette-input-h, var(--k-ctl-h)); font-size: var(--k-palette-input-fs, var(--k-ctl-fs)) }
+.k-palette-input { border: 0; border-bottom: var(--k-bw) solid var(--k-border); border-radius: 0; height: var(--k-palette-input-h, var(--k-ctl-h)); font-size: var(--k-palette-input-fs, var(--k-ctl-fs)) }
 .k-palette-list { max-height: min(24rem, 60dvh); overflow: auto; padding: var(--k-s-2) 0 }
 .k-palette-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
 .k-palette-mark { background: none; color: var(--k-accent); font-weight: 700 }
@@ -73,7 +73,7 @@
 .k-dropzone { display: flex; flex-wrap: wrap; gap: var(--k-s-2); padding: var(--k-s-2) 0 }
 .k-dropzone[hidden] { display: none }
 .k-dropzone-over { outline: 2px dashed var(--k-accent); outline-offset: -2px; background: var(--k-accent-soft, var(--k-hover)) }
-.k-dropzone-thumb { --k-thumb: 4rem; position: relative; display: flex; align-items: center; justify-content: center; width: var(--k-thumb); height: var(--k-thumb); border: 1px solid var(--k-line); border-radius: var(--k-r); background: var(--k-surface); overflow: hidden }
+.k-dropzone-thumb { --k-thumb: 4rem; position: relative; display: flex; align-items: center; justify-content: center; width: var(--k-thumb); height: var(--k-thumb); border: var(--k-bw) solid var(--k-border); border-radius: var(--k-r); background: var(--k-surface); overflow: hidden }
 .k-dropzone-thumb img { width: 100%; height: 100%; object-fit: cover }
 .k-dropzone-name { padding: var(--k-s-1); font-size: var(--k-fs-xs); color: var(--k-faint); overflow-wrap: anywhere; text-align: center }
 .k-dropzone-remove { position: absolute; top: var(--k-s-1); right: var(--k-s-1) }
@@ -83,7 +83,7 @@
 .k-toasts[data-pos^="top"] { top: var(--k-s-4); bottom: auto }
 .k-toasts[data-pos$="left"] { left: var(--k-s-4); right: auto }
 .k-toasts[data-pos$="center"] { left: 50%; right: auto; transform: translateX(-50%); align-items: center }
-.k-toast { pointer-events: auto; min-width: 13.75rem; max-width: 23.75rem; padding: var(--k-s-3) var(--k-s-4); border-radius: var(--k-r); background: var(--k-surface); border: 1px solid var(--k-line); border-left: 4px solid var(--k-c); box-shadow: var(--k-shadow-pop); color: var(--k-ink); font-size: var(--k-fs-md); overflow-wrap: anywhere; cursor: pointer; animation: k-slide var(--k-med) var(--k-ease) }
+.k-toast { pointer-events: auto; min-width: 13.75rem; max-width: 23.75rem; padding: var(--k-s-3) var(--k-s-4); border-radius: var(--k-r); background: var(--k-surface); border: var(--k-bw) solid var(--k-border); border-left: 4px solid var(--k-c); box-shadow: var(--k-shadow-pop); color: var(--k-ink); font-size: var(--k-fs-md); overflow-wrap: anywhere; cursor: pointer; animation: k-slide var(--k-med) var(--k-ease) }
 .k-toast-out { animation: k-out var(--k-med) var(--k-ease) forwards }
 
 /* ---------- Alert: k-alert [k-alert-<intent>] (default danger, as an error banner) ---------- */
@@ -101,9 +101,9 @@
 /* ---------- Folder picker (kit.folderpicker): k-folderpicker on the <dialog>; --k-folderpicker-w / -h size it ---------- */
 .k-folderpicker { --k-dialog-w: var(--k-folderpicker-w, 40rem); margin: 12dvh auto auto } /* top-anchored: a shorter list must not re-centre the dialog */
 .k-folderpicker::backdrop { background: color-mix(in srgb, var(--k-backdrop) 45%, transparent); backdrop-filter: none }
-.k-folderpicker-list, .k-folderpicker-tree { max-height: var(--k-folderpicker-h, 20rem); overflow: auto; border: 1px solid var(--k-line); border-radius: var(--k-r-md); background: var(--k-soft) }
+.k-folderpicker-list, .k-folderpicker-tree { max-height: var(--k-folderpicker-h, 20rem); overflow: auto; border: var(--k-bw) solid var(--k-border); border-radius: var(--k-r-md); background: var(--k-soft) }
 .k-folderpicker-tree { --k-tree-h: var(--k-folderpicker-h, 20rem) }
-.k-folderpicker-list .k-item { display: flex; flex-direction: column; align-items: flex-start; margin: 0; border: 0; border-bottom: 1px solid var(--k-line); border-radius: 0; background: transparent; transform: none }
+.k-folderpicker-list .k-item { display: flex; flex-direction: column; align-items: flex-start; margin: 0; border: 0; border-bottom: var(--k-bw) solid var(--k-border); border-radius: 0; background: transparent; transform: none }
 .k-folderpicker-list .k-item::before { display: none }
 .k-folderpicker-list .k-item:hover { background: var(--k-sunken); transform: none }
 .k-folderpicker-list .k-item[aria-current="true"] { background: var(--k-accent-soft); box-shadow: none }

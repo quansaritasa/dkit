@@ -293,6 +293,7 @@ Copy the `[data-theme="dark"]` block in `css/tokens.css` and rename it, change t
 | `css/color.css` | maps the optional color pack's `--cp-*` colors to kit tokens |
 | `css/chatbox.css` | `kit.chatbox`: head, message list, approval card, composer (`k-chat*`) |
 | `css/hud.css` | HUD pieces: `k-hud-panel` (+`k-hud-frame`, `k-hud-edge`), `k-hud-tag`, `k-hud-lead`, `k-hud-link` |
+| `css/skin-geo.css`, `css/skin-geo-ctl.css` | `[data-skin="geo"]` skin: tokens, then outline surfaces, cyan focus, mono caps labels, glow pulse (imported last) |
 
 Not ported from daisyUI because they're web-page parts, not desktop controls: carousel, hero, footer, device mockups, mask, diff, hover gallery, countdown, calendar grid (native `input[type=date]` is styled instead).
 
@@ -338,6 +339,16 @@ Not run here:
 ## Versioning
 
 Tag `v0.7.0` (root module: web, md, inspector, go/kit) and `go/kitwails/v0.7.0` (Go's submodule tag format). npm packages and the crate use the same version number.
+
+## Skins
+
+Set `data-skin="geo"` on `<html>` or any container to re-skin every control: outline surfaces, cyan glow, chamfered corners (`clip-path` from `--k-cut`), mono caps labels. It works with every theme and sets its own cyan accent (`--k-geo-c`, brighter on dark themes). Without the attribute nothing changes. The gallery has a classic/geo switch (saved in `localStorage` key `kit-skin`); the kit itself does not persist it.
+
+`geo` sets these tokens (defaults live in `css/tokens.css`): `--k-corner`, `--k-cut`, `--k-clip`, `--k-surface-style`, `--k-ctl-bg`, `--k-bw`, `--k-bw-strong`, `--k-border`, `--k-border-strong`, `--k-glow`, `--k-focus-w`, `--k-focus-color`, `--k-ease-ctl`, `--k-fx-speed`, `--k-hud-c`, `--k-hud-cut`.
+
+Add a skin: one file `css/skin-<name>.css`, tokens first in a bare `[data-skin="<name>"]` block (custom properties only), then rules whose every selector starts with `[data-skin="<name>"]`; import it last in `kit.css`. Copy `tests/skin_geo_test.py` to guard it.
+
+Decision: a skin is a separate file that sets only the shape and behaviour tokens, so controls stay untouched and the classic look is the token defaults. `clip-path` clips the outer glow and the focus ring of the element it cuts, so chamfered controls carry glow as an inset shadow and border colour, and only unclipped surfaces use `--k-glow`; containers whose dropdown, tooltip or ring must overflow are never clipped. Reduced motion sets `animation: none` on the glow pulse, because the global rule only shortens it to 1ms, which would still flicker.
 
 ## Chat box (`kit.chatbox`)
 

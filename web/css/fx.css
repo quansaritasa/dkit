@@ -4,8 +4,8 @@
 
 /* Interactive base used by buttons, rows, chips, cards with k-fx-*; the effect is all token-driven. */
 .k-btn, .k-fx-lift, .k-fx-press, .k-fx-glow, .k-fx-ripple {
-  transition: background var(--k-fx-speed), border-color var(--k-fx-speed), color var(--k-fx-speed),
-              transform var(--k-fx-speed) var(--k-ease), box-shadow var(--k-fx-speed);
+  transition: background var(--k-fx-speed) var(--k-ease-ctl), border-color var(--k-fx-speed) var(--k-ease-ctl), color var(--k-fx-speed) var(--k-ease-ctl),
+              transform var(--k-fx-speed) var(--k-ease), box-shadow var(--k-fx-speed) var(--k-ease-ctl);
 }
 .k-btn:hover:not(:disabled, [aria-disabled="true"]) { box-shadow: var(--k-btn-shadow), var(--k-fx-shadow), var(--k-fx-glow) }
 .k-fx-lift:not(.k-btn):hover, .k-fx-glow:not(.k-btn):hover { box-shadow: var(--k-fx-shadow), var(--k-fx-glow) }

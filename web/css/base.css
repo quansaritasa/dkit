@@ -27,7 +27,7 @@ button, input, select, textarea { font: inherit; color: inherit }
 .k-h2 { font-size: var(--k-fs-xl); font-weight: 650; letter-spacing: -.018em }
 .k-h3 { font-size: var(--k-fs-lg); font-weight: 600; letter-spacing: -.01em }
 .k-label { font-size: var(--k-fs-xs); font-weight: 650; letter-spacing: .05em; text-transform: uppercase; color: var(--k-muted) }
-.k-link { color: var(--k-accent); text-decoration: none; cursor: pointer; border-radius: var(--k-r-xs); transition: color var(--k-fx-speed) }
+.k-link { color: var(--k-accent); text-decoration: none; cursor: pointer; border-radius: var(--k-r-xs); transition: color var(--k-fx-speed) var(--k-ease-ctl) }
 .k-link:hover { color: var(--k-accent-hover); text-decoration: underline; text-underline-offset: 3px }
 .k-mono { font-family: var(--k-mono) } .k-muted { color: var(--k-muted) } .k-faint { color: var(--k-faint) } .k-strong { color: var(--k-ink); font-weight: 600 }
 .k-small { font-size: var(--k-fs-sm) } .k-tabular { font-variant-numeric: tabular-nums }
