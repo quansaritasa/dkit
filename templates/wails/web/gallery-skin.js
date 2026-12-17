@@ -10,7 +10,8 @@ function apply(skin) {
 
 let saved = "";
 try { saved = localStorage.getItem(KEY) || ""; } catch { /* storage blocked: stay classic */ }
-apply(saved === "geo" ? "geo" : "");
+const asked = new URLSearchParams(location.search).get("skin"); // ?skin=geo or ?skin=classic: opens that skin for this load only
+apply((asked ?? saved) === "geo" ? "geo" : "");
 
 select?.addEventListener("change", () => {
   apply(select.value);
