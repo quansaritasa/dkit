@@ -86,6 +86,13 @@ class SkinGeo(unittest.TestCase):
             self.assertRegex(css, re.escape(SCOPE) + " " + re.escape(cls) + r"[\s,{>:]", cls)
         self.assertRegex(css, re.escape(SCOPE) + r" \.k-bubble \{[^}]*clip-path: var\(--k-clip\)")
 
+    def test_tasks_covered(self):
+        css = strip("".join(f.read_text() for f in FILES))
+        rule = re.search(re.escape(SCOPE) + r" \.k-tasks \{([^}]*)\}", css)
+        self.assertTrue(rule, ".k-tasks has no geo rule")
+        for decl in ("clip-path: var(--k-clip)", "border-color: var(--k-line)", "box-shadow: inset"):
+            self.assertIn(decl, rule.group(1))
+
     def test_accent_follows_color_scheme(self):
         self.assertIn("--k-geo-c: light-dark(", FILES[-1].read_text() + FILES[0].read_text())
 
