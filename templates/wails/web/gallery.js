@@ -3,6 +3,7 @@ import * as kit from "/kit/kit.js";
 import { shellDemo } from "./gallery-shell.js";
 import { filterDemo } from "./gallery-filter.js";
 import { themePicker } from "./gallery-theme.js";
+import { hudDemo } from "./gallery-hud.js";
 import { composerDemos, popupDemos } from "./gallery-popups.js";
 
 const { el, btn, iconBtn, icon } = kit;
@@ -248,4 +249,5 @@ kit.chart("#c-donut", { type: "donut", series: [{ name: "Done", value: 64 }, { n
 kit.chart("#c-pie", { type: "pie", series: [{ name: "Desktop", value: 58 }, { name: "Web", value: 31 }, { name: "Mobile", value: 11 }], format: (v) => v + "%" });
 const rnd = (n, s) => Array.from({ length: n }, (_, i) => ({ x: +(i * 1.7 + Math.sin(i * s) * 3).toFixed(1), y: +(i * 2.1 + Math.cos(i * s) * 6 + 10).toFixed(1) }));
 kit.chart("#c-scatter", { type: "scatter", series: [{ name: "Team A", data: rnd(18, 1.3) }, { name: "Team B", data: rnd(18, 2.1).map((p) => ({ x: p.x + 2, y: p.y * 0.8 })) }], xLabel: "Hours", yLabel: "Tasks" });
+$("sections").append(hudDemo());
 await import("./gallery-data.js"); // appended last, after the sections above

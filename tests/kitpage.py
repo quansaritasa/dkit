@@ -9,7 +9,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 WEB = Path(__file__).resolve().parent.parent / "web"
-PAGE = '<!doctype html><link rel="stylesheet" href="/kit/kit.css"><body></body>'
+PAGE = '<!doctype html><html data-os="linux"><link rel="stylesheet" href="/kit/kit.css"><body></body>'  # pin the OS: mac sets html font-size 87.5%, tests assume 16px/rem
 
 
 class KitPage(unittest.TestCase):

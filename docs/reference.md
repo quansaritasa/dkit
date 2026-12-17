@@ -292,6 +292,7 @@ Copy the `[data-theme="dark"]` block in `css/tokens.css` and rename it, change t
 | `css/chart.css` | chart grid/axes/marks/legend/tooltip/table, sparkline |
 | `css/color.css` | maps the optional color pack's `--cp-*` colors to kit tokens |
 | `css/chatbox.css` | `kit.chatbox`: head, message list, approval card, composer (`k-chat*`) |
+| `css/hud.css` | HUD pieces: `k-hud-panel` (+`k-hud-frame`, `k-hud-edge`), `k-hud-tag`, `k-hud-lead`, `k-hud-link` |
 
 Not ported from daisyUI because they're web-page parts, not desktop controls: carousel, hero, footer, device mockups, mask, diff, hover gallery, countdown, calendar grid (native `input[type=date]` is styled instead).
 
@@ -336,7 +337,7 @@ Not run here:
 
 ## Versioning
 
-Tag `v0.5.1` (root module: web, md, inspector, go/kit) and `go/kitwails/v0.5.1` (Go's submodule tag format). npm packages and the crate use the same version number.
+Tag `v0.7.0` (root module: web, md, inspector, go/kit) and `go/kitwails/v0.7.0` (Go's submodule tag format). npm packages and the crate use the same version number.
 
 ## Chat box (`kit.chatbox`)
 
@@ -365,3 +366,24 @@ kit.BindChat(app.Router, app.Events.Emit, hub)    // routes chat/*, event chat:e
 - **Access:** `ask` (default, every tool call shows an approval card), `read`, `full`.
 - **Markdown:** load `marked.min.js`, `purify.min.js` and `md-editor.js` from `/kit/md/`; without them replies are plain text.
 - **Other backends:** pass `backend` with the shape of `kit.chatBackend` (`modes, open, send, stop, approve, reset, setPrompt, subscribe`).
+
+## HUD components (`k-hud-*`)
+
+Four Geo-bot-style pieces. Each draws with `currentColor`, so `--k-hud-c` on any ancestor recolours it (default `--k-accent`).
+
+```html
+<div class="k-hud-panel"><svg class="k-hud-frame"></svg><span class="k-hud-tag">Geo</span> readout</div>
+<div class="k-hud-lead" style="--k-hud-lead-len:4rem"></div>
+<svg class="k-hud-link" width="120" height="24">
+  <line class="k-hud-link-line" x1="4" y1="12" x2="104" y2="12"/>
+  <polygon class="k-hud-link-head" points="102,7 114,12 102,17"/>
+  <circle class="k-hud-link-dot" cx="4" cy="12" r="3"/>
+</svg>
+<script type="module">import * as kit from "/kit/kit.js"; document.querySelectorAll(".k-hud-panel").forEach(kit.hudFrame);</script>
+```
+
+`kit.hudFrame(panel)` fills the panel's `<svg class="k-hud-frame">` with the chamfered edge and corner dots, redraws on resize and returns `{ destroy }`. Without JS the panel keeps its clip-path, tint and blur.
+
+Tokens (shared `:root`): `--k-hud-c` colour, `--k-hud-cut` chamfer size, `--k-hud-pad` panel padding, `--k-hud-blur` backdrop blur, `--k-hud-blink` blink and ping time, `--k-hud-flow` link dash flow time, `--k-hud-glow` glow offset and blur. `--k-hud-lead-len` sets a lead's length.
+
+Decision: a separate `hud.css` keeps the set optional and out of the control files. One `currentColor` plus one `--k-hud-c` means a single variable recolours line, glow, dots and text together, and follows every theme through `--k-accent`. The chamfer is a `clip-path` polygon because `border-radius` can only round corners, not cut them, and the kit's rule is no fixed px. The edge is an SVG drawn by `kit.hudFrame` because SVG `points` take no CSS units, so a rem chamfer must be measured and converted. Reduced motion sets `animation: none` on blink, flow and ping, since the global rule only shortens them to 1ms, which would still flicker.

@@ -59,6 +59,9 @@ class Server(unittest.TestCase):
 class KitUI(Server):
     def setUp(self):
         self.page = self.browser.new_page()
+        # pin the OS before kit.js runs: mac sets html font-size 87.5%, tests assume 16px/rem
+        self.page.add_init_script("""const o = new MutationObserver(() => { if (document.documentElement) {
+            document.documentElement.dataset.os = 'linux'; o.disconnect(); } }); o.observe(document, {childList: true});""")
         self.errors = []
         self.page.on("pageerror", lambda e: self.errors.append(str(e)))
         self.page.goto(self.url)
