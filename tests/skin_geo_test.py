@@ -95,6 +95,11 @@ class SkinGeo(unittest.TestCase):
             self.assertIn(tok, DEFAULTS)
             self.assertRegex(css, re.escape(SCOPE) + r" \{[^}]*" + re.escape(tok) + r":", tok)
 
+    def test_hairlines_follow_skin(self):
+        css = strip("".join(f.read_text() for f in FILES))
+        for tok in ("--k-line", "--k-line-strong"):
+            self.assertRegex(css, re.escape(SCOPE) + r" \{[^}]*" + re.escape(tok) + r": color-mix\([^;]*--k-geo-c", tok)
+
     def test_imported_last(self):
         imports = re.findall(r'@import url\("css/([^"]+)"\)', (WEB / "kit.css").read_text())
         self.assertEqual(set(imports[-len(FILES):]), {f.name for f in FILES})
