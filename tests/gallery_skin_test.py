@@ -11,6 +11,9 @@ CONTROLS = ["btn", "input", "select", "textarea", "check", "radio", "switch", "s
 
 
 class GallerySkin(Server):
+    def tearDown(self):
+        pass  # each test opens and closes its own page and checks its own errors
+
     def open(self, skin):
         page = self.browser.new_page(viewport={"width": 1280, "height": 900})
         errors = []
