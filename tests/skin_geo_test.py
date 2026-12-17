@@ -93,6 +93,16 @@ class SkinGeo(unittest.TestCase):
         for decl in ("clip-path: var(--k-clip)", "border-color: var(--k-line)", "box-shadow: inset"):
             self.assertIn(decl, rule.group(1))
 
+    def test_tree_and_scrollbar_covered(self):
+        css = strip("".join(f.read_text() for f in FILES))
+        rule = re.search(re.escape(SCOPE) + r' \.k-tree-item\[aria-selected="true"\] \{([^}]*)\}', css)
+        self.assertTrue(rule, "selected .k-tree-item has no geo rule")
+        self.assertIn("var(--k-geo-c)", rule.group(1))
+        self.assertRegex(css, re.escape(SCOPE) + r" \.k-tree-item \{[^}]*clip-path: var\(--k-clip\)")
+        for tok in ("--k-scroll-thumb", "--k-scroll-thumb-hover"):
+            self.assertRegex(css, re.escape(SCOPE) + r" \{[^}]*" + re.escape(tok) + r": color-mix\([^;]*--k-geo-c", tok)
+        self.assertNotRegex(css, r":is\([^)]*::", "pseudo-elements are invalid inside :is()")
+
     def test_accent_follows_color_scheme(self):
         self.assertIn("--k-geo-c: light-dark(", FILES[-1].read_text() + FILES[0].read_text())
 

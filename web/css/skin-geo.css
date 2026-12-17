@@ -14,4 +14,5 @@
   --k-focus-w: 2px; --k-focus-color: var(--k-geo-c);
   --k-ease-ctl: cubic-bezier(.2, .8, .2, 1); --k-fx-speed: .18s;
   --k-hud-c: var(--k-geo-c); --k-hud-cut: var(--k-cut);
+  --k-scroll-thumb: color-mix(in srgb, var(--k-geo-c) 45%, transparent); --k-scroll-thumb-hover: color-mix(in srgb, var(--k-geo-c) 85%, transparent);
 }
