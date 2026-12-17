@@ -18,19 +18,19 @@
 .k-pad-sm { padding: var(--k-s-2) } .k-pad { padding: var(--k-s-3) } .k-pad-lg { padding: var(--k-s-4) var(--k-s-4) } .k-pad-xl { padding: var(--k-s-5) }
 
 /* Navbar: top bar with brand, actions */
-.k-navbar { display: flex; align-items: center; gap: var(--k-s-3); min-height: 3.25rem; padding: var(--k-s-2) var(--k-s-4); background: color-mix(in srgb, var(--k-surface) 92%, transparent); backdrop-filter: blur(12px); border: 1px solid var(--k-line); border-radius: var(--k-r-lg); box-shadow: var(--k-shadow-sm) }
+.k-navbar { display: flex; align-items: center; gap: var(--k-s-3); min-height: 3.25rem; padding: var(--k-s-2) var(--k-s-4); background: color-mix(in srgb, var(--k-surface) 92%, transparent); backdrop-filter: blur(12px); border: var(--k-bw) solid var(--k-border); border-radius: var(--k-r-lg); box-shadow: var(--k-shadow-sm) }
 .k-navbar-brand { display: flex; align-items: center; gap: var(--k-s-2); font-weight: 700; letter-spacing: -.02em; color: var(--k-ink); font-size: var(--k-fs-lg) }
 .k-navbar-end { margin-left: auto; display: flex; align-items: center; gap: var(--k-s-2) }
 
 /* Sidebar nav (vertical menu inside an aside) */
 .k-sidenav { display: flex; flex-direction: column; gap: var(--k-s-0); padding: var(--k-s-2); min-height: 0; overflow: auto }
-.k-sidenav-item { display: flex; align-items: center; gap: var(--k-s-3); padding: var(--k-s-2) var(--k-s-3); border-radius: var(--k-r); color: var(--k-muted); text-decoration: none; cursor: pointer; border: 0; background: none; text-align: left; font-weight: 550; transition: background var(--k-fx-speed), color var(--k-fx-speed) }
+.k-sidenav-item { display: flex; align-items: center; gap: var(--k-s-3); padding: var(--k-s-2) var(--k-s-3); border-radius: var(--k-r); color: var(--k-muted); text-decoration: none; cursor: pointer; border: 0; background: none; text-align: left; font-weight: 550; transition: background var(--k-fx-speed) var(--k-ease-ctl), color var(--k-fx-speed) var(--k-ease-ctl) }
 .k-sidenav-item:hover { background: var(--k-soft); color: var(--k-ink) }
 .k-sidenav-item[aria-current="page"], .k-sidenav-item[aria-selected="true"] { background: var(--k-accent-soft); color: var(--k-accent) }
 
 /* Sidebar: collapsible left nav. [data-collapsed] shrinks it to an icon rail; kit.sidebar() / [data-k-sidebar-toggle] flips it */
 .k-shell { display: flex; gap: var(--k-gap, var(--k-s-2)); min-height: 0; min-width: 0 }
-.k-sidebar { position: relative; flex: none; display: flex; flex-direction: column; gap: var(--k-s-2); width: var(--k-sidebar-w, 15rem); padding: var(--k-s-2); overflow: hidden; background: var(--k-surface); border: 1px solid var(--k-line); border-radius: var(--k-r-lg); transition: width var(--k-med) var(--k-ease) }
+.k-sidebar { position: relative; flex: none; display: flex; flex-direction: column; gap: var(--k-s-2); width: var(--k-sidebar-w, 15rem); padding: var(--k-s-2); overflow: hidden; background: var(--k-surface); border: var(--k-bw) solid var(--k-border); border-radius: var(--k-r-lg); transition: width var(--k-med) var(--k-ease) }
 .k-sidebar[data-collapsed] { width: var(--k-sidebar-rail, 3.5rem) }
 .k-sidebar[data-resizing] { transition: none; user-select: none }
 /* Grip: optional right-edge drag handle (drag resizes, dblclick / Enter toggles). Hidden on the icon rail */
@@ -50,12 +50,12 @@
 /* Drawer: off-canvas panel (kit.drawer() or toggle [open]) */
 .k-drawer { position: fixed; inset: 0; z-index: 900; pointer-events: none }
 .k-drawer::before { content: ""; position: absolute; inset: 0; background: var(--k-backdrop); backdrop-filter: blur(2px); opacity: 0; transition: opacity var(--k-med) }
-.k-drawer-panel { position: absolute; top: 0; bottom: 0; left: 0; width: min(var(--k-drawer-w, 22.5rem), 90vw); background: var(--k-surface); border-right: 1px solid var(--k-line); box-shadow: var(--k-shadow-pop); transform: translateX(-100%); transition: transform var(--k-med) var(--k-ease); overflow: auto; padding: var(--k-s-4) }
+.k-drawer-panel { position: absolute; top: 0; bottom: 0; left: 0; width: min(var(--k-drawer-w, 22.5rem), 90vw); background: var(--k-surface); border-right: var(--k-bw) solid var(--k-border); box-shadow: var(--k-shadow-pop); transform: translateX(-100%); transition: transform var(--k-med) var(--k-ease); overflow: auto; padding: var(--k-s-4) }
 .k-drawer-head { margin-bottom: var(--k-s-3) }
-.k-drawer-right .k-drawer-panel { left: auto; right: 0; border-right: 0; border-left: 1px solid var(--k-line); transform: translateX(100%) }
+.k-drawer-right .k-drawer-panel { left: auto; right: 0; border-right: 0; border-left: var(--k-bw) solid var(--k-border); transform: translateX(100%) }
 .k-drawer-top .k-drawer-panel, .k-drawer-bottom .k-drawer-panel { left: 0; right: 0; width: auto; height: min(var(--k-drawer-h, 22.5rem), 90dvh); border-left: 0; border-right: 0 }
-.k-drawer-top .k-drawer-panel { bottom: auto; border-bottom: 1px solid var(--k-line); transform: translateY(-100%) }
-.k-drawer-bottom .k-drawer-panel { top: auto; bottom: 0; border-top: 1px solid var(--k-line); transform: translateY(100%) }
+.k-drawer-top .k-drawer-panel { bottom: auto; border-bottom: var(--k-bw) solid var(--k-border); transform: translateY(-100%) }
+.k-drawer-bottom .k-drawer-panel { top: auto; bottom: 0; border-top: var(--k-bw) solid var(--k-border); transform: translateY(100%) }
 .k-drawer-panel { overflow-x: clip } /* the grip sits on the inner edge, inside the panel */
 .k-drawer-grip { position: absolute; z-index: 1; touch-action: none; background: transparent }
 .k-drawer-grip:hover, .k-drawer-grip:focus-visible, .k-drawer-grip:active { background: var(--k-accent) }

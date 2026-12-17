@@ -153,7 +153,16 @@
   --k-fx-ring-w: 2px;           /* hover ring width (0px = off; data-fx="no-ring" on :root, a theme or a container turns it off inside); the colour follows each control's border (--k-ring-line) */
   --k-fx-glow: 0 0 0 0 transparent; /* extra ring on hover; */
   --k-fx-ripple: 0;             /* 1 = click ripple (kit.js reads it) */
-  --k-fx-focus: 0 0 0 3px var(--k-accent-ring); /* focus ring for inputs */
+  --k-fx-focus: 0 0 0 var(--k-focus-w) var(--k-accent-ring); /* focus ring for inputs */
+
+  /* Shape and behaviour tokens (skin hooks). Defaults reproduce the classic look.
+     Corner: --k-corner is round|chamfer (documentation for skins); a chamfer skin sets --k-clip to a polygon using --k-cut. */
+  --k-corner: round; --k-cut: .4375rem; --k-clip: none;
+  --k-surface-style: fill; --k-ctl-bg: var(--k-surface); /* fill | outline: an outline skin sets --k-ctl-bg: transparent */
+  --k-bw: 1px; --k-bw-strong: 1.5px; --k-border: var(--k-line); --k-border-strong: var(--k-line-strong); /* border width and colour */
+  --k-glow: 0 0 0 0 transparent; /* resting glow (a shadow list, never "none") */
+  --k-focus-w: 3px; --k-focus-color: var(--k-accent-ring); /* focus ring width and colour for check, radio, switch */
+  --k-ease-ctl: ease; /* easing for control transitions; --k-ease stays for transforms */
 
   /* HUD set (css/hud.css): one colour, every part draws with currentColor. Set --k-hud-c on any ancestor to recolour. */
   --k-hud-c: var(--k-accent); --k-hud-cut: .4375rem; --k-hud-pad: .5rem .9rem; --k-hud-blur: .5rem;

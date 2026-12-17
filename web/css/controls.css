@@ -17,7 +17,7 @@
 /* ---------- Button: k-btn [intent] [style] [size] [shape] ---------- */
 .k-btn {
   position: relative; display: inline-flex; align-items: center; justify-content: center; gap: var(--k-s-2);
-  height: var(--k-btn-h, var(--k-h)); padding: 0 var(--k-btn-px, var(--k-s-3)); border: 1px solid; --k-rest-line: var(--k-line); border-color: var(--k-rest-line); --k-ring-line: var(--k-rest-line); border-radius: var(--k-btn-radius, var(--k-r));
+  height: var(--k-btn-h, var(--k-h)); padding: 0 var(--k-btn-px, var(--k-s-3)); border: var(--k-bw) solid; --k-rest-line: var(--k-border); border-color: var(--k-rest-line); --k-ring-line: var(--k-rest-line); border-radius: var(--k-btn-radius, var(--k-r)); clip-path: var(--k-clip);
   background: var(--k-surface); color: var(--k-ink); font-size: var(--k-btn-fs, var(--k-fs-md)); font-weight: 500; letter-spacing: -.005em; line-height: normal;
   --k-btn-shadow: var(--k-shadow-xs); box-shadow: var(--k-btn-shadow), 0 0 0 0 #0000, 0 0 0 var(--k-fx-ring-w) rgb(from var(--k-ring-line) r g b / 0); cursor: pointer; white-space: nowrap; user-select: none; text-decoration: none;
 }
@@ -67,22 +67,22 @@
 .k-fab { position: fixed; right: var(--k-s-5); bottom: var(--k-s-5); z-index: 800; --k-btn-h: 3.25rem; --k-btn-radius: 50%; width: 3.25rem; padding: 0; --k-btn-shadow: var(--k-shadow-pop); font-size: var(--k-fs-2xl) }
 
 /* Segmented control: .k-seg > .k-seg-item[aria-pressed] (kit.js keeps one pressed, fires "change") */
-.k-seg { display: inline-flex; gap: var(--k-s-0); padding: var(--k-s-0); background: var(--k-sunken); border: 1px solid var(--k-line); border-radius: var(--k-r); max-width: 100%; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; user-select: none; touch-action: pan-x }
+.k-seg { display: inline-flex; gap: var(--k-s-0); padding: var(--k-s-0); background: var(--k-sunken); border: var(--k-bw) solid var(--k-border); border-radius: var(--k-r); max-width: 100%; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; user-select: none; touch-action: pan-x }
 .k-seg::-webkit-scrollbar { display: none }
 /* segscroll.js flags hidden items; fade that edge so it reads as "more this way" */
 .k-seg[data-more-l], .k-seg[data-more-r] { --k-seg-fl: 0rem; --k-seg-fr: 0rem; -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--k-seg-fl), #000 calc(100% - var(--k-seg-fr)), transparent); mask-image: linear-gradient(to right, transparent, #000 var(--k-seg-fl), #000 calc(100% - var(--k-seg-fr)), transparent) }
 .k-seg[data-more-l] { --k-seg-fl: var(--k-s-6) }
 .k-seg[data-more-r] { --k-seg-fr: var(--k-s-6) }
-.k-seg-item { flex: none; white-space: nowrap; border: 0; background: none; color: var(--k-muted); padding: 0 var(--k-s-3); height: calc(var(--k-h) - .375rem); border-radius: var(--k-r-sm); font-size: var(--k-fs-md); font-weight: 500; cursor: pointer; transition: background var(--k-fx-speed), color var(--k-fx-speed), box-shadow var(--k-fx-speed) }
+.k-seg-item { flex: none; white-space: nowrap; border: 0; background: none; color: var(--k-muted); padding: 0 var(--k-s-3); height: calc(var(--k-h) - .375rem); border-radius: var(--k-r-sm); font-size: var(--k-fs-md); font-weight: 500; cursor: pointer; transition: background var(--k-fx-speed) var(--k-ease-ctl), color var(--k-fx-speed) var(--k-ease-ctl), box-shadow var(--k-fx-speed) var(--k-ease-ctl) }
 .k-seg-item:hover { color: var(--k-ink) }
 .k-seg-item[aria-pressed="true"], .k-seg-item[aria-checked="true"] { background: var(--k-raised); color: var(--k-ink); font-weight: 600; box-shadow: var(--k-shadow-sm) }
 
 /* ---------- Text input / textarea / select ---------- */
 .k-input, .k-select, .k-textarea {
-  width: 100%; border: 1px solid var(--k-line); border-radius: var(--k-input-radius, var(--k-r)); background: var(--k-surface);
+  width: 100%; border: var(--k-bw) solid var(--k-border); border-radius: var(--k-input-radius, var(--k-r)); background: var(--k-ctl-bg); clip-path: var(--k-clip);
   color: var(--k-ink); padding: 0 var(--k-s-3); height: var(--k-input-h, var(--k-h)); font-size: var(--k-fs-md); outline: none;
   box-shadow: var(--k-shadow-xs);
-  transition: border-color var(--k-fx-speed), box-shadow var(--k-fx-speed), background var(--k-fx-speed);
+  transition: border-color var(--k-fx-speed) var(--k-ease-ctl), box-shadow var(--k-fx-speed) var(--k-ease-ctl), background var(--k-fx-speed) var(--k-ease-ctl);
 }
 .k-textarea, textarea.k-input { height: auto; min-height: 5rem; padding: var(--k-s-2) var(--k-s-3); line-height: 1.5; resize: vertical }
 .k-input:hover, .k-select:hover, .k-textarea:hover { border-color: var(--k-line-strong) }
@@ -110,7 +110,7 @@ input.k-input[type="search"]::-webkit-search-cancel-button { cursor: pointer }
 .k-input-group > :last-child { border-radius: 0 var(--k-r) var(--k-r) 0 !important }
 .k-input-group > :only-child { border-radius: var(--k-r) !important }
 .k-input-group > .k-input:focus { z-index: 1 }
-.k-input-addon { display: inline-flex; align-items: center; padding: 0 var(--k-s-3); background: var(--k-soft); border: 1px solid var(--k-line); color: var(--k-muted); font-size: var(--k-fs-md); white-space: nowrap }
+.k-input-addon { display: inline-flex; align-items: center; padding: 0 var(--k-s-3); background: var(--k-soft); border: var(--k-bw) solid var(--k-border); color: var(--k-muted); font-size: var(--k-fs-md); white-space: nowrap }
 /* Input with a leading icon: <label class="k-input-icon">{icon}<input class="k-input"></label> */
 .k-input-icon { position: relative; display: block }
 .k-input-icon > .k-icon { position: absolute; left: .625rem; top: 50%; transform: translateY(-50%); color: var(--k-faint); pointer-events: none }
@@ -119,8 +119,8 @@ input.k-input[type="search"]::-webkit-search-cancel-button { cursor: pointer }
 /* ---------- Checkbox / radio / switch (native inputs, appearance:none) ---------- */
 .k-check, .k-radio, .k-switch {
   appearance: none; margin: 0; flex: none; cursor: pointer; display: inline-grid; place-content: center;
-  border: 1.5px solid var(--k-line-strong); background: var(--k-surface); vertical-align: middle;
-  transition: background var(--k-fx-speed), border-color var(--k-fx-speed), box-shadow var(--k-fx-speed);
+  border: var(--k-bw-strong) solid var(--k-border-strong); background: var(--k-surface); vertical-align: middle;
+  transition: background var(--k-fx-speed) var(--k-ease-ctl), border-color var(--k-fx-speed) var(--k-ease-ctl), box-shadow var(--k-fx-speed) var(--k-ease-ctl);
 }
 .k-check { width: var(--k-check-size, 1.125rem); height: var(--k-check-size, 1.125rem); border-radius: .3125rem }
 .k-check::before { content: ""; width: .3125rem; height: .5625rem; border: solid var(--k-c-ink); border-width: 0 2px 2px 0; transform: translateY(-1px) rotate(45deg) scale(0); transition: transform var(--k-fx-speed) var(--k-ease) }
@@ -138,7 +138,7 @@ input.k-input[type="search"]::-webkit-search-cancel-button { cursor: pointer }
 .k-switch-sm { --k-sw-w: 1.75rem; --k-sw-h: 1rem } .k-switch-lg { --k-sw-w: 2.875rem; --k-sw-h: 1.625rem }
 .k-check-sm, .k-radio-sm { --k-check-size: .9375rem } .k-check-lg, .k-radio-lg { --k-check-size: 1.375rem }
 .k-check:hover:not(:disabled), .k-radio:hover:not(:disabled) { border-color: var(--k-c) }
-.k-check:focus-visible, .k-radio:focus-visible, .k-switch:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--k-accent-ring) }
+.k-check:focus-visible, .k-radio:focus-visible, .k-switch:focus-visible { outline: none; box-shadow: 0 0 0 var(--k-focus-w) var(--k-focus-color) }
 .k-check:disabled, .k-radio:disabled, .k-switch:disabled { opacity: .45; cursor: not-allowed }
 .k-check:active:not(:disabled), .k-radio:active:not(:disabled), .k-switch:active:not(:disabled) { transform: scale(var(--k-fx-press)) }
 /* label wrapper: <label class="k-choice"><input class="k-check"> Text</label> */
@@ -150,7 +150,7 @@ input.k-input[type="search"]::-webkit-search-cancel-button { cursor: pointer }
 .k-range::-webkit-slider-runnable-track { height: .375rem; border-radius: var(--k-r-pill); background: linear-gradient(to right, var(--k-c) var(--k-range-pct), var(--k-line) var(--k-range-pct)) }
 .k-range::-moz-range-track { height: .375rem; border-radius: var(--k-r-pill); background: var(--k-line) }
 .k-range::-moz-range-progress { height: .375rem; border-radius: var(--k-r-pill); background: var(--k-c) }
-.k-range::-webkit-slider-thumb { appearance: none; width: 1.125rem; height: 1.125rem; margin-top: -.375rem; border-radius: 50%; background: #fff; border: 2px solid var(--k-c); box-shadow: var(--k-shadow-sm); transition: transform var(--k-fx-speed), box-shadow var(--k-fx-speed) }
+.k-range::-webkit-slider-thumb { appearance: none; width: 1.125rem; height: 1.125rem; margin-top: -.375rem; border-radius: 50%; background: #fff; border: 2px solid var(--k-c); box-shadow: var(--k-shadow-sm); transition: transform var(--k-fx-speed) var(--k-ease-ctl), box-shadow var(--k-fx-speed) var(--k-ease-ctl) }
 .k-range::-moz-range-thumb { width: .875rem; height: .875rem; border-radius: 50%; background: #fff; border: 2px solid var(--k-c) }
 .k-range:hover::-webkit-slider-thumb { transform: scale(1.12) }
 .k-range:focus-visible { outline: none }
@@ -159,16 +159,16 @@ input.k-input[type="search"]::-webkit-search-cancel-button { cursor: pointer }
 .k-range:disabled { opacity: .45; cursor: not-allowed }
 
 /* ---------- File input ---------- */
-.k-file { width: 100%; color: var(--k-muted); font-size: var(--k-fs-md); border: 1px dashed var(--k-line-strong); border-radius: var(--k-r); padding: var(--k-s-2); background: var(--k-soft); cursor: pointer; transition: border-color var(--k-fx-speed), background var(--k-fx-speed) }
+.k-file { width: 100%; color: var(--k-muted); font-size: var(--k-fs-md); border: var(--k-bw) dashed var(--k-border-strong); border-radius: var(--k-r); padding: var(--k-s-2); background: var(--k-soft); cursor: pointer; transition: border-color var(--k-fx-speed) var(--k-ease-ctl), background var(--k-fx-speed) var(--k-ease-ctl) }
 .k-file:hover, .k-file.k-file-over { border-color: var(--k-accent); background: var(--k-accent-soft) }
-.k-file::file-selector-button { margin-right: var(--k-s-3); height: var(--k-h-sm); padding: 0 var(--k-s-3); border: 1px solid var(--k-line); border-radius: var(--k-r-sm); background: var(--k-surface); color: var(--k-ink); font: inherit; font-weight: 600; cursor: pointer }
+.k-file::file-selector-button { margin-right: var(--k-s-3); height: var(--k-h-sm); padding: 0 var(--k-s-3); border: var(--k-bw) solid var(--k-border); border-radius: var(--k-r-sm); background: var(--k-surface); color: var(--k-ink); font: inherit; font-weight: 600; cursor: pointer }
 
 /* ---------- Rating: <div class="k-rating"><input type="radio" name="r" class="k-rating-star" aria-label="1">…</div> ---------- */
 .k-rating { display: inline-flex; gap: var(--k-s-0); --k-star: var(--k-warn) }
 .k-rating-star { appearance: none; margin: 0; width: var(--k-star-size, 1.375rem); height: var(--k-star-size, 1.375rem); cursor: pointer; background: var(--k-star);
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z'/%3E%3C/svg%3E") center / contain no-repeat;
           mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z'/%3E%3C/svg%3E") center / contain no-repeat;
-  transition: transform var(--k-fx-speed), background var(--k-fx-speed) }
+  transition: transform var(--k-fx-speed) var(--k-ease-ctl), background var(--k-fx-speed) var(--k-ease-ctl) }
 .k-rating:not(:has(:checked)) .k-rating-star, .k-rating-star:checked ~ .k-rating-star { background: var(--k-line-strong) }
 .k-rating:hover:not(:has(:disabled)) .k-rating-star { background: var(--k-star) }
 .k-rating:not(:has(:disabled)) .k-rating-star:hover ~ .k-rating-star { background: var(--k-line-strong) }
@@ -183,5 +183,5 @@ input.k-input[type="search"]::-webkit-search-cancel-button { cursor: pointer }
 .k-field-label .k-req { color: var(--k-danger); margin-left: var(--k-s-0) }
 .k-field-hint { font-size: var(--k-fs-sm); color: var(--k-faint) }
 .k-field-error { font-size: var(--k-fs-sm); color: var(--k-danger-text) }
-.k-fieldset { border: 1px solid var(--k-line); border-radius: var(--k-r-lg); padding: var(--k-s-3) var(--k-s-4) var(--k-s-4); margin: 0; display: flex; flex-direction: column; gap: var(--k-s-3) }
+.k-fieldset { border: var(--k-bw) solid var(--k-border); border-radius: var(--k-r-lg); padding: var(--k-s-3) var(--k-s-4) var(--k-s-4); margin: 0; display: flex; flex-direction: column; gap: var(--k-s-3) }
 .k-fieldset > legend { padding: 0 var(--k-s-2); font-size: var(--k-fs-sm); font-weight: 700; color: var(--k-muted); text-transform: uppercase; letter-spacing: .05em }

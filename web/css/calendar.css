@@ -15,7 +15,7 @@
 .k-calendar-cells .k-calendar-day { height: calc(var(--k-cal-cell) * 1.5) }
 .k-calendar [hidden] { display: none }
 .k-calendar-wd { text-align: center; font-size: var(--k-fs-sm); color: var(--k-faint) }
-.k-calendar-day { height: var(--k-cal-cell); border: 0; border-radius: var(--k-r); background: none; color: var(--k-text); font-size: var(--k-fs-md); cursor: pointer; outline: none; transition: background var(--k-fx-speed), color var(--k-fx-speed) }
+.k-calendar-day { height: var(--k-cal-cell); border: 0; border-radius: var(--k-r); background: none; color: var(--k-text); font-size: var(--k-fs-md); cursor: pointer; outline: none; transition: background var(--k-fx-speed) var(--k-ease-ctl), color var(--k-fx-speed) var(--k-ease-ctl) }
 .k-calendar-day:hover:not([aria-disabled="true"]) { background: var(--k-soft); color: var(--k-ink) }
 .k-calendar-day:focus-visible { box-shadow: var(--k-fx-focus) }
 .k-calendar-day[data-out] { color: var(--k-faint) }

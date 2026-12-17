@@ -1,9 +1,9 @@
 /* nav.css — tabs, steps, breadcrumbs, pagination, progress, radial, spinner, dots, tooltip. All sizes follow the units rule in AGENTS.md. */
 
 /* ---------- Tabs: k-tabs [k-tabs-pills | k-tabs-boxed] > k-tab[aria-selected] ---------- */
-.k-tabs { display: flex; gap: var(--k-s-0); border-bottom: 1px solid var(--k-line); flex: none; max-width: 100%; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none }
+.k-tabs { display: flex; gap: var(--k-s-0); border-bottom: var(--k-bw) solid var(--k-border); flex: none; max-width: 100%; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none }
 .k-tabs::-webkit-scrollbar { display: none }
-.k-tab { flex: none; white-space: nowrap; position: relative; border: 0; border-radius: var(--k-r-sm) var(--k-r-sm) 0 0; background: none; padding: var(--k-s-2) var(--k-s-3); font-size: var(--k-fs-md); font-weight: 550; color: var(--k-muted); cursor: pointer; transition: color var(--k-fx-speed), background var(--k-fx-speed) }
+.k-tab { flex: none; white-space: nowrap; position: relative; border: 0; border-radius: var(--k-r-sm) var(--k-r-sm) 0 0; background: none; padding: var(--k-s-2) var(--k-s-3); font-size: var(--k-fs-md); font-weight: 550; color: var(--k-muted); cursor: pointer; transition: color var(--k-fx-speed) var(--k-ease-ctl), background var(--k-fx-speed) var(--k-ease-ctl) }
 .k-tab:hover { background: var(--k-soft); color: var(--k-ink) }
 .k-tab::after { content: ""; position: absolute; left: var(--k-s-2); right: var(--k-s-2); bottom: 0; height: 2px; border-radius: var(--k-r-pill); background: var(--k-accent); transform: scaleX(0); transition: transform var(--k-med) var(--k-ease) }
 .k-tab[aria-selected="true"] { color: var(--k-accent); font-weight: 600 }
@@ -12,7 +12,7 @@
 .k-tabs-pills .k-tab { border-radius: var(--k-r-pill); padding: var(--k-s-1) var(--k-s-3) }
 .k-tabs-pills .k-tab::after { display: none }
 .k-tabs-pills .k-tab[aria-selected="true"] { background: var(--k-accent); color: var(--k-on-accent); box-shadow: var(--k-shadow-xs), var(--k-inset-hi) }
-.k-tabs-boxed { border: 1px solid var(--k-line); border-radius: var(--k-r); padding: var(--k-s-0); background: var(--k-sunken); width: fit-content; max-width: 100% }
+.k-tabs-boxed { border: var(--k-bw) solid var(--k-border); border-radius: var(--k-r); padding: var(--k-s-0); background: var(--k-sunken); width: fit-content; max-width: 100% }
 .k-tabs-boxed .k-tab { border-radius: var(--k-r-sm) } .k-tabs-boxed .k-tab::after { display: none }
 .k-tabs-boxed .k-tab[aria-selected="true"] { background: var(--k-raised); color: var(--k-ink); box-shadow: var(--k-shadow-sm) }
 
@@ -25,12 +25,12 @@
 .k-step-done::before { content: "\2713"; background: var(--k-success-soft); color: var(--k-success-text); box-shadow: inset 0 0 0 1px var(--k-success-line) }
 .k-step-done:not(:last-child)::after { background: var(--k-success) }
 .k-step-current { color: var(--k-ink); font-weight: 700 }
-.k-step-current::before { background: var(--k-accent); color: var(--k-on-accent); box-shadow: 0 0 0 3px var(--k-accent-ring) }
+.k-step-current::before { background: var(--k-accent); color: var(--k-on-accent); box-shadow: 0 0 0 var(--k-focus-w) var(--k-focus-color) }
 .k-step-error { color: var(--k-danger) }
 .k-step-error::before { content: "!"; background: var(--k-danger-soft); color: var(--k-danger); box-shadow: inset 0 0 0 1px var(--k-danger-line) }
 
 /* ---------- Tasks: k-tasks > k-task [k-task-done | k-task-active (4 dots chasing)]; plain = pending. Progress panel for agent/CI step lists ---------- */
-.k-tasks { display: flex; flex-direction: column; gap: var(--k-s-3); list-style: none; margin: 0; padding: var(--k-s-4); background: var(--k-surface); border: 1px solid var(--k-line); border-radius: var(--k-r-lg) }
+.k-tasks { display: flex; flex-direction: column; gap: var(--k-s-3); list-style: none; margin: 0; padding: var(--k-s-4); background: var(--k-surface); border: var(--k-bw) solid var(--k-border); border-radius: var(--k-r-lg) }
 .k-task { display: flex; align-items: center; gap: var(--k-s-3); font-size: var(--k-task-fs, var(--k-ctl-fs)); color: var(--k-ink) }
 .k-task::before { content: ""; flex: none; width: 1.25em; height: 1.25em; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9.5'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9.5'/%3E%3C/svg%3E") center / contain no-repeat; opacity: .6 }
 .k-task-done { color: var(--k-faint) }
@@ -67,7 +67,7 @@
 
 /* ---------- Tooltip: data-tip="text" [data-tip-pos="bottom|left|right"] ---------- */
 [data-tip] { position: relative }
-[data-tip]::after { content: attr(data-tip); position: absolute; left: 50%; bottom: calc(100% + 0.5rem); transform: translate(-50%, 4px); padding: var(--k-s-1) var(--k-s-2); border-radius: var(--k-r-sm); background: var(--k-tip-bg); color: var(--k-tip-ink); box-shadow: var(--k-shadow); font-size: var(--k-fs-xs); font-weight: 500; line-height: 1.3; white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity var(--k-fx-speed), transform var(--k-fx-speed); z-index: 1000; text-transform: none; letter-spacing: 0 }
+[data-tip]::after { content: attr(data-tip); position: absolute; left: 50%; bottom: calc(100% + 0.5rem); transform: translate(-50%, 4px); padding: var(--k-s-1) var(--k-s-2); border-radius: var(--k-r-sm); background: var(--k-tip-bg); color: var(--k-tip-ink); box-shadow: var(--k-shadow); font-size: var(--k-fs-xs); font-weight: 500; line-height: 1.3; white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity var(--k-fx-speed) var(--k-ease-ctl), transform var(--k-fx-speed) var(--k-ease-ctl); z-index: 1000; text-transform: none; letter-spacing: 0 }
 [data-tip]:hover::after, [data-tip]:focus-visible::after { opacity: 1; transform: translate(-50%, 0); transition-delay: .25s }
 [data-tip-pos="bottom"]::after { bottom: auto; top: calc(100% + 0.5rem); transform: translate(-50%, -4px) }
 [data-tip-pos="left"]::after { left: auto; right: calc(100% + 0.5rem); bottom: 50%; transform: translate(4px, 50%) }
