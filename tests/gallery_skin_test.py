@@ -64,6 +64,48 @@ class GallerySkin(Server):
         self.assertEqual(name, "none")
         page.close()
 
+    def test_select_list_does_not_cover_control(self):
+        page, _ = self.open("")
+        for y in (20, 860):  # control near the top (opens below) and near the bottom (opens above)
+            page.evaluate("y => { const s = document.getElementById('skin-select'); s.style.position = 'fixed'; s.style.top = y + 'px'; s.style.left = '40px'; }", y)
+            page.click("#skin-select")
+            page.wait_for_selector(".k-menu")
+            m = page.locator(".k-menu").bounding_box()
+            c = page.locator("#skin-select").bounding_box()
+            self.assertTrue(m["y"] >= c["y"] + c["height"] - 1 or m["y"] + m["height"] <= c["y"] + 1, f"overlap at y={y}")
+            page.click(".k-menu-item:has-text('geo')")
+            self.assertEqual(page.evaluate("document.documentElement.dataset.skin || ''"), "geo")
+            page.select_option("#skin-select", "")
+        page.close()
+
+    def test_geo_restyles_status_and_metrics(self):
+        page, _ = self.open("geo")
+        for sel in (".k-status", ".k-meter", ".k-progress", ".k-avatar"):
+            r = page.evaluate("s => { const c = getComputedStyle(document.querySelector(s)); return [c.borderTopLeftRadius, c.clipPath] }", sel)
+            self.assertEqual(r[0], "0px", sel)
+        self.assertNotEqual(page.evaluate("getComputedStyle(document.querySelector('.k-status')).clipPath"), "none")
+        page.close()
+
+    def test_geo_selected_pill_is_readable(self):
+        page, _ = self.open("geo")
+        page.add_style_tag(content="*, *::before, *::after { transition: none !important }")  # read settled colours, not a mid-fade
+        for theme in ("light", "dark"):
+            page.evaluate("t => document.documentElement.dataset.theme = t", theme)
+            lum = page.evaluate("""() => {
+                const e = document.querySelector('.k-tabs-pills .k-tab[aria-selected="true"]');
+                const c = document.createElement('canvas').getContext('2d');
+                const rgba = (v) => { c.clearRect(0, 0, 1, 1); c.fillStyle = v; c.fillRect(0, 0, 1, 1); return [...c.getImageData(0, 0, 1, 1).data]; };
+                const st = getComputedStyle(e), fg = rgba(st.color).slice(0, 3), bg = rgba(st.backgroundColor);
+                let n = e.parentElement, base = [255, 255, 255, 0];
+                while (n && !(base = rgba(getComputedStyle(n).backgroundColor))[3]) n = n.parentElement;
+                const a = bg[3] / 255, mix = bg.slice(0, 3).map((v, i) => v * a + base[i] * (1 - a));
+                const L = (x) => x.map((v) => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }).reduce((s, v, i) => s + v * [.2126, .7152, .0722][i], 0);
+                const [hi, lo] = [L(fg), L(mix)].sort((p, q) => q - p);
+                return (hi + .05) / (lo + .05);
+            }""")
+            self.assertGreaterEqual(lum, 3, f"{theme} contrast {lum}")
+        page.close()
+
 
 if __name__ == "__main__":
     unittest.main()

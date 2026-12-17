@@ -34,6 +34,7 @@ import "./js/services/tooltip.js";
 export { menu, dropdown, contextMenu } from "./js/controls/menu.js";
 export * from "./js/controls/popover.js";
 export * from "./js/controls/picker.js";
+import "./js/controls/select.js";
 export * from "./js/controls/filter.js";
 export * from "./js/controls/drawer.js";
 export { table } from "./js/controls/table.js";

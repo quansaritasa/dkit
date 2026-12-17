@@ -5,7 +5,7 @@ import { closeOn, place } from "./float.js";
 // ---------- Menu ----------
 // menu(anchor | {x, y}, items, opts) -> Promise<value | null>
 // items: { label, value, icon, hint, badge, more, feature, danger, disabled, checked }  (more: trailing chevron; feature: highlighted row) | { sep: true } | { title: "Group" }
-// opts: { align: "start" | "end", search: bool, keepOpen: bool, title: string | Node, onPick(value, item) }  (title: a read-only header on top, e.g. what was right-clicked)
+// opts: { align: "start" | "end", search: bool, keepOpen: bool, minWidth: px, title: string | Node, onPick(value, item) }  (title: a read-only header on top, e.g. what was right-clicked)
 // item.sub: [items] opens a second list beside the row (hover, click or ArrowRight; ArrowLeft goes back). Picking inside it resolves the whole menu.
 let openMenu = null;
 let openAnchor = null;
@@ -97,6 +97,7 @@ export function menu(anchor, items, opts = {}) {
     if (search) { search.oninput = () => { query = search.value; render(); move(1); }; box.append(search); }
     box.append(list);
     render();
+    if (opts.minWidth) box.style.minWidth = opts.minWidth + "px";
     document.body.append(box);
     place(box, rect, opts.align);
     if (!isPoint && anchor.setAttribute) {
