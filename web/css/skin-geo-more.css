@@ -18,7 +18,7 @@
 [data-skin="geo"] .k-range::-moz-range-progress { border-radius: 0; background: var(--k-geo-i) }
 [data-skin="geo"] .k-range::-webkit-slider-thumb { border-radius: 0; background: var(--k-surface); border-color: var(--k-geo-i); box-shadow: 0 0 .5rem var(--k-geo-i) }
 [data-skin="geo"] .k-range::-moz-range-thumb { border-radius: 0; background: var(--k-surface); border-color: var(--k-geo-i) }
-[data-skin="geo"] .k-range:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 3px color-mix(in srgb, var(--k-geo-i) 40%, transparent) }
+[data-skin="geo"] .k-range:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 .1875rem color-mix(in srgb, var(--k-geo-i) 40%, transparent) }
 [data-skin="geo"] .k-dot { border-radius: 0; transform: rotate(45deg) }
 [data-skin="geo"] .k-dot:is([class*="-success"], [class*="-warn"], [class*="-danger"], [class*="-info"], [class*="-primary"], .k-dot-live) { box-shadow: 0 0 .5rem var(--k-c) }
 /* fields: same outline treatment as the input */
