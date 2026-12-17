@@ -23,6 +23,11 @@
 [data-skin="geo"] .k-menu-item:hover, [data-skin="geo"] .k-menu-item[data-active] { background: color-mix(in srgb, var(--k-geo-c) 14%, transparent); color: var(--k-geo-c) }
 [data-skin="geo"] .k-table th { color: var(--k-geo-c); border-bottom-color: var(--k-border) }
 [data-skin="geo"] .k-table-hover tbody tr:hover td { background: color-mix(in srgb, var(--k-geo-c) 10%, transparent) }
+/* chat bubbles: chamfered through clip-path, outline surface, inset glow (clip would cut an outer one); no tip, it is a rounded-skin shape */
+[data-skin="geo"] .k-bubble { --k-bubble-r: 0; --k-bubble-line: var(--k-border); border-radius: 0; clip-path: var(--k-clip); background: color-mix(in srgb, var(--k-surface) 90%, transparent); color: var(--k-ink); box-shadow: inset 0 0 .5rem color-mix(in srgb, var(--k-geo-c) 30%, transparent) }
+[data-skin="geo"] .k-bubble-me { --k-bubble-line: var(--k-geo-c); background: color-mix(in srgb, var(--k-geo-c) 18%, transparent); color: var(--k-geo-c) }
+[data-skin="geo"] .k-bubble::before { display: none }
+[data-skin="geo"] .k-bubble-typing > i { background: var(--k-geo-c) }
 /* mono caps labels (as .k-hud-tag); fixed-height controls keep line-height: normal from base.css */
 [data-skin="geo"] :is(.k-btn, .k-label, .k-table th, .k-tab, .k-badge, .k-chip, .k-menu-item, .k-menu-title, .k-seg-item) {
   font-family: var(--k-mono); text-transform: uppercase; letter-spacing: .12em; font-weight: 600;

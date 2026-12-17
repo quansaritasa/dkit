@@ -80,6 +80,12 @@ class SkinGeo(unittest.TestCase):
                 if not cls.startswith("k-geo-"):
                     self.assertRegex(others, r"\." + re.escape(cls) + r"(?![\w-])", f"{f.name}: .{cls}")
 
+    def test_bubble_covered(self):
+        css = strip("".join(f.read_text() for f in FILES))
+        for cls in (".k-bubble", ".k-bubble-me", ".k-bubble-typing"):
+            self.assertRegex(css, re.escape(SCOPE) + " " + re.escape(cls) + r"[\s,{>:]", cls)
+        self.assertRegex(css, re.escape(SCOPE) + r" \.k-bubble \{[^}]*clip-path: var\(--k-clip\)")
+
     def test_accent_follows_color_scheme(self):
         self.assertIn("--k-geo-c: light-dark(", FILES[-1].read_text() + FILES[0].read_text())
 
