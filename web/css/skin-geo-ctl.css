@@ -1,14 +1,15 @@
 /* skin-geo-ctl.css — rules of the geo skin; every selector sits under [data-skin="geo"]. Tokens: skin-geo.css. */
 /* outline surfaces: transparent-ish fill, cyan line, glow. Never clip these (dropdowns, tooltips, rings overflow). */
-[data-skin="geo"] :is(.k-card, .k-dialog, .k-drawer-panel, .k-popover, .k-menu, .k-table-wrap, .k-tabs-boxed, .k-seg, .k-toast, .k-tooltip) {
+[data-skin="geo"] :is(.k-card, .k-dialog, .k-drawer-panel, .k-popover, .k-menu, .k-table-wrap, .k-tabs-boxed, .k-seg, .k-toast, .k-tip) {
   background: color-mix(in srgb, var(--k-surface) 90%, transparent); border-color: var(--k-border); box-shadow: var(--k-glow);
 }
-[data-skin="geo"] :is(.k-card, .k-dialog, .k-drawer-panel, .k-popover, .k-menu, .k-table-wrap, .k-toast, .k-tooltip) { border-radius: 0 }
+[data-skin="geo"] :is(.k-card, .k-dialog, .k-drawer-panel, .k-popover, .k-menu, .k-table-wrap, .k-toast, .k-tip) { border-radius: 0 }
 [data-skin="geo"] .k-table-wrap:has(.k-table-sticky), [data-skin="geo"] .k-table-wrap.k-table-sticky { background-color: var(--k-surface) }
 [data-skin="geo"] .k-seg { background: transparent; border-radius: 0 }
 [data-skin="geo"] .k-seg-item[aria-pressed="true"], [data-skin="geo"] .k-seg-item[aria-checked="true"] { background: color-mix(in srgb, var(--k-geo-c) 18%, transparent); color: var(--k-geo-c) }
 [data-skin="geo"] .k-tabs { border-bottom-color: var(--k-border) }
 [data-skin="geo"] .k-tab[aria-selected="true"] { color: var(--k-geo-c) }
+[data-skin="geo"] .k-tip { color: var(--k-ink) }
 /* controls: the kit already reads --k-clip, --k-ctl-bg, --k-bw, --k-border; add cyan hover/focus and currentColor glow */
 [data-skin="geo"] .k-btn { background: transparent; box-shadow: none; --k-rest-line: var(--k-border) }
 [data-skin="geo"] .k-btn:hover:not(:disabled, [aria-disabled="true"]) { background: color-mix(in srgb, var(--k-geo-c) 14%, transparent); border-color: var(--k-border-strong); color: var(--k-geo-c); box-shadow: inset 0 0 .5rem color-mix(in srgb, var(--k-geo-c) 30%, transparent) }
@@ -23,7 +24,7 @@
 [data-skin="geo"] .k-table th { color: var(--k-geo-c); border-bottom-color: var(--k-border) }
 [data-skin="geo"] .k-table-hover tbody tr:hover td { background: color-mix(in srgb, var(--k-geo-c) 10%, transparent) }
 /* mono caps labels (as .k-hud-tag); fixed-height controls keep line-height: normal from base.css */
-[data-skin="geo"] :is(.k-btn, .k-label, .k-table th, .k-tab, .k-badge, .k-chip, .k-tag, .k-menu-item, .k-menu-title, .k-seg-item) {
+[data-skin="geo"] :is(.k-btn, .k-label, .k-table th, .k-tab, .k-badge, .k-chip, .k-menu-item, .k-menu-title, .k-seg-item) {
   font-family: var(--k-mono); text-transform: uppercase; letter-spacing: .12em; font-weight: 600;
 }
 [data-skin="geo"] :is(.k-btn, .k-tab, .k-badge, .k-chip, .k-menu-item, .k-seg-item) { line-height: normal }

@@ -1,7 +1,7 @@
 /* skin-geo.css — [data-skin="geo"]: wireframe hologram skin. Outline surfaces, cyan glow, chamfered corners, mono caps labels.
    Sets only the 1/2 skin tokens (tokens.css) and reuses --k-hud-*; rules live in skin-geo-ctl.css. Imported last in kit.css. */
 [data-skin="geo"] {
-  --k-geo-c: #0e7490; /* cyan accent, light themes */
+  --k-geo-c: light-dark(#0e7490, #22d3ee); /* cyan accent; follows the inherited color-scheme (dark themes set it) */
   --k-corner: chamfer; --k-cut: .4375rem;
   --k-clip: polygon(var(--k-cut) 0, 100% 0, 100% calc(100% - var(--k-cut)), calc(100% - var(--k-cut)) 100%, 0 100%, 0 var(--k-cut));
   --k-surface-style: outline; --k-ctl-bg: transparent;
@@ -12,7 +12,4 @@
   --k-focus-w: 2px; --k-focus-color: var(--k-geo-c);
   --k-ease-ctl: cubic-bezier(.2, .8, .2, 1); --k-fx-speed: .18s;
   --k-hud-c: var(--k-geo-c); --k-hud-cut: var(--k-cut);
-}
-[data-skin="geo"]:is([data-theme="dark"], [data-theme="midnight"], [data-theme="charcoal"]) {
-  --k-geo-c: #22d3ee; /* brighter cyan on dark */
 }

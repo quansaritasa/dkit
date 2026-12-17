@@ -69,9 +69,19 @@ class SkinGeo(unittest.TestCase):
     def test_bare_block_is_tokens_only(self):
         for f in FILES:
             for pre, body, _, _ in blocks(strip(f.read_text())):
-                if pre in (SCOPE, SCOPE + ':is([data-theme="dark"], [data-theme="midnight"], [data-theme="charcoal"])'):
+                if pre == SCOPE:
                     for decl in filter(str.strip, body.split(";")):
                         self.assertTrue(decl.strip().startswith("--"), f"{f.name}: {decl.strip()}")
+
+    def test_classes_exist_in_kit(self):
+        others = "".join(f.read_text() for f in CSS.glob("*.css") if f not in FILES)
+        for f in FILES:
+            for cls in set(re.findall(r"\.(k-[a-z][\w-]*)", strip(f.read_text()))):
+                if not cls.startswith("k-geo-"):
+                    self.assertRegex(others, r"\." + re.escape(cls) + r"(?![\w-])", f"{f.name}: .{cls}")
+
+    def test_accent_follows_color_scheme(self):
+        self.assertIn("--k-geo-c: light-dark(", FILES[-1].read_text() + FILES[0].read_text())
 
     def test_sets_skin_tokens(self):
         css = strip("".join(f.read_text() for f in FILES))
