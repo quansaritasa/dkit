@@ -43,6 +43,9 @@ type Options struct {
 	SingleInstanceID string
 	// OnSecondLaunch gets the second launch's arguments (os.Args, program first), e.g. a custom-scheme link.
 	OnSecondLaunch func(args []string)
+	// Apps lists sibling apps to switch between: buttons in the title bar on macOS, a "Switch app" menu on Windows
+	// (two or more entries needed). Include the running app itself; on Windows it is found by SingleInstanceID.
+	Apps []App
 	// OnReady runs after the window is created, before the event loop starts.
 	OnReady func(app *application.App, win *application.WebviewWindow)
 }
@@ -62,6 +65,10 @@ func Run(a kit.App, o Options) error {
 	var single *application.SingleInstanceOptions
 	if o.SingleInstanceID != "" {
 		single = &application.SingleInstanceOptions{UniqueID: o.SingleInstanceID, OnSecondInstanceLaunch: func(d application.SecondInstanceData) {
+			if h := host.Load(); h != nil { // a tray app hides on close: surface it
+				h.win.Show()
+				h.win.Focus()
+			}
 			if o.OnSecondLaunch != nil {
 				o.OnSecondLaunch(d.Args)
 			}
@@ -77,9 +84,11 @@ func Run(a kit.App, o Options) error {
 		ShouldQuit:     func() bool { quitting.Store(true); return true },
 		OnShutdown:     func() { quitting.Store(true) },
 	})
+	self := selfIndex(o.Apps, o.SingleInstanceID)
+	registerSelf(o.Apps, self)
 	win := app.Window.NewWithOptions(application.WebviewWindowOptions{
 		Title: a.Title, Width: a.Width, Height: a.Height, MinWidth: o.MinWidth, MinHeight: o.MinHeight,
-		URL: "/", DevToolsEnabled: o.DevTools,
+		URL: "/", DevToolsEnabled: o.DevTools, Windows: application.WindowsWindow{Menu: switchMenu(o.Apps, self)},
 	})
 	host.Store(&pickerHost{app: app, win: win})
 	cancel := a.Events.Subscribe(func(e kit.Event) { app.Event.Emit(e.Name, e.Data) })
@@ -89,6 +98,9 @@ func Run(a kit.App, o Options) error {
 	}
 	if o.OnReady != nil {
 		o.OnReady(app, win)
+	}
+	if len(o.Apps) > 1 { // window calls must wait until the app runs
+		app.Event.OnApplicationEvent(events.Common.ApplicationStarted, func(*application.ApplicationEvent) { addAppSwitch(win, o.Apps) })
 	}
 	return app.Run()
 }

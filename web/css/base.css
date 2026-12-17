@@ -45,5 +45,9 @@ button, input, select, textarea { font: inherit; color: inherit }
    labels sit up to 1px high. Inter ships line-gap 0, so `normal` has no leading and centres exactly. */
 :is(.k-btn, .k-badge, .k-chip, .k-status, .k-kbd, .k-select, .k-seg-item, .k-tab, .k-calendar-day, .k-input-addon, .k-avatar,
   .k-item, .k-tree-label, .k-vtable-cell, .k-vtable-th, .k-sidenav-label, .k-navbar-brand, .k-combobox-placeholder,
-  .k-combochip-placeholder, .k-datepicker-placeholder, .k-calendar-title) { line-height: normal }
+  .k-combochip-placeholder, .k-datepicker-placeholder, .k-calendar-title, .k-menu-item, .k-menu-head, .k-menu-title,
+  .k-card-head, .k-win-head, .k-sidebar-head, .k-shortcuts-row) { line-height: normal }
+/* Kept out of the :is() above: its specificity is that of its most specific argument, so a compound selector there
+   would lift every class in the list above (0,1,0) and beat later single-class line-height rules. */
+.k-accordion > summary, .k-table th { line-height: normal }
 .k-file::file-selector-button { line-height: normal }

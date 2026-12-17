@@ -11,7 +11,7 @@ OFFSETS = """async () => {
   document.documentElement.style.fontSize = '1000%';
   const label = '<span>H<i style="display:inline-block"></i></span>';
   const buttons = ['k-btn k-btn-xs', 'k-btn k-btn-sm', 'k-btn', 'k-btn k-btn-lg', 'k-btn k-btn-xl', 'k-seg-item', 'k-tab', 'k-calendar-day'];
-  const others = ['k-badge', 'k-chip', 'k-status', 'k-input-addon'];
+  const others = ['k-badge', 'k-chip', 'k-status', 'k-input-addon', 'k-menu-item', 'k-menu-head', 'k-card-head', 'k-win-head', 'k-sidebar-head', 'k-shortcuts-row'];
   document.body.innerHTML = buttons.map(c => `<button class="${c}">${label}</button>`).join('') +
     others.map(c => `<div style="display:flex;align-items:flex-start"><span class="${c}">${label}</span></div>`).join('');
   await document.fonts.load('500 1em k-inter');
@@ -37,6 +37,22 @@ class FontCenter(KitPage):
         for name, offset in self.page.evaluate(OFFSETS):
             with self.subTest(control=name):
                 self.assertLess(abs(offset), 0.02, "capitals are off centre by %.3fem" % offset)
+    def test_single_line_controls_use_normal_line_height(self):
+        """At real size a fixed line-height leaves a fractional half-leading Blink floors; the 10x test above hides it."""
+        got = self.page.evaluate("""() => {
+          const cls = ['k-menu-item', 'k-menu-head', 'k-menu-title', 'k-card-head', 'k-win-head', 'k-sidebar-head', 'k-shortcuts-row', 'k-btn', 'k-tab'];
+          const host = document.createElement('div');
+          host.innerHTML = '<details class="k-accordion"><summary>S</summary></details><table class="k-table"><tr><th>T</th></tr></table>';
+          document.body.append(host);
+          const out = cls.map(c => { const e = document.createElement('div'); e.className = c; host.append(e); return [c, getComputedStyle(e).lineHeight]; });
+          out.push(['k-accordion > summary', getComputedStyle(host.querySelector('summary')).lineHeight]);
+          out.push(['k-table th', getComputedStyle(host.querySelector('th')).lineHeight]);
+          host.remove();
+          return out;
+        }""")
+        for name, lh in got:
+            with self.subTest(control=name):
+                self.assertEqual(lh, "normal")
 
 
 if __name__ == "__main__":
