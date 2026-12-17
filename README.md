@@ -22,11 +22,21 @@ go run ./cmd/web        # then open the address it prints
 |---|---|
 | Controls | Buttons, inputs, menus, tabs, tables and virtual tables, trees, steps, timeline, calendar, date and range pickers, command palette, shortcuts, dropzone, folder picker, decision tree |
 | Surfaces | Dialogs (movable, maximizable), drawers, popovers, toasts, collapsible sidebar with icon rail |
-| Theming | Light and dark, plus presets: sage, mint, mist, lavender, blush, midnight, charcoal. Colours are CSS variables, so charts recolour without a redraw |
+| Theming | Light and dark, plus presets: sage, mint, mist, lavender, blush, midnight, charcoal. Colours are CSS variables, so charts recolour without a redraw. Skins reshape every control: `data-skin="geo"` gives a wireframe hologram look |
 | Charts | Line, area, bar, donut, pie and more as SVG, with draw-in animation (off under reduced motion) |
 | Hosts | One transport contract (`kit.call`, `kit.on`) for Go, Electron and Tauri; the page never changes between them |
 | Extras | Optional markdown pack, optional UI inspector, optional color picker, QR code dialog to open the app from a phone |
 | Accessibility | Reduced-motion support, rem-based type and spacing that follow the user's font size |
+
+## Skins
+
+A skin changes the shape of every control (outline surfaces, chamfered corners, mono caps labels) and works with every theme:
+
+```html
+<html data-theme="dark" data-skin="geo">
+```
+
+Without `data-skin` nothing changes. The gallery has a classic/geo switch in its navbar. See [Skins](docs/reference.md#skins).
 
 ## Quick start
 

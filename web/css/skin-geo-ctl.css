@@ -1,0 +1,37 @@
+/* skin-geo-ctl.css — rules of the geo skin; every selector sits under [data-skin="geo"]. Tokens: skin-geo.css. */
+/* outline surfaces: transparent-ish fill, cyan line, glow. Never clip these (dropdowns, tooltips, rings overflow). */
+[data-skin="geo"] :is(.k-card, .k-dialog, .k-drawer-panel, .k-popover, .k-menu, .k-table-wrap, .k-tabs-boxed, .k-seg, .k-toast, .k-tooltip) {
+  background: color-mix(in srgb, var(--k-surface) 90%, transparent); border-color: var(--k-border); box-shadow: var(--k-glow);
+}
+[data-skin="geo"] :is(.k-card, .k-dialog, .k-drawer-panel, .k-popover, .k-menu, .k-table-wrap, .k-toast, .k-tooltip) { border-radius: 0 }
+[data-skin="geo"] .k-table-wrap:has(.k-table-sticky), [data-skin="geo"] .k-table-wrap.k-table-sticky { background-color: var(--k-surface) }
+[data-skin="geo"] .k-seg { background: transparent; border-radius: 0 }
+[data-skin="geo"] .k-seg-item[aria-pressed="true"], [data-skin="geo"] .k-seg-item[aria-checked="true"] { background: color-mix(in srgb, var(--k-geo-c) 18%, transparent); color: var(--k-geo-c) }
+[data-skin="geo"] .k-tabs { border-bottom-color: var(--k-border) }
+[data-skin="geo"] .k-tab[aria-selected="true"] { color: var(--k-geo-c) }
+/* controls: the kit already reads --k-clip, --k-ctl-bg, --k-bw, --k-border; add cyan hover/focus and currentColor glow */
+[data-skin="geo"] .k-btn { background: transparent; box-shadow: none; --k-rest-line: var(--k-border) }
+[data-skin="geo"] .k-btn:hover:not(:disabled, [aria-disabled="true"]) { background: color-mix(in srgb, var(--k-geo-c) 14%, transparent); border-color: var(--k-border-strong); color: var(--k-geo-c); box-shadow: inset 0 0 .5rem color-mix(in srgb, var(--k-geo-c) 30%, transparent) }
+[data-skin="geo"] .k-btn:focus-visible, [data-skin="geo"] :is(.k-input, .k-select, .k-textarea):focus { border-color: var(--k-focus-color); box-shadow: inset 0 0 .5rem color-mix(in srgb, var(--k-focus-color) 35%, transparent); outline: var(--k-focus-w) solid var(--k-focus-color); outline-offset: 2px }
+/* intents recolour border and glow through currentColor */
+[data-skin="geo"] :is(.k-btn, .k-badge, .k-alert, .k-toast)[class*="-primary"], [data-skin="geo"] :is(.k-btn, .k-badge, .k-alert, .k-toast)[class*="-success"],
+[data-skin="geo"] :is(.k-btn, .k-badge, .k-alert, .k-toast)[class*="-danger"], [data-skin="geo"] :is(.k-btn, .k-badge, .k-alert, .k-toast)[class*="-warn"],
+[data-skin="geo"] :is(.k-btn, .k-badge, .k-alert, .k-toast)[class*="-info"] { background: transparent; color: var(--k-c-text, var(--k-c)); border-color: currentColor; box-shadow: inset 0 0 .5rem color-mix(in srgb, currentColor 25%, transparent) }
+[data-skin="geo"] :is(.k-check, .k-radio, .k-switch):focus-visible { outline: var(--k-focus-w) solid var(--k-focus-color); outline-offset: 2px }
+[data-skin="geo"] :is(.k-check, .k-radio, .k-switch):checked { border-color: var(--k-geo-c); box-shadow: inset 0 0 .375rem color-mix(in srgb, var(--k-geo-c) 45%, transparent) }
+[data-skin="geo"] .k-menu-item:hover, [data-skin="geo"] .k-menu-item[data-active] { background: color-mix(in srgb, var(--k-geo-c) 14%, transparent); color: var(--k-geo-c) }
+[data-skin="geo"] .k-table th { color: var(--k-geo-c); border-bottom-color: var(--k-border) }
+[data-skin="geo"] .k-table-hover tbody tr:hover td { background: color-mix(in srgb, var(--k-geo-c) 10%, transparent) }
+/* mono caps labels (as .k-hud-tag); fixed-height controls keep line-height: normal from base.css */
+[data-skin="geo"] :is(.k-btn, .k-label, .k-table th, .k-tab, .k-badge, .k-chip, .k-tag, .k-menu-item, .k-menu-title, .k-seg-item) {
+  font-family: var(--k-mono); text-transform: uppercase; letter-spacing: .12em; font-weight: 600;
+}
+[data-skin="geo"] :is(.k-btn, .k-tab, .k-badge, .k-chip, .k-menu-item, .k-seg-item) { line-height: normal }
+/* calm glow pulse on focused and selected controls */
+@keyframes k-geo-pulse { 50% { filter: drop-shadow(0 0 .375rem var(--k-geo-c)) } }
+[data-skin="geo"] :is(.k-btn:focus-visible, .k-tab[aria-selected="true"], .k-seg-item[aria-pressed="true"], .k-seg-item[aria-checked="true"], :is(.k-check, .k-radio, .k-switch):checked) {
+  animation: k-geo-pulse 3s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-skin="geo"], [data-skin="geo"] * { animation: none !important; transition-property: opacity, color, background-color, border-color !important }
+}
