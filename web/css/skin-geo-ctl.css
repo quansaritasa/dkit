@@ -28,6 +28,8 @@
 [data-skin="geo"] .k-bubble-me { --k-bubble-line: var(--k-geo-c); background: color-mix(in srgb, var(--k-geo-c) 18%, transparent); color: var(--k-geo-c) }
 [data-skin="geo"] .k-bubble::before { display: none }
 [data-skin="geo"] .k-bubble-typing > i { background: var(--k-geo-c) }
+/* task lists (agent steps, plans): the bubble frame, chamfer, quiet 1px line, inset glow; fill and radius stay the default skin's */
+[data-skin="geo"] .k-tasks { clip-path: var(--k-clip); border-color: var(--k-line); box-shadow: inset 0 0 .5rem color-mix(in srgb, var(--k-geo-c) 30%, transparent) }
 /* mono caps labels (as .k-hud-tag); fixed-height controls keep line-height: normal from base.css */
 [data-skin="geo"] :is(.k-btn, .k-label, .k-table th, .k-tab, .k-badge, .k-chip, .k-menu-item, .k-menu-title, .k-seg-item) {
   font-family: var(--k-mono); text-transform: uppercase; letter-spacing: .12em; font-weight: 600;
