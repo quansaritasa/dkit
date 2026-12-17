@@ -68,3 +68,86 @@
 [data-skin="geo"] .k-sidenav-item:hover { background: color-mix(in srgb, var(--k-geo-c) 10%, transparent); color: var(--k-geo-c) }
 [data-skin="geo"] .k-sidenav-item:is([aria-current="page"], [aria-selected="true"]) { background: color-mix(in srgb, var(--k-geo-c) 18%, transparent); color: var(--k-geo-c); box-shadow: inset 0 0 0 1px var(--k-geo-c), inset 0 0 .5rem color-mix(in srgb, var(--k-geo-c) 35%, transparent) }
 [data-skin="geo"] .k-sidebar-grip:is(:hover, :focus-visible)::after, [data-skin="geo"] .k-sidebar[data-resizing] .k-sidebar-grip::after { background: var(--k-geo-c); box-shadow: 0 0 .5rem var(--k-geo-c) }
+/* data grid (vtable) and table rows: outline frame, cyan mono caps header, hairline rows, cyan hover/selection */
+[data-skin="geo"] :is(.k-vtable, .k-table-wrap) { border-radius: 0; clip-path: var(--k-clip); border-color: var(--k-border); box-shadow: inset 0 0 .5rem color-mix(in srgb, var(--k-geo-c) 30%, transparent) }
+[data-skin="geo"] .k-vtable { background-color: color-mix(in srgb, var(--k-surface) 90%, transparent) }
+[data-skin="geo"] .k-vtable-th { color: var(--k-geo-c); font-family: var(--k-mono); letter-spacing: .12em; font-weight: 600 }
+[data-skin="geo"] .k-vtable-head, [data-skin="geo"] .k-vtable-row { border-bottom-color: var(--k-line) }
+[data-skin="geo"] .k-vtable-head { border-bottom-color: var(--k-border) }
+[data-skin="geo"] .k-vtable-row:hover { background: color-mix(in srgb, var(--k-geo-c) 10%, var(--k-surface)) }
+[data-skin="geo"] .k-vtable-row[aria-selected="true"], [data-skin="geo"] .k-table tr[aria-selected="true"] td { background: color-mix(in srgb, var(--k-geo-c) 18%, var(--k-surface)) }
+[data-skin="geo"] .k-vtable-body:focus-visible .k-vtable-active { outline-color: var(--k-geo-c) }
+[data-skin="geo"] :is(.k-vtable-grip:hover, .k-vtable-grip:focus-visible, .k-vtable-grip[data-drag]) { background: var(--k-geo-c); box-shadow: 0 0 .5rem var(--k-geo-c) }
+[data-skin="geo"] :is(.k-table th[aria-sort="ascending"], .k-table th[aria-sort="descending"], .k-vtable-th[aria-sort="ascending"], .k-vtable-th[aria-sort="descending"])::after { color: var(--k-geo-c) }
+[data-skin="geo"] .k-table td { border-bottom-color: var(--k-line) }
+[data-skin="geo"] .k-table-striped tbody tr:nth-child(even) td { background: color-mix(in srgb, var(--k-geo-c) 5%, transparent) }
+/* chamfer edge: clip-path removes the border on the two cut corners, so each gets a diagonal line (top-left, bottom-right), coloured by --k-edge-c. Frames that do not scroll: absolute. The table wrap scrolls: sticky, so the lines stay on the frame */
+[data-skin="geo"] :is(.k-vtable, .k-table-wrap, .k-stat, .k-filter, .k-fieldset, .k-dropzone-thumb, .k-bubble:not(.k-bubble-typing))::before,
+[data-skin="geo"] :is(.k-vtable, .k-table-wrap, .k-stat, .k-filter, .k-fieldset, .k-dropzone-thumb, .k-bubble:not(.k-bubble-typing))::after {
+  --k-edge: calc(var(--k-cut) - var(--k-bw)); content: ""; display: block; width: var(--k-edge); height: var(--k-edge); pointer-events: none; z-index: 5;
+  background: linear-gradient(to top left, transparent calc(50% - .5px), var(--k-edge-c, var(--k-border)) calc(50% - .5px) calc(50% + .5px), transparent calc(50% + .5px));
+}
+[data-skin="geo"] :is(.k-vtable, .k-stat, .k-filter, .k-fieldset, .k-dropzone-thumb, .k-bubble) { position: relative }
+[data-skin="geo"] :is(.k-vtable, .k-stat, .k-filter, .k-fieldset, .k-dropzone-thumb, .k-bubble)::before { position: absolute; top: 0; left: 0 }
+[data-skin="geo"] :is(.k-vtable, .k-stat, .k-filter, .k-fieldset, .k-dropzone-thumb, .k-bubble:not(.k-bubble-typing))::after { position: absolute; bottom: 0; right: 0 }
+[data-skin="geo"] .k-bubble::before { display: block; background-color: transparent }
+[data-skin="geo"] .k-bubble { --k-edge-c: var(--k-bubble-line) }
+[data-skin="geo"] .k-table-wrap::before { position: sticky; top: 0; left: 0; margin-bottom: calc(var(--k-edge) * -1) }
+[data-skin="geo"] .k-table-wrap::after { position: sticky; bottom: 0; margin: calc(var(--k-edge) * -1) 0 0 auto }
+/* stat, filter, fieldset, dropzone thumb: the same chamfered frame as the grid; the fieldset keeps its legend notch, so no inner glow there */
+[data-skin="geo"] :is(.k-stat, .k-filter, .k-fieldset, .k-dropzone-thumb) { border: var(--k-bw) solid var(--k-border); border-radius: 0; clip-path: var(--k-clip) }
+[data-skin="geo"] :is(.k-stat, .k-filter, .k-dropzone-thumb) { background: color-mix(in srgb, var(--k-surface) 90%, transparent); box-shadow: inset 0 0 .5rem color-mix(in srgb, var(--k-geo-c) 30%, transparent) }
+[data-skin="geo"] .k-stat-label { font-family: var(--k-mono); text-transform: uppercase; letter-spacing: .12em; color: var(--k-geo-c) }
+[data-skin="geo"] .k-stat-value { text-shadow: 0 0 .5rem color-mix(in srgb, var(--k-geo-c) 45%, transparent) }
+[data-skin="geo"] .k-fieldset > legend { font-family: var(--k-mono); letter-spacing: .12em; color: var(--k-geo-c) }
+[data-skin="geo"] .k-filter-row { border-bottom-color: var(--k-line) }
+[data-skin="geo"] .k-filter-foot { border-top-color: var(--k-border) }
+[data-skin="geo"] .k-dropzone-over { outline-color: var(--k-geo-c); background: color-mix(in srgb, var(--k-geo-c) 12%, transparent) }
+/* sparkline: cyan trace with mitred joins and a glow */
+[data-skin="geo"] .k-spark path { stroke-linejoin: miter; stroke-linecap: square; filter: drop-shadow(0 0 .1875rem var(--k-geo-c)) }
+/* dropzone target (a card while a file is dragged over): the dashed ring is cyan with a stronger glow, and the card line follows */
+[data-skin="geo"] .k-dropzone-over { outline-width: 1px; border-color: var(--k-geo-c); box-shadow: var(--k-glow), inset 0 0 .75rem color-mix(in srgb, var(--k-geo-c) 30%, transparent) }
+/* check, radio, switch: chamfered square, octagon and chamfered track (own small clip: the frame cut would swallow a 1.125rem box); blue mark with glow. Focus is an inset ring, as clip-path would cut an outline */
+[data-skin="geo"] :is(.k-check, .k-radio, .k-switch) { --k-ctl-clip: polygon(.25rem 0, 100% 0, 100% calc(100% - .25rem), calc(100% - .25rem) 100%, 0 100%, 0 .25rem); --k-geo-c: var(--k-geo-c2); --k-c: var(--k-geo-c); border-width: var(--k-bw); border-color: color-mix(in srgb, var(--k-geo-c) 55%, transparent); background: transparent; border-radius: 0; clip-path: var(--k-ctl-clip) }
+[data-skin="geo"] .k-radio { --k-ctl-clip: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%) }
+[data-skin="geo"] :is(.k-check, .k-radio, .k-switch):hover:not(:disabled) { border-color: var(--k-geo-c); box-shadow: inset 0 0 .375rem color-mix(in srgb, var(--k-geo-c) 30%, transparent) }
+[data-skin="geo"] :is(.k-check, .k-radio, .k-switch):focus-visible { outline: none; border-color: var(--k-geo-c); box-shadow: inset 0 0 0 1px var(--k-geo-c), inset 0 0 .5rem color-mix(in srgb, var(--k-geo-c) 45%, transparent) }
+[data-skin="geo"] :is(.k-check, .k-radio):is(:checked, :indeterminate), [data-skin="geo"] .k-switch:checked { background: color-mix(in srgb, var(--k-geo-c) 18%, transparent); border-color: var(--k-geo-c) }
+[data-skin="geo"] .k-check::before { border-color: var(--k-geo-c); filter: drop-shadow(0 0 .1875rem var(--k-geo-c)) }
+[data-skin="geo"] .k-radio::before { border-radius: 0; background: var(--k-geo-c); clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%); box-shadow: 0 0 .375rem var(--k-geo-c) }
+[data-skin="geo"] .k-switch::before { border-radius: 0; background: color-mix(in srgb, var(--k-geo-c) 55%, transparent); box-shadow: none }
+[data-skin="geo"] .k-switch:checked::before { background: var(--k-geo-c); box-shadow: 0 0 .375rem var(--k-geo-c) }
+/* choice label: mono caps like the other labels; cyan when its input is checked or focused */
+[data-skin="geo"] .k-choice { --k-geo-c: var(--k-geo-c2); font-family: var(--k-mono); text-transform: uppercase; letter-spacing: .08em; font-size: .85em }
+[data-skin="geo"] .k-choice:is(:hover, :has(:checked), :has(:focus-visible)) { color: var(--k-geo-c) }
+/* file input: dashed cyan frame, chamfered; the button is a square mono-caps cyan key */
+[data-skin="geo"] .k-file { border-radius: 0; clip-path: var(--k-clip); border-color: var(--k-border); background: transparent; font-family: var(--k-mono); letter-spacing: .04em }
+[data-skin="geo"] :is(.k-file:hover, .k-file.k-file-over) { border-color: var(--k-geo-c); background: color-mix(in srgb, var(--k-geo-c) 10%, transparent); box-shadow: inset 0 0 .5rem color-mix(in srgb, var(--k-geo-c) 30%, transparent) }
+[data-skin="geo"] .k-file::file-selector-button { border-radius: 0; background: transparent; border-color: var(--k-border); color: var(--k-geo-c); font-family: var(--k-mono); text-transform: uppercase; letter-spacing: .08em; font-size: .85em }
+/* context menu (kit.contextMenu is a .k-menu): chamfered frame with an inner glow (clip would cut the outer one), diagonal edge lines, square items */
+[data-skin="geo"] .k-menu { clip-path: var(--k-clip); box-shadow: inset 0 0 .5rem color-mix(in srgb, var(--k-geo-c) 30%, transparent) }
+[data-skin="geo"] .k-menu-item { border-radius: 0 }
+[data-skin="geo"] .k-menu-head { color: var(--k-geo-c); font-family: var(--k-mono); text-transform: uppercase; letter-spacing: .12em }
+/* chart card: the card that holds a chart gets the same frame; the chart tip, keys, bars and lines go square and glow */
+[data-skin="geo"] .k-card:has(.k-chart) { clip-path: var(--k-clip); position: relative; box-shadow: inset 0 0 .5rem color-mix(in srgb, var(--k-geo-c) 30%, transparent) }
+[data-skin="geo"] :is(.k-menu, .k-card:has(.k-chart))::before, [data-skin="geo"] :is(.k-menu, .k-card:has(.k-chart))::after {
+  --k-edge: calc(var(--k-cut) - var(--k-bw)); content: ""; position: absolute; display: block; width: var(--k-edge); height: var(--k-edge); pointer-events: none; z-index: 5;
+  background: linear-gradient(to top left, transparent calc(50% - .5px), var(--k-border) calc(50% - .5px) calc(50% + .5px), transparent calc(50% + .5px));
+}
+[data-skin="geo"] :is(.k-menu, .k-card:has(.k-chart))::before { top: 0; left: 0 }
+[data-skin="geo"] :is(.k-menu, .k-card:has(.k-chart))::after { bottom: 0; right: 0 }
+[data-skin="geo"] .k-chart-tip { border-radius: 0; clip-path: var(--k-clip); border-color: var(--k-border); background: color-mix(in srgb, var(--k-surface) 92%, transparent); box-shadow: inset 0 0 .5rem color-mix(in srgb, var(--k-geo-c) 30%, transparent); font-family: var(--k-mono) }
+[data-skin="geo"] :is(.k-chart-key, .k-chart-key-line) { border-radius: 0 }
+[data-skin="geo"] .k-chart-grid line { stroke: var(--k-line); stroke-dasharray: 2 4 }
+[data-skin="geo"] .k-chart-axis :is(line, path) { stroke: var(--k-border) }
+[data-skin="geo"] .k-chart-axis text, [data-skin="geo"] .k-chart-legend { font-family: var(--k-mono); letter-spacing: .06em }
+[data-skin="geo"] :is(.k-chart-bar, .k-chart-hbar) { rx: 0 }
+[data-skin="geo"] .k-chart-line { stroke-linejoin: miter; stroke-linecap: square }
+[data-skin="geo"] :is(.k-chart-line, .k-chart-bar, .k-chart-hbar) { filter: drop-shadow(0 0 .1875rem currentColor) }
+/* radial: the ring glows in its own colour, mono value */
+[data-skin="geo"] .k-radial { font-family: var(--k-mono); filter: drop-shadow(0 0 .25rem var(--k-c, var(--k-geo-c))) }
+/* timeline: cyan hairline spine, diamond nodes that glow, mono times */
+[data-skin="geo"] .k-timeline::before { width: 1px; background: var(--k-border) }
+[data-skin="geo"] .k-timeline { --k-tl-dot: .5rem }
+[data-skin="geo"] .k-timeline-item::before { top: .4375rem; border-radius: 0; transform: rotate(45deg); border-width: 1px; border-color: var(--k-c, var(--k-geo-c)); box-shadow: 0 0 .375rem var(--k-c, var(--k-geo-c)) }
+[data-skin="geo"] .k-timeline-time { font-family: var(--k-mono); letter-spacing: .08em; color: var(--k-geo-c) }
