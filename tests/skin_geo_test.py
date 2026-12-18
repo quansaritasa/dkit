@@ -103,6 +103,16 @@ class SkinGeo(unittest.TestCase):
             self.assertRegex(css, re.escape(SCOPE) + r" \{[^}]*" + re.escape(tok) + r": color-mix\([^;]*--k-geo-c", tok)
         self.assertNotRegex(css, r":is\([^)]*::", "pseudo-elements are invalid inside :is()")
 
+    def test_popups_take_window_frame(self):
+        """Dialog, window and popover get the outline surface (fill, cyan line, square) and float with glow + pop shadow."""
+        css = strip("".join(f.read_text() for f in FILES))
+        rules = re.findall(re.escape(SCOPE) + r" :is\(([^)]*)\) \{([^}]*)\}", css)
+        for cls in (".k-dialog", ".k-win", ".k-popover"):
+            for decl in ("background: color-mix(in srgb, var(--k-surface) 90%", "border-color: var(--k-border)", "border-radius: 0"):
+                self.assertTrue(any(re.search(re.escape(cls) + r"(?![\w-])", sel) and decl in body for sel, body in rules), f"{cls}: {decl}")
+            self.assertTrue(any(re.search(re.escape(cls) + r"(?![\w-])", sel) and "box-shadow: var(--k-glow), var(--k-shadow-pop)" in body
+                                for sel, body in rules), f"{cls}: glow + pop shadow")
+
     def test_accent_follows_color_scheme(self):
         self.assertIn("--k-geo-c: light-dark(", FILES[-1].read_text() + FILES[0].read_text())
 
