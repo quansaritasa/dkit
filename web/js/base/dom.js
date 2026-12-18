@@ -64,8 +64,16 @@ const ICONS = {
   logout: '<path d="M8 4H4v12h4M12 6l4 4-4 4M16 10H8"/>',
 };
 export const iconNames = Object.keys(ICONS);
+// Blank space left of each glyph's ink (half the stroke counted), in viewBox units of 20; measured from the rendered
+// paths (tests/icon_lead_test.py checks it). A button pulls a leading icon left by it (controls.css, --k-icon-lead).
+const LEAD = Object.fromEntries(("plus:3.1 minus:3.1 edit:3.1 copy:3.1 check:3.1 x:4.1 play:5.1 pause:6.1 stop:4.1 trash:3.1 " +
+  "caret:4.1 chevronRight:7.1 chevronLeft:6.1 up:4.1 down:4.1 sun:1.1 moon:2.6 search:3.1 settings:1 more:3.3 menu:2.1 " +
+  "refresh:3.1 undo:2.1 download:3.1 upload:3.1 folder:2.1 file:5.1 user:3.1 bell:3.6 info:2.1 warn:1.1 star:1.6 heart:3.1 " +
+  "link:0.3 external:3.1 calendar:2.1 today:2.1 clock:2.1 filter:2.1 chart:3.1 home:2.1 maximize:3.1 restore:3.1 logout:3.1")
+  .split(" ").map((p) => { const [k, v] = p.split(":"); return [k, +v]; }));
 export function icon(name, cls) {
   const s = el("span", { className: "k-icon" + (cls ? " " + cls : "") });
+  if (LEAD[name]) s.style.setProperty("--k-icon-lead", LEAD[name]);
   s.innerHTML = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONS[name] || "") + "</svg>";
   return s;
 }

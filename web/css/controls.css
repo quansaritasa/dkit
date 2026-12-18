@@ -46,6 +46,10 @@
 .k-btn-round { --k-btn-radius: var(--k-r-pill) }
 .k-btn-circle { --k-btn-radius: 50%; width: var(--k-btn-h, var(--k-h)); padding: 0 }
 .k-btn-square { width: var(--k-btn-h, var(--k-h)); padding: 0 }
+/* icon + label: the leading icon gives up the blank space left of its glyph (--k-icon-lead, set by icon() in viewBox units of 20; the svg is 1.05em),
+   so the ink sits as far from the left edge as the label sits from the right. Icon-only shapes stay centred. */
+.k-btn:not(.k-btn-square, .k-btn-round, .k-btn-circle, .k-btn-link) > .k-icon:first-child,
+.k-btn:not(.k-btn-square, .k-btn-round, .k-btn-circle, .k-btn-link) > [data-icon]:first-child > .k-icon:first-child { margin-inline-start: calc(var(--k-icon-lead, 0) * -1.05em / 20) }
 .k-btn-block { display: flex; width: 100% }
 /* toggle button: aria-pressed (kit.js flips it on .k-btn-toggle) */
 .k-btn[aria-pressed="true"] { background: var(--k-c-soft); --k-rest-line: var(--k-c-line); color: var(--k-c-text); --k-btn-shadow: inset 0 1px 2px #0000001a }
