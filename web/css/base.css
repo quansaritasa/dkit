@@ -51,3 +51,7 @@ button, input, select, textarea { font: inherit; color: inherit }
    would lift every class in the list above (0,1,0) and beat later single-class line-height rules. */
 .k-accordion > summary, .k-table th { line-height: normal }
 .k-file::file-selector-button { line-height: normal }
+/* macOS controls are narrower: the compensated spacing tokens keep side padding at its Windows pixel size, which reads wide beside the smaller mac type, so inline padding is cut to 70%. Heights are untouched. */
+html[data-os="mac"] .k-btn:not(.k-btn-link) { padding-inline: calc(var(--k-btn-px, var(--k-s-3)) * .7) }
+html[data-os="mac"] :is(.k-input, .k-select, .k-seg-item) { padding-inline: calc(var(--k-s-3) * .7) }
+html[data-os="mac"] .k-textarea { padding-inline: calc(var(--k-s-3) * .7) }
