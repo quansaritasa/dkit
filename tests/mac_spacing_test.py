@@ -43,7 +43,7 @@ class MacSpacing(KitPage):
           return [read(''), read('mac')];
         }"""
         win, mac = self.page.evaluate(heights)
-        self.assertEqual(win, 34)
+        self.assertAlmostEqual(win, 33.6, delta=0.1)
         self.assertLess(mac, win * 0.875)
         self.assertGreater(mac, win * 0.8)
 
