@@ -54,4 +54,4 @@ button, input, select, textarea { font: inherit; color: inherit }
 /* macOS controls are narrower: side padding of buttons, fields and menu rows is fixed at .32rem (4.5px at the 14px mac root). Heights are untouched. */
 html[data-os="mac"] { --k-pad-x: .32rem }
 html[data-os="mac"] .k-btn:not(.k-btn-link) { padding-inline: var(--k-pad-x) }
-html[data-os="mac"] :is(.k-input, .k-select, .k-textarea, .k-seg-item, .k-menu-item) { padding-inline: var(--k-pad-x) }
+html[data-os="mac"] :is(.k-select, .k-seg-item, .k-menu-item) { padding-inline: var(--k-pad-x) }
