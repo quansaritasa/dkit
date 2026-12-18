@@ -23,7 +23,7 @@ Anything with a fixed height or `min-height` and one line of text (buttons, tabs
 ## 4. Layout is fluid
 - No absolute `max-width` on controls and panels. Overlays (menu, popover, toast) and `.k-bubble` keep their caps.
 - Use `%`, `fr`, `minmax()`, `clamp()`; full-height shells use `dvh`.
-- Check the macOS root scale (`html[data-os="mac"]`, 87.5%) as well as Windows.
+- Check the macOS root scale (`html[data-os="mac"]`, 87.5%, spacing tokens `--k-s-1..6` scaled by 1/.875 to match Windows gaps) as well as Windows.
 
 ## 5. Naming
 Follow "Naming: how to pick a control and an effect" in `docs/reference.md`: `k-<control>`, `k-<control>-<intent|style|size>`, state through native/ARIA attributes only (`[aria-selected]`, `[open]`, `:disabled`), never an ad hoc `.active` class.
