@@ -26,7 +26,7 @@ go run ./cmd/web        # then open the address it prints
 | Charts | Line, area, bar, donut, pie and more as SVG, with draw-in animation (off under reduced motion) |
 | Hosts | One transport contract (`kit.call`, `kit.on`) for Go, Electron and Tauri; the page never changes between them |
 | Extras | Optional markdown pack, optional UI inspector, optional color picker, QR code dialog to open the app from a phone |
-| Accessibility | Reduced-motion support, rem-based type and spacing that follow the user's font size |
+| Accessibility | Reduced-motion support, rem-based type and spacing that follow the user's font size (macOS root scales to 87.5%, spacing tokens compensate so gaps keep their pixel size) |
 
 ## Skins
 
