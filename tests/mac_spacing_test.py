@@ -29,6 +29,24 @@ class MacSpacing(KitPage):
             with self.subTest(token="--k-s-%d" % i):
                 self.assertAlmostEqual(w, m, delta=0.1)
 
+    def test_mac_controls_smaller_windows_unchanged(self):
+        heights = """() => {
+          const read = os => {
+            if (os) document.documentElement.dataset.os = os; else delete document.documentElement.dataset.os;
+            const b = document.createElement('button');
+            b.className = 'k-btn';
+            document.body.appendChild(b);
+            const h = b.getBoundingClientRect().height;
+            b.remove();
+            return h;
+          };
+          return [read(''), read('mac')];
+        }"""
+        win, mac = self.page.evaluate(heights)
+        self.assertEqual(win, 34)
+        self.assertLess(mac, win * 0.875)
+        self.assertGreater(mac, win * 0.8)
+
     def test_root_font_stays_87_5_percent(self):
         self.page.evaluate("() => { document.documentElement.dataset.os = 'mac' }")
         self.assertEqual(self.page.evaluate("() => getComputedStyle(document.documentElement).fontSize"), "14px")
