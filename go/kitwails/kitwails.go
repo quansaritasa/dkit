@@ -5,6 +5,7 @@ package kitwails
 
 import (
 	"context"
+	"net/http"
 	"reflect"
 	"sync/atomic"
 
@@ -79,7 +80,7 @@ func Run(a kit.App, o Options) error {
 		Name:           a.Name,
 		Description:    a.Title,
 		Services:       []application.Service{application.NewService(&Bridge{router: a.Router})},
-		Assets:         application.AssetOptions{Handler: application.BundledAssetFileServer(kit.Assets(a, kit.Transport{Mode: "wails", Bridge: BridgeMethod()}))},
+		Assets:         application.AssetOptions{Handler: openAssets(application.BundledAssetFileServer(kit.Assets(a, kit.Transport{Mode: "wails", Bridge: BridgeMethod()})))},
 		Mac:            application.MacOptions{ApplicationShouldTerminateAfterLastWindowClosed: !o.Tray},
 		ShouldQuit:     func() bool { quitting.Store(true); return true },
 		OnShutdown:     func() { quitting.Store(true) },
@@ -130,4 +131,12 @@ func addTray(app *application.App, win *application.WebviewWindow, title string,
 // windowsOptions copies the Windows-only settings into the Wails options.
 func windowsOptions(o Options) application.WindowsOptions {
 	return application.WindowsOptions{AdditionalBrowserArgs: o.BrowserArgs}
+}
+
+// openAssets lets a sandboxed iframe (opaque origin) load module scripts from the page files, which are open to all.
+func openAssets(h http.Handler) http.Handler {
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Access-Control-Allow-Origin", "*")
+		h.ServeHTTP(w, r)
+	})
 }

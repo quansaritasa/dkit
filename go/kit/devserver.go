@@ -29,6 +29,8 @@ func HTTPHandler(app App, token string) http.Handler {
 	files := http.FileServerFS(Assets(app, Transport{Mode: "http"}))
 	mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Cache-Control", "no-store")
+		// page files are open to all; a sandboxed iframe (opaque origin) needs this to load its module scripts
+		w.Header().Set("Access-Control-Allow-Origin", "*")
 		files.ServeHTTP(w, r)
 	})
 	mux.HandleFunc("POST /kit/call", func(w http.ResponseWriter, r *http.Request) {

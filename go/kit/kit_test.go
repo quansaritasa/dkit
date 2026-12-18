@@ -70,6 +70,19 @@ func TestRouterBindAndErrors(t *testing.T) {
 	r.Handle("hello", nil)
 }
 
+func TestDevServerOpensPageFiles(t *testing.T) {
+	srv := httptest.NewServer(HTTPHandler(testApp(), "tok"))
+	defer srv.Close()
+	res, err := http.Get(srv.URL + "/")
+	if err != nil {
+		t.Fatal(err)
+	}
+	res.Body.Close()
+	if got := res.Header.Get("Access-Control-Allow-Origin"); got != "*" {
+		t.Fatalf("a sandboxed iframe needs CORS on page files, got %q", got)
+	}
+}
+
 func TestDevServer(t *testing.T) {
 	srv := httptest.NewServer(HTTPHandler(testApp(), "tok"))
 	defer srv.Close()
