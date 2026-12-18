@@ -42,7 +42,9 @@
 .k-dialog-max[open] { display: flex; flex-direction: column }
 .k-dialog-max .k-dialog-body { flex: 1; min-height: 0; overflow: auto }
 .k-dialog-body { padding: var(--k-s-4) var(--k-s-5) var(--k-s-2); white-space: pre-wrap; overflow-wrap: anywhere }
-.k-dialog-title { font-weight: 700; color: var(--k-ink); margin-bottom: var(--k-s-2); font-size: var(--k-fs-lg) }
+/* Title and detail must not read alike: the title is a larger heading over a hairline, the detail is smaller muted text */
+.k-dialog-title { font-weight: 700; color: var(--k-ink); font-size: var(--k-fs-xl); line-height: 1.3; padding-bottom: var(--k-s-3); margin-bottom: var(--k-s-3); border-bottom: var(--k-bw) solid var(--k-line) }
+.k-dialog-text { color: var(--k-muted); font-size: var(--k-fs-md); line-height: 1.55 }
 .k-dialog-foot { display: flex; justify-content: flex-end; gap: var(--k-s-2); padding: var(--k-s-4) var(--k-s-5) var(--k-s-4) }
 /* Phone width: small margin and padding, and the width cap leaves 4px each side, so a dialog (max included) uses the screen. */
 @media (max-width: 40em) {

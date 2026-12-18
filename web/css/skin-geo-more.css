@@ -154,3 +154,5 @@
 [data-skin="geo"] .k-timeline { --k-tl-dot: .5rem }
 [data-skin="geo"] .k-timeline-item::before { top: .4375rem; border-radius: 0; transform: rotate(45deg); border-width: 1px; border-color: var(--k-c, var(--k-geo-c)); box-shadow: 0 0 .375rem var(--k-c, var(--k-geo-c)) }
 [data-skin="geo"] .k-timeline-time { font-family: var(--k-mono); letter-spacing: .08em; color: var(--k-geo-c) }
+/* dialog: the title is a mono caps cyan heading over a cyan hairline, so it never reads like the muted detail under it */
+[data-skin="geo"] .k-dialog-title { font-family: var(--k-mono); text-transform: uppercase; letter-spacing: .08em; font-size: var(--k-fs-lg); color: var(--k-geo-c); border-bottom-color: color-mix(in srgb, var(--k-geo-c) 40%, transparent) }

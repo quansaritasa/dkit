@@ -19,7 +19,9 @@ export function dialog({ title = "", body = "", buttons = [{ label: "OK", value:
     };
     const btns = buttons.map((b) => { const x = btn(b.variants || "", b.icon, b.label); x.onclick = () => done(b.value); return x; });
     const head = movable ? windowize(d, title) : null;
-    d.append(el("div", { className: "k-dialog-body" }, head || (title ? el("div", { className: "k-dialog-title", textContent: title }) : null), body),
+    // A string body is the detail under the title: its own block, so CSS can set it apart from the title.
+    const main = typeof body === "string" ? (body ? el("div", { className: "k-dialog-text", textContent: body }) : null) : body;
+    d.append(el("div", { className: "k-dialog-body" }, head || (title ? el("div", { className: "k-dialog-title", textContent: title }) : null), main),
       el("div", { className: "k-dialog-foot" }, ...btns));
     d.oncancel = (e) => { e.preventDefault(); done(null); };
     closeOutside(d, () => done(null));
