@@ -216,8 +216,8 @@ $("sections").append(section("Overlays",
     btn("", "settings", "Right drawer", { onclick: () => kit.drawer({ title: "Settings", side: "right", body: el("div", { className: "k-stack" }, el("label", { className: "k-choice" }, el("input", { type: "checkbox", role: "switch", className: "k-switch", checked: true }), "Auto refresh")) }) })),
   row("Settings popup (window)|kit.settings", btn("", "settings", "Settings window", { id: "demo-settings", onclick: () => kit.settings({
     sections: [
-      { id: "general", label: "General", group: "Settings", desc: "Basic preferences.", render: () => kit.settingsGroup("General", kit.settingsRow("Enable telemetry", "Share usage data to help improve the app.", el("input", { type: "checkbox", role: "switch", className: "k-switch" })), kit.settingsRow("Marketing emails", "Receive product updates and tips.", el("input", { type: "checkbox", role: "switch", className: "k-switch" }))) },
-      { id: "appearance", label: "Appearance", group: "Settings", render: () => kit.settingsGroup("Theme", kit.settingsRow("Dark mode", "Follow the kit theme.", btn("sm", "moon", "Toggle", { onclick: () => kit.theme && kit.theme() }))) },
+      { id: "general", label: "General", desc: "Basic preferences.", render: () => kit.settingsGroup("General", kit.settingsRow("Enable telemetry", "Share usage data to help improve the app.", el("input", { type: "checkbox", role: "switch", className: "k-switch" })), kit.settingsRow("Marketing emails", "Receive product updates and tips.", el("input", { type: "checkbox", role: "switch", className: "k-switch" }))) },
+      { id: "appearance", label: "Appearance", render: () => kit.settingsGroup("Theme", kit.settingsRow("Dark mode", "Follow the kit theme.", btn("sm", "moon", "Toggle", { onclick: () => kit.theme && kit.theme() }))) },
       { id: "account", label: "Account", title: "Account", desc: "Manage your plan and credentials.", render: () => kit.settingsGroup("Account", kit.settingsRow("Email", "you@example.com", btn("sm", null, "Sign out"))) },
     ],
     user: { name: "Dao Minh Ngoc", email: "you@example.com", section: "account" },
