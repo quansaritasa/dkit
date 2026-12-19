@@ -55,4 +55,3 @@ button, input, select, textarea { font: inherit; color: inherit }
 html[data-os="mac"] { --k-pad-x: .32rem }
 html[data-os="mac"] .k-btn:not(.k-btn-link) { padding-inline: var(--k-pad-x) }
 html[data-os="mac"] :is(.k-seg-item, .k-menu-item) { padding-inline: var(--k-pad-x) }
-html[data-os="mac"] .k-select:not([multiple]) { padding-left: var(--k-pad-x) } /* right padding stays: it clears the arrow icon */
