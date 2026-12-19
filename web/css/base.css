@@ -51,7 +51,7 @@ button, input, select, textarea { font: inherit; color: inherit }
    would lift every class in the list above (0,1,0) and beat later single-class line-height rules. */
 .k-accordion > summary, .k-table th { line-height: normal }
 .k-file::file-selector-button { line-height: normal }
-/* macOS controls are narrower: side padding of buttons, fields and menu rows is fixed at .32rem (4.5px at the 14px mac root). Heights are untouched. */
-html[data-os="mac"] { --k-pad-x: .32rem }
+/* macOS controls are narrower: side padding of buttons, fields and menu rows is fixed at .4286rem (6px at the 14px mac root). Heights are untouched. */
+html[data-os="mac"] { --k-pad-x: .4286rem }
 html[data-os="mac"] .k-btn:not(.k-btn-link) { padding-inline: var(--k-pad-x) }
 html[data-os="mac"] :is(.k-seg-item, .k-menu-item) { padding-inline: var(--k-pad-x) }
