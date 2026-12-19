@@ -4,15 +4,24 @@ import { el, mods } from "../base/dom.js";
 const POSITIONS = ["top-left", "top-center", "top-right", "bottom-left", "bottom-center", "bottom-right"];
 const cfg = { position: "bottom-right", ms: 3500 };
 let host = null;
+const top = typeof HTMLElement !== "undefined" && !!HTMLElement.prototype.showPopover;
+
+// raise puts the stack back on top of the top layer: a modal dialog opened after it would otherwise cover it.
+function raise() {
+  if (!top) return;
+  if (host.matches(":popover-open")) host.hidePopover();
+  host.showPopover();
+}
 
 // accept old/short words: ok->success, bad->danger
 const intentOf = (w) => ({ ok: "success", bad: "danger", error: "danger", warning: "warn" }[w] || w || "info");
 
 // ms <= 0 or Infinity: stays until clicked. Omit ms to use the configured default.
 export function toast(msg, intent = "info", ms = cfg.ms) {
-  if (!host || !host.isConnected) host = document.body.appendChild(el("div", { className: "k-toasts", role: "status", ariaLive: "polite" }));
+  if (!host || !host.isConnected) host = document.body.appendChild(el("div", { className: "k-toasts", role: "status", ariaLive: "polite", attrs: { popover: top ? "manual" : null } }));
   host.dataset.pos = cfg.position;
   const t = host.appendChild(el("div", { className: mods("k-toast", intentOf(intent)), textContent: msg }));
+  raise();
   let closing = false;
   let auto = 0;
   const close = () => {
