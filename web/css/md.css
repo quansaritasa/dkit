@@ -1,0 +1,4 @@
+/* md.css — overrides the optional unlayered kit/md theme stylesheet so .md-view sits flush inside .k-doc and .k-chat-bot.
+   Imported unlayered in kit.css so it wins over unlayered web/md/themes/*.css by specificity (.md-view.md-editor > .md-editor). */
+.md-view.md-editor { max-width: none; width: 100%; margin: 0; padding: var(--k-s-4) var(--k-s-5); min-height: 0; border: 0; box-shadow: none; background: transparent; border-radius: 0 }
+.k-chat-bot .md-view.md-editor { padding: 0 }

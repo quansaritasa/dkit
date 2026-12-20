@@ -22,9 +22,11 @@ export function settingsSearch({ sections, pane, list, items, show, current }) {
     hits = sections.map((s) => {
       const open = el("button", { type: "button", className: "k-btn k-btn-sm k-btn-flat", textContent: "Open", onclick: () => { clear(); show(s.id); } });
       const head = el("div", { className: "k-set-hit-head" }, el("h2", { className: "k-h2", textContent: s.title || s.label }), open);
-      const block = el("section", { className: "k-stack k-gap-4 k-set-hit", attrs: { "data-id": s.id } }, head, s.render ? s.render() : "");
+      const out = s.render ? s.render() : "";
+      const block = el("section", { className: "k-stack k-gap-4 k-set-hit", attrs: { "data-id": s.id } }, head, out);
       root.append(block);
-      return { s, block, ctx: [s.label, s.title, s.desc, s.group].filter(Boolean).join(" ") };
+      const destroy = typeof s.destroy === "function" ? () => s.destroy() : out && typeof out.destroy === "function" ? () => out.destroy() : null;
+      return { s, block, destroy, ctx: [s.label, s.title, s.desc, s.group].filter(Boolean).join(" ") };
     });
     root.append(el("p", { className: "k-muted k-set-none", hidden: true }));
     pane.replaceChildren(root);
@@ -92,9 +94,12 @@ export function settingsSearch({ sections, pane, list, items, show, current }) {
 
   function clear() {
     clearTimeout(timer);
+    cancelAnimationFrame(frame); frame = 0;
     input.value = ""; words = [];
     if (!hits) return;
-    watch.disconnect(); hits = null;
+    const prev = hits; hits = null;
+    if (watch) { watch.disconnect(); watch = null; }
+    for (const h of prev) if (h.destroy) { try { h.destroy(); } catch { /* ignore */ } }
     for (const b of items.values()) b.hidden = false;
     navTitles(); mark();
   }

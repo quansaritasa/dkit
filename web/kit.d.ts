@@ -41,10 +41,10 @@ export function busy<T>(button: HTMLElement, promise: Promise<T>): Promise<T>;
 export function copyBtn(label: string, getText: string | (() => string), props?: ElProps): HTMLButtonElement;
 
 // ---------- Format & Store ----------
-export function fmtDur(ms: number): string;
-export function fmtNum(n: number): string;
+export function fmtDur(sec: number): string;
+export function fmtNum(n: number, opts?: Intl.NumberFormatOptions): string;
 export function statusClass(status: string): string;
-export function statusPill(status: string, text?: string): HTMLSpanElement;
+export function statusPill(status: string): HTMLSpanElement;
 export const store: {
   get<T = unknown>(key: string, fallback?: T): T;
   set(key: string, value: unknown): void;
@@ -157,9 +157,20 @@ export interface TableColumn<R = Record<string, unknown>> {
 export function table<R extends Record<string, unknown>>(columns: TableColumn<R>[], rows: R[], opts?: { variants?: string; sortable?: boolean; onRow?: (row: R, tr: HTMLTableRowElement) => void }): HTMLDivElement;
 export function pagination(opts?: { pages?: number; page?: number; onChange?: (page: number) => void }): HTMLElement;
 export function rating(opts?: { name?: string; max?: number; value?: number; size?: "" | "sm" | "lg"; label?: string; onChange?: (value: number) => void }): HTMLDivElement & { value: number };
-export function avatar(opts?: { name?: string; src?: string; size?: "" | "sm" | "lg"; status?: string }): HTMLSpanElement;
-export function bubble(opts?: Record<string, unknown>): HTMLDivElement;
-export function bounce(el: Element, opts?: { scale?: number }): { detach(): void };
+export function avatar(opts?: { name?: string; src?: string; size?: "" | "sm" | "lg" | "xl"; presence?: "" | "online" | "busy" | "away" | "offline"; square?: boolean }): HTMLSpanElement;
+export function bubble(opts?: { text?: string; me?: boolean; tip?: "" | "top" | "bottom" | "left" | "right"; at?: string | number; end?: boolean; typing?: boolean | number; delay?: number }): HTMLDivElement & { say(text: string): void; cancel(): void };
+export interface BounceOptions {
+  scale?: number;
+  over?: number;
+  press?: number;
+  release?: number;
+  eager?: boolean;
+  to?: (matched: Element) => Element | null;
+}
+export const bounce: {
+  attach(root: EventTarget & { contains(node: Node | null): boolean }, selector: string, opts?: BounceOptions): () => void;
+  play(el: Element | null, opts?: Omit<BounceOptions, "to">): void;
+};
 
 // ---------- Widgets ----------
 export type DateDisabledRule = string | [string | null, string | null] | ((iso: string) => boolean);
@@ -256,14 +267,15 @@ export interface ChartSpec {
   height?: number;
   format?: (v: unknown) => string;
   axisFormat?: (v: number) => string;
-  yMin?: number;
+  yMin?: number | "auto";
+  yMax?: number;
   xMin?: number;
   xLabel?: string;
   yLabel?: string;
   table?: boolean;
   legend?: boolean;
   title?: string;
-  center?: { value: string; label?: string };
+  center?: false | { value: string; label?: string };
 }
 export function chart(target: string | Element, spec: ChartSpec): { el: Element; update(next: Partial<ChartSpec>): void; destroy(): void };
 export function sparkline(data: (number | null | undefined)[], opts?: { slot?: number; width?: number; height?: number; area?: boolean }): SVGSVGElement;

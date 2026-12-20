@@ -22,7 +22,7 @@ export function dialog({ title = "", body = "", buttons = [{ label: "OK", value:
     const btns = buttons.map((b) => { const x = btn(b.variants || "", b.icon, b.label); x.onclick = () => done(b.value); return x; });
     const titleId = title ? "k-dlg-t-" + ++dlgSeq : "";
     const head = movable ? windowize(d, title) : (title ? el("div", { className: "k-dialog-title", textContent: title }) : null);
-    if (head && titleId) { head.id = titleId; d.setAttribute("aria-labelledby", titleId); }
+    if (head && titleId) { (head.querySelector(".k-dialog-grip") || head).id = titleId; d.setAttribute("aria-labelledby", titleId); }
     // A string body is the detail under the title: its own block, so CSS can set it apart from the title.
     const main = typeof body === "string" ? (body ? el("div", { className: "k-dialog-text", textContent: body }) : null) : body;
     d.append(el("div", { className: "k-dialog-body" }, head, main),

@@ -18,7 +18,8 @@
 @import url("css/filter.css") layer(dkit.kit);
 @import url("css/window.css") layer(dkit.kit);
 @import url("css/chart.css") layer(dkit.kit);
-@import url("css/color.css") layer(dkit.kit);
+@import url("css/color.css");
+@import url("css/md.css");
 @import url("css/chatbox.css") layer(dkit.kit);
 @import url("css/hud.css") layer(dkit.kit);
 @import url("css/skin-geo.css") layer(dkit.skin);

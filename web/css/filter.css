@@ -8,5 +8,5 @@
 .k-filter-dot { width: .5em; height: .5em }
 .k-filter-foot { display: flex; align-items: center; gap: var(--k-s-3); padding: var(--k-s-3) var(--k-s-4); border-top: var(--k-bw) solid var(--k-border) }
 .k-filter-chips { display: flex; flex-wrap: wrap; gap: var(--k-s-2); flex: 1; min-width: 0 }
-.k-filter-chips .k-chip { border-radius: var(--k-r-pill); background: var(--k-accent-soft); color: var(--k-accent); box-shadow: inset 0 0 0 1px var(--k-accent) }
+.k-filter-chips .k-chip { border-radius: var(--k-r-pill); background: var(--k-accent-soft); color: var(--k-accent-text); box-shadow: inset 0 0 0 1px var(--k-accent) }
 @media (max-width: 40em) { .k-filter-row { grid-template-columns: 1fr; gap: var(--k-s-1) } }

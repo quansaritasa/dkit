@@ -27,7 +27,7 @@ button, input, select, textarea { font: inherit; color: inherit }
 .k-h2 { font-size: var(--k-fs-xl); font-weight: 650; letter-spacing: -.018em }
 .k-h3 { font-size: var(--k-fs-lg); font-weight: 600; letter-spacing: -.01em }
 .k-label { font-size: var(--k-fs-xs); font-weight: 650; letter-spacing: .05em; text-transform: uppercase; color: var(--k-muted) }
-.k-link { color: var(--k-accent); text-decoration: none; cursor: pointer; border-radius: var(--k-r-xs); transition: color var(--k-fx-speed) var(--k-ease-ctl) }
+.k-link { color: var(--k-accent-text); text-decoration: none; cursor: pointer; border-radius: var(--k-r-xs); transition: color var(--k-fx-speed) var(--k-ease-ctl) }
 .k-link:hover { color: var(--k-accent-hover); text-decoration: underline; text-underline-offset: 3px }
 .k-mono { font-family: var(--k-mono) } .k-muted { color: var(--k-muted) } .k-faint { color: var(--k-faint) } .k-strong { color: var(--k-ink); font-weight: 600 }
 .k-small { font-size: var(--k-fs-sm) } .k-tabular { font-variant-numeric: tabular-nums }
@@ -66,8 +66,8 @@ html[data-os="mac"] :is(.k-seg-item, .k-menu-item) { padding-inline: var(--k-pad
 /* Windows High Contrast (forced-colors): box-shadow and backgrounds are stripped, so preserve borders, check marks and focus rings. */
 @media (forced-colors: active) {
   :focus-visible, .k-input:focus, .k-select:focus, .k-textarea:focus { outline: 2px solid Highlight !important; outline-offset: 2px }
-  .k-check:checked, .k-check:indeterminate, .k-radio:checked, .k-switch:checked { background: Highlight; border-color: Highlight; forced-color-adjust: none }
-  .k-switch::before { background: CanvasText; forced-color-adjust: none }
-  .k-switch:checked::before { background: HighlightText }
-  .k-progress::-webkit-progress-value, .k-progress::-moz-progress-bar { background: Highlight }
+  .k-check:checked, .k-check:indeterminate, .k-radio:checked, .k-switch:checked { background: Highlight !important; border-color: Highlight !important; forced-color-adjust: none }
+  .k-switch::before { background: CanvasText !important; forced-color-adjust: none }
+  .k-switch:checked::before { background: HighlightText !important }
+  .k-progress::-webkit-progress-value, .k-progress::-moz-progress-bar { background: Highlight !important }
 }

@@ -1,6 +1,6 @@
 {
   "name": "@quansaritasa/dkit-electron",
-  "version": "0.8.0",
+  "version": "0.8.1",
   "description": "dkit host for Electron: method router over IPC, event emit, app:// protocol serving /kit/",
   "license": "MIT",
   "repository": {
@@ -16,7 +16,8 @@
   "exports": {
     ".": {
       "types": "./index.d.ts",
-      "require": "./main.cjs"
+      "require": "./main.cjs",
+      "default": "./main.cjs"
     },
     "./preload.cjs": "./preload.cjs"
   },

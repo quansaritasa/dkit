@@ -20,7 +20,7 @@ export function setTransport(t) {
   gen++;
   if (transport && transport !== t && typeof transport.close === "function") transport.close();
   transport = t;
-  detecting = Promise.resolve(t);
+  detecting = t ? Promise.resolve(t) : null;
   wired.clear();
   if (t && typeof t.listen === "function") {
     for (const [name, set] of handlers) if (set.size) { wired.add(name); t.listen(name, (data) => dispatch(name, data)); }
@@ -96,11 +96,13 @@ export function httpTransport(base = "") {
       for (;;) {
         const { done, value } = await rd.read();
         if (done) break;
-        buf += dec.decode(value, { stream: true }).replace(/\r\n/g, "\n");
+        buf = (buf + dec.decode(value, { stream: true })).replace(/\r\n/g, "\n").replace(/\r(?!$)/g, "\n");
         for (let i; (i = buf.indexOf("\n\n")) >= 0; ) {
           const chunk = buf.slice(0, i);
           buf = buf.slice(i + 2);
-          for (const line of chunk.split("\n")) if (line.startsWith("data:")) emit(line.slice(5).trim());
+          const data = [];
+          for (const line of chunk.split("\n")) if (line.startsWith("data:")) data.push(line.slice(line[5] === " " ? 6 : 5));
+          if (data.length) emit(data.join("\n"));
         }
       }
     } catch { /* reconnect unless closed */ }
@@ -163,7 +165,7 @@ export function on(name, fn) {
   handlers.get(name).add(fn);
   const myGen = gen;
   detect().then((t) => {
-    if (gen !== myGen || !handlers.get(name)?.size || wired.has(name)) return;
+    if (gen !== myGen || !t || typeof t.listen !== "function" || !handlers.get(name)?.size || wired.has(name)) return;
     wired.add(name);
     t.listen(name, (data) => dispatch(name, data));
   }).catch(() => {});

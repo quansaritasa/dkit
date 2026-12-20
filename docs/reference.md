@@ -343,7 +343,7 @@ Not run in default CI:
 
 ## Versioning
 
-Tag `v0.8.0` (root module: web, md, inspector, color, go/kit) and `go/kitwails/v0.8.0` (Go's submodule tag format). npm packages (`@quansaritasa/dkit`, `@quansaritasa/dkit-electron`) and the Rust crate (`dkit-tauri`) use the same version number.
+Tag `vX.Y.Z` for the root module (web, md, inspector, color, `go/kit`), npm packages (`@quansaritasa/dkit`, `@quansaritasa/dkit-electron`), and Rust crate (`dkit-tauri`). The Go submodule `go/kitwails` is versioned independently under Go's submodule tag format `go/kitwails/vX.Y.Z`.
 
 ## Skins
 

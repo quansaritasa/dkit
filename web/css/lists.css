@@ -75,6 +75,5 @@
 .k-bubble-typing > i:nth-child(2) { animation-delay: .15s } .k-bubble-typing > i:nth-child(3) { animation-delay: .3s }
 @keyframes k-bubble-dot { 30% { transform: translateY(-4px); opacity: 1 } 60%, 100% { transform: none; opacity: .4 } }
 
-/* ---------- Markdown view (kit.markdown + kit/md pack) ---------- */
+/* ---------- Markdown view (kit.markdown + kit/md pack; .md-view.md-editor reset lives unlayered in md.css) ---------- */
 .k-doc:has(.md-view) { padding: 0; background: var(--k-surface); border-radius: var(--k-r-lg) }
-.md-view.md-editor { max-width: none; width: 100%; margin: 0; padding: var(--k-s-4) var(--k-s-5); min-height: 0; border: 0; box-shadow: none; background: transparent; border-radius: 0 }

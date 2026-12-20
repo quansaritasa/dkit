@@ -54,7 +54,8 @@ export function palette({ items = [], placeholder = "Type a command…", recent 
   open = true;
   return new Promise((resolve) => {
     const prev = document.activeElement;
-    const all = (typeof items === "function" ? items() : items) || [];
+    let all;
+    try { all = (typeof items === "function" ? items() : items) || []; } catch (e) { open = false; throw e; }
     const d = el("dialog", { className: "k-dialog k-palette", ariaLabel: placeholder });
     const listId = "k-palette-list";
     const input = el("input", { className: "k-input k-palette-input", type: "text", placeholder, ariaLabel: placeholder, spellcheck: false, autocomplete: "off", attrs: { role: "combobox", "aria-expanded": "true", "aria-controls": listId, "aria-autocomplete": "list" } });

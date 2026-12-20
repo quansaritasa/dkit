@@ -129,7 +129,7 @@ export function settings({ title = "Settings", sections = [], user, active, onUs
     pane.scrollTop = 0;
   }
   const modF = (e) => { if ((e.metaKey || e.ctrlKey) && !e.altKey && e.key.toLowerCase() === "f") { e.preventDefault(); find.input.focus(); find.input.select(); } }; // Mod+F jumps to the search box
-  const onClose = () => { teardown(); document.removeEventListener("keydown", modF); if (rest.onClose) rest.onClose(); };
+  const onClose = () => { find.clear(); teardown(); document.removeEventListener("keydown", modF); if (rest.onClose) rest.onClose(); };
   const w = win({ title, body: [find.bar, el("div", { className: "k-win-set-main" }, nav, pane)], flush: true, ...rest, onClose });
   w.body.classList.add("k-win-set");
   document.addEventListener("keydown", modF);

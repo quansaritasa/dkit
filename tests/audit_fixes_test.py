@@ -143,6 +143,126 @@ class AuditFixes(KitPage):
         }""")
         self.assertEqual(res, [True, True, True])
 
+    def test_unlayered_packs_respect_kit_overrides_with_cascade_layers(self):
+        res = self.page.evaluate("""async () => {
+          const loadCSS = (href) => new Promise((resolve, reject) => {
+            const l = document.createElement('link');
+            l.rel = 'stylesheet'; l.href = href;
+            l.onload = resolve; l.onerror = reject;
+            document.head.append(l);
+          });
+          await Promise.all([loadCSS('/kit/color/color-picker.css'), loadCSS('/kit/md/themes/modern.css')]);
+          document.documentElement.dataset.theme = 'dark';
+          const cp = document.createElement('div');
+          cp.className = 'cp-root';
+          const bot = document.createElement('div');
+          bot.className = 'k-chat-bot';
+          const md = document.createElement('div');
+          md.className = 'md-view md-editor';
+          bot.append(md);
+          document.body.replaceChildren(cp, bot);
+          const cpSurf = getComputedStyle(cp).getPropertyValue('--cp-surface').trim();
+          const mdStyle = getComputedStyle(md);
+          return [cpSurf, mdStyle.paddingTop, mdStyle.backgroundColor];
+        }""")
+        self.assertEqual(res, ["#121620", "0px", "rgba(0, 0, 0, 0)"])
+
+    def test_js_regressions_table_drawer_scatter_palette_dialog_popover_menu_settings_store(self):
+        res = self.page.evaluate("""async () => {
+          const kit = await import('/kit/kit.js');
+          // 1. store.del
+          kit.store.set('k-test-del', 42);
+          kit.store.del('k-test-del');
+          const delOk = kit.store.get('k-test-del', 'gone') === 'gone';
+
+          // 2. table clickable row does not hijack Enter/Space on child button
+          let rowHits = 0;
+          const tbl = kit.table(
+            [{ key: 'name', label: 'Name', format: () => kit.btn('', null, 'Act') }],
+            [{ name: 'A' }],
+            { onRow: () => { rowHits++; } },
+          );
+          document.body.replaceChildren(tbl);
+          const childBtn = tbl.querySelector('tbody button');
+          childBtn.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+          const tableOk = rowHits === 0;
+
+          // 3. title-less drawer must not emit id="undefined"
+          const drw = kit.drawer({ body: 'hi' });
+          const drwHeading = drw.el.querySelector('.k-h3');
+          const drawerOk = !drwHeading.hasAttribute('id');
+          drw.close();
+
+          // 4. scatter ignores null/NaN points without throwing
+          const chHost = document.createElement('div');
+          chHost.style.width = '300px';
+          document.body.replaceChildren(chHost);
+          const ch = kit.chart(chHost, { type: 'scatter', series: [{ name: 'S', data: [null, { x: 1, y: 2 }, { x: NaN, y: 3 }] }] });
+          const scatterOk = chHost.querySelectorAll('circle.k-chart-dot').length === 1;
+          ch.destroy();
+
+          // 5. palette recovers if items() throws
+          let threw = false;
+          try { await kit.palette({ items: () => { throw new Error('boom'); } }); } catch { threw = true; }
+          const p2 = kit.palette({ items: [{ id: '1', label: 'Ok' }] });
+          const palOpen = !!document.querySelector('.k-palette');
+          document.querySelector('.k-palette').dispatchEvent(new Event('cancel', { cancelable: true }));
+          await p2;
+          const paletteOk = threw && palOpen;
+
+          // 6. movable dialog aria-labelledby targets title grip, not bar with Maximize button
+          const dp = kit.dialog({ title: 'MoveMe', body: 'x', movable: true });
+          const dlg = document.querySelector('dialog.k-dialog');
+          const lbl = document.getElementById(dlg.getAttribute('aria-labelledby'));
+          const dialogOk = lbl && lbl.textContent === 'MoveMe';
+          dlg.dispatchEvent(new Event('cancel', { cancelable: true }));
+          await dp;
+
+          // 7. menu opened inside popover keeps popover alive on pointerdown
+          const anchor = kit.btn('', null, 'Pop');
+          const innerBtn = kit.btn('', null, 'Sub');
+          document.body.replaceChildren(anchor);
+          const closePop = kit.popover(anchor, innerBtn);
+          await new Promise(r => setTimeout(r, 10));
+          const mp = kit.menu(innerBtn, [{ label: 'Pick', value: 'p' }]);
+          await new Promise(r => setTimeout(r, 10));
+          const mi = document.querySelector('.k-menu-item');
+          mi.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }));
+          const popStillOpen = !!document.querySelector('.k-popover');
+          mi.click();
+          await mp;
+          closePop();
+
+          // 8. settings closes search cleanly and calls section destroy
+          let destroyed = 0;
+          const sw = kit.settings({
+            sections: [{ id: 'a', label: 'Alpha', render: () => kit.settingsRow('FindMe', 'desc', ''), destroy: () => { destroyed++; } }],
+          });
+          const sIn = sw.el.querySelector('input[type="search"]');
+          sIn.value = 'FindMe';
+          sIn.dispatchEvent(new Event('input'));
+          await new Promise(r => setTimeout(r, 120));
+          sw.close();
+          const settingsOk = destroyed >= 1;
+
+          // 9. vtable editor click stays open and empty setRows clears aria-activedescendant
+          const vt = kit.vtable([{ key: 'n', label: 'N', editable: true }], [{ n: 'hi' }]);
+          vt.style.height = '200px';
+          document.body.replaceChildren(vt);
+          await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+          const cell = vt.querySelector('.k-vtable-cell');
+          cell.dispatchEvent(new MouseEvent('dblclick', { bubbles: true }));
+          const ed = vt.querySelector('.k-vtable-editor');
+          if (ed) ed.click();
+          const editorStayed = !!vt.querySelector('.k-vtable-editor');
+          vt.setRows([]);
+          const clearedAD = !vt.querySelector('.k-vtable-body').hasAttribute('aria-activedescendant');
+          vt.destroy();
+
+          return [delOk, tableOk, drawerOk, scatterOk, paletteOk, dialogOk, popStillOpen, settingsOk, editorStayed, clearedAD];
+        }""")
+        self.assertEqual(res, [True] * 10)
+
 
 if __name__ == "__main__":
     unittest.main()

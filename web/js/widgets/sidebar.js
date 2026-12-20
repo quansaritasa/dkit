@@ -28,15 +28,15 @@ if (typeof document !== "undefined") {
     const root = grip && grip.closest(".k-sidebar");
     if (!root || e.button) return;
     const left = root.getBoundingClientRect().left, r = remPx();
-    let raw = 0;
+    let raw = 0, moved = false;
     grip.setPointerCapture(e.pointerId);
     root.toggleAttribute("data-resizing", true);
     const end = (commit) => {
       grip.onpointermove = grip.onpointerup = grip.onpointercancel = grip.onlostpointercapture = null;
       root.removeAttribute("data-resizing");
-      if (commit && raw && raw < MIN * 0.7) sidebar(root, true);
+      if (commit && moved && raw < MIN * 0.7) sidebar(root, true);
     };
-    grip.onpointermove = (m) => { raw = (m.clientX - left) / r; setW(root, raw); };
+    grip.onpointermove = (m) => { moved = true; raw = (m.clientX - left) / r; setW(root, raw); };
     grip.onpointerup = () => end(true);
     grip.onpointercancel = grip.onlostpointercapture = () => end(false);
   });

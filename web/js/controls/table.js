@@ -18,7 +18,7 @@ export function table(columns, rows, opts = {}) {
       tr.style.cursor = "pointer";
       tr.tabIndex = 0;
       tr.onclick = () => opts.onRow(r, tr);
-      tr.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); opts.onRow(r, tr); } };
+      tr.onkeydown = (e) => { if (e.target === tr && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); opts.onRow(r, tr); } };
     }
     return tr;
   }));

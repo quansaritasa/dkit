@@ -17,8 +17,9 @@ export function menu(anchor, items, opts = {}) {
   return new Promise((resolve) => {
     const entries = items.map((it) => ({ ...it }));
     const isPoint = anchor && typeof anchor.x === "number" && !anchor.getBoundingClientRect;
+    const inPop = !isPoint && anchor.closest && !!anchor.closest(".k-popover");
     const rect = isPoint ? new DOMRect(anchor.x, anchor.y, 0, 0) : anchor.getBoundingClientRect();
-    const box = el("div", { className: "k-menu", role: "menu", tabIndex: -1, attrs: { "data-k-sub": opts.nested, popover: topLayer ? "manual" : null } });
+    const box = el("div", { className: "k-menu", role: "menu", tabIndex: -1, attrs: { "data-k-sub": opts.nested || inPop || null, popover: topLayer ? "manual" : null } });
     lastBox = box;
     let subFor = null, closeSub = () => {};
     const openSub = (it, b) => {
@@ -76,6 +77,7 @@ export function menu(anchor, items, opts = {}) {
       closeSub();
       cleanup();
       box.remove();
+      if (lastBox === box) lastBox = null;
       if (!opts.nested) { openMenu = null; openAnchor = null; }
       if (!isPoint && anchor.setAttribute) {
         anchor.setAttribute("aria-expanded", "false");

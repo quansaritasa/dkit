@@ -6,7 +6,6 @@
 .k-chat-user { white-space: pre-wrap; overflow-wrap: anywhere }
 .k-chat-bot { overflow-wrap: anywhere; white-space: pre-wrap }
 .k-chat-bot > .md-view { white-space: normal }
-.k-chat-bot .md-view.md-editor { padding: 0 }
 .k-chat-tool { display: flex; gap: var(--k-s-2); align-items: baseline }
 .k-chat-tool > span { min-width: 0 }
 .k-chat-failed > strong { color: var(--k-danger-text) }

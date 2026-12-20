@@ -105,7 +105,7 @@ export function tree(nodes, opts = {}) {
         if (g !== gen) return;
         n.children = kids || [];
         index(n.children, m.level + 1, m);
-      } catch (e) { (opts.onError || console.error)(e, n); return; }
+      } catch (e) { if (g === gen) (opts.onError || console.error)(e, n); return; }
       finally { m.busy = false; if (g === gen) render(true); }
     }
     on ? open.add(n.id) : open.delete(n.id);
@@ -157,7 +157,7 @@ export function tree(nodes, opts = {}) {
   sizer.addEventListener("dblclick", (e) => {
     const t = e.target instanceof Element ? e.target : null;
     const row = t && t.closest(".k-tree-item");
-    if (row && opts.toggleOnClick === false && !t.closest(".k-caret")) toggle(flat[+row.dataset.i]);
+    if (row && opts.toggleOnClick === false && !t.closest(".k-caret, .k-tree-actions")) toggle(flat[+row.dataset.i]);
   });
   root.addEventListener("keydown", (e) => {
     const m = meta.get(act);

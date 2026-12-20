@@ -21,6 +21,7 @@ export function drawScatter(ctx, root, W, H, series, s, fmt, axisFmt) {
   root.append(g, ax);
   const flat = [];
   series.forEach((x) => (x.data || []).forEach((p) => {
+    if (!p || !Number.isFinite(p.x) || !Number.isFinite(p.y)) return;
     const c = svg("circle", { class: "k-chart-dot", cx: sx(p.x), cy: sy(p.y), r: 5, fill: color(x.slot), style: "animation:k-fade .4s both" });
     root.append(c);
     flat.push({ c, p, x });

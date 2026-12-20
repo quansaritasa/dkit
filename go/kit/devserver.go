@@ -72,7 +72,7 @@ func HTTPHandler(app App, token string) http.Handler {
 		}
 		dec := json.NewDecoder(r.Body)
 		if err := dec.Decode(&req); err != nil {
-			_ = rc.SetReadDeadline(time.Time{})
+			w.Header().Set("Connection", "close")
 			var mbe *http.MaxBytesError
 			if errors.As(err, &mbe) {
 				writeJSON(w, http.StatusRequestEntityTooLarge, map[string]string{"error": "request too large"})
@@ -82,7 +82,7 @@ func HTTPHandler(app App, token string) http.Handler {
 			return
 		}
 		if dec.More() || dec.Decode(&struct{}{}) != io.EOF {
-			_ = rc.SetReadDeadline(time.Time{})
+			w.Header().Set("Connection", "close")
 			writeJSON(w, http.StatusBadRequest, map[string]string{"error": "bad request body"})
 			return
 		}
@@ -108,8 +108,7 @@ func HTTPHandler(app App, token string) http.Handler {
 			http.Error(w, "bad token", http.StatusUnauthorized)
 			return
 		}
-		fl, ok := w.(http.Flusher)
-		if !ok {
+		if !canFlush(w) {
 			http.Error(w, "streaming unsupported", http.StatusInternalServerError)
 			return
 		}
@@ -135,11 +134,11 @@ func HTTPHandler(app App, token string) http.Handler {
 		rc := http.NewResponseController(w)
 		writeSSE := func(format string, args ...any) bool {
 			_ = rc.SetWriteDeadline(time.Now().Add(sseWriteTimeout))
+			defer func() { _ = rc.SetWriteDeadline(time.Time{}) }()
 			if _, err := fmt.Fprintf(w, format, args...); err != nil {
 				return false
 			}
-			fl.Flush()
-			return true
+			return rc.Flush() == nil
 		}
 		if !writeSSE(": ok\n\n") {
 			return
@@ -183,13 +182,66 @@ func callSafe(ctx context.Context, r *Router, method string, args json.RawMessag
 	return r.Call(ctx, method, args)
 }
 
+func canFlush(w http.ResponseWriter) bool {
+	for w != nil {
+		if _, ok := w.(http.Flusher); ok {
+			return true
+		}
+		u, ok := w.(interface{ Unwrap() http.ResponseWriter })
+		if !ok {
+			return false
+		}
+		w = u.Unwrap()
+	}
+	return false
+}
+
 func sameOrigin(r *http.Request) bool {
 	orig := r.Header.Get("Origin")
 	if orig == "" {
 		return true
 	}
+	if r.Host == "" {
+		return false
+	}
 	u, err := url.Parse(orig)
-	return err == nil && strings.EqualFold(u.Host, r.Host)
+	if err != nil || u.User != nil || u.Host == "" || u.Path != "" || u.RawQuery != "" || u.Fragment != "" {
+		return false
+	}
+	if u.Scheme != "http" && u.Scheme != "https" {
+		return false
+	}
+	if r.TLS != nil && u.Scheme != "https" {
+		return false
+	}
+	defPort := "80"
+	if u.Scheme == "https" {
+		defPort = "443"
+	}
+	origHP, ok1 := normalizeHostPort(u.Host, defPort)
+	reqHP, ok2 := normalizeHostPort(r.Host, defPort)
+	return ok1 && ok2 && origHP == reqHP
+}
+
+func normalizeHostPort(hostport, defaultPort string) (string, bool) {
+	if hostport == "" {
+		return "", false
+	}
+	h, p, err := net.SplitHostPort(hostport)
+	if err != nil {
+		if strings.HasPrefix(hostport, "[") && strings.HasSuffix(hostport, "]") {
+			h = hostport[1 : len(hostport)-1]
+		} else if strings.Contains(hostport, ":") {
+			return "", false
+		} else {
+			h = hostport
+		}
+		p = defaultPort
+	}
+	if h == "" || p == "" {
+		return "", false
+	}
+	return net.JoinHostPort(strings.ToLower(h), p), true
 }
 
 // Serve runs the browser dev server until ctx ends. It prints the URL (token in the #fragment).
@@ -209,8 +261,9 @@ func Serve(ctx context.Context, app App, addr, token string, out io.Writer) erro
 		BaseContext:       func(net.Listener) context.Context { return ctx },
 	}
 	done := make(chan struct{})
-	defer close(done)
+	shutDone := make(chan struct{})
 	go func() {
+		defer close(shutDone)
 		select {
 		case <-ctx.Done():
 			shutCtx, cancel := context.WithTimeout(context.Background(), shutdownTimeout)
@@ -226,7 +279,10 @@ func Serve(ctx context.Context, app App, addr, token string, out io.Writer) erro
 	if out != nil {
 		fmt.Fprintf(out, "%s: http://%s/#token=%s\n", app.Name, host, token)
 	}
-	if err := srv.Serve(ln); err != nil && err != http.ErrServerClosed {
+	err = srv.Serve(ln)
+	close(done)
+	<-shutDone
+	if err != nil && err != http.ErrServerClosed {
 		return err
 	}
 	return nil

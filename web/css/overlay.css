@@ -6,7 +6,7 @@
 .k-menu-item > .k-icon { flex: none; font-size: var(--k-menu-icon, var(--k-ctl-icon)); color: var(--k-muted) }
 .k-menu-item:hover, .k-menu-item[data-active] { background: var(--k-soft); color: var(--k-ink) }
 .k-menu-item:hover > .k-icon, .k-menu-item[data-active] > .k-icon { color: var(--k-ink) }
-.k-menu-item[aria-checked="true"]::after { content: "✓"; margin-left: auto; color: var(--k-accent); font-weight: 700 }
+.k-menu-item[aria-checked="true"]::after { content: "✓"; margin-left: auto; color: var(--k-accent-text); font-weight: 700 }
 .k-menu-item[aria-disabled="true"] { opacity: .45; cursor: not-allowed }
 .k-menu-item-feature { background: var(--k-accent-soft); color: var(--k-ink) } .k-menu-item-feature:hover, .k-menu-item-feature[data-active] { background: var(--k-accent-soft); box-shadow: inset 0 0 0 1px var(--k-accent-ring) }
 .k-menu-item-danger, .k-menu-item-danger > .k-icon { color: var(--k-danger-text) } .k-menu-item-danger:hover, .k-menu-item-danger[data-active] { background: var(--k-danger-soft); color: var(--k-danger-text) }
@@ -102,7 +102,7 @@
 
 /* ---------- Folder picker (kit.folderpicker): k-folderpicker on the <dialog>; --k-folderpicker-w / -h size it ---------- */
 .k-folderpicker { --k-dialog-w: var(--k-folderpicker-w, 40rem); margin: 12dvh auto auto } /* top-anchored: a shorter list must not re-centre the dialog */
-.k-folderpicker::backdrop { background: color-mix(in srgb, var(--k-backdrop) 45%, transparent); backdrop-filter: none }
+.k-folderpicker::backdrop { background: color-mix(in srgb, var(--k-backdrop) 45%, transparent); -webkit-backdrop-filter: none; backdrop-filter: none }
 .k-folderpicker-list, .k-folderpicker-tree { max-height: var(--k-folderpicker-h, 20rem); overflow: auto; border: var(--k-bw) solid var(--k-border); border-radius: var(--k-r); background: var(--k-soft) }
 .k-folderpicker-tree { --k-tree-h: var(--k-folderpicker-h, 20rem) }
 .k-folderpicker-list .k-item { display: flex; flex-direction: column; align-items: flex-start; margin: 0; border: 0; border-bottom: var(--k-bw) solid var(--k-border); border-radius: 0; background: transparent; transform: none }

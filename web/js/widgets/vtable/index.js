@@ -72,7 +72,7 @@ export function vtable(columns, rows, opts = {}) {
     [...sizer.children].forEach((tr) => { const i = +tr.dataset.i; if (i < ctx.view.length) paintRow(tr, ctx.view[i], i); });
     if (sel) sel.sync();
   };
-  ctx.refreshRow = (i) => { const tr = sizer.querySelector(`[data-i="${i}"]`); if (tr) tr.replaceWith(rowEl(ctx.view[i], i)); };
+  ctx.refreshRow = (i) => { const tr = sizer.querySelector(`[data-i="${i}"]`); if (tr && i < ctx.view.length) tr.replaceWith(rowEl(ctx.view[i], i)); };
   ctx.cellAt = (r, c) => { const tr = sizer.querySelector(`[data-i="${r}"]`); return tr && tr.children[c]; };
   ctx.hit = (e) => { const td = e.target instanceof Element ? e.target.closest(".k-vtable-cell") : null; return td ? { r: +td.parentElement.dataset.i, c: +td.dataset.c } : null; };
 
@@ -84,6 +84,7 @@ export function vtable(columns, rows, opts = {}) {
     if (ctx.endEdit) ctx.endEdit();
     start = first; end = last;
     sizer.replaceChildren(...ctx.view.slice(first, last).map((r, k) => rowEl(r, first + k)));
+    if (ctx.active.r < first || ctx.active.r >= last) body.removeAttribute("aria-activedescendant");
   }
 
   // Row height in px: use sizer/n for exact subpixel pitch across 100k+ rows, falling back to the 1-row probe if clamped.
@@ -95,6 +96,7 @@ export function vtable(columns, rows, opts = {}) {
       if (ctx.endEdit) ctx.endEdit();
       start = end = -1;
       sizer.replaceChildren();
+      body.removeAttribute("aria-activedescendant");
       if (sel) sel.sync();
       return;
     }
@@ -110,6 +112,7 @@ export function vtable(columns, rows, opts = {}) {
   }
 
   function setRows(next) {
+    if (ctx.endEdit) ctx.endEdit();
     ctx.view = sort ? [...next].sort((a, b) => sort.dir * cmp(a[sort.key], b[sort.key])) : next;
     ctx.active.r = Math.min(ctx.active.r, Math.max(0, ctx.view.length - 1));
     root.setAttribute("aria-rowcount", ctx.view.length + 1);
@@ -159,6 +162,7 @@ export function vtable(columns, rows, opts = {}) {
   head.addEventListener("click", (e) => { const t = e.target instanceof Element ? e.target : null; const node = t && t.closest("[aria-sort]"); if (node && !t.closest(".k-vtable-grip")) sortBy(node); });
   head.addEventListener("keydown", (e) => { if (e.target.hasAttribute("aria-sort") && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); sortBy(e.target); } });
   sizer.addEventListener("click", (e) => {
+    if (e.target instanceof Element && e.target.closest(".k-vtable-editor")) return;
     const h = ctx.hit(e);
     if (!h) return;
     setActive(h.r, h.c);

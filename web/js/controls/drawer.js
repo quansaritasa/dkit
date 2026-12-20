@@ -12,7 +12,7 @@ let drwSeq = 0;
 export function drawer({ title = "", body = "", side = "left", width, height, resize = false, onresize, focusInput: focusFirst = false } = {}) {
   const closeBtn = btn("flat square sm", "x", null, { ariaLabel: "Close" });
   const tid = title ? "k-drw-t-" + ++drwSeq : "";
-  const heading = el("div", { id: tid || undefined, className: "k-h3", textContent: title });
+  const heading = el("div", { className: "k-h3", textContent: title, attrs: { id: tid || null } });
   const panel = el("aside", { className: "k-drawer-panel", role: "dialog", ariaModal: "true", tabIndex: -1, attrs: { "aria-labelledby": tid || null } },
     el("div", { className: "k-row k-between k-drawer-head" }, heading, closeBtn), body);
   const root = el("div", { className: "k-drawer" }, panel);

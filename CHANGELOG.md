@@ -2,6 +2,19 @@
 
 All notable changes to `dkit` are documented in this file.
 
+## [0.8.1] - 2026-12-20
+
+### Security
+- `hosts/electron`: Made `attach()` IPC origin validation fail-closed when `senderFrame` or its URL is missing/empty; unified `resolve()` and `serve()` `/kit/` decoding via shared `resolveTarget()`, enforced exact `app://local` host match (`u.host`), fixed `withinBase()` for `..`-prefixed filenames, and returned a null body on `HEAD`.
+- `go/kit`: Kept `callReadTimeout` active with `Connection: close` on malformed/oversized `/kit/call` bodies, hardened `sameOrigin()` with scheme/userinfo/path checks and default-port normalization (`:80`/`:443` and IPv6).
+
+### Fixed
+- `web/kit.css` & `web/css`: Imported `css/color.css` and new `css/md.css` unlayered so vendored `color-picker.css` and `md/themes/*.css` respect kit overrides; added `!important` to `@media (forced-colors: active)` rules; fixed remaining WCAG 2.1 AA contrast ratios across themes and `data-skin="geo"`; added `-webkit-backdrop-filter: none` for `.k-folderpicker::backdrop`.
+- `go/kit/devserver.go`: Checked `rc.Flush()` errors and cleared write deadlines after each SSE frame via `http.ResponseController`; waited for `srv.Shutdown()` drain before `Serve()` returns.
+- `web/js`: Fixed clickable `table` row keydown hijacking child buttons, title-less `drawer` `id="undefined"`, `scatter` null/non-finite point crashes, `transport` SSE chunked `\r\n` + multi-line `data:` parsing and `setTransport(null)` reset, `palette` stuck-open on `items()` throw, `sidebar` left-edge collapse at `0`, `tree` stale `onError` and `dblclick` on actions, `vtable` editor focus-steal, `setRows` while editing, and dangling `aria-activedescendant`, `menu` inside `.k-popover` dismiss & `lastBox` retention, `settings` search cleanup on close, and movable `dialog` `aria-labelledby` target; added `store.del()`.
+- `web/kit.d.ts` & `hosts/electron`: Fixed TypeScript declarations (`bounce`, `avatar`, `bubble`, `fmtDur`, `fmtNum`, `statusPill`, `ChartSpec`, `registerScheme`) and added `"default"` ESM export to `@quansaritasa/dkit-electron`.
+- `templates/tauri` & CI: Completed Tauri 2 starter (`Manager` import, `build.rs`, `capabilities/default.json`, `web/`) and added `actions/setup-go@v5` to the CI `browser` job.
+
 ## [0.8.0] - 2026-12-20
 
 ### Security
@@ -23,5 +36,5 @@ All notable changes to `dkit` are documented in this file.
 ### Added
 - Root `LICENSE`, `SECURITY.md`, `CONTRIBUTING.md`, `CHANGELOG.md`, and per-package `LICENSE`/`README.md` files.
 - Full TypeScript declarations (`web/kit.d.ts`, `hosts/electron/index.d.ts`).
-- GitHub Actions CI workflow (`.github/workflows/ci.yml`) testing Go, `kitwails`, Electron, Tauri, Playwright, and templates.
+- GitHub Actions CI workflow (`.github/workflows/ci.yml`) testing Go, Electron, Tauri, Playwright, and templates.
 - `templates/tauri/` starter template and `bench/go.mod` module boundary.

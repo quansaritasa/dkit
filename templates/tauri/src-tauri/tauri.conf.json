@@ -1,6 +1,6 @@
 {
   "productName": "My App",
-  "version": "0.8.0",
+  "version": "0.8.1",
   "identifier": "com.example.myapp",
   "build": {
     "frontendDist": "../web"
@@ -9,6 +9,7 @@
     "withGlobalTauri": true,
     "windows": [
       {
+        "label": "main",
         "title": "My App",
         "width": 1100,
         "height": 760
