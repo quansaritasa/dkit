@@ -2,6 +2,15 @@
 
 All notable changes to `dkit` are documented in this file.
 
+## [0.8.2] - 2026-12-20
+
+### Fixed
+- `templates/tauri`: Added required RGBA `src-tauri/icons/icon.png` for `tauri::generate_context!()` and added `connect-src 'self' ipc: http://ipc.localhost;` to CSP so Tauri 2 custom-protocol IPC is allowed.
+- `web/css`: Verified and fixed all remaining WCAG 2.1 AA `< 4.5:1` contrast pairs across all 9 themes, surfaces, dark `--k-accent-hover`, light intent text tokens, and `data-skin="geo"` tints; preserved Firefox indeterminate `<progress>` and forced `HighlightText` check/radio marks under `@media (forced-colors: active)`.
+- `web/js`: Replaced `[data-k-sub]` popover overloading with WeakMap parent-child ownership in `float.js` so popover → menu → submenu dismissal works cleanly; wired `onStart: teardown` into `settingsSearch` to prevent active-section leak/double-destroy; wrapped `palette()` setup (`items`, `showModal`, `render`) in `try/catch` to prevent permanent lock on throw; ignored interactive child controls in clickable `table` rows; made `transport.js` SSE parser handle CR-only `\r\r` terminators and EOF flush; handled `yMin: "auto"` in `scatter.js`.
+- `go/kit/devserver.go`: Applied `callReadTimeout` and `Connection: close` before 401/403 early returns on `POST /kit/call`, and returned `413` on oversized trailing body bytes.
+- `web/kit.d.ts` & `docs/reference.md`: Relaxed `table`/`vtable` generic constraint to `extends object` for TypeScript `interface` rows, fixed `TreeElement.expand/collapse` and `ChatBackend.send` return types, and documented `css/md.css` and `kit.store.del`.
+
 ## [0.8.1] - 2026-12-20
 
 ### Security

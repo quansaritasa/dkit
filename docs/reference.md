@@ -27,7 +27,7 @@ flowchart TB
 
   subgraph WEB["web/ — UI kit, plain CSS/JS (npm @quansaritasa/dkit)"]
     direction LR
-    CSS["kit.css<br/>tokens · base · layout · fx · controls · display<br/>dtree · lists · nav · filter · overlay · calendar<br/>window · chart · color · chatbox · hud · skin-geo*"]
+    CSS["kit.css<br/>tokens · base · layout · fx · controls · display<br/>dtree · lists · nav · filter · overlay · calendar<br/>window · chart · color · md · chatbox · hud · skin-geo*"]
     JS["kit.js<br/>base ← services ← controls ← widgets"]
     MD["md/<br/>optional markdown pack"]
     INS["inspector/<br/>optional ui-inspector pack"]
@@ -226,7 +226,7 @@ kit.setTransport({ name, call: async (method, args) => result, listen(event, cb)
 // Theme and utils
 kit.theme.button(); kit.theme.set("dark"); kit.theme.next(); kit.theme.list;  // list = --k-themes: light, sage, mint, mist, lavender, blush, dark, midnight, charcoal
 kit.statusPill("blocked"); kit.statusClass("failed");  // done/running→success, blocked→warn, fail/stop/error→danger, to ship→primary, inbox/backlog/doing/new→info
-kit.markdown(cacheKey, text); kit.inspector(opts); kit.store.get/set; kit.fmtDur(s); kit.fmtNum(n);
+kit.markdown(cacheKey, text); kit.inspector(opts); kit.store.get/set/del; kit.fmtDur(s); kit.fmtNum(n);
 ```
 
 Some behaviour needs no JS call at all. kit.js handles it by event delegation: toggle buttons (`.k-btn-toggle`), `.k-swap`, `.k-seg` (fires `change`), `.k-tabs` (click and arrow keys, shows the `aria-controls` panel, fires `change`), sortable tables (`th[aria-sort]`), range fill, file drag-over, and ripple.
@@ -294,7 +294,8 @@ Copy the `[data-theme="dark"]` block in `css/tokens.css` and rename it, change t
 | `css/calendar.css` | calendar, datepicker, daterange popover grid |
 | `css/window.css` | `k-win*` floating window, settings search bar/nav/pane/user button, phone one-column rows, `k-set-group/row/line` |
 | `css/chart.css` | chart grid/axes/marks/legend/tooltip/table, sparkline |
-| `css/color.css` | maps the optional color pack's `--cp-*` colors to kit tokens |
+| `css/color.css` | maps the optional color pack's `--cp-*` colors to kit tokens (unlayered) |
+| `css/md.css` | resets the optional markdown pack's `.md-view.md-editor` box inside `.k-doc` and `.k-chat-bot` (unlayered) |
 | `css/chatbox.css` | `kit.chatbox`: head, message list, approval card, composer (`k-chat*`) |
 | `css/hud.css` | HUD pieces: `k-hud-panel` (+`k-hud-frame`, `k-hud-edge`), `k-hud-tag`, `k-hud-lead`, `k-hud-link` |
 | `css/skin-geo.css`, `css/skin-geo-ctl.css`, `css/skin-geo-more.css` | `[data-skin="geo"]` skin: tokens, then outline surfaces, cyan focus, mono caps labels, glow pulse, and extended control styling (imported last) |

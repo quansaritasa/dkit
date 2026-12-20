@@ -50,13 +50,14 @@ function filter(items, q, recent) {
 
 export function palette({ items = [], placeholder = "Type a command…", recent = true } = {}) {
   if (open) return Promise.resolve(null);
-  last = { items, placeholder, recent };
   open = true;
   return new Promise((resolve) => {
     const prev = document.activeElement;
-    let all;
-    try { all = (typeof items === "function" ? items() : items) || []; } catch (e) { open = false; throw e; }
-    const d = el("dialog", { className: "k-dialog k-palette", ariaLabel: placeholder });
+    let d = null;
+    try {
+      const all = (typeof items === "function" ? items() : items) || [];
+      last = { items, placeholder, recent };
+      d = el("dialog", { className: "k-dialog k-palette", ariaLabel: placeholder });
     const listId = "k-palette-list";
     const input = el("input", { className: "k-input k-palette-input", type: "text", placeholder, ariaLabel: placeholder, spellcheck: false, autocomplete: "off", attrs: { role: "combobox", "aria-expanded": "true", "aria-controls": listId, "aria-autocomplete": "list" } });
     const list = el("div", { id: listId, className: "k-palette-list", role: "listbox" });
@@ -114,6 +115,11 @@ export function palette({ items = [], placeholder = "Type a command…", recent 
     d.showModal();
     render();
     input.focus();
+    } catch (e) {
+      open = false;
+      if (d) { try { d.close(); } catch { /* ignore */ } d.remove(); }
+      throw e;
+    }
   });
 }
 

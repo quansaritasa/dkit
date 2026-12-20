@@ -1,6 +1,6 @@
 {
   "productName": "My App",
-  "version": "0.8.1",
+  "version": "0.8.2",
   "identifier": "com.example.myapp",
   "build": {
     "frontendDist": "../web"
@@ -16,7 +16,7 @@
       }
     ],
     "security": {
-      "csp": "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:;"
+      "csp": "default-src 'self'; connect-src 'self' ipc: http://ipc.localhost; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:;"
     }
   }
 }

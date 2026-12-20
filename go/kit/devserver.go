@@ -55,16 +55,18 @@ func HTTPHandler(app App, token string) http.Handler {
 		files.ServeHTTP(w, r)
 	})
 	mux.HandleFunc("POST /kit/call", func(w http.ResponseWriter, r *http.Request) {
+		rc := http.NewResponseController(w)
+		_ = rc.SetReadDeadline(time.Now().Add(callReadTimeout))
 		if !sameOrigin(r) {
+			w.Header().Set("Connection", "close")
 			writeJSON(w, http.StatusForbidden, map[string]string{"error": "bad origin"})
 			return
 		}
 		if !authed(r.Header.Get("Authorization"), "Bearer "+token) {
+			w.Header().Set("Connection", "close")
 			writeJSON(w, http.StatusUnauthorized, map[string]string{"error": "bad token"})
 			return
 		}
-		rc := http.NewResponseController(w)
-		_ = rc.SetReadDeadline(time.Now().Add(callReadTimeout))
 		r.Body = http.MaxBytesReader(w, r.Body, maxCallBytes)
 		var req struct {
 			Method string          `json:"method"`
@@ -81,8 +83,13 @@ func HTTPHandler(app App, token string) http.Handler {
 			writeJSON(w, http.StatusBadRequest, map[string]string{"error": "bad request body"})
 			return
 		}
-		if dec.More() || dec.Decode(&struct{}{}) != io.EOF {
+		if err := dec.Decode(&struct{}{}); err != io.EOF {
 			w.Header().Set("Connection", "close")
+			var mbe *http.MaxBytesError
+			if errors.As(err, &mbe) {
+				writeJSON(w, http.StatusRequestEntityTooLarge, map[string]string{"error": "request too large"})
+				return
+			}
 			writeJSON(w, http.StatusBadRequest, map[string]string{"error": "bad request body"})
 			return
 		}

@@ -110,8 +110,8 @@ export function settings({ title = "Settings", sections = [], user, active, onUs
     nav.append(el("div", { className: "k-win-nav-foot" }, userBtn));
   }
   let cur, cleanupSection = null;
-  const find = settingsSearch({ sections, pane, list, items, show: (id) => show(id), current: () => cur });
   const teardown = () => { if (cleanupSection) { try { cleanupSection(); } catch { /* ignore */ } cleanupSection = null; } };
+  const find = settingsSearch({ sections, pane, list, items, show: (id) => show(id), current: () => cur, onStart: teardown });
   function show(id) {
     const s = sections.find((x) => x.id === id) || sections[0];
     if (!s) return;

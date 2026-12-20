@@ -7,7 +7,7 @@ export function drawScatter(ctx, root, W, H, series, s, fmt, axisFmt) {
   const { plot, tip } = ctx;
   const all = series.flatMap((x) => (x.data || []).filter((p) => p && Number.isFinite(p.x) && Number.isFinite(p.y)));
   if (!all.length) return;
-  let xLo = s.xMin ?? Infinity, xHi = -Infinity, yLo = s.yMin ?? Infinity, yHi = -Infinity;
+  let xLo = typeof s.xMin === "number" ? s.xMin : Infinity, xHi = -Infinity, yLo = typeof s.yMin === "number" ? s.yMin : Infinity, yHi = -Infinity;
   for (const p of all) { if (p.x < xLo) xLo = p.x; if (p.x > xHi) xHi = p.x; if (p.y < yLo) yLo = p.y; if (p.y > yHi) yHi = p.y; }
   const xt = ticks(xLo, xHi, 5);
   const yt = ticks(yLo, yHi, 5);

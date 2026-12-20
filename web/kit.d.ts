@@ -154,7 +154,7 @@ export interface TableColumn<R = Record<string, unknown>> {
   num?: boolean;
   format?: (value: unknown, row: R) => string | Node;
 }
-export function table<R extends Record<string, unknown>>(columns: TableColumn<R>[], rows: R[], opts?: { variants?: string; sortable?: boolean; onRow?: (row: R, tr: HTMLTableRowElement) => void }): HTMLDivElement;
+export function table<R extends object = Record<string, unknown>>(columns: TableColumn<R>[], rows: R[], opts?: { variants?: string; sortable?: boolean; onRow?: (row: R, tr: HTMLTableRowElement) => void }): HTMLDivElement;
 export function pagination(opts?: { pages?: number; page?: number; onChange?: (page: number) => void }): HTMLElement;
 export function rating(opts?: { name?: string; max?: number; value?: number; size?: "" | "sm" | "lg"; label?: string; onChange?: (value: number) => void }): HTMLDivElement & { value: number };
 export function avatar(opts?: { name?: string; src?: string; size?: "" | "sm" | "lg" | "xl"; presence?: "" | "online" | "busy" | "away" | "offline"; square?: boolean }): HTMLSpanElement;
@@ -229,7 +229,7 @@ export interface VTableElement<R = Record<string, unknown>> extends HTMLDivEleme
   clearSelection?(): void;
   destroy(): void;
 }
-export function vtable<R extends Record<string, unknown>>(columns: VTableColumn<R>[], rows: R[], opts?: { sortable?: boolean; resize?: boolean; pin?: number; select?: "single" | "multi"; checkbox?: boolean; rowKey?: (row: R) => unknown; onRow?: (row: R, el: HTMLElement | null) => void; onSelect?: (rows: R[]) => void; onEdit?: (row: R, key: string, value: unknown, old: unknown) => boolean | void; overscan?: number }): VTableElement<R>;
+export function vtable<R extends object = Record<string, unknown>>(columns: VTableColumn<R>[], rows: R[], opts?: { sortable?: boolean; resize?: boolean; pin?: number; select?: "single" | "multi"; checkbox?: boolean; rowKey?: (row: R) => unknown; onRow?: (row: R, el: HTMLElement | null) => void; onSelect?: (rows: R[]) => void; onEdit?: (row: R, key: string, value: unknown, old: unknown) => boolean | void; overscan?: number }): VTableElement<R>;
 
 export function sidebar(root: Element, collapsed?: boolean): boolean;
 
@@ -243,8 +243,8 @@ export interface TreeNode {
 export interface TreeElement extends HTMLDivElement {
   setNodes(nodes: TreeNode[]): void;
   select(id: string): void;
-  expand(id: string): void;
-  collapse(id: string): void;
+  expand(id: string): Promise<void> | false;
+  collapse(id: string): Promise<void> | false;
   destroy(): void;
 }
 export function tree(nodes: TreeNode[], opts?: { selected?: string | null; expanded?: string[]; load?: (node: TreeNode) => Promise<TreeNode[]>; onSelect?: (node: TreeNode, rowEl: Element | null) => void; onError?: (err: unknown, node: TreeNode) => void; actions?: (node: TreeNode) => Element[]; toggleOnClick?: boolean; icons?: boolean; row?: HTMLTemplateElement; overscan?: number; label?: string }): TreeElement;
@@ -297,7 +297,7 @@ export function inspector(opts?: Record<string, unknown>): boolean;
 export interface ChatBackend {
   modes(): Promise<{ id: string; label: string; prompt?: string; default?: string; custom?: string }[]>;
   open(mode: string, args: unknown): Promise<{ thread: string; rows?: Record<string, unknown>[]; busy?: boolean }>;
-  send(mode: string, args: unknown, text: string): Promise<{ thread?: string }>;
+  send(mode: string, args: unknown, text: string): Promise<unknown>;
   stop(thread: string): Promise<unknown>;
   approve(thread: string, request: string, allow: boolean): Promise<unknown>;
   reset(mode: string, args: unknown): Promise<unknown>;

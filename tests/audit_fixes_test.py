@@ -175,17 +175,20 @@ class AuditFixes(KitPage):
           kit.store.del('k-test-del');
           const delOk = kit.store.get('k-test-del', 'gone') === 'gone';
 
-          // 2. table clickable row does not hijack Enter/Space on child button
+          // 2. table clickable row ignores child button click & Enter, still handles row click
           let rowHits = 0;
           const tbl = kit.table(
-            [{ key: 'name', label: 'Name', format: () => kit.btn('', null, 'Act') }],
-            [{ name: 'A' }],
+            [{ key: 'name', label: 'Name', format: () => kit.btn('', null, 'Act') }, { key: 'val', label: 'Val' }],
+            [{ name: 'A', val: 'plain' }],
             { onRow: () => { rowHits++; } },
           );
           document.body.replaceChildren(tbl);
           const childBtn = tbl.querySelector('tbody button');
+          childBtn.click();
           childBtn.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
-          const tableOk = rowHits === 0;
+          const hitsAfterBtn = rowHits;
+          tbl.querySelectorAll('tbody td')[1].click();
+          const tableOk = hitsAfterBtn === 0 && rowHits === 1;
 
           // 3. title-less drawer must not emit id="undefined"
           const drw = kit.drawer({ body: 'hi' });
@@ -193,22 +196,25 @@ class AuditFixes(KitPage):
           const drawerOk = !drwHeading.hasAttribute('id');
           drw.close();
 
-          // 4. scatter ignores null/NaN points without throwing
+          // 4. scatter ignores null/NaN points and supports yMin: "auto"
           const chHost = document.createElement('div');
           chHost.style.width = '300px';
           document.body.replaceChildren(chHost);
-          const ch = kit.chart(chHost, { type: 'scatter', series: [{ name: 'S', data: [null, { x: 1, y: 2 }, { x: NaN, y: 3 }] }] });
-          const scatterOk = chHost.querySelectorAll('circle.k-chart-dot').length === 1;
+          const ch = kit.chart(chHost, { type: 'scatter', yMin: 'auto', series: [{ name: 'S', data: [null, { x: 10, y: 20 }, { x: NaN, y: 30 }] }] });
+          const dot = chHost.querySelector('circle.k-chart-dot');
+          const scatterOk = chHost.querySelectorAll('circle.k-chart-dot').length === 1 && Number.isFinite(Number(dot.getAttribute('cy')));
           ch.destroy();
 
-          // 5. palette recovers if items() throws
-          let threw = false;
-          try { await kit.palette({ items: () => { throw new Error('boom'); } }); } catch { threw = true; }
+          // 5. palette recovers if items() or render() throws, with no leaked dialog
+          let threw1 = false, threw2 = false;
+          try { await kit.palette({ items: () => { throw new Error('boom'); } }); } catch { threw1 = true; }
+          try { await kit.palette({ items: [{ id: 'bad', label: { toLowerCase() { throw new Error('bad-label'); } } }] }); } catch { threw2 = true; }
+          const noLeak = document.querySelectorAll('.k-palette').length === 0;
           const p2 = kit.palette({ items: [{ id: '1', label: 'Ok' }] });
-          const palOpen = !!document.querySelector('.k-palette');
+          const palOpen = document.querySelectorAll('.k-palette').length === 1;
           document.querySelector('.k-palette').dispatchEvent(new Event('cancel', { cancelable: true }));
           await p2;
-          const paletteOk = threw && palOpen;
+          const paletteOk = threw1 && threw2 && noLeak && palOpen;
 
           // 6. movable dialog aria-labelledby targets title grip, not bar with Maximize button
           const dp = kit.dialog({ title: 'MoveMe', body: 'x', movable: true });
@@ -218,32 +224,42 @@ class AuditFixes(KitPage):
           dlg.dispatchEvent(new Event('cancel', { cancelable: true }));
           await dp;
 
-          // 7. menu opened inside popover keeps popover alive on pointerdown
+          // 7. popover -> menu -> submenu ownership: submenu stays on own click, closes on parent menu header pointerdown while parent menu & popover stay open
           const anchor = kit.btn('', null, 'Pop');
           const innerBtn = kit.btn('', null, 'Sub');
           document.body.replaceChildren(anchor);
           const closePop = kit.popover(anchor, innerBtn);
           await new Promise(r => setTimeout(r, 10));
-          const mp = kit.menu(innerBtn, [{ label: 'Pick', value: 'p' }]);
+          const mp = kit.menu(innerBtn, [{ label: 'More', sub: [{ label: 'Leaf', value: 'leaf' }] }], { title: 'MenuHead' });
           await new Promise(r => setTimeout(r, 10));
-          const mi = document.querySelector('.k-menu-item');
-          mi.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }));
-          const popStillOpen = !!document.querySelector('.k-popover');
-          mi.click();
+          const parentMenu = document.querySelector('.k-menu:not([data-k-sub])');
+          parentMenu.querySelector('.k-menu-item').click();
+          await new Promise(r => setTimeout(r, 10));
+          const subMenu = document.querySelector('.k-menu[data-k-sub]');
+          subMenu.querySelector('.k-menu-item').dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }));
+          const allThreeUp = !!document.querySelector('.k-popover') && parentMenu.isConnected && subMenu.isConnected;
+          parentMenu.querySelector('.k-menu-head').dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }));
+          const subClosedParentPopUp = !subMenu.isConnected && parentMenu.isConnected && !!document.querySelector('.k-popover');
+          document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
           await mp;
           closePop();
+          const popMenuOk = allThreeUp && subClosedParentPopUp;
 
-          // 8. settings closes search cleanly and calls section destroy
-          let destroyed = 0;
+          // 8. settings tears down active section on search entry and destroys each search section once on close
+          let aDes = 0, bDes = 0;
           const sw = kit.settings({
-            sections: [{ id: 'a', label: 'Alpha', render: () => kit.settingsRow('FindMe', 'desc', ''), destroy: () => { destroyed++; } }],
+            sections: [
+              { id: 'a', label: 'Alpha', render: () => kit.settingsRow('FindMe', 'desc', ''), destroy: () => { aDes++; } },
+              { id: 'b', label: 'Beta', render: () => kit.settingsRow('Other', 'desc', ''), destroy: () => { bDes++; } },
+            ],
           });
           const sIn = sw.el.querySelector('input[type="search"]');
           sIn.value = 'FindMe';
           sIn.dispatchEvent(new Event('input'));
           await new Promise(r => setTimeout(r, 120));
+          const afterSearch = aDes === 1 && bDes === 0;
           sw.close();
-          const settingsOk = destroyed >= 1;
+          const settingsOk = afterSearch && aDes === 2 && bDes === 1;
 
           // 9. vtable editor click stays open and empty setRows clears aria-activedescendant
           const vt = kit.vtable([{ key: 'n', label: 'N', editable: true }], [{ n: 'hi' }]);
@@ -259,9 +275,63 @@ class AuditFixes(KitPage):
           const clearedAD = !vt.querySelector('.k-vtable-body').hasAttribute('aria-activedescendant');
           vt.destroy();
 
-          return [delOk, tableOk, drawerOk, scatterOk, paletteOk, dialogOk, popStillOpen, settingsOk, editorStayed, clearedAD];
+          return [delOk, tableOk, drawerOk, scatterOk, paletteOk, dialogOk, popMenuOk, settingsOk, editorStayed, clearedAD];
         }""")
         self.assertEqual(res, [True] * 10)
+
+    def test_transport_sse_framing_and_tree_stale_error(self):
+        res = self.page.evaluate(r"""async () => {
+          const kit = await import('/kit/kit.js');
+          // 1. SSE framing: split CRLF, CR-only \\r\\r, multi-line data:, EOF flush
+          const origFetch = window.fetch;
+          const enc = new TextEncoder();
+          const chunks = [
+            'data: {"name":"ev","data":1}\r',
+            '\n\r\ndata: {"name":"ev","data":2}\r\r',
+            'data: {"name":"ev",\ndata: "data":3}\n\n',
+            'data: {"name":"ev","data":4}',
+          ];
+          window.fetch = async () => new Response(new ReadableStream({
+            start(c) { for (const s of chunks) c.enqueue(enc.encode(s)); c.close(); },
+          }), { status: 200, headers: { 'Content-Type': 'text/event-stream' } });
+          const got = [];
+          const ht = kit.httpTransport('');
+          kit.setTransport(ht);
+          const off = kit.on('ev', (d) => got.push(d));
+          await new Promise(r => setTimeout(r, 40));
+          off();
+          ht.close();
+          window.fetch = origFetch;
+          // 2. setTransport(null) + transport without listen does not throw
+          kit.setTransport({ name: 'nolisten', call: async () => 1 });
+          const off2 = kit.on('x', () => {});
+          await new Promise(r => setTimeout(r, 10));
+          off2();
+          kit.setTransport(null);
+
+          // 3. tree ignores stale lazy error after setNodes and dblclick on actions
+          let rejectLazy, errCount = 0;
+          const tr = kit.tree([{ id: 'r', label: 'Root', lazy: true }], {
+            toggleOnClick: false,
+            load: () => new Promise((_, rej) => { rejectLazy = rej; }),
+            onError: () => { errCount++; },
+            actions: () => [kit.btn('sm', null, 'Act')],
+          });
+          tr.style.height = '120px';
+          document.body.replaceChildren(tr);
+          await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+          tr.expand('r');
+          tr.setNodes([{ id: 'r2', label: 'New', children: [{ id: 'c', label: 'Child' }] }]);
+          rejectLazy(new Error('stale'));
+          await new Promise(r => setTimeout(r, 10));
+          const actBtn = tr.querySelector('.k-tree-actions button');
+          actBtn.dispatchEvent(new MouseEvent('dblclick', { bubbles: true }));
+          const collapsedAfterActionDbl = tr.querySelector('.k-tree-item').getAttribute('aria-expanded') === 'false';
+          tr.destroy();
+
+          return [JSON.stringify(got) === '[1,2,3,4]', errCount === 0, collapsedAfterActionDbl];
+        }""")
+        self.assertEqual(res, [True, True, True])
 
 
 if __name__ == "__main__":

@@ -17,7 +17,7 @@ export function table(columns, rows, opts = {}) {
     if (opts.onRow) {
       tr.style.cursor = "pointer";
       tr.tabIndex = 0;
-      tr.onclick = () => opts.onRow(r, tr);
+      tr.onclick = (e) => { if (!(e.target instanceof Element && e.target.closest("a, button, input, select, textarea, label, [contenteditable], [role='button']"))) opts.onRow(r, tr); };
       tr.onkeydown = (e) => { if (e.target === tr && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); opts.onRow(r, tr); } };
     }
     return tr;

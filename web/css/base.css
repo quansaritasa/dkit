@@ -67,7 +67,10 @@ html[data-os="mac"] :is(.k-seg-item, .k-menu-item) { padding-inline: var(--k-pad
 @media (forced-colors: active) {
   :focus-visible, .k-input:focus, .k-select:focus, .k-textarea:focus { outline: 2px solid Highlight !important; outline-offset: 2px }
   .k-check:checked, .k-check:indeterminate, .k-radio:checked, .k-switch:checked { background: Highlight !important; border-color: Highlight !important; forced-color-adjust: none }
+  .k-check:checked::before, .k-check:indeterminate::before { border-color: HighlightText !important }
+  .k-radio:checked::before { background: HighlightText !important }
   .k-switch::before { background: CanvasText !important; forced-color-adjust: none }
   .k-switch:checked::before { background: HighlightText !important }
-  .k-progress::-webkit-progress-value, .k-progress::-moz-progress-bar { background: Highlight !important }
+  .k-progress::-webkit-progress-value, .k-progress:not(:indeterminate)::-moz-progress-bar { background: Highlight !important }
+  .k-progress:indeterminate::after { background: Highlight !important; forced-color-adjust: none }
 }

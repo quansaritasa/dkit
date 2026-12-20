@@ -92,11 +92,9 @@ export function httpTransport(base = "") {
       const res = await fetch(base + "/kit/events", { headers: { Authorization: "Bearer " + token(), Accept: "text/event-stream" }, signal: myCtl.signal });
       if (!res.ok || !res.body) { if (res.status === 401) return; throw new Error("HTTP " + res.status); }
       const rd = res.body.getReader(), dec = new TextDecoder();
-      let buf = "";
-      for (;;) {
-        const { done, value } = await rd.read();
-        if (done) break;
-        buf = (buf + dec.decode(value, { stream: true })).replace(/\r\n/g, "\n").replace(/\r(?!$)/g, "\n");
+      let buf = "", cr = false;
+      const drain = (eof) => {
+        if (eof && buf) buf += "\n\n";
         for (let i; (i = buf.indexOf("\n\n")) >= 0; ) {
           const chunk = buf.slice(0, i);
           buf = buf.slice(i + 2);
@@ -104,6 +102,15 @@ export function httpTransport(base = "") {
           for (const line of chunk.split("\n")) if (line.startsWith("data:")) data.push(line.slice(line[5] === " " ? 6 : 5));
           if (data.length) emit(data.join("\n"));
         }
+      };
+      for (;;) {
+        const { done, value } = await rd.read();
+        let s = done ? dec.decode() : dec.decode(value, { stream: true });
+        if (cr) { cr = false; if (s.startsWith("\n")) s = s.slice(1); }
+        if (!done && s.endsWith("\r")) cr = true;
+        buf += s.replace(/\r\n?/g, "\n");
+        drain(done);
+        if (done) break;
       }
     } catch { /* reconnect unless closed */ }
     if (ctl === myCtl && !myCtl.signal.aborted) retry = setTimeout(() => pump(myCtl), 1500);
