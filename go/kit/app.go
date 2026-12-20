@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"io/fs"
+	"maps"
 	"strings"
 
 	"github.com/quansaritasa/dkit/web"
@@ -49,11 +50,12 @@ type Transport struct {
 }
 
 // Assets merges the kit web files (kit/), mounted packs (kit/<name>/) and the app files (everything else).
+// For disk-backed app.Web, prefer os.OpenRoot(dir).FS() so symlinks cannot escape dir.
 func Assets(a App, t Transport) fs.FS {
 	mode, _ := json.Marshal(t.Mode)
 	bridge, _ := json.Marshal(t.Bridge)
 	js := "export const mode = " + string(mode) + ";\nexport const bridge = " + string(bridge) + ";\n"
-	return overlay{app: a.Web, kit: web.Files, mounts: a.Mount, transport: js}
+	return overlay{app: a.Web, kit: web.Files, mounts: maps.Clone(a.Mount), transport: js}
 }
 
 type overlay struct {
@@ -63,6 +65,9 @@ type overlay struct {
 }
 
 func (o overlay) Open(name string) (fs.File, error) {
+	if !fs.ValidPath(name) {
+		return nil, &fs.PathError{Op: "open", Path: name, Err: fs.ErrInvalid}
+	}
 	if name == "kit/transport.js" {
 		return memFile("transport.js", o.transport), nil
 	}
@@ -71,7 +76,10 @@ func (o overlay) Open(name string) (fs.File, error) {
 	}
 	if rest, ok := strings.CutPrefix(name, "kit/"); ok {
 		pack, inner, _ := strings.Cut(rest, "/")
-		if m, ok := o.mounts[pack]; ok && inner != "" {
+		if m, ok := o.mounts[pack]; ok {
+			if inner == "" {
+				return nil, &fs.PathError{Op: "open", Path: name, Err: fs.ErrNotExist}
+			}
 			return m.Open(inner)
 		}
 		return o.kit.Open(rest)

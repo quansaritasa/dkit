@@ -45,8 +45,8 @@ export function chatbox(node, opts = {}) {
   };
   const argsOf = () => (typeof args === "function" ? args(mode) : args);
   const paintTabs = () => tabs.replaceChildren(...(modes.length > 1 ? modes : []).map((m) => {
-    const b = btn("sm", null, m.label, { attrs: { "aria-pressed": String(m.id === mode) } });
-    b.onclick = () => show({ mode: m.id });
+    const b = btn("sm", null, m.label, { attrs: { "aria-pressed": String(m.id === mode), "data-mode": m.id } });
+    b.onclick = () => { show({ mode: m.id }); tabs.querySelector(`[data-mode="${CSS.escape(m.id)}"]`)?.focus?.({ preventScroll: true }); };
     return b;
   }));
 
@@ -80,8 +80,8 @@ export function chatbox(node, opts = {}) {
   }
 
   function show(next = {}) {
-    if (next.mode) mode = next.mode;
-    if (next.args) args = next.args;
+    if ("mode" in next && next.mode) mode = next.mode;
+    if ("args" in next) args = next.args;
     if (!modes.length) return;
     const k = JSON.stringify([mode, argsOf()]);
     if (k === key) return;
@@ -101,7 +101,7 @@ export function chatbox(node, opts = {}) {
     } catch (e) {
       if (mine !== seq) return;
       setBusy(false);
-      input.value = text;
+      if (!input.value) input.value = text;
       log.add({ role: "error", text: e.message || String(e) });
     }
   }
@@ -151,8 +151,8 @@ export function chatbox(node, opts = {}) {
   promptBtn.onclick = async () => {
     const m = modes.find((x) => x.id === mode);
     const text = m && await editPrompt(m);
-    if (text === null || text === undefined) return;
-    try { modes = await backend.setPrompt(m.id, text); } catch (e) { fail(e); }
+    if (destroyed || text === null || text === undefined) return;
+    try { const next = await backend.setPrompt(m.id, text); if (!destroyed) modes = next; } catch (e) { if (!destroyed) fail(e); }
   };
 
   promptBtn.disabled = true;

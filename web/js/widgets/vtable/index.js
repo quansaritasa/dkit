@@ -18,11 +18,12 @@ import { selectable } from "./select.js";
 const collator = new Intl.Collator(undefined, { numeric: true });
 const cmp = (a, b) => (typeof a === "number" && typeof b === "number" ? a - b : collator.compare(String(a ?? ""), String(b ?? "")));
 const FR_MIN = 8; // rem
+let vtUid = 0;
 const remOf = (w) => (typeof w === "number" ? w : /rem$/.test(w) ? parseFloat(w) : FR_MIN);
 const track = (w) => (typeof w === "number" ? `${w}rem` : /fr$/.test(w) ? `minmax(${FR_MIN}rem, ${w})` : w);
 
 export function vtable(columns, rows, opts = {}) {
-  const overscan = opts.overscan ?? 6;
+  const prefix = `k-vt-${++vtUid}-`, overscan = opts.overscan ?? 6;
   const ctx = { opts, view: rows, rowH: 0, active: { r: 0, c: 0 }, decorate: [], keys: [], clicks: [], moved: [] };
   const sel = opts.select ? selectable(ctx) : null;
   const cols = (ctx.cols = sel && sel.column ? [sel.column, ...columns] : columns);
@@ -34,7 +35,7 @@ export function vtable(columns, rows, opts = {}) {
   const stick = (node, i) => { if (i < pin) node.style.left = `var(--k-vtable-pin-${i})`; return node; };
   const th = (c, i) => stick(el("div", { className: "k-vtable-th" + (c.num ? " k-num" : "") + pinCls(i), attrs: { role: "columnheader", "data-col": i, "aria-sort": opts.sortable && !c.fixed ? "none" : null, tabindex: opts.sortable && !c.fixed ? "0" : null } }, c.head ? c.head() : c.label), i);
   const head = el("div", { className: "k-vtable-head", attrs: { role: "row", "aria-rowindex": 1 } }, ...cols.map(th));
-  const sizer = el("div", { className: "k-vtable-sizer" });
+  const sizer = el("div", { className: "k-vtable-sizer", attrs: { role: "rowgroup" } });
   const probe = el("div", { className: "k-vtable-probe", attrs: { "aria-hidden": "true" } });
   const body = el("div", { className: "k-vtable-body", attrs: { tabindex: "0" } }, head, sizer);
   const root = el("div", { className: opts.onRow ? "k-vtable k-vtable-click" : "k-vtable", attrs: { role: "grid", "aria-rowcount": rows.length + 1, "aria-colcount": cols.length, "aria-multiselectable": opts.select === "multi" || null } }, probe, body);
@@ -48,28 +49,32 @@ export function vtable(columns, rows, opts = {}) {
   }
   ctx.setWidth = (i, rem) => { widths[i] = rem; applyWidths(); };
 
-  const cell = (c, i, r) => {
+  const cell = (c, i, r, rowIdx) => {
     const out = c.render ? c.render(r) : c.format ? c.format(r[c.key], r) : r[c.key];
-    const td = el("div", { className: "k-vtable-cell" + (c.num ? " k-num" : "") + pinCls(i), attrs: { role: "gridcell" } }, out instanceof Node ? out : String(out ?? ""));
+    const td = el("div", { id: `${prefix}${rowIdx}-${i}`, className: "k-vtable-cell" + (c.num ? " k-num" : "") + pinCls(i), attrs: { role: "gridcell" } }, out instanceof Node ? out : String(out ?? ""));
     td.dataset.c = i;
     return stick(td, i);
   };
   const paintRow = (tr, r, i) => ctx.decorate.forEach((f) => f(tr, r, i));
   const rowEl = (r, i) => {
-    const tr = el("div", { className: "k-vtable-row", attrs: { role: "row", "aria-rowindex": i + 2 } }, ...cols.map((c, k) => cell(c, k, r)));
+    const tr = el("div", { className: "k-vtable-row", attrs: { role: "row", "aria-rowindex": i + 2 } }, ...cols.map((c, k) => cell(c, k, r, i)));
     tr.dataset.i = i;
     tr.style.setProperty("--k-vtable-i", i);
     paintRow(tr, r, i);
     return tr;
   };
-  ctx.decorate.push((tr, _, i) => [...tr.children].forEach((td, k) => td.classList.toggle("k-vtable-active", i === ctx.active.r && k === ctx.active.c)));
+  ctx.decorate.push((tr, _, i) => [...tr.children].forEach((td, k) => {
+    const on = i === ctx.active.r && k === ctx.active.c;
+    td.classList.toggle("k-vtable-active", on);
+    if (on) body.setAttribute("aria-activedescendant", td.id);
+  }));
   ctx.paint = () => {
     [...sizer.children].forEach((tr) => { const i = +tr.dataset.i; if (i < ctx.view.length) paintRow(tr, ctx.view[i], i); });
     if (sel) sel.sync();
   };
   ctx.refreshRow = (i) => { const tr = sizer.querySelector(`[data-i="${i}"]`); if (tr) tr.replaceWith(rowEl(ctx.view[i], i)); };
   ctx.cellAt = (r, c) => { const tr = sizer.querySelector(`[data-i="${r}"]`); return tr && tr.children[c]; };
-  ctx.hit = (e) => { const td = e.target.closest(".k-vtable-cell"); return td ? { r: +td.parentElement.dataset.i, c: +td.dataset.c } : null; };
+  ctx.hit = (e) => { const td = e.target instanceof Element ? e.target.closest(".k-vtable-cell") : null; return td ? { r: +td.parentElement.dataset.i, c: +td.dataset.c } : null; };
 
   function render(force) {
     if (!ctx.rowH) return;
@@ -151,7 +156,7 @@ export function vtable(columns, rows, opts = {}) {
     if (frame) return;
     frame = requestAnimationFrame(() => { frame = 0; if (ctx.rowH) anchor = body.scrollTop / ctx.rowH; render(); });
   }, { passive: true });
-  head.addEventListener("click", (e) => { const node = e.target.closest("[aria-sort]"); if (node && !e.target.closest(".k-vtable-grip")) sortBy(node); });
+  head.addEventListener("click", (e) => { const t = e.target instanceof Element ? e.target : null; const node = t && t.closest("[aria-sort]"); if (node && !t.closest(".k-vtable-grip")) sortBy(node); });
   head.addEventListener("keydown", (e) => { if (e.target.hasAttribute("aria-sort") && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); sortBy(e.target); } });
   sizer.addEventListener("click", (e) => {
     const h = ctx.hit(e);
@@ -167,6 +172,7 @@ export function vtable(columns, rows, opts = {}) {
     const n = ctx.view.length;
     if (!n || !ctx.rowH) return;
     const { r, c } = ctx.active, last = cols.length - 1, mod = e.ctrlKey || e.metaKey;
+    if (e.key === "Enter" && opts.onRow && !cols[c]?.editable) { e.preventDefault(); opts.onRow(ctx.view[r], sizer.querySelector(`[data-i="${r}"]`)); return; }
     const page = Math.max(1, Math.floor(body.clientHeight / ctx.rowH) - 2);
     const to = { ArrowDown: [r + 1, c], ArrowUp: [r - 1, c], ArrowRight: [r, c + 1], ArrowLeft: [r, c - 1], PageDown: [r + page, c], PageUp: [r - page, c], Home: mod ? [0, 0] : [r, 0], End: mod ? [n - 1, last] : [r, last] }[e.key];
     if (!to) return;
@@ -183,7 +189,7 @@ export function vtable(columns, rows, opts = {}) {
   ro.observe(body);
   ro.observe(sizer);
   ro.observe(probe);
-  root.destroy = () => ro.disconnect();
+  root.destroy = () => { if (frame) { cancelAnimationFrame(frame); frame = 0; } ro.disconnect(); };
   setRows(rows);
   return root;
 }

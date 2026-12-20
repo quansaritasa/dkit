@@ -9,8 +9,10 @@ const label = (name, git) => (name === DRIVES ? "This PC" : name) + (git ? " · 
 
 // await folderpicker({ title, exclude: [paths], git: true }) -> path, or null when cancelled.
 // git: true (default) only accepts a git repo; false accepts any folder.
+let fpSeq = 0;
 export function folderpicker({ title = "Add a repo", exclude = [], git = true } = {}) {
   return new Promise((resolve) => {
+    const prev = document.activeElement;
     let browsing = "", browseMode = false, picked = "", found = [], seq = 0;
     const isGit = new Map();
     const err = el("div", { className: "k-alert k-alert-danger", hidden: true });
@@ -28,8 +30,9 @@ export function folderpicker({ title = "Add a repo", exclude = [], git = true } 
     const reposView = el("div", { className: "k-stack k-gap-2" }, el("div", { className: "k-row k-gap-2" }, filter, rescan), list, status);
     const browseView = el("div", { className: "k-stack k-gap-2", hidden: true },
       el("div", { className: "k-row k-gap-2" }, up, pathIn, btn("sm", null, "Go", { onclick: () => browse(pathIn.value) }), native), drives, treeBox);
-    const dlg = el("dialog", { className: "k-dialog k-folderpicker" }, el("div", { className: "k-stack k-gap-3 k-pad-lg" },
-      el("div", { className: "k-row k-between" }, el("div", { className: "k-h3", textContent: title }), mode), err, reposView, browseView,
+    const tid = "k-fp-t-" + ++fpSeq;
+    const dlg = el("dialog", { className: "k-dialog k-folderpicker", attrs: { "aria-labelledby": tid } }, el("div", { className: "k-stack k-gap-3 k-pad-lg" },
+      el("div", { className: "k-row k-between" }, el("div", { id: tid, className: "k-h3", textContent: title }), mode), err, reposView, browseView,
       el("div", { className: "k-row k-gap-2 k-end" }, btn("flat", null, "Cancel", { onclick: () => dlg.close() }), ok)));
     document.body.append(dlg);
 
@@ -59,6 +62,7 @@ export function folderpicker({ title = "Add a repo", exclude = [], git = true } 
     }
     async function scan() {
       const mine = ++seq;
+      fail(null);
       found = []; renderList(); rescan.disabled = true; status.textContent = "Searching for repos…";
       try {
         const j = await call("folderpicker/scan", { exclude });
@@ -106,8 +110,14 @@ export function folderpicker({ title = "Add a repo", exclude = [], git = true } 
     // Enter takes the only match, so typing a name then Enter adds it without reaching for the mouse.
     filter.onkeydown = (e) => { if (e.key === "Enter" && list.children.length === 1) { e.preventDefault(); finish(list.children[0].title); } };
     rescan.onclick = scan;
-    dlg.addEventListener("close", () => { seq++; resolve(null); dlg.remove(); });
-    transportName().then((n) => { native.hidden = n !== "wails"; });
+    dlg.addEventListener("close", () => {
+      seq++;
+      treeBox.firstChild?.destroy?.();
+      resolve(null);
+      dlg.remove();
+      if (prev && prev.isConnected && prev.focus) prev.focus({ preventScroll: true });
+    });
+    transportName().then((n) => { native.hidden = n !== "wails"; }).catch(() => {});
     closeOutside(dlg, () => dlg.close());
     dlg.showModal();
     filter.focus();

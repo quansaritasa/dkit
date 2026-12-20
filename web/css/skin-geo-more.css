@@ -1,4 +1,6 @@
 /* skin-geo-more.css — geo skin rules for status, metrics, fields, navigation and the rest. Same scope and tokens as skin-geo-ctl.css. */
+/* plain (no-intent) controls take the geo cyan instead of default --k-accent from controls.css */
+[data-skin="geo"] :is(.k-status, .k-meter, .k-progress, .k-range, .k-radial, .k-timeline-item, .k-spinner):not([class*="-primary"], [class*="-success"], [class*="-warn"], [class*="-danger"], [class*="-info"], [class*="-neutral"]) { --k-c: var(--k-geo-c); --k-c-text: var(--k-geo-c) }
 /* status and metrics: square outline, cyan (or intent) line and glow; --k-c is set by intent classes, else the geo cyan */
 [data-skin="geo"] :is(.k-status, .k-meter) { --k-geo-i: var(--k-c, var(--k-geo-c)); border-radius: 0; background: transparent; clip-path: var(--k-clip) }
 [data-skin="geo"] .k-status { color: var(--k-c-text, var(--k-geo-c)); box-shadow: none; border: var(--k-bw) solid color-mix(in srgb, var(--k-geo-i) 70%, transparent); font-family: var(--k-mono); text-transform: uppercase; letter-spacing: .12em }
@@ -18,7 +20,8 @@
 [data-skin="geo"] .k-range::-moz-range-progress { border-radius: 0; background: var(--k-geo-i) }
 [data-skin="geo"] .k-range::-webkit-slider-thumb { border-radius: 0; background: var(--k-surface); border-color: var(--k-geo-i); box-shadow: 0 0 .5rem var(--k-geo-i) }
 [data-skin="geo"] .k-range::-moz-range-thumb { border-radius: 0; background: var(--k-surface); border-color: var(--k-geo-i) }
-[data-skin="geo"] .k-range:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 .1875rem color-mix(in srgb, var(--k-geo-i) 40%, transparent) }
+[data-skin="geo"] .k-range:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 2px color-mix(in srgb, var(--k-geo-i) 60%, transparent) }
+[data-skin="geo"] .k-range:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 2px color-mix(in srgb, var(--k-geo-i) 60%, transparent) }
 [data-skin="geo"] .k-dot { border-radius: 0; transform: rotate(45deg) }
 [data-skin="geo"] .k-dot:is([class*="-success"], [class*="-warn"], [class*="-danger"], [class*="-info"], [class*="-primary"], .k-dot-live) { box-shadow: 0 0 .5rem var(--k-c) }
 /* fields: same outline treatment as the input */
@@ -35,7 +38,7 @@
 [data-skin="geo"] .k-fab { --k-btn-radius: 0; --k-btn-shadow: var(--k-glow) }
 [data-skin="geo"] :is(.k-empty, .k-dropzone, .k-log, .k-palette) { border-radius: 0; border-color: var(--k-border) }
 [data-skin="geo"] .k-rating { --k-star: var(--k-geo-c) }
-[data-skin="geo"] .k-spinner { color: var(--k-geo-c) }
+[data-skin="geo"] .k-spinner { --k-c: var(--k-geo-c) }
 /* tab pills: the base selected fill is the accent colour; on geo it becomes a cyan tint so the cyan label stays readable */
 [data-skin="geo"] .k-tabs-pills .k-tab { border-radius: 0; clip-path: var(--k-clip); color: var(--k-muted) }
 [data-skin="geo"] .k-tabs-pills .k-tab:hover { color: var(--k-ink) }
@@ -93,10 +96,10 @@
 [data-skin="geo"] :is(.k-vtable, .k-stat, .k-filter, .k-fieldset, .k-dropzone-thumb, .k-bubble) { position: relative }
 [data-skin="geo"] :is(.k-vtable, .k-stat, .k-filter, .k-fieldset, .k-dropzone-thumb, .k-bubble)::before { position: absolute; top: 0; left: 0 }
 [data-skin="geo"] :is(.k-vtable, .k-stat, .k-filter, .k-fieldset, .k-dropzone-thumb, .k-bubble:not(.k-bubble-typing))::after { position: absolute; bottom: 0; right: 0 }
-[data-skin="geo"] .k-bubble::before { display: block; background-color: transparent }
+[data-skin="geo"] .k-bubble::before { display: block; background-color: transparent; border: 0; border-radius: 0; transform: none }
 [data-skin="geo"] .k-bubble { --k-edge-c: var(--k-bubble-line) }
 [data-skin="geo"] .k-table-wrap::before { position: sticky; top: 0; left: 0; margin-bottom: calc(var(--k-edge) * -1) }
-[data-skin="geo"] .k-table-wrap::after { position: sticky; bottom: 0; margin: calc(var(--k-edge) * -1) 0 0 auto }
+[data-skin="geo"] .k-table-wrap::after { position: sticky; bottom: 0; right: 0; margin: calc(var(--k-edge) * -1) 0 0 auto }
 /* stat, filter, fieldset, dropzone thumb: the same chamfered frame as the grid; the fieldset keeps its legend notch, so no inner glow there */
 [data-skin="geo"] :is(.k-stat, .k-filter, .k-fieldset, .k-dropzone-thumb) { border: var(--k-bw) solid var(--k-border); border-radius: 0; clip-path: var(--k-clip) }
 [data-skin="geo"] :is(.k-stat, .k-filter, .k-dropzone-thumb) { background: color-mix(in srgb, var(--k-surface) 90%, transparent); box-shadow: inset 0 0 .5rem color-mix(in srgb, var(--k-geo-c) 30%, transparent) }
@@ -105,11 +108,10 @@
 [data-skin="geo"] .k-fieldset > legend { font-family: var(--k-mono); letter-spacing: .12em; color: var(--k-geo-c) }
 [data-skin="geo"] .k-filter-row { border-bottom-color: var(--k-line) }
 [data-skin="geo"] .k-filter-foot { border-top-color: var(--k-border) }
-[data-skin="geo"] .k-dropzone-over { outline-color: var(--k-geo-c); background: color-mix(in srgb, var(--k-geo-c) 12%, transparent) }
+/* dropzone target (a card while a file is dragged over): the dashed ring is cyan with a stronger glow, and the card line follows */
+[data-skin="geo"] .k-dropzone-over { outline-color: var(--k-geo-c); outline-width: 1px; background: color-mix(in srgb, var(--k-geo-c) 12%, transparent); border-color: var(--k-geo-c); box-shadow: var(--k-glow), inset 0 0 .75rem color-mix(in srgb, var(--k-geo-c) 30%, transparent) }
 /* sparkline: cyan trace with mitred joins and a glow */
 [data-skin="geo"] .k-spark path { stroke-linejoin: miter; stroke-linecap: square; filter: drop-shadow(0 0 .1875rem var(--k-geo-c)) }
-/* dropzone target (a card while a file is dragged over): the dashed ring is cyan with a stronger glow, and the card line follows */
-[data-skin="geo"] .k-dropzone-over { outline-width: 1px; border-color: var(--k-geo-c); box-shadow: var(--k-glow), inset 0 0 .75rem color-mix(in srgb, var(--k-geo-c) 30%, transparent) }
 /* check, radio, switch: chamfered square, octagon and chamfered track (own small clip: the frame cut would swallow a 1.125rem box); blue mark with glow. Focus is an inset ring, as clip-path would cut an outline */
 [data-skin="geo"] :is(.k-check, .k-radio, .k-switch) { --k-ctl-clip: polygon(.25rem 0, 100% 0, 100% calc(100% - .25rem), calc(100% - .25rem) 100%, 0 100%, 0 .25rem); --k-geo-c: var(--k-geo-c2); --k-c: var(--k-geo-c); border-width: var(--k-bw); border-color: color-mix(in srgb, var(--k-geo-c) 55%, transparent); background: transparent; border-radius: 0; clip-path: var(--k-ctl-clip) }
 [data-skin="geo"] .k-radio { --k-ctl-clip: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%) }

@@ -12,20 +12,40 @@ export function place(node, anchorRect, align = "start", gap = 6) {
   node.style.top = y + "px";
 }
 
-// closeOn: closes a floating node on outside pointerdown, Escape, resize, and outer scroll. Returns the cleanup fn.
+// closeOn: closes a floating node on outside pointerdown, Escape (topmost only), resize, and outer scroll. Returns the cleanup fn.
+const escStack = [];
 export function closeOn(node, anchor, close) {
-  const down = (e) => { if (!node.contains(e.target) && !e.target.closest("[data-k-sub]") && !(anchor && anchor.contains && anchor.contains(e.target))) close(null, false); };
-  const key = (e) => { if (e.key === "Escape") { e.preventDefault(); close(null, true); } };
-  const away = (e) => { if (!node.contains(e.target) && !e.target.closest("[data-k-sub]")) close(null, false); };
-  const tid = setTimeout(() => document.addEventListener("pointerdown", down, true));
+  const inSub = (t) => t && (node.contains(t) || t.closest("[data-k-sub]"));
+  const down = (e) => {
+    const t = e.target instanceof Element ? e.target : null;
+    if (!inSub(t) && !(t && anchor && anchor.contains && anchor.contains(t))) close(null, false);
+  };
+  const key = (e) => {
+    if (e.key === "Escape" && escStack[escStack.length - 1] === close) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      close(null, true);
+    }
+  };
+  const away = (e) => {
+    const t = e.target instanceof Element ? e.target : null;
+    if (!inSub(t)) close(null, false);
+  };
+  const onResize = () => close(null, false);
+  escStack.push(close);
+  const tid = setTimeout(() => {
+    document.addEventListener("pointerdown", down, true);
+    document.addEventListener("scroll", away, true);
+  });
   document.addEventListener("keydown", key, true);
-  addEventListener("resize", away);
-  document.addEventListener("scroll", away, true);
+  addEventListener("resize", onResize);
   return () => {
+    const i = escStack.lastIndexOf(close);
+    if (i >= 0) escStack.splice(i, 1);
     clearTimeout(tid);
     document.removeEventListener("pointerdown", down, true);
     document.removeEventListener("keydown", key, true);
-    removeEventListener("resize", away);
+    removeEventListener("resize", onResize);
     document.removeEventListener("scroll", away, true);
   };
 }

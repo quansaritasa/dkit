@@ -29,6 +29,7 @@ export function allOff(off, key) {
 
 // reach(off, from) -> [first, last]: the furthest days a range can stretch from `from` without crossing a blocked day.
 export function reach(off, from) {
+  if (!parse(from)) return ["", ""];
   const edge = (step) => { let d = parse(from), n = 0; while (n++ < 3660 && !off(iso(addDays(d, step)))) d = addDays(d, step); return iso(d); };
   return [edge(-1), edge(1)];
 }

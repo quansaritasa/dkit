@@ -20,6 +20,9 @@ type Remote struct {
 // BindRemote registers the routes kit.remoteconnect needs: "remote/info", and "remote/rotate" when rc.Rotate is set.
 // Both reveal the token, so bind them only on a transport that already authenticates the page.
 func BindRemote(r *Router, rc Remote) {
+	if rc.Info == nil {
+		panic("kit: BindRemote requires a non-nil Info function")
+	}
 	reply := func(fn func(context.Context) (RemoteInfo, error)) func(context.Context, struct{}) (any, error) {
 		return func(ctx context.Context, _ struct{}) (any, error) {
 			i, err := fn(ctx)

@@ -21,12 +21,16 @@ sync-color:
 	npm --prefix $(CP) run build
 	sed '/sourceMappingURL/d' $(CP)/dist/color-picker.esm.min.js > $(CP_DIR)/color-picker.js
 	sed '/sourceMappingURL/d' $(CP)/dist/color-picker.min.css > $(CP_DIR)/color-picker.css
+	if [ -f $(CP)/LICENSE ]; then cp $(CP)/LICENSE $(CP_DIR)/LICENSE; fi
 	echo "v$$(node -p "require('$(CP)/package.json').version") ($$(git -C $(CP) rev-parse --short HEAD))" > $(CP_DIR)/VERSION
 	cat $(CP_DIR)/VERSION
 
 test:
-	go test ./...
-	cd go/kitwails && go test ./...
+	go test -race ./...
+	cd go/kitwails && go test -race ./...
+	node --test hosts/electron/test/*.test.cjs
+	cd hosts/tauri && cargo test
+	python3 -m unittest discover -s tests -p "*_test.py"
 
 # Serve the gallery on a fixed port no other local app uses, and open it. Usage: make gallery [GALLERY_PORT=47821]
 GALLERY_PORT ?= 47821

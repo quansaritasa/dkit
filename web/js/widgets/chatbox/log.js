@@ -24,7 +24,7 @@ export function chatLog(node, { onApprove, onLink, empty }) {
 
   // A link in a reply must not replace the app's page.
   node.addEventListener("click", (e) => {
-    const a = e.target.closest("a[href]");
+    const a = e.target instanceof Element ? e.target.closest("a[href]") : null;
     if (!a) return;
     e.preventDefault();
     if (/^https?:/i.test(a.href)) onLink(a.href);
@@ -41,12 +41,13 @@ export function chatLog(node, { onApprove, onLink, empty }) {
   function endReply() {
     if (!reply) return;
     clearTimeout(reply.timer);
+    node.removeAttribute("aria-busy");
     paint(reply, pinned(), stick);
     reply = null;
   }
 
   function delta(text) {
-    if (!reply) reply = { text: "", version: 0, timer: 0, node: push(el("div", { className: "k-chat-bot" })) };
+    if (!reply) { node.setAttribute("aria-busy", "true"); reply = { text: "", version: 0, timer: 0, node: push(el("div", { className: "k-chat-bot" })) }; }
     const row = reply;
     row.text += text;
     if (row.timer) return;
@@ -88,6 +89,7 @@ export function chatLog(node, { onApprove, onLink, empty }) {
   function clear(note = empty) {
     if (reply) { clearTimeout(reply.timer); reply.version++; }
     reply = null;
+    node.removeAttribute("aria-busy");
     tools.clear();
     node.replaceChildren(el("div", { className: "k-empty k-chat-empty", textContent: note }));
   }

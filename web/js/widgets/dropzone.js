@@ -23,7 +23,7 @@ export function dropzone(target, { accept = "", max = Infinity, maxBytes = Infin
     if (i.url) URL.revokeObjectURL(i.url);
     i.thumb.remove();
   }
-  function remove(i) { items.splice(items.indexOf(i), 1); drop(i); emit(); }
+  function remove(i) { const idx = items.indexOf(i); if (idx < 0) return; items.splice(idx, 1); drop(i); emit(); }
   function add(list) {
     let changed = false;
     for (const file of list) {

@@ -40,7 +40,8 @@ class FontCenter(KitPage):
     def test_single_line_controls_use_normal_line_height(self):
         """At real size a fixed line-height leaves a fractional half-leading Blink floors; the 10x test above hides it."""
         got = self.page.evaluate("""() => {
-          const cls = ['k-menu-item', 'k-menu-head', 'k-menu-title', 'k-card-head', 'k-win-head', 'k-sidebar-head', 'k-shortcuts-row', 'k-btn', 'k-tab'];
+          const cls = ['k-menu-item', 'k-menu-head', 'k-menu-title', 'k-card-head', 'k-win-head', 'k-sidebar-head', 'k-shortcuts-row', 'k-btn', 'k-tab',
+            'k-badge', 'k-chip', 'k-status', 'k-input-addon', 'k-seg-item', 'k-calendar-day', 'k-input', 'k-select', 'k-combobox', 'k-meter', 'k-step'];
           const host = document.createElement('div');
           host.innerHTML = '<details class="k-accordion"><summary>S</summary></details><table class="k-table"><tr><th>T</th></tr></table>';
           document.body.append(host);

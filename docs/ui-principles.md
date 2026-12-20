@@ -1,6 +1,6 @@
 # UI design principles
 
-Rules for any visual change in dkit (`web/css/*`, `templates/*/web/*.css`). Units and the max-width rule live in `AGENTS.md`; this file covers how a control should look and be built. Vendored `web/md/*` and `web/inspector/*` are fixed upstream, never here.
+Rules for any visual change in dkit (`web/css/*`, `templates/*/web/*.css`). Units and the max-width rule live in `AGENTS.md`; this file covers how a control should look and be built. Vendored `web/md/*`, `web/inspector/*`, `web/color/*`, and `web/qr/*` are fixed upstream, never here.
 
 ## 1. Tokens, not values
 - Colour, type, spacing, radius, height, shadow and motion come from `--k-*` tokens in `web/css/tokens.css`. No raw hex, no one-off `px`/`rem` for those.

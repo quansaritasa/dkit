@@ -30,7 +30,13 @@ export default function App() {
   const [text, setText] = useState("");
   const [filter, setFilter] = useState("all");
   const themeBtn = useKit(() => kit.theme.button());
-  const picker = useKit(() => kit.combobox({ options: STATUSES, value: filter === "all" ? null : filter, placeholder: "Status…", onChange: (v) => setFilter(v ?? "all") }), [filter]);
+  const pickerRef = useRef(null);
+  const picker = useKit(() => {
+    const el = kit.combobox({ options: STATUSES, value: null, placeholder: "Status…", onChange: (v) => setFilter(v ?? "all") });
+    pickerRef.current = el;
+    return el;
+  });
+  useEffect(() => { if (pickerRef.current) pickerRef.current.value = filter === "all" ? null : filter; }, [filter]);
 
   useEffect(() => { kit.call("items").then(setItems).catch((e) => kit.toast(e.message, "danger")); }, []);
 
@@ -51,8 +57,8 @@ export default function App() {
       </form>
       <div className="k-row k-between"><Tabs value={filter} onChange={setFilter} /><span ref={picker} /></div>
       <div className="k-card k-pad">
-        {shown.map((it) => (
-          <div key={it.text} className={kit.mods("k-item", kit.statusClass(it.status)) + " k-enter"}>
+        {shown.map((it, idx) => (
+          <div key={`${it.text}-${idx}`} className={kit.mods("k-item", kit.statusClass(it.status)) + " k-enter"}>
             <div className="k-row k-between">{it.text}<span ref={(n) => n && n.replaceChildren(kit.statusPill(it.status))} /></div>
           </div>
         ))}

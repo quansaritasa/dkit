@@ -1,11 +1,41 @@
 {
   "name": "@quansaritasa/dkit",
-  "version": "0.7.1",
+  "version": "0.8.0",
   "description": "dkit UI kit: themes, controls, effects and SVG charts for desktop apps (Wails, Electron, Tauri)",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/quansaritasa/dkit.git",
+    "directory": "web"
+  },
+  "homepage": "https://quansaritasa.github.io/dkit/",
+  "bugs": "https://github.com/quansaritasa/dkit/issues",
+  "keywords": ["ui", "ui-kit", "desktop", "css", "components", "wails", "electron", "tauri", "charts", "zero-dependency"],
   "type": "module",
   "main": "kit.js",
+  "types": "./kit.d.ts",
+  "sideEffects": [
+    "*.css",
+    "css/*.css",
+    "md/*.css",
+    "md/themes/*.css",
+    "color/*.css",
+    "kit.js",
+    "js/base/os.js",
+    "js/services/theme.js",
+    "js/services/tooltip.js",
+    "js/services/shortcuts.js",
+    "js/controls/delegated.js",
+    "js/controls/select.js",
+    "js/widgets/sidebar.js",
+    "js/widgets/inspector.js",
+    "js/widgets/palette.js"
+  ],
   "exports": {
-    ".": "./kit.js",
+    ".": {
+      "types": "./kit.d.ts",
+      "import": "./kit.js"
+    },
     "./kit.css": "./kit.css",
     "./css/*": "./css/*",
     "./js/*": "./js/*",
@@ -14,6 +44,32 @@
     "./inspector/*": "./inspector/*",
     "./color/*": "./color/*"
   },
-  "files": ["kit.css", "kit.js", "css", "js", "qr", "md/*.js", "md/*.css", "md/themes", "md/LICENSE", "md/marked-LICENSE.md", "inspector/*.js", "inspector/LICENSE", "color/*.js", "color/*.css"],
-  "license": "MIT"
+  "files": [
+    "LICENSE",
+    "README.md",
+    "kit.css",
+    "kit.js",
+    "kit.d.ts",
+    "css",
+    "js",
+    "qr",
+    "md/*.js",
+    "md/*.css",
+    "md/themes",
+    "md/LICENSE",
+    "md/marked-LICENSE.md",
+    "md/highlight-LICENSE",
+    "md/dompurify-LICENSE",
+    "inspector/*.js",
+    "inspector/LICENSE",
+    "color/*.js",
+    "color/*.css",
+    "color/LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
 }

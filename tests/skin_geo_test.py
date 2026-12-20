@@ -60,11 +60,12 @@ class SkinGeo(unittest.TestCase):
                 if kf:
                     continue
                 if pre.startswith("@"):
-                    ok = pre == "@media (prefers-reduced-motion: reduce)" or re.fullmatch(r"@keyframes k-geo-[\w-]+", pre)
+                    ok = pre in ("@media (prefers-reduced-motion: reduce)", "@supports selector(::-webkit-scrollbar)") or re.fullmatch(r"@keyframes k-geo-[\w-]+", pre)
                     self.assertTrue(ok, f"{f.name}: {pre}")
                     continue
                 for sel in split_top(pre):
-                    self.assertTrue(sel.startswith(SCOPE), f"{f.name}: {sel}")
+                    scoped = sel.startswith(SCOPE) or sel == f":where({SCOPE}, {SCOPE} *)"
+                    self.assertTrue(scoped, f"{f.name}: {sel}")
 
     def test_bare_block_is_tokens_only(self):
         for f in FILES:

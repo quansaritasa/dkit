@@ -21,12 +21,18 @@ export function filter({ groups = [], value = {}, onChange, onDone, className = 
     root.dispatchEvent(new Event("change", { bubbles: true }));
     onChange && onChange(snapshot());
   };
-  const toggle = (g, o) => set(g.id, cur[g.id].includes(o.value) ? cur[g.id].filter((c) => c !== o.value) : [...cur[g.id], o.value]);
+  const toggle = (g, o, fromChip = false) => {
+    set(g.id, cur[g.id].includes(o.value) ? cur[g.id].filter((c) => c !== o.value) : [...cur[g.id], o.value]);
+    const target = fromChip
+      ? (chips.querySelector(".k-chip-remove") || body.querySelector(`[data-fg="${CSS.escape(g.id)}"][data-fv="${CSS.escape(String(o.value))}"]`))
+      : body.querySelector(`[data-fg="${CSS.escape(g.id)}"][data-fv="${CSS.escape(String(o.value))}"]`);
+    if (target) target.focus({ preventScroll: true });
+  };
 
   const pill = (g, o) => {
     const on = cur[g.id].includes(o.value);
-    const b = el("button", { type: "button", className: "k-btn k-btn-sm k-btn-round k-filter-pill", ariaPressed: String(on) }, o.color && dot(o.color), o.label);
-    b.onclick = () => toggle(g, o);
+    const b = el("button", { type: "button", className: "k-btn k-btn-sm k-btn-round k-filter-pill", ariaPressed: String(on), attrs: { "data-fg": g.id, "data-fv": String(o.value) } }, o.color && dot(o.color), o.label);
+    b.onclick = () => toggle(g, o, false);
     return b;
   };
   const row = (g) => {
@@ -42,10 +48,10 @@ export function filter({ groups = [], value = {}, onChange, onDone, className = 
   };
   const chip = (g, o) => {
     const x = el("button", { type: "button", className: "k-chip-remove", textContent: "×", ariaLabel: "Remove " + o.label });
-    x.onclick = () => toggle(g, o);
+    x.onclick = () => toggle(g, o, true);
     return el("span", { className: "k-chip" }, o.color && dot(o.color), o.label, x);
   };
-  const dot = (c) => el("span", { className: "k-dot k-filter-dot", style: "background:" + c });
+  const dot = (c) => { const d = el("span", { className: "k-dot k-filter-dot" }); d.style.backgroundColor = c; return d; };
   const paint = () => {
     body.replaceChildren(...gs.map(row));
     const sel = gs.flatMap((g) => g.options.filter((o) => cur[g.id].includes(o.value)).map((o) => chip(g, o)));

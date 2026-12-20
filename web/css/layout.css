@@ -4,7 +4,7 @@
 .k-stack { display: flex; flex-direction: column; gap: var(--k-gap, var(--k-s-2)); min-width: 0 }
 .k-row { display: flex; align-items: center; gap: var(--k-gap, var(--k-s-2)); min-width: 0 }
 .k-wrap { flex-wrap: wrap }
-.k-gap-0 { --k-gap: 0 } .k-gap-1 { --k-gap: var(--k-s-1) } .k-gap-2 { --k-gap: var(--k-s-2) } .k-gap-3 { --k-gap: var(--k-s-3) } .k-gap-4 { --k-gap: var(--k-s-4) } .k-gap-5 { --k-gap: var(--k-s-5) }
+.k-gap-0 { --k-gap: 0 } .k-gap-1 { --k-gap: var(--k-s-1) } .k-gap-2 { --k-gap: var(--k-s-2) } .k-gap-3 { --k-gap: var(--k-s-3) } .k-gap-4 { --k-gap: var(--k-s-4) } .k-gap-5 { --k-gap: var(--k-s-5) } .k-gap-6 { --k-gap: var(--k-s-6) }
 .k-grow { flex: 1 1 auto; min-width: 0 }
 .k-fill { flex: 1; min-height: 0; min-width: 0 }
 .k-none { flex: none }
@@ -18,7 +18,7 @@
 .k-pad-sm { padding: var(--k-s-2) } .k-pad { padding: var(--k-s-3) } .k-pad-lg { padding: var(--k-s-4) var(--k-s-4) } .k-pad-xl { padding: var(--k-s-5) }
 
 /* Navbar: top bar with brand, actions */
-.k-navbar { display: flex; align-items: center; gap: var(--k-s-3); min-height: 3.25rem; padding: var(--k-s-2) var(--k-s-4); background: color-mix(in srgb, var(--k-surface) 92%, transparent); backdrop-filter: blur(12px); border: var(--k-bw) solid var(--k-border); border-radius: var(--k-r-lg); box-shadow: var(--k-shadow-sm) }
+.k-navbar { display: flex; align-items: center; gap: var(--k-s-3); min-height: 3.25rem; padding: var(--k-s-2) var(--k-s-4); background: color-mix(in srgb, var(--k-surface) 92%, transparent); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border: var(--k-bw) solid var(--k-border); border-radius: var(--k-r-lg); box-shadow: var(--k-shadow-sm) }
 .k-navbar-brand { display: flex; align-items: center; gap: var(--k-s-2); font-weight: 700; letter-spacing: -.02em; color: var(--k-ink); font-size: var(--k-fs-lg) }
 .k-navbar-end { margin-left: auto; display: flex; align-items: center; gap: var(--k-s-2) }
 
@@ -26,7 +26,7 @@
 .k-sidenav { display: flex; flex-direction: column; gap: var(--k-s-0); padding: var(--k-s-2); min-height: 0; overflow: auto }
 .k-sidenav-item { display: flex; align-items: center; gap: var(--k-s-3); padding: var(--k-s-2) var(--k-s-3); border-radius: var(--k-r); color: var(--k-muted); text-decoration: none; cursor: pointer; border: 0; background: none; text-align: left; font-weight: 550; transition: background var(--k-fx-speed) var(--k-ease-ctl), color var(--k-fx-speed) var(--k-ease-ctl) }
 .k-sidenav-item:hover { background: var(--k-soft); color: var(--k-ink) }
-.k-sidenav-item[aria-current="page"], .k-sidenav-item[aria-selected="true"] { background: var(--k-accent-soft); color: var(--k-accent) }
+.k-sidenav-item[aria-current="page"], .k-sidenav-item[aria-selected="true"] { background: var(--k-accent-soft); color: var(--k-accent-text) }
 
 /* Sidebar: collapsible left nav. [data-collapsed] shrinks it to an icon rail; kit.sidebar() / [data-k-sidebar-toggle] flips it */
 .k-shell { display: flex; gap: var(--k-gap, var(--k-s-2)); min-height: 0; min-width: 0 }
@@ -49,7 +49,7 @@
 
 /* Drawer: off-canvas panel (kit.drawer() or toggle [open]) */
 .k-drawer { position: fixed; inset: 0; z-index: 900; pointer-events: none }
-.k-drawer::before { content: ""; position: absolute; inset: 0; background: var(--k-backdrop); backdrop-filter: blur(2px); opacity: 0; transition: opacity var(--k-med) }
+.k-drawer::before { content: ""; position: absolute; inset: 0; background: var(--k-backdrop); -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); opacity: 0; transition: opacity var(--k-med) }
 .k-drawer-panel { position: absolute; top: 0; bottom: 0; left: 0; width: min(var(--k-drawer-w, 22.5rem), 90vw); background: var(--k-surface); border-right: var(--k-bw) solid var(--k-border); box-shadow: var(--k-shadow-pop); transform: translateX(-100%); transition: transform var(--k-med) var(--k-ease); overflow: auto; padding: var(--k-s-4) }
 .k-drawer-head { margin-bottom: var(--k-s-3) }
 .k-drawer-right .k-drawer-panel { left: auto; right: 0; border-right: 0; border-left: var(--k-bw) solid var(--k-border); transform: translateX(100%) }

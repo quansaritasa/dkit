@@ -18,10 +18,9 @@ function parse(keys) {
 }
 function hit(s, e) {
   if ((e.key || "").toLowerCase() !== s.key) return false;
-  const mod = isMac ? e.metaKey : e.ctrlKey;
-  if (s.mod !== mod || s.alt !== e.altKey) return false;
-  if (!s.mod && s.ctrl !== (isMac ? e.ctrlKey : false)) return false;
-  if (isMac && !s.mod && e.metaKey) return false;
+  const wantCtrl = s.ctrl || (!isMac && s.mod);
+  const wantMeta = isMac && s.mod;
+  if (e.ctrlKey !== wantCtrl || e.metaKey !== wantMeta || e.altKey !== s.alt) return false;
   return /^[a-z0-9]$/.test(s.key) || s.shift ? s.shift === e.shiftKey : true; // symbols like "?" carry their own shift
 }
 function typing(t) {

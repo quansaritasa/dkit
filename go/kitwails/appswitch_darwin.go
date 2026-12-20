@@ -19,7 +19,7 @@ package kitwails
 - (void)pick:(NSSegmentedControl *)s {
 	NSInteger i = s.selectedSegment;
 	s.selectedSegment = self.mine;
-	if (i < 0 || i == self.mine) return;
+	if (i < 0 || i == self.mine || (NSUInteger)i >= self.ids.count) return;
 	NSURL *u = [[NSWorkspace sharedWorkspace] URLForApplicationWithBundleIdentifier:self.ids[i]];
 	if (!u) { NSBeep(); return; } // not installed, or macOS has never seen it
 	NSWorkspaceOpenConfiguration *c = [NSWorkspaceOpenConfiguration configuration];
@@ -28,23 +28,29 @@ package kitwails
 }
 @end
 
-static DcAppSwitch *appSwitch; // a control holds its target weakly, so this keeps it alive
+static NSMutableArray<DcAppSwitch *> *appSwitches; // controls hold targets weakly, so this keeps every window's target alive
 
 // addAppSwitch puts a segmented control with one segment per app where the window title was. names and ids are
 // newline-separated and in the same order; the segment of the running app's bundle id is selected (none when unbundled).
 static void addAppSwitch(void *win, const char *names, const char *ids) {
-	NSArray *n = [[NSString stringWithUTF8String:names] componentsSeparatedByString:@"\n"];
-	NSArray *b = [[NSString stringWithUTF8String:ids] componentsSeparatedByString:@"\n"];
+	NSString *nsNames = [NSString stringWithUTF8String:names];
+	NSString *nsIds = [NSString stringWithUTF8String:ids];
+	if (!nsNames || !nsIds) return;
+	NSArray *n = [nsNames componentsSeparatedByString:@"\n"];
+	NSArray *b = [nsIds componentsSeparatedByString:@"\n"];
+	if (n.count == 0 || n.count != b.count) return;
 	NSString *me = [[NSBundle mainBundle] bundleIdentifier];
 	NSInteger mine = me ? [b indexOfObject:me] : NSNotFound;
 	if (mine == NSNotFound) mine = -1;
 	NSWindow *w = (__bridge NSWindow *)win;
 	dispatch_async(dispatch_get_main_queue(), ^{
-		appSwitch = [DcAppSwitch new];
-		appSwitch.ids = b;
-		appSwitch.mine = mine;
+		if (!appSwitches) appSwitches = [NSMutableArray new];
+		DcAppSwitch *sw = [DcAppSwitch new];
+		sw.ids = b;
+		sw.mine = mine;
+		[appSwitches addObject:sw];
 		NSSegmentedControl *seg = [NSSegmentedControl segmentedControlWithLabels:n trackingMode:NSSegmentSwitchTrackingSelectOne
-			target:appSwitch action:@selector(pick:)];
+			target:sw action:@selector(pick:)];
 		seg.controlSize = NSControlSizeSmall;
 		seg.font = [NSFont systemFontOfSize:[NSFont smallSystemFontSize]];
 		seg.selectedSegment = mine;
@@ -77,7 +83,8 @@ func addAppSwitch(win *application.WebviewWindow, apps []App) {
 	}
 	var names, ids []string
 	for _, a := range apps {
-		names, ids = append(names, a.Name), append(ids, a.BundleID)
+		names = append(names, strings.ReplaceAll(a.Name, "\n", " "))
+		ids = append(ids, strings.ReplaceAll(a.BundleID, "\n", ""))
 	}
 	n, b := C.CString(strings.Join(names, "\n")), C.CString(strings.Join(ids, "\n"))
 	defer C.free(unsafe.Pointer(n))

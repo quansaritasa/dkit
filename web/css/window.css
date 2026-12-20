@@ -1,6 +1,6 @@
 /* ---------- Window (kit.win / kit.settings): centered, movable (header), resizable (corner), maximizable ---------- */
 .k-win-layer { position: fixed; inset: 0; z-index: 1000; pointer-events: none }
-.k-win-layer[data-modal]::before { content: ""; position: absolute; inset: 0; background: var(--k-backdrop); backdrop-filter: blur(2px); animation: k-fade var(--k-med) }
+.k-win-layer[data-modal]::before { content: ""; position: absolute; inset: 0; background: var(--k-backdrop); -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); animation: k-fade var(--k-med) }
 .k-win-layer[data-modal] { pointer-events: auto }
 .k-win { position: absolute; display: flex; flex-direction: column; width: min(var(--k-win-w, 60rem), 100% - var(--k-s-4)); height: min(var(--k-win-h, 40rem), 100% - var(--k-s-4)); min-width: 20rem; min-height: 14rem; max-width: 100%; max-height: 100%; overflow: hidden; resize: both; pointer-events: auto; color: var(--k-text); background: var(--k-surface); border: var(--k-bw) solid var(--k-border); border-radius: var(--k-r-lg); box-shadow: var(--k-shadow-pop); outline: none; animation: k-pop var(--k-med) var(--k-ease) }
 .k-win[data-max] { inset: 0 !important; width: auto !important; height: auto !important; max-width: none; border-radius: 0; border: 0; resize: none }

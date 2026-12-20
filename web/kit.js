@@ -21,7 +21,7 @@
 // inspector: inspector (optional kit/inspector pack; auto-bound to Ctrl/Cmd + Shift + , or Ctrl/Cmd + \ on load)
 export * from "./js/base/os.js";
 export * from "./js/base/transport.js";
-export * from "./js/base/dom.js";
+export { el, mods, icon, iconNames, btn, iconBtn, caret, busy } from "./js/base/dom.js";
 export * from "./js/base/format.js";
 export * from "./js/base/store.js";
 export * from "./js/services/theme.js";
@@ -29,7 +29,7 @@ export * from "./js/services/dialog.js";
 export * from "./js/services/clipboard.js";
 export * from "./js/services/markdown.js";
 export * from "./js/services/toast.js";
-export * from "./js/services/shortcuts.js";
+export { shortcuts } from "./js/services/shortcuts.js";
 import "./js/services/tooltip.js";
 export { menu, dropdown, contextMenu } from "./js/controls/menu.js";
 export * from "./js/controls/popover.js";
@@ -43,7 +43,7 @@ export * from "./js/controls/rating.js";
 export * from "./js/controls/avatar.js";
 export * from "./js/controls/bubble.js";
 export * from "./js/controls/bounce.js";
-export * from "./js/controls/delegated.js";
+import "./js/controls/delegated.js";
 export * from "./js/widgets/calendar.js";
 export * from "./js/widgets/datepicker.js";
 export * from "./js/widgets/window.js";

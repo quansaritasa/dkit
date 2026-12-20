@@ -9,21 +9,25 @@ import { closeOn, place } from "./float.js";
 // item.sub: [items] opens a second list beside the row (hover, click or ArrowRight; ArrowLeft goes back). Picking inside it resolves the whole menu.
 let openMenu = null;
 let openAnchor = null;
+let lastBox = null;
+let itemUid = 0;
+const topLayer = typeof HTMLElement !== "undefined" && !!HTMLElement.prototype.showPopover;
 export function menu(anchor, items, opts = {}) {
   if (openMenu && !opts.nested) openMenu(null, false);
   return new Promise((resolve) => {
     const entries = items.map((it) => ({ ...it }));
     const isPoint = anchor && typeof anchor.x === "number" && !anchor.getBoundingClientRect;
     const rect = isPoint ? new DOMRect(anchor.x, anchor.y, 0, 0) : anchor.getBoundingClientRect();
-    const box = el("div", { className: "k-menu", role: "menu", tabIndex: -1, attrs: { "data-k-sub": opts.nested } });
+    const box = el("div", { className: "k-menu", role: "menu", tabIndex: -1, attrs: { "data-k-sub": opts.nested, popover: topLayer ? "manual" : null } });
+    lastBox = box;
     let subFor = null, closeSub = () => {};
     const openSub = (it, b) => {
       if (subFor === b) return;
       closeSub();
       subFor = b;
-      menu(b, it.sub, { align: "side", nested: true }).then((v) => { if (subFor === b) subFor = null; if (v != null) close(v, true); });
-      const sub = document.body.lastElementChild;
-      closeSub = () => { subFor = null; closeSub = () => {}; sub.isConnected && sub.dispatchEvent(new Event("k-sub-close")); };
+      menu(b, it.sub, { align: "side", nested: true, onPick: opts.onPick }).then((v) => { if (subFor === b) subFor = null; if (v != null) close(v, true); });
+      const sub = lastBox;
+      closeSub = () => { subFor = null; closeSub = () => {}; sub && sub.isConnected && sub.dispatchEvent(new Event("k-sub-close")); };
     };
     let query = "";
     const search = opts.search ? el("input", { className: "k-input k-input-sm k-menu-search", type: "search", placeholder: "Search…", ariaLabel: "Search" }) : null;
@@ -35,7 +39,7 @@ export function menu(anchor, items, opts = {}) {
       list.replaceChildren(...shown.map((it) => {
         if (it.sep) return q ? null : el("div", { className: "k-menu-sep", role: "separator" });
         if (it.title) return q ? null : el("div", { className: "k-menu-title", textContent: it.title });
-        const b = el("button", { type: "button", className: mods("k-menu-item", (it.danger ? "danger " : "") + (it.feature ? "feature" : "")), role: it.checked != null ? "menuitemcheckbox" : "menuitem", tabIndex: -1 },
+        const b = el("button", { id: "k-mi-" + ++itemUid, type: "button", className: mods("k-menu-item", (it.danger ? "danger " : "") + (it.feature ? "feature" : "")), role: it.checked != null ? "menuitemcheckbox" : "menuitem", tabIndex: -1 },
           it.icon ? icon(it.icon) : hasIcon ? el("span", { className: "k-icon" }) : null, el("span", { className: "k-grow k-truncate", textContent: it.label }),
           it.badge ? el("span", { className: "k-menu-badge", textContent: it.badge }) : null, it.hint ? el("span", { className: "k-menu-hint", textContent: it.hint }) : null,
           it.more || it.sub ? icon("chevronRight", "k-menu-more") : null);
@@ -49,7 +53,11 @@ export function menu(anchor, items, opts = {}) {
       if (!list.querySelector(".k-menu-item")) list.append(el("div", { className: "k-menu-empty", textContent: "No match" }));
     };
     const itemsEls = () => [...list.querySelectorAll(".k-menu-item:not([aria-disabled='true'])")];
-    const activate = (b) => { list.querySelectorAll("[data-active]").forEach((x) => x.removeAttribute("data-active")); if (b) { b.setAttribute("data-active", ""); b.scrollIntoView({ block: "nearest" }); } };
+    const activate = (b) => {
+      list.querySelectorAll("[data-active]").forEach((x) => x.removeAttribute("data-active"));
+      if (b) { b.setAttribute("data-active", ""); box.setAttribute("aria-activedescendant", b.id); b.scrollIntoView({ block: "nearest" }); }
+      else box.removeAttribute("aria-activedescendant");
+    };
     const move = (d) => { const xs = itemsEls(); if (!xs.length) return; const i = xs.indexOf(list.querySelector("[data-active]")); activate(xs[(i + d + xs.length) % xs.length]); };
     const pick = (it, b) => {
       if (it.disabled) return;
@@ -98,7 +106,9 @@ export function menu(anchor, items, opts = {}) {
     box.append(list);
     render();
     if (opts.minWidth) box.style.minWidth = opts.minWidth + "px";
-    document.body.append(box);
+    const host = (!isPoint && anchor.closest && anchor.closest("dialog")) || document.body;
+    host.append(box);
+    if (topLayer) box.showPopover();
     place(box, rect, opts.align);
     if (!isPoint && anchor.setAttribute) {
       if (!anchor.hasAttribute("aria-haspopup")) anchor.setAttribute("aria-haspopup", "menu");
@@ -125,18 +135,22 @@ export function dropdown(button, items, onSelect, opts = {}) {
     const v = await menu(button, typeof items === "function" ? items() : items, opts);
     if (v != null && onSelect) onSelect(v);
   };
+  const onKey = (e) => { if (e.key === "ArrowDown") { e.preventDefault(); open(); } };
   button.addEventListener("click", open);
-  button.addEventListener("keydown", (e) => { if (e.key === "ArrowDown") { e.preventDefault(); open(); } });
+  button.addEventListener("keydown", onKey);
+  button.destroy = () => { button.removeEventListener("click", open); button.removeEventListener("keydown", onKey); };
   return button;
 }
 
-// contextMenu(target, items | (event) => items, onSelect, { title: string | Node | (event) => string | Node }): right-click menu at the pointer.
+// contextMenu(target, items | (event) => items, onSelect, opts): right-click menu at the pointer.
 export function contextMenu(target, items, onSelect, opts = {}) {
-  target.addEventListener("contextmenu", async (e) => {
+  const onCtx = async (e) => {
     e.preventDefault();
     const v = await menu({ x: e.clientX, y: e.clientY }, typeof items === "function" ? items(e) : items,
-      { title: typeof opts.title === "function" ? opts.title(e) : opts.title });
+      { ...opts, title: typeof opts.title === "function" ? opts.title(e) : opts.title });
     if (v != null && onSelect) onSelect(v, e);
-  });
+  };
+  target.addEventListener("contextmenu", onCtx);
+  target.destroy = () => target.removeEventListener("contextmenu", onCtx);
   return target;
 }

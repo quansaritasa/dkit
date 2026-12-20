@@ -4,7 +4,7 @@ import { dialog } from "../../services/dialog.js";
 
 // editPrompt(mode) -> the new prompt, "" to restore the app's default, null when canceled.
 export async function editPrompt(mode) {
-  const text = el("textarea", { className: "k-textarea k-chat-prompt", value: mode.prompt, rows: 12, attrs: { "aria-label": "System prompt" } });
+  const text = el("textarea", { className: "k-textarea k-chat-prompt", value: mode.prompt ?? "", rows: 12, attrs: { "aria-label": "System prompt" } });
   const v = await dialog({
     title: `System prompt: ${mode.label}`,
     size: "lg",

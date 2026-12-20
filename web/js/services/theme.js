@@ -41,9 +41,10 @@ export const theme = {
   },
 };
 (function initTheme() {
+  if (typeof document === "undefined") return;
   let saved = null;
   try { saved = localStorage.getItem(THEME_KEY); } catch { /* ignore */ }
-  const sys = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  const sys = typeof window !== "undefined" && window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
   applyTheme(themeList().includes(saved) ? saved : sys);
 })();
 // html.dark follows color-scheme (so midnight/charcoal count); vendored widgets (md-editor) key on it.

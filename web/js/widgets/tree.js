@@ -21,7 +21,7 @@ export function tree(nodes, opts = {}) {
   const later = []; // lazy branches listed in `expanded`: loaded once the first flatten ran
   const sizer = el("div", { className: "k-tree-sizer", attrs: { role: "presentation" } });
   const probe = el("div", { className: "k-tree-probe", attrs: { "aria-hidden": "true" } });
-  const root = el("div", { className: "k-tree", attrs: { role: "tree", tabindex: "0" } }, probe, sizer);
+  const root = el("div", { className: "k-tree", attrs: { role: "tree", tabindex: "0", "aria-label": opts.label || null } }, probe, sizer);
 
   const isOpen = (m) => open.has(m.n.id);
   const rowEl = (m) => treeRow(m, { active: m.n.id === act, selected: m.n.id === sel, expanded: isOpen(m) }, opts);
@@ -148,14 +148,16 @@ export function tree(nodes, opts = {}) {
     frame = requestAnimationFrame(() => { frame = 0; if (rowH) anchor = root.scrollTop / rowH; render(); });
   }, { passive: true });
   sizer.addEventListener("click", (e) => {
-    const row = e.target.closest(".k-tree-item");
-    if (!row || e.target.closest(".k-tree-actions")) return;
+    const t = e.target instanceof Element ? e.target : null;
+    const row = t && t.closest(".k-tree-item");
+    if (!row || t.closest(".k-tree-actions")) return;
     const m = flat[+row.dataset.i];
-    if (e.target.closest(".k-caret")) { act = m.n.id; toggle(m); } else activate(m);
+    if (t.closest(".k-caret")) { act = m.n.id; toggle(m); } else activate(m);
   });
   sizer.addEventListener("dblclick", (e) => {
-    const row = e.target.closest(".k-tree-item");
-    if (row && opts.toggleOnClick === false && !e.target.closest(".k-caret")) toggle(flat[+row.dataset.i]);
+    const t = e.target instanceof Element ? e.target : null;
+    const row = t && t.closest(".k-tree-item");
+    if (row && opts.toggleOnClick === false && !t.closest(".k-caret")) toggle(flat[+row.dataset.i]);
   });
   root.addEventListener("keydown", (e) => {
     const m = meta.get(act);
@@ -181,7 +183,7 @@ export function tree(nodes, opts = {}) {
   root.select = (id) => { const m = select(id); if (m) { go(m); root.focus({ preventScroll: true }); } };
   root.expand = (id) => meta.has(id) && setOpen(meta.get(id), true);
   root.collapse = (id) => meta.has(id) && setOpen(meta.get(id), false);
-  root.destroy = () => ro.disconnect();
+  root.destroy = () => { gen++; if (frame) { cancelAnimationFrame(frame); frame = 0; } ro.disconnect(); };
   setNodes(nodes);
   return root;
 }

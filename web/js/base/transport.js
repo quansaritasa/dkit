@@ -13,9 +13,11 @@ const WAILS_RUNTIME = "/wails/runtime.js";
 // Every host speaks the same contract: call(method, argsJSON) -> resultJSON | error message, emit(event, data).
 let transport = null;
 let detecting = null;
+let gen = 0;
 
 // setTransport replaces detection, e.g. for tests or a custom host.
 export function setTransport(t) {
+  gen++;
   if (transport && transport !== t && typeof transport.close === "function") transport.close();
   transport = t;
   detecting = Promise.resolve(t);
@@ -28,33 +30,44 @@ export function setTransport(t) {
 const unwrap = (e) => new Error(String((e && e.message) || e).replace(/^Error invoking remote method '[^']+': (?:Error: )?/, ""));
 
 export function electronTransport(api = window[ELECTRON_GLOBAL]) {
+  const offs = [];
   return {
     name: "electron",
     async call(method, args) { try { return JSON.parse(await api.call(method, JSON.stringify(args ?? null))); } catch (e) { throw unwrap(e); } },
-    listen(name, cb) { api.on(name, cb); },
+    listen(name, cb) { const off = api.on(name, cb); if (typeof off === "function") offs.push(off); },
+    close() { offs.splice(0).forEach((f) => { try { f(); } catch { /* ignore */ } }); },
   };
 }
 
 export function tauriTransport(api = window.__TAURI__) {
+  let closed = false;
+  const offs = [];
   return {
     name: "tauri",
     async call(method, args) { try { return JSON.parse(await api.core.invoke(TAURI_COMMAND, { method, args: JSON.stringify(args ?? null) })); } catch (e) { throw unwrap(e); } },
-    listen(name, cb) { api.event.listen(name, (e) => cb(e.payload)); },
+    listen(name, cb) {
+      Promise.resolve(api.event.listen(name, (e) => cb(e.payload)))
+        .then((off) => { if (typeof off !== "function") return; if (closed) off(); else offs.push(off); })
+        .catch((e) => console.error("dkit: tauri listen failed", e));
+    },
+    close() { closed = true; offs.splice(0).forEach((f) => { try { f(); } catch { /* ignore */ } }); },
   };
 }
 
 export function wailsTransport(runtime, bridge) {
+  const offs = [];
   return {
     name: "wails",
     async call(method, args) { try { return JSON.parse(await runtime.Call.ByName(bridge, method, JSON.stringify(args ?? null))); } catch (e) { throw unwrap(e); } },
-    listen(name, cb) { runtime.Events.On(name, (ev) => cb(ev.data)); },
+    listen(name, cb) { const off = runtime.Events.On(name, (ev) => cb(ev.data)); if (typeof off === "function") offs.push(off); },
+    close() { offs.splice(0).forEach((f) => { try { f(); } catch { /* ignore */ } }); },
   };
 }
 
 export function httpTransport(base = "") {
-  let tok = null;
+  let tok = "";
   const token = () => {
-    if (tok == null) {
+    if (!tok) {
       const p = new URLSearchParams(location.hash.slice(1));
       const fromHash = p.get("token");
       if (fromHash) {
@@ -62,15 +75,37 @@ export function httpTransport(base = "") {
         p.delete("token");
         const rest = p.toString();
         try { history.replaceState(null, "", location.pathname + location.search + (rest ? "#" + rest : "")); } catch { /* ignore */ }
+        store.set("kit-token", tok);
       } else {
         tok = store.get("kit-token", "");
       }
-      store.set("kit-token", tok);
     }
     return tok;
   };
-  let source = null;
+  let ctl = null;
+  let retry = 0;
   const subs = new Map();
+  const emit = (raw) => { let e; try { e = JSON.parse(raw); } catch { return; } const f = subs.get(e.name); if (f) f(e.data); };
+  const pump = async (myCtl) => {
+    if (ctl !== myCtl || myCtl.signal.aborted) return;
+    try {
+      const res = await fetch(base + "/kit/events", { headers: { Authorization: "Bearer " + token(), Accept: "text/event-stream" }, signal: myCtl.signal });
+      if (!res.ok || !res.body) { if (res.status === 401) return; throw new Error("HTTP " + res.status); }
+      const rd = res.body.getReader(), dec = new TextDecoder();
+      let buf = "";
+      for (;;) {
+        const { done, value } = await rd.read();
+        if (done) break;
+        buf += dec.decode(value, { stream: true }).replace(/\r\n/g, "\n");
+        for (let i; (i = buf.indexOf("\n\n")) >= 0; ) {
+          const chunk = buf.slice(0, i);
+          buf = buf.slice(i + 2);
+          for (const line of chunk.split("\n")) if (line.startsWith("data:")) emit(line.slice(5).trim());
+        }
+      }
+    } catch { /* reconnect unless closed */ }
+    if (ctl === myCtl && !myCtl.signal.aborted) retry = setTimeout(() => pump(myCtl), 1500);
+  };
   return {
     name: "http",
     async call(method, args) {
@@ -79,18 +114,18 @@ export function httpTransport(base = "") {
         headers: { Authorization: "Bearer " + token(), "Content-Type": "application/json" },
         body: JSON.stringify({ method, args: args ?? null }),
       });
-      const j = await r.json().catch(() => ({}));
-      if (!r.ok) throw new Error(j.error || "HTTP " + r.status);
-      return j;
+      if (!r.ok) { const j = await r.json().catch(() => ({})); throw new Error(j.error || "HTTP " + r.status); }
+      return r.json();
     },
     listen(name, cb) {
       subs.set(name, cb);
-      if (source) return;
-      source = new EventSource(base + "/kit/events?token=" + encodeURIComponent(token()));
-      source.onmessage = (m) => { let e; try { e = JSON.parse(m.data); } catch { return; } const f = subs.get(e.name); if (f) f(e.data); };
+      if (ctl) return;
+      ctl = new AbortController();
+      pump(ctl);
     },
     close() {
-      if (source) { source.close(); source = null; }
+      clearTimeout(retry);
+      if (ctl) { ctl.abort(); ctl = null; }
       subs.clear();
     },
   };
@@ -98,15 +133,17 @@ export function httpTransport(base = "") {
 
 function detect() {
   if (detecting) return detecting;
-  detecting = (async () => {
-    if (window[ELECTRON_GLOBAL] && typeof window[ELECTRON_GLOBAL].call === "function") return electronTransport();
-    if (window.__TAURI__ && window.__TAURI__.core) return tauriTransport();
+  const myGen = gen;
+  const p = (async () => {
+    if (typeof window !== "undefined" && window[ELECTRON_GLOBAL] && typeof window[ELECTRON_GLOBAL].call === "function") return electronTransport();
+    if (typeof window !== "undefined" && window.__TAURI__ && window.__TAURI__.core) return tauriTransport();
     const go = await import(/* @vite-ignore */ GO_TRANSPORT).catch(() => null); // generated by the Go host
     if (go && go.mode === "wails") return wailsTransport(await import(/* @vite-ignore */ WAILS_RUNTIME), go.bridge);
     if (go && go.mode === "http") return httpTransport();
     throw new Error("dkit: no backend found. Use the Electron preload, the Tauri command, a Go host, or kit.setTransport().");
-  })().then((t) => (transport = t));
-  return detecting;
+  })().then((t) => (gen === myGen ? (transport = t) : transport), (e) => { if (detecting === p) detecting = null; throw e; });
+  detecting = p;
+  return p;
 }
 
 // transportName resolves to "electron" | "tauri" | "wails" | "http" | a custom name.
@@ -124,6 +161,11 @@ const dispatch = (name, data) => (handlers.get(name) || []).forEach((f) => { try
 export function on(name, fn) {
   if (!handlers.has(name)) handlers.set(name, new Set());
   handlers.get(name).add(fn);
-  detect().then((t) => { if (!wired.has(name)) { wired.add(name); t.listen(name, (data) => dispatch(name, data)); } }).catch(() => {});
-  return () => handlers.get(name).delete(fn);
+  const myGen = gen;
+  detect().then((t) => {
+    if (gen !== myGen || !handlers.get(name)?.size || wired.has(name)) return;
+    wired.add(name);
+    t.listen(name, (data) => dispatch(name, data));
+  }).catch(() => {});
+  return () => handlers.get(name)?.delete(fn);
 }

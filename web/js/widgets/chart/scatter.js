@@ -5,10 +5,12 @@ import { hideTip, showTip } from "./tooltip.js";
 // ---- scatter ----
 export function drawScatter(ctx, root, W, H, series, s, fmt, axisFmt) {
   const { plot, tip } = ctx;
-  const all = series.flatMap((x) => x.data || []);
+  const all = series.flatMap((x) => (x.data || []).filter((p) => p && Number.isFinite(p.x) && Number.isFinite(p.y)));
   if (!all.length) return;
-  const xt = ticks(Math.min(...all.map((p) => p.x), s.xMin ?? Infinity), Math.max(...all.map((p) => p.x)), 5);
-  const yt = ticks(Math.min(...all.map((p) => p.y), s.yMin ?? Infinity), Math.max(...all.map((p) => p.y)), 5);
+  let xLo = s.xMin ?? Infinity, xHi = -Infinity, yLo = s.yMin ?? Infinity, yHi = -Infinity;
+  for (const p of all) { if (p.x < xLo) xLo = p.x; if (p.x > xHi) xHi = p.x; if (p.y < yLo) yLo = p.y; if (p.y > yHi) yHi = p.y; }
+  const xt = ticks(xLo, xHi, 5);
+  const yt = ticks(yLo, yHi, 5);
   const yw = Math.max(...yt.map((t) => axisFmt(t).length)) * 6.6 + 10;
   const x0 = PAD.left + yw, x1 = W - PAD.right, y0 = PAD.top, y1 = H - PAD.bottom;
   const sx = (v) => x0 + ((v - xt[0]) / (xt[xt.length - 1] - xt[0])) * (x1 - x0);

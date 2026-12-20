@@ -7,8 +7,14 @@ export function useKit(build, deps = []) {
   const ref = useRef(null);
   useEffect(() => {
     const node = ref.current;
-    node.replaceChildren(build());
-    return () => node.replaceChildren();
+    const built = build();
+    const el = built && built.el ? built.el : built;
+    node.replaceChildren(el);
+    return () => {
+      built?.destroy?.();
+      built?.close?.();
+      node.replaceChildren();
+    };
   }, deps); // eslint-disable-line react-hooks/exhaustive-deps
   return ref;
 }

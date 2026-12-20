@@ -1,0 +1,72 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  go:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.24"
+      - name: Vet and test Go kit + asset packs
+        run: |
+          go vet ./...
+          go test -race ./...
+      - name: Build Wails template web target
+        run: (cd templates/wails && go build ./...)
+
+  electron:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Electron host tests
+        run: node --test hosts/electron/test/*.test.cjs
+      - name: Verify SSR import safety
+        run: node -e "import('./web/kit.js').then(k => { if (!k.el) process.exit(1); })"
+      - name: Build Vite + React template
+        run: |
+          cd templates/vite-react
+          npm install
+          npm run build
+
+  tauri:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+      - name: Rust unit tests and clippy
+        working-directory: hosts/tauri
+        run: |
+          cargo test
+          cargo clippy --all-targets -- -D warnings
+
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Playwright Chromium
+        run: |
+          pip install playwright
+          playwright install --with-deps chromium
+      - name: Run static and Chromium UI tests
+        run: python3 -m unittest discover -s tests -p "*_test.py"

@@ -16,16 +16,25 @@ function mark(g) {
 }
 
 export function installSegDrag(root = document) {
+  const ac = new AbortController();
   const ro = new ResizeObserver((es) => es.forEach((e) => mark(e.target)));
   const watch = (n) => n.querySelectorAll?.(".k-seg").forEach((g) => { ro.observe(g); mark(g); });
+  const unwatch = (n) => {
+    if (n.nodeType !== 1) return;
+    if (n.matches(".k-seg")) ro.unobserve(n);
+    n.querySelectorAll?.(".k-seg").forEach((g) => ro.unobserve(g));
+  };
   watch(root);
-  new MutationObserver((ms) => ms.forEach((m) => {
+  const mo = new MutationObserver((ms) => ms.forEach((m) => {
     m.addedNodes.forEach((n) => { if (n.nodeType === 1) { if (n.matches(".k-seg")) { ro.observe(n); mark(n); } watch(n); } });
-    if (m.target.closest?.(".k-seg")) mark(m.target.closest(".k-seg"));
-  })).observe(root === document ? document.documentElement : root, { childList: true, subtree: true });
-  root.addEventListener("scroll", (e) => e.target.classList?.contains("k-seg") && mark(e.target), { capture: true, passive: true });
+    m.removedNodes.forEach(unwatch);
+    if (m.target instanceof Element && m.target.closest(".k-seg")) mark(m.target.closest(".k-seg"));
+  }));
+  const target = root === document ? document.documentElement : root;
+  if (target) mo.observe(target, { childList: true, subtree: true });
+  root.addEventListener("scroll", (e) => e.target instanceof Element && e.target.classList.contains("k-seg") && mark(e.target), { capture: true, passive: true, signal: ac.signal });
   root.addEventListener("pointerdown", (e) => {
-    const g = e.target.closest(".k-seg");
+    const g = e.target instanceof Element ? e.target.closest(".k-seg") : null;
     if (!g || e.button !== 0 || g.scrollWidth <= g.clientWidth) return;
     const x0 = e.clientX, s0 = g.scrollLeft;
     let drag = false;
@@ -38,10 +47,15 @@ export function installSegDrag(root = document) {
       removeEventListener("pointermove", move);
       removeEventListener("pointerup", up);
       removeEventListener("pointercancel", up);
-      if (drag) addEventListener("click", (c) => c.stopPropagation(), { capture: true, once: true });
+      if (drag) {
+        const eat = (c) => c.stopPropagation();
+        addEventListener("click", eat, { capture: true, once: true });
+        setTimeout(() => removeEventListener("click", eat, true), 0);
+      }
     };
     addEventListener("pointermove", move);
     addEventListener("pointerup", up);
     addEventListener("pointercancel", up);
-  });
+  }, { signal: ac.signal });
+  return () => { ac.abort(); mo.disconnect(); ro.disconnect(); };
 }

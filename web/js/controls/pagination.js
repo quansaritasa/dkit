@@ -20,7 +20,14 @@ export function pagination({ pages = 0, page = 1, onChange } = {}) {
     kids.push(btn("sm", "chevronRight", null, { ariaLabel: "Next", disabled: !total || cur >= total, onclick: () => go(cur + 1) }));
     nav.replaceChildren(...kids);
   };
-  const go = (p) => { cur = Math.max(1, Math.min(p, total)); draw(); onChange && onChange(cur); };
+  const go = (p) => {
+    cur = Math.max(1, Math.min(p, total));
+    draw();
+    const curBtn = nav.querySelector('[aria-current="page"]');
+    if (curBtn) curBtn.focus({ preventScroll: true });
+    nav.dispatchEvent(new CustomEvent("change", { bubbles: true, detail: cur }));
+    onChange && onChange(cur);
+  };
   draw();
   return nav;
 }

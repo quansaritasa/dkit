@@ -45,7 +45,7 @@ Without `data-skin` nothing changes. The gallery has a classic/geo switch in its
 | Wails / Go | `templates/wails/` | `go run ./cmd/web` (browser) or `cd desktop && go run .` |
 | Electron | `templates/electron/` | `npm i && npm start` |
 | Vite + React | `templates/vite-react/` | `npm i && npm run dev` |
-| Tauri | add the `dkit-tauri` crate | see [the reference](docs/reference.md#start-an-app) |
+| Tauri | `templates/tauri/` | add `dkit-tauri` and run `cargo tauri dev` (see [the reference](docs/reference.md#start-an-app)) |
 
 Use it from a page:
 
@@ -72,7 +72,7 @@ Packages:
 | Path | What |
 |---|---|
 | `web/` | The kit: `kit.css`, `kit.js`, layered `css/` and `js/` |
-| `web/md/`, `web/inspector/`, `web/qr/` | Vendored packs. Fix upstream, never edit here |
+| `web/md/`, `web/inspector/`, `web/color/`, `web/qr/` | Vendored packs. Fix upstream, never edit here |
 | `go/kit/`, `go/kitwails/` | Go router, dev server, and Wails v3 window |
 | `hosts/electron/`, `hosts/tauri/` | Electron and Tauri hosts |
 | `templates/` | Starters for Wails, Electron and Vite + React |
@@ -85,14 +85,15 @@ The full reference lives in [`docs/reference.md`](docs/reference.md): architectu
 ## Development
 
 ```sh
-go test ./...                                          # Go: router, dev server, assets, SSE, md pack
-python3 -m unittest discover -s tests -p "*_test.py"   # Chromium tests (needs playwright)
+go test -race ./...                                    # Go: router, dev server, assets, SSE, packs
+(cd go/kitwails && go test -race ./...)                # Go Wails host
+python3 -m unittest discover -s tests -p "*_test.py"   # Static & Chromium tests (needs playwright)
 node --test hosts/electron/test/*.test.cjs             # Electron host
 (cd hosts/tauri && cargo test)                         # Tauri host
 ```
 
-Conventions are in [`AGENTS.md`](AGENTS.md): rem-based CSS units, token scales, no fixed max widths.
+Conventions are in [`AGENTS.md`](AGENTS.md): rem-based CSS units, token scales, no fixed max widths. See [`CONTRIBUTING.md`](CONTRIBUTING.md) and [`SECURITY.md`](SECURITY.md).
 
 ## License
 
-MIT. See the `license` field in [`web/package.json`](web/package.json).
+MIT. See [`LICENSE`](LICENSE).

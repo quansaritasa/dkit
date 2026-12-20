@@ -1,0 +1,12 @@
+[package]
+name = "myapp-tauri"
+version = "0.8.0"
+edition = "2021"
+
+[dependencies]
+dkit-tauri = { path = "../../../hosts/tauri", features = ["tauri"] }
+serde = { version = "1", features = ["derive"] }
+tauri = "2"
+
+[build-dependencies]
+tauri-build = "2"

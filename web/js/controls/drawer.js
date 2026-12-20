@@ -8,10 +8,13 @@ import { btn, closeOutside, el, focusInput } from "../base/dom.js";
 // onresize(rem) fires when a drag or key press ends, so the app can remember the size. setSide moves an open drawer to another edge.
 const SIDES = ["left", "right", "top", "bottom"], RANGE = { min: 12, max: 90 }; // rem; CSS also caps the panel at 90vw / 90vh
 const FOCUSABLE = 'a[href], button:not(:disabled), input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex]:not([tabindex="-1"])';
+let drwSeq = 0;
 export function drawer({ title = "", body = "", side = "left", width, height, resize = false, onresize, focusInput: focusFirst = false } = {}) {
   const closeBtn = btn("flat square sm", "x", null, { ariaLabel: "Close" });
-  const panel = el("aside", { className: "k-drawer-panel", role: "dialog", ariaModal: "true", tabIndex: -1 },
-    el("div", { className: "k-row k-between k-drawer-head" }, el("div", { className: "k-h3", textContent: title }), closeBtn), body);
+  const tid = title ? "k-drw-t-" + ++drwSeq : "";
+  const heading = el("div", { id: tid || undefined, className: "k-h3", textContent: title });
+  const panel = el("aside", { className: "k-drawer-panel", role: "dialog", ariaModal: "true", tabIndex: -1, attrs: { "aria-labelledby": tid || null } },
+    el("div", { className: "k-row k-between k-drawer-head" }, heading, closeBtn), body);
   const root = el("div", { className: "k-drawer" }, panel);
   if (width) root.style.setProperty("--k-drawer-w", width);
   if (height) root.style.setProperty("--k-drawer-h", height);
@@ -20,7 +23,7 @@ export function drawer({ title = "", body = "", side = "left", width, height, re
     for (const x of SIDES) root.classList.toggle("k-drawer-" + x, x === side);
     if (grip) grip.setAttribute("aria-orientation", side === "top" || side === "bottom" ? "horizontal" : "vertical");
   };
-  const grip = resize ? el("div", { className: "k-drawer-grip", role: "separator", tabIndex: 0 }) : null;
+  const grip = resize ? el("div", { className: "k-drawer-grip", role: "separator", ariaLabel: "Resize drawer", tabIndex: 0 }) : null;
   if (grip) panel.append(grip);
   setSide(side);
   document.body.append(root);
@@ -33,7 +36,8 @@ export function drawer({ title = "", body = "", side = "left", width, height, re
     const list = [...panel.querySelectorAll(FOCUSABLE)].filter((n) => !n.closest("[hidden]"));
     if (!list.length) { e.preventDefault(); panel.focus(); return; }
     const first = list[0], last = list[list.length - 1];
-    if (e.shiftKey && (document.activeElement === first || document.activeElement === panel)) { e.preventDefault(); last.focus(); }
+    if (!panel.contains(document.activeElement)) { e.preventDefault(); (e.shiftKey ? last : first).focus(); }
+    else if (e.shiftKey && (document.activeElement === first || document.activeElement === panel)) { e.preventDefault(); last.focus(); }
     else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
   };
   const close = () => {
@@ -48,7 +52,7 @@ export function drawer({ title = "", body = "", side = "left", width, height, re
   closeOutside(root, close);
   closeBtn.onclick = close;
   document.addEventListener("keydown", key);
-  requestAnimationFrame(() => { root.setAttribute("open", ""); if (focusFirst) focusInput(panel); });
+  requestAnimationFrame(() => { if (closed) return; root.setAttribute("open", ""); if (focusFirst) focusInput(panel); });
   return { el: root, close, setSide };
 }
 
@@ -62,11 +66,12 @@ function attachGrip(grip, panel, root, side, onresize, { min, max }) {
   const done = () => onresize && onresize(size(), side());
   grip.onpointerdown = (e) => {
     grip.setPointerCapture(e.pointerId);
+    const end = () => { grip.onpointermove = grip.onpointerup = grip.onpointercancel = grip.onlostpointercapture = null; done(); };
     grip.onpointermove = (m) => {
       const r = panel.getBoundingClientRect(), s = side();
       set((s === "left" ? m.clientX - r.left : s === "right" ? r.right - m.clientX : s === "top" ? m.clientY - r.top : r.bottom - m.clientY) / rem());
     };
-    grip.onpointerup = () => { grip.onpointermove = grip.onpointerup = null; done(); };
+    grip.onpointerup = grip.onpointercancel = grip.onlostpointercapture = end;
   };
   grip.ondblclick = () => { root.style.removeProperty(prop()); done(); };
   grip.onkeydown = (e) => {

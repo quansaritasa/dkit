@@ -66,6 +66,7 @@ export function calendar({ value = null, range = false, min = "", max = "", disa
     const first = new Date(cur.getFullYear(), cur.getMonth(), 1);
     const start = addDays(first, -((first.getDay() - firstDay + 7) % 7));
     const today = new Date().toDateString(), c = iso(cur);
+    title.disabled = false;
     title.textContent = fmt({ month: "long", year: "numeric" }, cur);
     days.replaceChildren(...rows(Array.from({ length: 42 }, (_, i) => {
       const d = addDays(start, i), s = iso(d);
@@ -112,7 +113,13 @@ export function calendar({ value = null, range = false, min = "", max = "", disa
   cells.onkeydown = (e) => {
     const all = [...cells.querySelectorAll("button")], i = all.indexOf(document.activeElement);
     const d = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -3, ArrowDown: 3 }[e.key];
-    if (d && i >= 0) { e.preventDefault(); (all[i + d] || all[i]).focus(); return; }
+    if (d && i >= 0) {
+      e.preventDefault();
+      const next = all[i + d] || all[i];
+      all.forEach((b) => { b.tabIndex = b === next ? 0 : -1; });
+      next.focus();
+      return;
+    }
     const big = { PageUp: -1, PageDown: 1 }[e.key];
     if (big) { e.preventDefault(); go(addMonths(cur, big * (view === "months" ? 12 : 144)), true); }
   };

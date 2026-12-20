@@ -2,10 +2,13 @@
 // for Go hosts. Non-Go hosts use the same files directly (npm package or a copy under /kit/).
 package web
 
-import "embed"
+import (
+	"embed"
+	"io/fs"
+)
 
 //go:embed kit.css kit.js css js qr
 var files embed.FS
 
 // Files is the kit root: kit.css, kit.js, css/*, js/*, qr/*. Serve it under /kit/.
-var Files = files
+var Files fs.FS = files

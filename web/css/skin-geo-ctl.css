@@ -13,13 +13,15 @@
 [data-skin="geo"] .k-tab[aria-selected="true"] { color: var(--k-geo-c) }
 [data-skin="geo"] .k-tip { color: var(--k-ink) }
 /* controls: the kit already reads --k-clip, --k-ctl-bg, --k-bw, --k-border; add cyan hover/focus and currentColor glow */
-[data-skin="geo"] .k-btn { background: transparent; box-shadow: none; --k-rest-line: var(--k-border) }
-[data-skin="geo"] .k-btn:hover:not(:disabled, [aria-disabled="true"]) { background: color-mix(in srgb, var(--k-geo-c) 14%, transparent); border-color: var(--k-border-strong); color: var(--k-geo-c); box-shadow: inset 0 0 .5rem color-mix(in srgb, var(--k-geo-c) 30%, transparent) }
-[data-skin="geo"] .k-btn:focus-visible, [data-skin="geo"] :is(.k-input, .k-select, .k-textarea):focus { border-color: var(--k-focus-color); box-shadow: inset 0 0 .5rem color-mix(in srgb, var(--k-focus-color) 35%, transparent); outline: var(--k-focus-w) solid var(--k-focus-color); outline-offset: 2px }
+[data-skin="geo"] .k-btn:not(.k-btn-flat, .k-btn-link, .k-btn-soft, [aria-pressed="true"], [aria-current="page"]) { background: transparent; box-shadow: none; --k-rest-line: var(--k-border) }
+[data-skin="geo"] .k-btn:is([aria-pressed="true"], [aria-current="page"]) { background: color-mix(in srgb, var(--k-geo-c) 18%, transparent); --k-rest-line: var(--k-geo-c); border-color: var(--k-geo-c); color: var(--k-geo-c); box-shadow: inset 0 0 .5rem color-mix(in srgb, var(--k-geo-c) 35%, transparent) }
+[data-skin="geo"] .k-btn:hover:not(:disabled, [aria-disabled="true"], .k-btn-primary, .k-btn-success, .k-btn-danger, .k-btn-warn, .k-btn-info, .k-btn-neutral) { background: color-mix(in srgb, var(--k-geo-c) 14%, transparent); border-color: var(--k-border-strong); color: var(--k-geo-c); box-shadow: inset 0 0 .5rem color-mix(in srgb, var(--k-geo-c) 30%, transparent) }
+[data-skin="geo"] .k-btn:is(.k-btn-primary, .k-btn-success, .k-btn-danger, .k-btn-warn, .k-btn-info, .k-btn-neutral):hover:not(:disabled, [aria-disabled="true"]) { background: color-mix(in srgb, currentColor 14%, transparent); border-color: currentColor; color: var(--k-c-text, var(--k-c)); box-shadow: inset 0 0 .5rem color-mix(in srgb, currentColor 35%, transparent) }
+[data-skin="geo"] .k-btn:focus-visible, [data-skin="geo"] :is(.k-input, .k-select, .k-textarea):focus { border-color: var(--k-focus-color); box-shadow: inset 0 0 0 2px var(--k-focus-color), inset 0 0 .5rem color-mix(in srgb, var(--k-focus-color) 35%, transparent); outline: 2px solid transparent }
 /* intents recolour border and glow through currentColor */
 [data-skin="geo"] :is(.k-btn, .k-badge, .k-alert, .k-toast)[class*="-primary"], [data-skin="geo"] :is(.k-btn, .k-badge, .k-alert, .k-toast)[class*="-success"],
 [data-skin="geo"] :is(.k-btn, .k-badge, .k-alert, .k-toast)[class*="-danger"], [data-skin="geo"] :is(.k-btn, .k-badge, .k-alert, .k-toast)[class*="-warn"],
-[data-skin="geo"] :is(.k-btn, .k-badge, .k-alert, .k-toast)[class*="-info"] { background: transparent; color: var(--k-c-text, var(--k-c)); border-color: currentColor; box-shadow: inset 0 0 .5rem color-mix(in srgb, currentColor 25%, transparent) }
+[data-skin="geo"] :is(.k-btn, .k-badge, .k-alert, .k-toast)[class*="-info"], [data-skin="geo"] :is(.k-btn, .k-badge, .k-alert, .k-toast)[class*="-neutral"] { background: transparent; color: var(--k-c-text, var(--k-c)); border-color: currentColor; box-shadow: inset 0 0 .5rem color-mix(in srgb, currentColor 25%, transparent) }
 /* alerts: plain .k-alert (default danger) joins the intents above; square and chamfered like the bubble, inset glow since clip would cut an outer one */
 [data-skin="geo"] .k-alert { background: transparent; color: var(--k-c-text, var(--k-c)); border-color: currentColor; border-radius: 0; clip-path: var(--k-clip); box-shadow: inset 0 0 .5rem color-mix(in srgb, currentColor 25%, transparent) }
 [data-skin="geo"] :is(.k-check, .k-radio, .k-switch):focus-visible { outline: var(--k-focus-w) solid var(--k-focus-color); outline-offset: 2px }
@@ -49,7 +51,6 @@
 [data-skin="geo"] :is(.k-btn, .k-label, .k-table th, .k-tab, .k-badge, .k-chip, .k-menu-item, .k-menu-title, .k-seg-item) {
   font-family: var(--k-mono); text-transform: uppercase; letter-spacing: .12em; font-weight: 600;
 }
-[data-skin="geo"] :is(.k-btn, .k-tab, .k-badge, .k-chip, .k-menu-item, .k-seg-item) { line-height: normal }
 /* caps are wide: a smaller size and tighter tracking keep buttons from growing */
 [data-skin="geo"] .k-btn { font-size: calc(var(--k-btn-fs, var(--k-fs-md)) * .85); letter-spacing: .08em }
 /* calm glow pulse on focused and selected controls */

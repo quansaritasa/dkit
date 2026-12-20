@@ -4,7 +4,9 @@ import { avatar } from "../controls/avatar.js";
 import { settingsSearch } from "./settingssearch.js";
 
 const KEEP = 64; // px of the window that must stay on screen
+const FOCUSABLE = 'a[href], button:not(:disabled), input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex]:not([tabindex="-1"])';
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+const winStack = [];
 
 // win({ title, body, modal = true, flush, onClose, focusInput }) -> { el, body, close, toggleMax }
 // Size via --k-win-w / --k-win-h on el. Move: drag the header. Resize: bottom-right corner. Esc or X closes, and so does a click on a modal window's dimmed background. Nothing is focused on open; focusInput: true focuses the first text field.
@@ -13,7 +15,7 @@ export function win({ title = "", body = "", modal = true, flush = false, onClos
   const closeBtn = iconBtn("flat sm", "x", "Close", { attrs: { "data-tip": "Close", "data-tip-pos": "bottom" } });
   const head = el("div", { className: "k-win-head" }, el("div", { className: "k-win-title", textContent: title }), maxBtn, closeBtn);
   const bodyEl = el("div", { className: "k-win-body" + (flush ? " k-win-flush" : "") }, body);
-  const box = el("div", { className: "k-win", role: "dialog", ariaLabel: title, tabIndex: -1 }, head, bodyEl);
+  const box = el("div", { className: "k-win", role: "dialog", ariaLabel: title, ariaModal: modal ? "true" : null, tabIndex: -1 }, head, bodyEl);
   const root = el("div", { className: "k-win-layer", attrs: { "data-modal": modal } }, box);
   document.body.append(root);
   const prev = document.activeElement;
@@ -33,11 +35,12 @@ export function win({ title = "", body = "", modal = true, flush = false, onClos
   maxBtn.onclick = toggleMax;
   head.ondblclick = (e) => { if (!e.target.closest("button")) toggleMax(); };
   head.onpointerdown = (e) => {
-    if (e.button || box.hasAttribute("data-max") || e.target.closest("button")) return;
+    if (e.button || box.hasAttribute("data-max") || (e.target instanceof Element && e.target.closest("button"))) return;
     const dx = e.clientX - box.offsetLeft, dy = e.clientY - box.offsetTop;
     head.setPointerCapture(e.pointerId);
+    const end = () => { head.onpointermove = head.onpointerup = head.onpointercancel = head.onlostpointercapture = null; };
     head.onpointermove = (m) => place(m.clientX - dx, m.clientY - dy);
-    head.onpointerup = () => { head.onpointermove = head.onpointerup = null; };
+    head.onpointerup = head.onpointercancel = head.onlostpointercapture = end;
   };
   const keep = () => place(box.offsetLeft, box.offsetTop);
   addEventListener("resize", keep);
@@ -46,16 +49,30 @@ export function win({ title = "", body = "", modal = true, flush = false, onClos
   const close = () => {
     if (closed) return;
     closed = true;
+    const i = winStack.lastIndexOf(close);
+    if (i >= 0) winStack.splice(i, 1);
     removeEventListener("resize", keep);
-    document.removeEventListener("keydown", esc);
+    document.removeEventListener("keydown", onKey);
     root.remove();
-    if (prev && prev.focus) prev.focus();
+    if (prev && prev.isConnected && prev.focus) prev.focus();
     if (onClose) onClose();
   };
+  winStack.push(close);
   closeBtn.onclick = close;
   closeOutside(root, close); // a non-modal layer takes no pointer events, so only modal windows close this way
-  const esc = (e) => { if (e.key === "Escape") close(); };
-  document.addEventListener("keydown", esc); // nothing is focused, so Esc is heard on the document
+  const onKey = (e) => {
+    if (winStack[winStack.length - 1] !== close) return;
+    if (e.defaultPrevented || document.querySelector("dialog:modal, .k-menu, .k-popover")) return;
+    if (e.key === "Escape") return close();
+    if (!modal || e.key !== "Tab") return;
+    const list = [...box.querySelectorAll(FOCUSABLE)].filter((n) => !n.closest("[hidden]"));
+    if (!list.length) { e.preventDefault(); box.focus(); return; }
+    const first = list[0], last = list[list.length - 1];
+    if (!box.contains(document.activeElement)) { e.preventDefault(); (e.shiftKey ? last : first).focus(); }
+    else if (e.shiftKey && (document.activeElement === first || document.activeElement === box)) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  };
+  document.addEventListener("keydown", onKey); // nothing is focused, so Esc is heard on the document
   if (focusFirst) focusInput(box);
   return { el: box, body: bodyEl, close, toggleMax };
 }
@@ -92,23 +109,27 @@ export function settings({ title = "Settings", sections = [], user, active, onUs
       el("span", { className: "k-win-user-text" }, el("span", { className: "k-win-user-name", textContent: user.name }), user.email ? el("span", { className: "k-win-user-sub", textContent: user.email }) : null));
     nav.append(el("div", { className: "k-win-nav-foot" }, userBtn));
   }
-  let cur;
+  let cur, cleanupSection = null;
   const find = settingsSearch({ sections, pane, list, items, show: (id) => show(id), current: () => cur });
+  const teardown = () => { if (cleanupSection) { try { cleanupSection(); } catch { /* ignore */ } cleanupSection = null; } };
   function show(id) {
     const s = sections.find((x) => x.id === id) || sections[0];
     if (!s) return;
+    teardown();
     find.clear(); cur = s.id;
     const mark = (b, on) => (on ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"));
     for (const [k, b] of items) mark(b, k === s.id);
     if (userBtn) mark(userBtn, user.section === s.id);
     const out = s.render ? s.render() : "";
+    if (typeof s.destroy === "function") cleanupSection = () => s.destroy();
+    else if (out && typeof out.destroy === "function") cleanupSection = () => out.destroy();
     pane.replaceChildren(el("div", { className: "k-stack k-gap-5" },
       el("div", { className: "k-stack" }, el("h2", { className: "k-h2", textContent: s.title || s.label }), s.desc ? el("p", { className: "k-muted", textContent: s.desc, style: "margin:0" }) : null),
       out));
     pane.scrollTop = 0;
   }
   const modF = (e) => { if ((e.metaKey || e.ctrlKey) && !e.altKey && e.key.toLowerCase() === "f") { e.preventDefault(); find.input.focus(); find.input.select(); } }; // Mod+F jumps to the search box
-  const onClose = () => { document.removeEventListener("keydown", modF); if (rest.onClose) rest.onClose(); };
+  const onClose = () => { teardown(); document.removeEventListener("keydown", modF); if (rest.onClose) rest.onClose(); };
   const w = win({ title, body: [find.bar, el("div", { className: "k-win-set-main" }, nav, pane)], flush: true, ...rest, onClose });
   w.body.classList.add("k-win-set");
   document.addEventListener("keydown", modF);

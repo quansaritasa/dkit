@@ -20,7 +20,7 @@
 [data-fx~="no-ring"] { --k-fx-ring-w: 0px }
 .k-btn.k-btn:hover:not(:disabled, [aria-disabled="true"], [data-fx~="no-ring"], [data-fx~="no-ring"] *) {
   border-color: var(--k-rest-line);
-  box-shadow: var(--k-btn-shadow), var(--k-fx-shadow), 0 0 0 var(--k-fx-ring-w) rgb(from var(--k-ring-line) r g b / .55);
+  box-shadow: var(--k-btn-shadow), var(--k-fx-shadow), 0 0 0 var(--k-fx-ring-w) color-mix(in srgb, var(--k-ring-line) 55%, transparent);
 }
 .k-item.k-item:hover:not([data-fx~="no-ring"], [data-fx~="no-ring"] *) { border-color: var(--k-line) }
 
@@ -36,7 +36,7 @@
 /* Looping / one-shot effects */
 .k-fx-pulse { animation: k-pulse-ring 1.8s ease-in-out infinite }
 .k-fx-shine { position: relative; overflow: hidden }
-.k-fx-shine::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 30%, #ffffff40 50%, transparent 70%); transform: translateX(-100%); animation: k-shine 2.4s ease-in-out infinite; pointer-events: none }
+.k-fx-shine::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 30%, var(--k-shine-color) 50%, transparent 70%); transform: translateX(-100%); animation: k-shine 2.4s ease-in-out infinite; pointer-events: none }
 .k-fx-bounce { animation: k-bounce .9s var(--k-ease) infinite }
 .k-fx-spin { animation: k-spin 1s linear infinite }
 .k-fx-shake { animation: k-shake .4s ease-in-out }
@@ -67,5 +67,5 @@
 @keyframes k-grow-x { from { transform: scaleX(0) } to { transform: scaleX(1) } }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important }
+  *, *::before, *::after { animation-duration: 1ms !important; animation-delay: 0ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; transition-delay: 0ms !important }
 }

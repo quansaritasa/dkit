@@ -18,10 +18,10 @@
 .k-chart-center { fill: var(--k-ink); font-size: var(--k-fs-2xl); font-weight: 750; font-variant-numeric: tabular-nums }
 .k-chart-center-sub { fill: var(--k-muted); font-size: var(--k-fs-xs) }
 .k-chart-legend { display: flex; flex-wrap: wrap; gap: var(--k-s-1) var(--k-s-4); margin-bottom: var(--k-s-2); font-size: var(--k-fs-sm); color: var(--k-text) }
-.k-chart-legend-item { display: inline-flex; align-items: center; gap: var(--k-s-2); cursor: pointer; border: 0; background: none; padding: 1px; color: inherit; font: inherit }
+.k-chart-legend-item { display: inline-flex; align-items: center; gap: var(--k-s-2); cursor: pointer; border: 0; background: none; padding: 0; color: inherit; font: inherit }
 .k-chart-legend-item[aria-pressed="false"] { opacity: .4 }
-.k-chart-key { width: .75rem; height: .625rem; border-radius: .1875rem; flex: none }
-.k-chart-key-line { height: .1875rem; border-radius: .125rem; width: .875rem }
+.k-chart-key { width: .75rem; height: .625rem; border-radius: var(--k-r-xs); flex: none }
+.k-chart-key-line { height: .1875rem; border-radius: var(--k-r-pill); width: .875rem }
 .k-chart-tip { position: absolute; z-index: 5; pointer-events: none; min-width: 7.5rem; padding: var(--k-s-2) var(--k-s-3); border-radius: var(--k-r); background: var(--k-raised); border: var(--k-bw) solid var(--k-border); box-shadow: var(--k-shadow-pop); font-size: var(--k-fs-sm); color: var(--k-muted); opacity: 0; transition: opacity var(--k-fast); white-space: nowrap }
 .k-chart-tip[data-show] { opacity: 1 }
 .k-chart-tip-title { color: var(--k-muted); margin-bottom: var(--k-s-1); font-size: var(--k-fs-xs) }

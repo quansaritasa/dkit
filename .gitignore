@@ -3,7 +3,14 @@ go.work.sum
 *.exe
 .DS_Store
 __pycache__/
+*.pyc
+.pytest_cache/
 node_modules/
+_site/
+dist/
+target/
+*.log
 /templates/wails/desktop/desktop
 /templates/vite-react/dist
 .local/
+.claude/

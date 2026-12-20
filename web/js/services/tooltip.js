@@ -3,12 +3,16 @@
 import { el } from "../base/dom.js";
 
 const WAIT = 250, GAP = 8, EDGE = 4; // ms, px, px
-let owner = null, tip = null, timer = 0;
+let owner = null, tip = null, timer = 0, tipSeq = 0, prevDesc = null;
 
 function hide() {
   clearTimeout(timer);
+  if (owner && tip) {
+    if (prevDesc) owner.setAttribute("aria-describedby", prevDesc);
+    else owner.removeAttribute("aria-describedby");
+  }
   if (tip) tip.remove();
-  owner = tip = null;
+  owner = tip = prevDesc = null;
 }
 
 function place(a) {
@@ -26,7 +30,10 @@ function place(a) {
 
 function show() {
   if (!owner.isConnected || !owner.dataset.tip) return hide();
-  tip = el("div", { className: "k-tip", popover: "manual", textContent: owner.dataset.tip });
+  const id = "k-tip-" + ++tipSeq;
+  tip = el("div", { id, role: "tooltip", className: "k-tip", popover: "manual", textContent: owner.dataset.tip });
+  prevDesc = owner.getAttribute("aria-describedby");
+  owner.setAttribute("aria-describedby", prevDesc ? prevDesc + " " + id : id);
   (owner.closest("dialog") || document.body).append(tip); // inside a modal dialog, or it would be inert
   tip.showPopover();
   place(owner.getBoundingClientRect());
@@ -44,8 +51,10 @@ function enter(node) {
 if (typeof HTMLElement !== "undefined" && HTMLElement.prototype.showPopover) {
   document.documentElement.setAttribute("data-k-tips", "");
   document.addEventListener("pointerover", (e) => enter(e.target));
-  document.addEventListener("pointerout", (e) => { if (owner && !owner.contains(e.relatedTarget)) hide(); });
-  document.addEventListener("focusin", (e) => { if (e.target.matches(":focus-visible")) enter(e.target); });
+  document.addEventListener("pointerout", (e) => {
+    if (owner && !owner.contains(e.relatedTarget) && !(tip && tip.contains(e.relatedTarget))) hide();
+  });
+  document.addEventListener("focusin", (e) => { if (e.target instanceof Element && e.target.matches(":focus-visible")) enter(e.target); });
   document.addEventListener("focusout", hide);
   // A press or a scroll makes the label or the position stale.
   document.addEventListener("click", hide, true);

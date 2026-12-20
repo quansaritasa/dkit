@@ -14,7 +14,12 @@ export function table(columns, rows, opts = {}) {
       if (typeof v === "number") td.dataset.sortValue = v;
       return td;
     }));
-    if (opts.onRow) { tr.style.cursor = "pointer"; tr.onclick = () => opts.onRow(r, tr); }
+    if (opts.onRow) {
+      tr.style.cursor = "pointer";
+      tr.tabIndex = 0;
+      tr.onclick = () => opts.onRow(r, tr);
+      tr.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); opts.onRow(r, tr); } };
+    }
     return tr;
   }));
   return el("div", { className: "k-table-wrap" }, el("table", { className: mods("k-table", opts.variants || "hover") }, el("thead", {}, head), body));
@@ -30,7 +35,7 @@ export function sortBy(th) {
   th.parentNode.querySelectorAll("th[aria-sort]").forEach((x) => x.setAttribute("aria-sort", "none"));
   th.setAttribute("aria-sort", dir);
   [...tbody.rows].forEach((tr, i) => { tr.dataset.i ??= i; });
-  const val = (tr) => { const td = tr.children[col]; const raw = td.dataset.sortValue ?? td.textContent.trim(); const n = Number(raw); return raw !== "" && Number.isFinite(n) ? n : raw; };
+  const val = (tr) => { const td = tr.children[col]; if (!td) return ""; const raw = td.dataset.sortValue ?? td.textContent.trim(); const n = Number(raw); return raw !== "" && Number.isFinite(n) ? n : raw; };
   const cmp = (x, y) => (typeof x === "number" && typeof y === "number" ? x - y : sortCollator.compare(String(x), String(y)));
   const rows = [...tbody.rows].sort((a, b) => (dir === "none" ? a.dataset.i - b.dataset.i : cmp(val(a), val(b)) * (dir === "ascending" ? 1 : -1)));
   tbody.append(...rows);

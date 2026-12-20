@@ -12,15 +12,15 @@ export const datepicker = (o = {}) => field(false, o);
 // .value is [from, to] | null; "change" fires once both ends are picked, and the popover closes. Picked ends are sorted.
 export const daterange = (o = {}) => field(true, o);
 
-function field(range, { value = null, placeholder = range ? "Pick a range…" : "Pick a date…", locale, className = "", onChange, ...cal } = {}) {
+function field(range, { value = null, placeholder = range ? "Pick a range…" : "Pick a date…", label = "", locale, className = "", onChange, ...cal } = {}) {
   const fmt = (s) => new Intl.DateTimeFormat(locale, { dateStyle: "medium" }).format(parse(s));
   const clean = (v) => (range ? (Array.isArray(v) && v.length === 2 && v.every(parse) ? [...v].sort() : null) : parse(v) ? v : null);
   let current = clean(value);
-  const trigger = el("div", { className: "k-select k-datepicker " + (range ? "k-daterange " : "") + className, tabIndex: 0, attrs: { role: "combobox", "aria-haspopup": "dialog", "aria-expanded": "false" } });
+  const trigger = el("div", { className: "k-select k-datepicker " + (range ? "k-daterange " : "") + className, tabIndex: 0, attrs: { role: "combobox", "aria-haspopup": "dialog", "aria-expanded": "false", "aria-label": label || null } });
   const paint = () => trigger.replaceChildren(current
     ? el("span", { className: "k-truncate", textContent: range ? current.map(fmt).join(" – ") : fmt(current) })
     : el("span", { className: "k-datepicker-placeholder", textContent: placeholder }));
-  Object.defineProperty(trigger, "value", { get: () => current, set: (v) => { current = clean(v); paint(); } });
+  Object.defineProperty(trigger, "value", { get: () => (range && current ? [...current] : current), set: (v) => { current = clean(v); paint(); } });
   let close = null;
   const open = () => {
     if (trigger.getAttribute("aria-disabled") === "true") return;

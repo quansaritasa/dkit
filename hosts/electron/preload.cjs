@@ -17,8 +17,14 @@ ipcRenderer.on(EVENT_CHANNEL, (_event, name, data) => {
 contextBridge.exposeInMainWorld("dkit", {
   call: (method, argsJSON) => ipcRenderer.invoke(CALL_CHANNEL, String(method), argsJSON == null ? "null" : String(argsJSON)),
   on: (name, cb) => {
-    if (!subs.has(name)) subs.set(name, new Set());
-    subs.get(name).add(cb);
-    return () => subs.get(name)?.delete(cb);
+    if (typeof cb !== "function") throw new TypeError("dkit: callback must be a function");
+    const key = String(name);
+    if (!subs.has(key)) subs.set(key, new Set());
+    const set = subs.get(key);
+    set.add(cb);
+    return () => {
+      set.delete(cb);
+      if (set.size === 0) subs.delete(key);
+    };
   },
 });

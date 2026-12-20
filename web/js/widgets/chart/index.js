@@ -26,7 +26,7 @@ export function chart(target, spec) {
   const hidden = new Set();
   const legendBox = el("div", { className: "k-chart-legend" });
   const plot = el("div", { style: "position:relative" });
-  const tip = el("div", { className: "k-chart-tip", role: "status" });
+  const tip = el("div", { className: "k-chart-tip" });
   const tableBox = el("details", { className: "k-chart-table" }, el("summary", { textContent: "Table" }));
   host.replaceChildren(legendBox, plot, tableBox);
   plot.append(tip);
@@ -53,7 +53,12 @@ export function chart(target, spec) {
         const b = el("button", { type: "button", className: "k-chart-legend-item", attrs: { "aria-pressed": String(!hidden.has(x.i)) } },
           el("span", { className: "k-chart-key " + (type === "line" || type === "scatter" ? "k-chart-key-line" : ""), style: "background:" + color(x.slot) }),
           x.name + (cartesian ? "" : " · " + safeFmt(x.value)));
-        b.onclick = () => { hidden.has(x.i) ? hidden.delete(x.i) : hidden.add(x.i); if (hidden.size === series.length) hidden.delete(x.i); draw(); };
+        b.onclick = () => {
+          hidden.has(x.i) ? hidden.delete(x.i) : hidden.add(x.i);
+          if (hidden.size === series.length) hidden.delete(x.i);
+          draw();
+          legendBox.children[x.i]?.focus?.({ preventScroll: true });
+        };
         return b;
       }));
     }
@@ -93,7 +98,9 @@ export function chart(target, spec) {
 export function sparkline(data, { slot = 0, width = 96, height = 26, area = false } = {}) {
   const vals = (data || []).filter((v) => v != null);
   if (!vals.length) return svg("svg", { class: "k-spark", viewBox: `0 0 ${width} ${height}`, width, height, role: "img", "aria-label": "empty trend" });
-  const lo = Math.min(...vals), hi = Math.max(...vals), span = hi - lo || 1;
+  let lo = Infinity, hi = -Infinity;
+  for (const v of vals) { if (v < lo) lo = v; if (v > hi) hi = v; }
+  const span = hi - lo || 1;
   const sx = (j) => 1 + (j / Math.max(1, data.length - 1)) * (width - 2), sy = (v) => height - 2 - ((v - lo) / span) * (height - 4);
   const pts = data.map((v, j) => (v == null ? null : [sx(j), sy(v)])).filter(Boolean);
   const d = "M" + pts.map((p) => p.join(",")).join("L");

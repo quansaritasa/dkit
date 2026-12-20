@@ -2,6 +2,8 @@
 import { btn, closeOutside, el, focusInput, mods } from "../base/dom.js";
 import { windowize } from "./dialogwin.js";
 
+let dlgSeq = 0;
+
 // dialog({ title, body: Node|string, buttons: [{ label, value, variants }], size: "sm"|"lg", movable: bool, focusInput: bool })
 // Nothing is focused on open; focusInput: true focuses the first text field. -> Promise<value | null>
 export function dialog({ title = "", body = "", buttons = [{ label: "OK", value: true, variants: "primary" }], size = "", movable = false, focusInput: focusFirst = false } = {}) {
@@ -18,16 +20,18 @@ export function dialog({ title = "", body = "", buttons = [{ label: "OK", value:
       resolve(v);
     };
     const btns = buttons.map((b) => { const x = btn(b.variants || "", b.icon, b.label); x.onclick = () => done(b.value); return x; });
-    const head = movable ? windowize(d, title) : null;
+    const titleId = title ? "k-dlg-t-" + ++dlgSeq : "";
+    const head = movable ? windowize(d, title) : (title ? el("div", { className: "k-dialog-title", textContent: title }) : null);
+    if (head && titleId) { head.id = titleId; d.setAttribute("aria-labelledby", titleId); }
     // A string body is the detail under the title: its own block, so CSS can set it apart from the title.
     const main = typeof body === "string" ? (body ? el("div", { className: "k-dialog-text", textContent: body }) : null) : body;
-    d.append(el("div", { className: "k-dialog-body" }, head || (title ? el("div", { className: "k-dialog-title", textContent: title }) : null), main),
+    d.append(el("div", { className: "k-dialog-body" }, head, main),
       el("div", { className: "k-dialog-foot" }, ...btns));
     d.oncancel = (e) => { e.preventDefault(); done(null); };
     closeOutside(d, () => done(null));
     document.body.append(d);
     d.showModal();
-    document.activeElement.blur(); // showModal() focuses the first control; keep focus off the buttons
+    document.activeElement?.blur?.(); // showModal() focuses the first control; keep focus off the buttons
     if (focusFirst) focusInput(d);
   });
 }

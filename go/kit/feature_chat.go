@@ -33,14 +33,27 @@ func chatErr(err error) error {
 	if err == nil || IsUser(err) {
 		return err
 	}
-	return Errorf("%s", err.Error())
+	return &Error{Msg: err.Error(), Err: err}
+}
+
+func modesOrEmpty(m []map[string]string) []map[string]string {
+	if m == nil {
+		return []map[string]string{}
+	}
+	return m
 }
 
 // BindChat registers the "chat/*" routes of kit.chatbox. Replies stream as "chat:event" events through emit
 // (an App's Events.Emit). The chat drives an agent on this machine, so bind it only on a transport that
 // already authenticates the page.
 func BindChat(r *Router, emit func(name string, data any), b ChatBackend) {
-	Bind(r, "chat/modes", func(context.Context, chatIn) (any, error) { return b.Modes(), nil })
+	if b == nil {
+		panic("kit: BindChat requires a non-nil ChatBackend")
+	}
+	if emit == nil {
+		panic("kit: BindChat requires a non-nil emit function")
+	}
+	Bind(r, "chat/modes", func(context.Context, chatIn) (any, error) { return modesOrEmpty(b.Modes()), nil })
 	Bind(r, "chat/open", func(_ context.Context, in chatIn) (any, error) {
 		thread, rows, busy, err := b.Open(in.Mode, in.Args)
 		if rows == nil {
@@ -65,6 +78,6 @@ func BindChat(r *Router, emit func(name string, data any), b ChatBackend) {
 		if err := b.SetPrompt(in.Mode, in.Prompt); err != nil {
 			return nil, chatErr(err)
 		}
-		return b.Modes(), nil
+		return modesOrEmpty(b.Modes()), nil
 	})
 }

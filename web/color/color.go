@@ -12,7 +12,7 @@ import (
 	"io/fs"
 )
 
-//go:embed color-picker.js color-picker.css
+//go:embed color-picker.js color-picker.css LICENSE
 var files embed.FS
 
 // Files is the pack root (color-picker.js, color-picker.css).

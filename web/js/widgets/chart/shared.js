@@ -14,12 +14,20 @@ export const svg = (tag, attrs = {}, ...kids) => {
 
 // nice ticks: 0, 25, 50 … covering [lo, hi]
 export function ticks(lo, hi, count = 5) {
+  if (!Number.isFinite(lo) || !Number.isFinite(hi)) return [0, 1];
   if (lo > hi) [lo, hi] = [hi, lo];
-  if (lo === hi) { hi = lo + 1; }
-  const span = hi - lo, raw = span / count, mag = 10 ** Math.floor(Math.log10(raw));
+  if (lo === hi) { const pad = Math.abs(lo) * 0.1 || 1; hi = lo + pad; }
+  const span = hi - lo;
+  if (!Number.isFinite(span) || span <= 0) return [lo, hi];
+  const raw = span / count, mag = 10 ** Math.floor(Math.log10(raw));
   const step = [1, 2, 2.5, 5, 10].map((m) => m * mag).find((s) => span / s <= count) || 10 * mag;
+  if (!Number.isFinite(step) || step <= 0) return [lo, hi];
   const start = Math.floor(lo / step) * step, out = [];
-  for (let v = start; v <= hi + step * 1e-9; v += step) out.push(+v.toFixed(10));
+  for (let i = 0; i < 64; i++) {
+    const v = start + i * step;
+    out.push(+v.toFixed(10));
+    if (v >= hi - step * 1e-9) break;
+  }
   if (out[out.length - 1] < hi) out.push(+(out[out.length - 1] + step).toFixed(10));
   return out;
 }

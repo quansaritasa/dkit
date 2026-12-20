@@ -1,9 +1,16 @@
 [package]
 name = "dkit-tauri"
-version = "0.7.1"
+version = "0.8.0"
 edition = "2021"
+rust-version = "1.77"
 description = "dkit host for Tauri 2: one command (dkit_call) dispatching to a method router, plus event emit"
 license = "MIT"
+readme = "README.md"
+repository = "https://github.com/quansaritasa/dkit"
+homepage = "https://quansaritasa.github.io/dkit/"
+documentation = "https://docs.rs/dkit-tauri"
+keywords = ["dkit", "tauri", "desktop", "ipc", "ui"]
+categories = ["gui", "web-programming"]
 
 [features]
 default = []

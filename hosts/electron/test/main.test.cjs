@@ -2,8 +2,10 @@
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const os = require("node:os");
 const path = require("node:path");
-const { Router, attach, emitter, resolve, url, dkitWebDir } = require("../main.cjs");
+const { Router, attach, emitter, serve, resolve, url, dkitWebDir } = require("../main.cjs");
 
 test("router calls, errors, JSON both ways", async () => {
   const r = new Router().handle("add", ({ a, b }) => a + b).handle("fail", () => { throw new Error("text is empty"); });
@@ -40,6 +42,39 @@ test("app:// paths map to app and kit dirs, no traversal", () => {
   assert.equal(resolve("/kit/..%2F..%2Fetc/passwd", dirs), null);
   assert.equal(resolve("/kit/", dirs), null);
   assert.equal(resolve("/%E0%A4%A", dirs), null);
+  assert.equal(resolve("/index.html%00.js", dirs), null);
+  assert.equal(resolve("/kit/css/", dirs), null);
   assert.equal(url("gallery.html"), "app://local/gallery.html");
   assert.equal(path.basename(dkitWebDir()), "web");
+});
+
+test("security: senderFrame origin check, symlink escape blocked, directory blocked, JSON event normalization", async () => {
+  const handlers = {};
+  const ipc = { handle: (ch, fn) => { handlers[ch] = fn; }, removeHandler: (ch) => { delete handlers[ch]; } };
+  const r = new Router().handle("echo", (x) => x).handle("badOut", () => () => {});
+  attach(r, ipc);
+  await assert.rejects(handlers["dkit:call"]({ senderFrame: { url: "https://evil.example/" } }, "echo", "1"), /unauthorized sender/);
+  assert.equal(await handlers["dkit:call"]({ senderFrame: { url: "app://local/index.html" } }, "echo", "1"), "1");
+  await assert.rejects(r.call("badOut", "null"), /encode failed/);
+
+  const sent = [];
+  emitter({ send: (...a) => sent.push(a), isDestroyed: () => false })("ev", { d: new Date("2026-01-01T00:00:00Z") });
+  assert.equal(sent[0][2].d, "2026-01-01T00:00:00.000Z");
+
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "dkit-electron-"));
+  const appDir = path.join(tmp, "app");
+  const outside = path.join(tmp, "secret.txt");
+  fs.mkdirSync(path.join(appDir, "sub"), { recursive: true });
+  fs.writeFileSync(path.join(appDir, "index.html"), "<h1>ok</h1>");
+  fs.writeFileSync(outside, "top-secret");
+  fs.symlinkSync(outside, path.join(appDir, "leak.txt"));
+  let handler;
+  serve({ handle: (_s, fn) => { handler = fn; } }, { fetch: async () => new Response("ok") }, { appDir, dkitDir: appDir });
+  assert.equal((await handler(new Request("app://local/"))).status, 200);
+  assert.equal((await handler(new Request("app://local/"))).headers.get("x-content-type-options"), "nosniff");
+  assert.equal((await handler(new Request("app://local/leak.txt"))).status, 404);
+  assert.equal((await handler(new Request("app://local/sub"))).status, 404);
+  assert.equal((await handler(new Request("app://evil/index.html"))).status, 404);
+  assert.equal((await handler(new Request("app://local/", { method: "POST" }))).status, 405);
+  fs.rmSync(tmp, { recursive: true, force: true });
 });

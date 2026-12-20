@@ -82,6 +82,7 @@ func Run(a kit.App, o Options) error {
 		Services:       []application.Service{application.NewService(&Bridge{router: a.Router})},
 		Assets:         application.AssetOptions{Handler: openAssets(application.BundledAssetFileServer(kit.Assets(a, kit.Transport{Mode: "wails", Bridge: BridgeMethod()})))},
 		Mac:            application.MacOptions{ApplicationShouldTerminateAfterLastWindowClosed: !o.Tray},
+		Windows:        windowsOptions(o),
 		ShouldQuit:     func() bool { quitting.Store(true); return true },
 		OnShutdown:     func() { quitting.Store(true) },
 	})
@@ -92,7 +93,12 @@ func Run(a kit.App, o Options) error {
 		URL: "/", DevToolsEnabled: o.DevTools, Windows: application.WindowsWindow{Menu: switchMenu(o.Apps, self)},
 	})
 	host.Store(&pickerHost{app: app, win: win})
-	cancel := a.Events.Subscribe(func(e kit.Event) { app.Event.Emit(e.Name, e.Data) })
+	cancel := a.Events.Subscribe(func(e kit.Event) {
+		if quitting.Load() {
+			return
+		}
+		app.Event.Emit(e.Name, e.Data)
+	})
 	defer cancel()
 	if o.Tray {
 		addTray(app, win, a.Title, o.TrayIcon, &quitting)
@@ -136,6 +142,8 @@ func windowsOptions(o Options) application.WindowsOptions {
 // openAssets lets a sandboxed iframe (opaque origin) load module scripts from the page files, which are open to all.
 func openAssets(h http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("X-Content-Type-Options", "nosniff")
+		w.Header().Set("Referrer-Policy", "no-referrer")
 		w.Header().Set("Access-Control-Allow-Origin", "*")
 		h.ServeHTTP(w, r)
 	})

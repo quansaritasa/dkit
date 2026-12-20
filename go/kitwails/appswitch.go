@@ -10,8 +10,9 @@ type App struct {
 	Scheme   string
 }
 
-// OwnerApps is the owner's own app family, in switcher order. Each app passes it as Options.Apps, so adding an app
-// here (and bumping kitwails) lists it in every app.
+// OwnerApps is the author's own app family, in switcher order.
+//
+// Deprecated: Pass your own []App slice to Options.Apps instead of relying on package-hardcoded bundle IDs.
 func OwnerApps() []App {
 	return []App{
 		{Name: "dcoder", BundleID: "com.quansaritasa.dcoder", Scheme: "dcoder"},

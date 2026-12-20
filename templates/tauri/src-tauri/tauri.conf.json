@@ -1,0 +1,21 @@
+{
+  "productName": "My App",
+  "version": "0.8.0",
+  "identifier": "com.example.myapp",
+  "build": {
+    "frontendDist": "../web"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "title": "My App",
+        "width": 1100,
+        "height": 760
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:;"
+    }
+  }
+}

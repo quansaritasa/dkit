@@ -8,7 +8,7 @@ export function decisiontree(nodes = [], opts = {}) {
   const { whenLabel = "When", thenLabel = "Then", maxDepth = 5 } = opts;
   const list = el("ul", { className: "k-dtree-list" });
   const root = el("div", { className: "k-dtree" }, list);
-  const changed = () => opts.onChange?.(root.value());
+  const changed = () => { const v = root.value(); root.dispatchEvent(new CustomEvent("change", { bubbles: true, detail: v })); opts.onChange?.(v); };
 
   function node(n, depth) {
     const kids = el("ul", { className: "k-dtree-list k-dtree-kids" });

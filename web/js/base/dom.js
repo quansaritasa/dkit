@@ -73,8 +73,8 @@ const LEAD = Object.fromEntries(("plus:3.1 minus:3.1 edit:3.1 copy:3.1 check:3.1
   .split(" ").map((p) => { const [k, v] = p.split(":"); return [k, +v]; }));
 export function icon(name, cls) {
   const s = el("span", { className: "k-icon" + (cls ? " " + cls : "") });
-  if (LEAD[name]) s.style.setProperty("--k-icon-lead", LEAD[name]);
-  s.innerHTML = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONS[name] || "") + "</svg>";
+  if (Object.hasOwn(LEAD, name)) s.style.setProperty("--k-icon-lead", LEAD[name]);
+  s.innerHTML = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (Object.hasOwn(ICONS, name) ? ICONS[name] : "") + "</svg>";
   return s;
 }
 
@@ -85,7 +85,8 @@ export function btn(variants, iconName, label, props) {
 }
 // iconBtn("flat", "trash", "Delete") -> square icon-only button with aria-label + tooltip
 export function iconBtn(variants, iconName, label, props) {
-  return btn("square " + (variants || ""), iconName, null, { ariaLabel: label, attrs: { "data-tip": label }, ...props });
+  const { attrs, ...rest } = props || {};
+  return btn("square " + (variants || ""), iconName, null, { ariaLabel: label, ...rest, attrs: { "data-tip": label, ...attrs } });
 }
 export function caret(open) {
   return icon("caret", "k-caret" + (open ? "" : " k-caret-closed"));
@@ -112,8 +113,22 @@ export function closeOutside(root, close) {
   root.addEventListener("click", (e) => { if (pressed && outside(e)) close(); pressed = false; });
 }
 
-// busy(button, promise): shows the button's loading state until the promise settles; returns the promise.
+// busy(button, promise): shows the button's loading state until the promise settles; blocks repeat mouse & keyboard clicks.
+const busyCount = new WeakMap();
+const blockBusy = (e) => { if (e.currentTarget.getAttribute("aria-busy") === "true") { e.preventDefault(); e.stopImmediatePropagation(); } };
 export async function busy(button, promise) {
-  button.setAttribute("aria-busy", "true");
-  try { return await promise; } finally { button.removeAttribute("aria-busy"); }
+  const n = (busyCount.get(button) || 0) + 1;
+  busyCount.set(button, n);
+  if (n === 1) {
+    button.setAttribute("aria-busy", "true");
+    button.addEventListener("click", blockBusy, true);
+  }
+  try { return await promise; } finally {
+    const left = (busyCount.get(button) || 1) - 1;
+    if (left <= 0) {
+      busyCount.delete(button);
+      button.removeAttribute("aria-busy");
+      button.removeEventListener("click", blockBusy, true);
+    } else busyCount.set(button, left);
+  }
 }

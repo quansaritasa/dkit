@@ -1,9 +1,9 @@
 /* overlay.css — things that float: menu/dropdown, popover, combobox list, dialog, toast, alert. */
 
 /* ---------- Menu (kit.menu / kit.dropdown) ---------- */
-.k-menu { position: fixed; z-index: 1100; min-width: var(--k-menu-min-w, 15rem); max-width: 22rem; max-height: min(32rem, 80dvh); overflow: auto; padding: var(--k-s-2) 0; background: var(--k-raised); border: var(--k-bw) solid var(--k-border); border-radius: var(--k-r-lg); box-shadow: var(--k-shadow-pop); animation: k-drop var(--k-fast) var(--k-ease); outline: none }
-.k-menu-item { display: flex; align-items: center; gap: var(--k-s-3); width: calc(100% - var(--k-s-4)); min-height: var(--k-menu-item-h, var(--k-h)); margin: 0 var(--k-s-2); padding: var(--k-s-1) var(--k-s-3); border: 0; border-radius: var(--k-r); background: none; color: var(--k-text); font-size: var(--k-menu-fs, var(--k-fs-md)); text-align: left; cursor: pointer; outline: none; transition: background var(--k-fx-speed) var(--k-ease-ctl), color var(--k-fx-speed) var(--k-ease-ctl) }
-.k-menu-item > .k-icon { flex: none; font-size: var(--k-menu-icon, 1rem); color: var(--k-muted) }
+.k-menu { position: fixed; inset: auto; margin: 0; z-index: 1100; min-width: var(--k-menu-min-w, 15rem); max-width: 22rem; max-height: min(32rem, 80dvh); overflow: auto; padding: var(--k-s-2) 0; background: var(--k-raised); border: var(--k-bw) solid var(--k-border); border-radius: var(--k-r-lg); box-shadow: var(--k-shadow-pop); animation: k-drop var(--k-fast) var(--k-ease); outline: 2px solid transparent }
+.k-menu-item { display: flex; align-items: center; gap: var(--k-s-3); width: calc(100% - var(--k-s-4)); min-height: var(--k-menu-item-h, var(--k-h)); margin: 0 var(--k-s-2); padding: var(--k-s-1) var(--k-s-3); border: 0; border-radius: var(--k-r); background: none; color: var(--k-text); font-size: var(--k-menu-fs, var(--k-fs-md)); text-align: left; cursor: pointer; outline: 2px solid transparent; transition: background var(--k-fx-speed) var(--k-ease-ctl), color var(--k-fx-speed) var(--k-ease-ctl) }
+.k-menu-item > .k-icon { flex: none; font-size: var(--k-menu-icon, var(--k-ctl-icon)); color: var(--k-muted) }
 .k-menu-item:hover, .k-menu-item[data-active] { background: var(--k-soft); color: var(--k-ink) }
 .k-menu-item:hover > .k-icon, .k-menu-item[data-active] > .k-icon { color: var(--k-ink) }
 .k-menu-item[aria-checked="true"]::after { content: "✓"; margin-left: auto; color: var(--k-accent); font-weight: 700 }
@@ -12,7 +12,7 @@
 .k-menu-item-danger, .k-menu-item-danger > .k-icon { color: var(--k-danger-text) } .k-menu-item-danger:hover, .k-menu-item-danger[data-active] { background: var(--k-danger-soft); color: var(--k-danger-text) }
 .k-menu-item-danger:hover > .k-icon, .k-menu-item-danger[data-active] > .k-icon { color: var(--k-danger-text) }
 .k-menu-hint { margin-left: auto; padding-left: var(--k-s-4); color: var(--k-faint); font-size: var(--k-fs-md); letter-spacing: .06em; white-space: nowrap }
-.k-menu-badge { margin-left: auto; padding: var(--k-s-0) var(--k-s-3); border-radius: var(--k-r-pill); background: var(--k-accent-soft); color: var(--k-accent); font-size: var(--k-fs-md); white-space: nowrap }
+.k-menu-badge { margin-left: auto; padding: var(--k-s-0) var(--k-s-3); border-radius: var(--k-r-pill); background: var(--k-accent-soft); color: var(--k-accent-text); font-size: var(--k-fs-md); white-space: nowrap }
 .k-menu-badge + .k-menu-hint { margin-left: 0 }
 .k-menu-more { flex: none; margin-left: auto; font-size: 1rem; color: var(--k-faint) } .k-menu-badge + .k-menu-more { margin-left: 0 }
 .k-menu-head { display: flex; align-items: center; box-sizing: border-box; min-height: var(--k-head-h); margin: calc(-1 * var(--k-s-2)) 0 var(--k-s-2); padding: var(--k-s-3) var(--k-s-4); border-bottom: var(--k-bw) solid var(--k-border); font-size: var(--k-fs-sm); font-weight: 600; color: var(--k-ink); overflow-wrap: anywhere }
@@ -27,12 +27,12 @@
 .k-combobox-placeholder, .k-combochip-placeholder, .k-datepicker-placeholder { color: var(--k-faint) }
 
 /* Popover: anchored panel with any content (kit.popover) */
-.k-popover { position: fixed; z-index: 1100; padding: var(--k-s-3) var(--k-s-4); background: var(--k-raised); border: var(--k-bw) solid var(--k-border); border-radius: var(--k-r); box-shadow: var(--k-shadow-pop); animation: k-drop var(--k-fast) var(--k-ease); max-width: 22.5rem }
+.k-popover { position: fixed; inset: auto; margin: 0; z-index: 1100; padding: var(--k-s-3) var(--k-s-4); background: var(--k-raised); border: var(--k-bw) solid var(--k-border); border-radius: var(--k-r); box-shadow: var(--k-shadow-pop); animation: k-drop var(--k-fast) var(--k-ease); max-width: 22.5rem; outline: 2px solid transparent }
 
 /* ---------- Dialog (kit.confirm / kit.dialog / <dialog class="k-dialog">) ---------- */
 .k-dialog { height: var(--k-dialog-h, fit-content); border: var(--k-bw) solid var(--k-border); border-radius: var(--k-r-lg); padding: 0; width: min(var(--k-dialog-w, 28.75rem), 92vw); color: var(--k-text); background: var(--k-surface); box-shadow: var(--k-shadow-pop) }
 .k-dialog[open] { animation: k-pop var(--k-med) var(--k-ease) }
-.k-dialog::backdrop { background: var(--k-backdrop); backdrop-filter: blur(2px); animation: k-fade var(--k-med) }
+.k-dialog::backdrop { background: var(--k-backdrop); -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); animation: k-fade var(--k-med) }
 .k-dialog-tall { --k-dialog-h: 80dvh } .k-dialog-tall[open] { display: flex; flex-direction: column }
 .k-dialog-lg { --k-dialog-w: 45rem } .k-dialog-sm { --k-dialog-w: 22.5rem }
 .k-dialog-win { translate: var(--k-dx, 0) var(--k-dy, 0) }
@@ -48,9 +48,9 @@
 .k-dialog-foot { display: flex; justify-content: flex-end; gap: var(--k-s-2); padding: var(--k-s-4) var(--k-s-5) var(--k-s-4) }
 /* Phone width: small margin and padding, and the width cap leaves 4px each side, so a dialog (max included) uses the screen. */
 @media (max-width: 40em) {
-  .k-dialog { width: min(var(--k-dialog-w, 28.75rem), calc(100vw - 8px)); max-width: none }
-  .k-dialog-max { width: calc(100vw - 8px); height: calc(100dvh - 8px) }
-  .k-dialog-body, .k-dialog-foot { padding: 4px }
+  .k-dialog { width: min(var(--k-dialog-w, 28.75rem), calc(100dvw - var(--k-s-2))); max-width: none }
+  .k-dialog-max { width: calc(100dvw - var(--k-s-2)); height: calc(100dvh - var(--k-s-2)) }
+  .k-dialog-body, .k-dialog-foot { padding: var(--k-s-1) }
 }
 
 /* ---------- Shortcuts help (kit.shortcuts.help) ---------- */
@@ -69,12 +69,11 @@
 .k-palette-input { border: 0; border-bottom: var(--k-bw) solid var(--k-border); border-radius: 0; height: var(--k-palette-input-h, var(--k-ctl-h)); font-size: var(--k-palette-input-fs, var(--k-ctl-fs)) }
 .k-palette-list { max-height: min(24rem, 60dvh); overflow: auto; padding: var(--k-s-2) 0 }
 .k-palette-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
-.k-palette-mark { background: none; color: var(--k-accent); font-weight: 700 }
+.k-palette-mark { background: none; color: var(--k-accent-text); font-weight: 700 }
 
 /* ---------- Dropzone (kit.dropzone): thumbnail strip inside the target; target gets .k-dropzone-over while dragging ---------- */
 .k-dropzone { display: flex; flex-wrap: wrap; gap: var(--k-s-2); padding: var(--k-s-2) 0 }
-.k-dropzone[hidden] { display: none }
-.k-dropzone-over { outline: 2px dashed var(--k-accent); outline-offset: -2px; background: var(--k-accent-soft, var(--k-hover)) }
+.k-dropzone-over { outline: 2px dashed var(--k-accent); outline-offset: -2px; background: var(--k-accent-soft, var(--k-soft)) }
 .k-dropzone-thumb { --k-thumb: 4rem; position: relative; display: flex; align-items: center; justify-content: center; width: var(--k-thumb); height: var(--k-thumb); border: var(--k-bw) solid var(--k-border); border-radius: var(--k-r); background: var(--k-surface); overflow: hidden }
 .k-dropzone-thumb img { width: 100%; height: 100%; object-fit: cover }
 .k-dropzone-name { padding: var(--k-s-1); font-size: var(--k-fs-xs); color: var(--k-faint); overflow-wrap: anywhere; text-align: center }
@@ -86,7 +85,7 @@
 .k-toasts[data-pos^="top"] { top: var(--k-s-4); bottom: auto }
 .k-toasts[data-pos$="left"] { left: var(--k-s-4); right: auto }
 .k-toasts[data-pos$="center"] { left: 50%; right: auto; transform: translateX(-50%); align-items: center }
-.k-toast { pointer-events: auto; min-width: 13.75rem; max-width: 23.75rem; padding: var(--k-s-3) var(--k-s-4); border-radius: var(--k-r); background: var(--k-surface); border: var(--k-bw) solid var(--k-border); border-left: 4px solid var(--k-c); box-shadow: var(--k-shadow-pop); color: var(--k-ink); font-size: var(--k-fs-md); overflow-wrap: anywhere; cursor: pointer; animation: k-slide var(--k-med) var(--k-ease) }
+.k-toast { pointer-events: auto; min-width: 13.75rem; max-width: 23.75rem; padding: var(--k-s-3) var(--k-s-4); border-radius: var(--k-r); background: var(--k-surface); border: var(--k-bw) solid var(--k-border); border-left: var(--k-s-1) solid var(--k-c); box-shadow: var(--k-shadow-pop); color: var(--k-ink); font-size: var(--k-fs-md); overflow-wrap: anywhere; cursor: pointer; animation: k-slide var(--k-med) var(--k-ease) }
 .k-toast-out { animation: k-out var(--k-med) var(--k-ease) forwards }
 
 /* ---------- Alert: k-alert [k-alert-<intent>] (default danger, as an error banner) ---------- */
@@ -96,7 +95,7 @@
 
 /* ---------- Remote connect (kit.remoteconnect): k-remote on the <dialog>. The QR stays black on white in every theme, or phones cannot scan it ---------- */
 .k-remote { --k-dialog-w: var(--k-remote-w, 24rem) }
-.k-remote-qr { align-self: center; box-sizing: border-box; width: min(100%, var(--k-remote-qr, 16rem)); padding: var(--k-s-4); border-radius: var(--k-r-md); background: #fff }
+.k-remote-qr { align-self: center; box-sizing: border-box; width: min(100%, var(--k-remote-qr, 16rem)); padding: var(--k-s-4); border-radius: var(--k-r); background: #fff; color: #000 }
 .k-remote-qr svg { display: block; width: 100%; height: auto }
 .k-remote-url { flex: 1; min-width: 0 }
 
@@ -104,7 +103,7 @@
 /* ---------- Folder picker (kit.folderpicker): k-folderpicker on the <dialog>; --k-folderpicker-w / -h size it ---------- */
 .k-folderpicker { --k-dialog-w: var(--k-folderpicker-w, 40rem); margin: 12dvh auto auto } /* top-anchored: a shorter list must not re-centre the dialog */
 .k-folderpicker::backdrop { background: color-mix(in srgb, var(--k-backdrop) 45%, transparent); backdrop-filter: none }
-.k-folderpicker-list, .k-folderpicker-tree { max-height: var(--k-folderpicker-h, 20rem); overflow: auto; border: var(--k-bw) solid var(--k-border); border-radius: var(--k-r-md); background: var(--k-soft) }
+.k-folderpicker-list, .k-folderpicker-tree { max-height: var(--k-folderpicker-h, 20rem); overflow: auto; border: var(--k-bw) solid var(--k-border); border-radius: var(--k-r); background: var(--k-soft) }
 .k-folderpicker-tree { --k-tree-h: var(--k-folderpicker-h, 20rem) }
 .k-folderpicker-list .k-item { display: flex; flex-direction: column; align-items: flex-start; margin: 0; border: 0; border-bottom: var(--k-bw) solid var(--k-border); border-radius: 0; background: transparent; transform: none }
 .k-folderpicker-list .k-item::before { display: none }

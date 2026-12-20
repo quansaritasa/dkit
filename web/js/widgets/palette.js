@@ -8,13 +8,21 @@ import { register } from "../services/shortcuts.js";
 const KEY = "kit-palette-recent";
 let open = false, last = null;
 
-// Returns match positions for a substring first, else an in-order subsequence; null when no match.
+// Returns code-point match positions for a substring first, else an in-order subsequence; null when no match.
 function match(text, q) {
-  const t = text.toLowerCase(), i = t.indexOf(q);
-  if (i >= 0) return { score: i, at: Array.from({ length: q.length }, (_, n) => i + n) };
+  const tc = [...text.toLowerCase()], qc = [...q];
+  for (let i = 0; i <= tc.length - qc.length; i++) {
+    let ok = true;
+    for (let j = 0; j < qc.length; j++) if (tc[i + j] !== qc[j]) { ok = false; break; }
+    if (ok) return { score: i, at: Array.from({ length: qc.length }, (_, n) => i + n) };
+  }
   const at = [];
   let p = 0;
-  for (const c of q) { p = t.indexOf(c, p); if (p < 0) return null; at.push(p++); }
+  for (const c of qc) {
+    while (p < tc.length && tc[p] !== c) p++;
+    if (p >= tc.length) return null;
+    at.push(p++);
+  }
   return { score: 100 + at[at.length - 1] - at[0], at };
 }
 function mark(text, at) {
@@ -47,10 +55,10 @@ export function palette({ items = [], placeholder = "Type a command…", recent 
   return new Promise((resolve) => {
     const prev = document.activeElement;
     const all = (typeof items === "function" ? items() : items) || [];
-    const d = el("dialog", { className: "k-dialog k-palette" });
-    const input = el("input", { className: "k-input k-palette-input", type: "text", placeholder, spellcheck: false, autocomplete: "off" });
-    const list = el("div", { className: "k-palette-list", role: "listbox" });
-    input.setAttribute("role", "combobox");
+    const d = el("dialog", { className: "k-dialog k-palette", ariaLabel: placeholder });
+    const listId = "k-palette-list";
+    const input = el("input", { className: "k-input k-palette-input", type: "text", placeholder, ariaLabel: placeholder, spellcheck: false, autocomplete: "off", attrs: { role: "combobox", "aria-expanded": "true", "aria-controls": listId, "aria-autocomplete": "list" } });
+    const list = el("div", { id: listId, className: "k-palette-list", role: "listbox" });
     let rows = [], idx = 0, done = false;
     const close = (v) => {
       if (done) return;
@@ -59,15 +67,19 @@ export function palette({ items = [], placeholder = "Type a command…", recent 
       if (prev && prev.isConnected && prev.focus) prev.focus({ preventScroll: true });
       resolve(v);
       if (v) {
-        if (recent) store.set(KEY, [v.id, ...store.get(KEY, []).filter((x) => x !== v.id)].slice(0, 5));
+        if (recent && v.id != null) store.set(KEY, [v.id, ...store.get(KEY, []).filter((x) => x !== v.id)].slice(0, 5));
         if (typeof v.run === "function") v.run(v);
       }
     };
     const setActive = (n) => {
       const nodes = list.querySelectorAll(".k-menu-item");
-      if (!nodes.length) return;
+      if (!nodes.length) { input.removeAttribute("aria-activedescendant"); return; }
       idx = (n + nodes.length) % nodes.length;
-      nodes.forEach((x, i) => { if (i === idx) { x.setAttribute("data-active", ""); x.scrollIntoView({ block: "nearest" }); } else x.removeAttribute("data-active"); });
+      nodes.forEach((x, i) => {
+        const on = i === idx;
+        x.setAttribute("aria-selected", String(on));
+        if (on) { x.setAttribute("data-active", ""); x.scrollIntoView({ block: "nearest" }); } else x.removeAttribute("data-active");
+      });
       input.setAttribute("aria-activedescendant", nodes[idx].id);
     };
     const render = () => {

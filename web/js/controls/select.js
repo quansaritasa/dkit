@@ -3,7 +3,7 @@
 import { closeIfOpenOn, menu } from "./menu.js";
 
 const sel = (t) => t instanceof Element && t.closest("select.k-select:not([multiple]):not(:disabled)");
-const coarse = () => matchMedia("(pointer: coarse)").matches; // touch keeps the native picker
+const coarse = () => typeof matchMedia === "function" && matchMedia("(pointer: coarse)").matches; // touch keeps the native picker
 
 async function open(select) {
   if (closeIfOpenOn(select, true)) return;
@@ -15,16 +15,18 @@ async function open(select) {
   select.dispatchEvent(new Event("change", { bubbles: true }));
 }
 
-document.addEventListener("mousedown", (e) => {
-  const s = e.button === 0 && !coarse() && sel(e.target);
-  if (!s) return;
-  e.preventDefault(); // blocks the native popup
-  s.focus({ preventScroll: true });
-  open(s);
-}, true);
+if (typeof document !== "undefined") {
+  document.addEventListener("mousedown", (e) => {
+    const s = e.button === 0 && !coarse() && sel(e.target);
+    if (!s) return;
+    e.preventDefault(); // blocks the native popup
+    s.focus({ preventScroll: true });
+    open(s);
+  }, true);
 
-document.addEventListener("keydown", (e) => {
-  const s = !coarse() && sel(e.target);
-  if (!s || e.altKey || e.ctrlKey || e.metaKey) return;
-  if (e.key === "ArrowDown" || e.key === "ArrowUp" || e.key === "Enter" || e.key === " ") { e.preventDefault(); open(s); }
-}, true);
+  document.addEventListener("keydown", (e) => {
+    const s = !coarse() && sel(e.target);
+    if (!s || e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.key === "ArrowDown" || e.key === "ArrowUp" || e.key === "Enter" || e.key === " ") { e.preventDefault(); open(s); }
+  }, true);
+}

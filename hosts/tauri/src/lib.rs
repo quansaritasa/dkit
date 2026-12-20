@@ -21,7 +21,7 @@ use std::sync::Arc;
 /// Name of the Tauri command kit.js invokes (TAURI_COMMAND in web/js/base/transport.js).
 pub const COMMAND: &str = "dkit_call";
 
-type Handler = Arc<dyn Fn(Value) -> Result<Value, String> + Send + Sync>;
+type Handler = Arc<dyn Fn(&str) -> Result<String, String> + Send + Sync>;
 
 /// Maps method names ("repos", "backlog/add") to handlers.
 #[derive(Default)]
@@ -34,17 +34,28 @@ impl Router {
         Self::default()
     }
 
+    fn insert(&mut self, name: &str, h: Handler) -> &mut Self {
+        assert!(!self.routes.contains_key(name), "dkit: duplicate route {name}");
+        self.routes.insert(name.to_string(), h);
+        self
+    }
+
     /// Registers a raw handler on JSON values. Panics on a duplicate name.
     pub fn handle<F>(&mut self, name: &str, f: F) -> &mut Self
     where
         F: Fn(Value) -> Result<Value, String> + Send + Sync + 'static,
     {
-        assert!(!self.routes.contains_key(name), "dkit: duplicate route {name}");
-        self.routes.insert(name.to_string(), Arc::new(f));
-        self
+        self.insert(
+            name,
+            Arc::new(move |raw| {
+                let v: Value = serde_json::from_str(raw).map_err(|e| format!("bad arguments: {e}"))?;
+                let out = f(v)?;
+                serde_json::to_string(&out).map_err(|e| e.to_string())
+            }),
+        )
     }
 
-    /// Registers a typed handler: args decode into `A`, the result encodes from `R`.
+    /// Registers a typed handler: args decode directly into `A`, and the result encodes directly from `R`.
     /// An `Err(message)` reaches the page as `Error(message)`.
     pub fn bind<A, R, F>(&mut self, name: &str, f: F) -> &mut Self
     where
@@ -52,31 +63,31 @@ impl Router {
         R: Serialize,
         F: Fn(A) -> Result<R, String> + Send + Sync + 'static,
     {
-        self.handle(name, move |v| {
-            let args: A = match serde_json::from_value(v.clone()) {
-                Ok(a) => a,
-                Err(_) if v.is_null() => serde_json::from_value(Value::Object(Default::default()))
-                    .map_err(|e| format!("bad arguments: {e}"))?,
-                Err(e) => return Err(format!("bad arguments: {e}")),
-            };
-            serde_json::to_value(f(args)?).map_err(|e| e.to_string())
-        })
+        self.insert(
+            name,
+            Arc::new(move |raw| {
+                let args: A = match serde_json::from_str(raw) {
+                    Ok(a) => a,
+                    Err(orig) if raw == "null" => serde_json::from_str("{}")
+                        .map_err(|_| format!("bad arguments: {orig}"))?,
+                    Err(e) => return Err(format!("bad arguments: {e}")),
+                };
+                serde_json::to_string(&f(args)?).map_err(|e| e.to_string())
+            }),
+        )
     }
 
-    fn resolve(&self, method: &str, args_json: &str) -> Result<(Handler, Value), String> {
+    fn resolve(&self, method: &str, args_json: &str) -> Result<(Handler, String), String> {
         let h = self.routes.get(method).cloned().ok_or_else(|| format!("unknown method \"{method}\""))?;
-        let args: Value = if args_json.trim().is_empty() {
-            Value::Null
-        } else {
-            serde_json::from_str(args_json).map_err(|e| format!("bad arguments: {e}"))?
-        };
-        Ok((h, args))
+        let trimmed = args_json.trim();
+        let raw = if trimmed.is_empty() { "null" } else { trimmed };
+        Ok((h, raw.to_string()))
     }
 
     /// Runs a method with JSON text in and out (what the command does).
     pub fn call(&self, method: &str, args_json: &str) -> Result<String, String> {
-        let (h, args) = self.resolve(method, args_json)?;
-        serde_json::to_string(&h(args)?).map_err(|e| e.to_string())
+        let (h, raw) = self.resolve(method, args_json)?;
+        h(&raw)
     }
 
     /// Registered method names, sorted.
@@ -90,11 +101,10 @@ impl Router {
 #[cfg(feature = "tauri")]
 #[tauri::command]
 pub async fn dkit_call(router: tauri::State<'_, Router>, method: String, args: String) -> Result<String, String> {
-    let (h, val) = router.resolve(&method, &args)?;
-    let out = tauri::async_runtime::spawn_blocking(move || h(val))
+    let (h, raw) = router.resolve(&method, &args)?;
+    tauri::async_runtime::spawn_blocking(move || h(&raw))
         .await
-        .map_err(|e| e.to_string())??;
-    serde_json::to_string(&out).map_err(|e| e.to_string())
+        .map_err(|_| "internal error".to_string())?
 }
 
 #[cfg(test)]

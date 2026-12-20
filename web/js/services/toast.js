@@ -20,7 +20,13 @@ const intentOf = (w) => ({ ok: "success", bad: "danger", error: "danger", warnin
 export function toast(msg, intent = "info", ms = cfg.ms) {
   if (!host || !host.isConnected) host = document.body.appendChild(el("div", { className: "k-toasts", role: "status", ariaLive: "polite", attrs: { popover: top ? "manual" : null } }));
   host.dataset.pos = cfg.position;
-  const t = host.appendChild(el("div", { className: mods("k-toast", intentOf(intent)), textContent: msg }));
+  const kind = intentOf(intent);
+  const t = host.appendChild(el("div", {
+    className: mods("k-toast", kind),
+    role: kind === "danger" ? "alert" : "status",
+    tabIndex: 0,
+    textContent: msg,
+  }));
   raise();
   let closing = false;
   let auto = 0;
@@ -33,6 +39,7 @@ export function toast(msg, intent = "info", ms = cfg.ms) {
     setTimeout(() => t.remove(), 400);
   };
   t.onclick = close;
+  t.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); close(); } };
   if (ms > 0 && Number.isFinite(ms)) auto = setTimeout(close, ms);
   return t;
 }

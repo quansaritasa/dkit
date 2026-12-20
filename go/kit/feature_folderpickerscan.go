@@ -57,7 +57,7 @@ func FolderScan(ctx context.Context, roots, exclude []string) (repos []FolderRep
 			if err != nil {
 				continue // no permission, or the drive is not ready
 			}
-			if slices.ContainsFunc(ents, func(e os.DirEntry) bool { return e.Name() == ".git" && e.IsDir() }) {
+			if slices.ContainsFunc(ents, func(e os.DirEntry) bool { return e.Name() == ".git" }) {
 				if k := repoKey(dir); !seen[k] {
 					seen[k] = true
 					repos = append(repos, FolderRepo{Name: filepath.Base(dir), Path: dir})

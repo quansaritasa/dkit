@@ -1,10 +1,43 @@
 {
   "name": "@quansaritasa/dkit-electron",
-  "version": "0.7.1",
+  "version": "0.8.0",
   "description": "dkit host for Electron: method router over IPC, event emit, app:// protocol serving /kit/",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/quansaritasa/dkit.git",
+    "directory": "hosts/electron"
+  },
+  "homepage": "https://github.com/quansaritasa/dkit#readme",
+  "bugs": "https://github.com/quansaritasa/dkit/issues",
+  "keywords": ["dkit", "electron", "ipc", "desktop"],
   "main": "main.cjs",
-  "files": ["main.cjs", "preload.cjs"],
-  "scripts": { "test": "node --test test/*.test.cjs" },
-  "peerDependencies": { "@quansaritasa/dkit": "0.3.x" },
-  "license": "MIT"
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "require": "./main.cjs"
+    },
+    "./preload.cjs": "./preload.cjs"
+  },
+  "files": [
+    "LICENSE",
+    "README.md",
+    "main.cjs",
+    "preload.cjs",
+    "index.d.ts"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.cjs"
+  },
+  "peerDependencies": {
+    "@quansaritasa/dkit": "^0.8.0",
+    "electron": ">=28.0.0"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
 }

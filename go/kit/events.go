@@ -1,6 +1,9 @@
 package kit
 
-import "sync"
+import (
+	"log"
+	"sync"
+)
 
 // Event is pushed from Go to the page; kit.on(name, fn) receives Data.
 type Event struct {
@@ -15,9 +18,10 @@ type Hub struct {
 	sinks map[int]func(Event)
 }
 
+// NewHub returns an empty Hub.
 func NewHub() *Hub { return &Hub{sinks: map[int]func(Event){}} }
 
-// Emit sends an event to every sink. Sinks must not block.
+// Emit sends an event to every sink. Sinks must not block; panics in one sink are isolated.
 func (h *Hub) Emit(name string, data any) {
 	h.mu.Lock()
 	fns := make([]func(Event), 0, len(h.sinks))
@@ -25,13 +29,26 @@ func (h *Hub) Emit(name string, data any) {
 		fns = append(fns, f)
 	}
 	h.mu.Unlock()
+	ev := Event{Name: name, Data: data}
 	for _, f := range fns {
-		f(Event{Name: name, Data: data})
+		deliver(f, ev)
 	}
 }
 
-// Subscribe adds a sink and returns its cancel func.
+func deliver(fn func(Event), ev Event) {
+	defer func() {
+		if r := recover(); r != nil {
+			log.Printf("kit: event sink panic for %q: %v", ev.Name, r)
+		}
+	}()
+	fn(ev)
+}
+
+// Subscribe adds a sink and returns its cancel func. Panics if fn is nil.
 func (h *Hub) Subscribe(fn func(Event)) (cancel func()) {
+	if fn == nil {
+		panic("kit: nil event sink")
+	}
 	h.mu.Lock()
 	if h.sinks == nil {
 		h.sinks = map[int]func(Event){}

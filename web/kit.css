@@ -1,24 +1,26 @@
-/* kit.css — load this one file. Order matters: tokens first, effects before components.
+/* kit.css — load this one file. Order matters: tokens first, effects before components, skins last.
+   Layered under @layer dkit.tokens, dkit.kit, dkit.skin so unlayered app CSS always overrides kit rules cleanly.
    Naming: k-<control> · k-<control>-<modifier> · k-fx-<effect> · tokens --k-<group>-<name>.
    States are native/ARIA only (:hover :active :focus-visible :disabled [aria-pressed] [aria-busy] [aria-invalid] [aria-selected] [aria-current]).
    App CSS should use var(--k-*) tokens, never raw colors. */
-@import url("css/tokens.css");
-@import url("css/base.css");
-@import url("css/layout.css");
-@import url("css/fx.css");
-@import url("css/controls.css");
-@import url("css/display.css");
-@import url("css/lists.css");
-@import url("css/dtree.css");
-@import url("css/nav.css");
-@import url("css/overlay.css");
-@import url("css/calendar.css");
-@import url("css/filter.css");
-@import url("css/window.css");
-@import url("css/chart.css");
-@import url("css/color.css");
-@import url("css/chatbox.css");
-@import url("css/hud.css");
-@import url("css/skin-geo.css");
-@import url("css/skin-geo-ctl.css");
-@import url("css/skin-geo-more.css");
+@layer dkit.tokens, dkit.kit, dkit.skin;
+@import url("css/tokens.css") layer(dkit.tokens);
+@import url("css/base.css") layer(dkit.kit);
+@import url("css/layout.css") layer(dkit.kit);
+@import url("css/fx.css") layer(dkit.kit);
+@import url("css/controls.css") layer(dkit.kit);
+@import url("css/display.css") layer(dkit.kit);
+@import url("css/lists.css") layer(dkit.kit);
+@import url("css/dtree.css") layer(dkit.kit);
+@import url("css/nav.css") layer(dkit.kit);
+@import url("css/overlay.css") layer(dkit.kit);
+@import url("css/calendar.css") layer(dkit.kit);
+@import url("css/filter.css") layer(dkit.kit);
+@import url("css/window.css") layer(dkit.kit);
+@import url("css/chart.css") layer(dkit.kit);
+@import url("css/color.css") layer(dkit.kit);
+@import url("css/chatbox.css") layer(dkit.kit);
+@import url("css/hud.css") layer(dkit.kit);
+@import url("css/skin-geo.css") layer(dkit.skin);
+@import url("css/skin-geo-ctl.css") layer(dkit.skin);
+@import url("css/skin-geo-more.css") layer(dkit.skin);

@@ -39,6 +39,7 @@ func BindFolderPicker(r *Router) {
 	}
 	var mu sync.Mutex
 	var cancelScan context.CancelFunc
+	var scanGen uint64
 	Bind(r, "folderpicker/ls", func(_ context.Context, a pathArg) (any, error) { return FolderList(a.Path) })
 	Bind(r, "folderpicker/scan", func(ctx context.Context, a scanArg) (any, error) {
 		ctx, cancel := context.WithTimeout(ctx, scanLimit)
@@ -46,9 +47,18 @@ func BindFolderPicker(r *Router) {
 		if cancelScan != nil {
 			cancelScan()
 		}
+		scanGen++
+		gen := scanGen
 		cancelScan = cancel
 		mu.Unlock()
-		defer cancel()
+		defer func() {
+			cancel()
+			mu.Lock()
+			if scanGen == gen {
+				cancelScan = nil
+			}
+			mu.Unlock()
+		}()
 		repos, partial := FolderScan(ctx, folderScanRoots(), a.Exclude)
 		return map[string]any{"repos": repos, "partial": partial}, nil
 	})
@@ -70,7 +80,7 @@ func FolderList(path string) (FolderListing, error) {
 	}
 	ents, err := os.ReadDir(p)
 	if err != nil {
-		return FolderListing{}, err
+		return FolderListing{}, Errorf("cannot read folder: %w", err)
 	}
 	sort.SliceStable(ents, func(i, j int) bool { return strings.ToLower(ents[i].Name()) < strings.ToLower(ents[j].Name()) })
 	dirs := []FolderDir{}

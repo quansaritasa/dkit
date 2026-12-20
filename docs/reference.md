@@ -27,8 +27,8 @@ flowchart TB
 
   subgraph WEB["web/ — UI kit, plain CSS/JS (npm @quansaritasa/dkit)"]
     direction LR
-    CSS["kit.css<br/>tokens · base · layout · fx<br/>controls · display · lists · nav · overlay · chart"]
-    JS["kit.js<br/>core · controls · vtable · tree · chart · inspector"]
+    CSS["kit.css<br/>tokens · base · layout · fx · controls · display<br/>dtree · lists · nav · filter · overlay · calendar<br/>window · chart · color · chatbox · hud · skin-geo*"]
+    JS["kit.js<br/>base ← services ← controls ← widgets"]
     MD["md/<br/>optional markdown pack"]
     INS["inspector/<br/>optional ui-inspector pack"]
     CLR["color/<br/>optional color-picker pack"]
@@ -61,16 +61,19 @@ flowchart TB
     direction LR
     TW["wails/<br/>starter + gallery.html"]
     TE["electron/<br/>starter"]
+    TT["tauri/<br/>starter"]
+    TV["vite-react/<br/>starter"]
   end
   TW -. uses .-> KW
   TE -. uses .-> EL
+  TT -. uses .-> TA
 ```
 
 | Path | Package | Needs | What |
 |---|---|---|---|
 | `web/` | npm `@quansaritasa/dkit`; Go `github.com/quansaritasa/dkit/web` | nothing | The UI kit: `kit.css` + `css/*`, `kit.js` + `js/*` |
 | `web/js/` | — | — | Layers, imports point down only (`tests/layers_test.py`): `base/` (transport, dom, format, store) ← `services/` (toast, dialog, theme, shortcuts) ← `controls/` (menu, picker, table…) ← `widgets/` (calendar, vtable, tree, chart…). `kit.js` is the only public entry |
-| `web/md/` | Go `…/dkit/web/md`; npm `@quansaritasa/dkit/md/*` | — | Optional markdown pack (md-editor + marked, ~150 KB) |
+| `web/md/` | Go `…/dkit/web/md`; npm `@quansaritasa/dkit/md/*` | — | Optional markdown pack (md-editor + marked + highlight.js + DOMPurify, ~650 KB) |
 | `web/qr/` | Go `…/dkit/web` (embedded); npm `@quansaritasa/dkit/qr/*` | — | Vendored qrcode-generator 2.0.4 (MIT, ~50 KB) used by `kit.remoteconnect`; fix upstream, never edit here |
 | `web/color/` | Go `…/dkit/web/color`; npm `@quansaritasa/dkit/color/*` | — | Optional color-picker pack (~73 KB) |
 | `web/inspector/` | Go `…/dkit/web/inspector`; npm `@quansaritasa/dkit/inspector/*` | — | Optional ui-inspector pack (~325 KB); `kit.js` binds Ctrl/Cmd + Shift + `,` or Ctrl/Cmd + `\` when its script is loaded |
@@ -80,6 +83,7 @@ flowchart TB
 | `hosts/tauri/` | crate `dkit-tauri` | Tauri 2 (feature `tauri`) | `Router` (`handle`, `bind`), `dkit_call` command |
 | `templates/wails/` | — | — | Go/Wails starter; `web/gallery.html` shows every control, state, effect and chart |
 | `templates/electron/` | — | — | Electron starter, same page as the Wails one |
+| `templates/tauri/` | — | — | Tauri 2 starter (`dkit-tauri`), same routes |
 | `templates/vite-react/` | — | — | Vite + React page on dkit. Runs in a browser tab on a mock backend; point it at an Electron or Tauri host for real routes |
 
 The repo root is the Go module (`go.mod`), because `go:embed` can't reach parent folders: `web/web.go` embeds the kit for Go hosts. Electron and Tauri ignore the `.go` files. `go/kitwails` is its own module, so Go apps that skip Wails don't need Go 1.26.
@@ -91,8 +95,8 @@ The repo root is the Go module (`go.mod`), because `go:embed` can't reach parent
 2. Run:
    ```sh
    export GOPRIVATE=github.com/quansaritasa/*
-   go get github.com/quansaritasa/dkit@v0.5.1
-   cd desktop && go get github.com/quansaritasa/dkit/go/kitwails@v0.5.1 && go mod tidy
+   go get github.com/quansaritasa/dkit@latest
+   cd desktop && go get github.com/quansaritasa/dkit/go/kitwails@latest && go mod tidy
    go run ./cmd/web     # browser dev loop;   cd desktop && go run .   # desktop
    ```
 
@@ -108,7 +112,7 @@ The repo root is the Go module (`go.mod`), because `go:embed` can't reach parent
 3. Drop `src/transport.js` to use a real host: Electron and Tauri set the transport themselves.
 
 **Tauri**
-1. Rust: add the crate with `dkit-tauri = { version = "0.2", features = ["tauri"] }` and register it:
+1. Copy `templates/tauri/`, or add the crate with `dkit-tauri = { version = "0.8", features = ["tauri"] }` and register it:
    ```rust
    let mut router = dkit_tauri::Router::new();
    router.bind("items/add", |a: AddArgs| -> Result<Vec<Item>, String> { … });
@@ -142,8 +146,8 @@ kit.Serve(ctx, app, "127.0.0.1:8765", "", os.Stdout) // browser dev server; toke
 kitwails.Run(app, kitwails.Options{Tray: true})    // desktop
 ```
 
-- Errors: every error reaches the page as `Error(message)`. Use `kit.Errorf` for messages written for users.
-- Dev server: `POST /kit/call {method, args}` (Bearer token) and `GET /kit/events?token=` (SSE). It binds to localhost by default.
+- Errors: `kit.Errorf` messages reach the page as `Error(message)` (HTTP 400); unexpected internal errors are logged server-side and returned as generic `"internal error"` (HTTP 500).
+- Dev server: `POST /kit/call {method, args}` and `GET /kit/events` (SSE) both accept `Authorization: Bearer <token>` (with `?token=` fallback on SSE) and enforce same-origin checks when `Origin` is present. `HTTPHandler` panics if given an empty token. It binds to localhost by default.
 - Phone access: serve with `kit.Serve` on a Tailscale or loopback address only, and bind `kit.BindRemote` so the page can show the address and a QR code (`kit.remoteconnect`). [dremote](https://github.com/quansaritasa/dremote) picks the address, keeps the token and refuses public binds. The page runs commands as the user, so never expose it publicly.
 - Desktop: one Wails service, `kitwails.Bridge.Call(ctx, method, argsJSON) (resultJSON, error)`. JSON is encoded by `encoding/json` on both transports, so result shapes are identical.
 - Electron and Tauri hosts mirror the router: a method name maps to a handler taking JSON args; an error's message goes to the page.
@@ -183,7 +187,7 @@ kit.copyBtn("Copy ID", text); kit.busy(button, promise);
 kit.toast("Saved", "success" | "warn" | "danger" | "info", 5000);  // 3rd arg: ms, default 3500; 0 = stay until clicked
 kit.toast.config({ position: "top-center", ms: 6000 });          // defaults: top|bottom-left|center|right, bottom-right
 await kit.confirm("Delete?", { ok: "Delete", danger: true });
-await kit.dialog({ title, body, buttons: [{ label, value, variants }], focusInput });  // popups focus nothing on open; focusInput: true focuses the first text field (same on popover, drawer, win). A click on the dimmed background closes a dialog (resolves null), like Esc
+await kit.dialog({ title, body, buttons: [{ label, value, variants }], size: "sm"|"lg", movable: false, focusInput });  // popups focus nothing on open; focusInput: true focuses the first text field (same on popover, drawer, win). A click on the dimmed background closes a dialog (resolves null), like Esc
 await kit.menu(anchorOrPoint, items, { search, align, title });  // title: string | Node, read-only header on top. items: { label, value, icon, hint, danger, disabled, checked } | { sep } | { title }
 kit.dropdown(button, items, onSelect); kit.contextMenu(el, items, onSelect, { title: string | Node | (event) => string | Node });
 kit.popover(anchor, content); kit.drawer({ title, body, side: "left" | "right" | "top" | "bottom", width, height, resize, onresize });
@@ -192,7 +196,7 @@ kit.shortcuts.help();                                  // k-dialog.k-shortcuts l
 await kit.palette({ items: [{ id, label, group, hint, icon, run }] | () => items, placeholder, recent: true }); // command palette: k-dialog.k-palette, fuzzy match on label and group, arrows/Enter/Esc, recent ids kept in kit.store; resolves the chosen item or null; mod+k reopens the last palette
 const dz = kit.dropzone(target, { accept: "image/*", max: 8, maxBytes: 10e6, onChange(files) {} }); // attach files to a composer: drag-drop onto target (k-dropzone-over), paste, dz.open() picker; thumbnail strip .k-dropzone (-thumb, -remove); dz.files() -> File[], dz.clear(), dz.destroy(); rejects wrong type/size with kit.toast
 kit.sidebar(root, collapsed?);  // collapsible left nav: .k-sidebar + [data-k-sidebar-toggle]; [data-collapsed] = icon rail; optional .k-sidebar-grip child = drag to resize, dblclick to toggle. Top bar: .k-navbar
-kit.settings({ sections: [{ id, label, group, render }], user: { name, email, section } }); // kit.win({ title, body }): centered, movable, resizable, maximize, X — search box on top (Mod+F) filters rows across every section
+kit.settings({ sections: [{ id, label, group, render, destroy }], user: { name, email, section } }); // kit.win({ title, body }), kit.settingsGroup(title, ...rows), kit.settingsRow(title, desc, control)
 
 // Builders
 kit.combobox({ options, value, search, placeholder, onChange });  // searchable dropdown, one value
@@ -278,7 +282,7 @@ Copy the `[data-theme="dark"]` block in `css/tokens.css` and rename it, change t
 |---|---|
 | `css/tokens.css` | themes (light, dark), shared sizes/radii/speeds, effect tokens, chart palette |
 | `css/base.css` | reset, focus ring, typography (`k-h1..3 k-label k-link k-mono k-muted k-small k-truncate k-clamp-2 k-sr-only`), icons |
-| `css/layout.css` | `k-screen k-stack k-row k-wrap k-gap-0..5 k-grow k-fill k-scroll k-grid k-cols-2..4/auto k-split k-pad*`, navbar, side nav, drawer, divider, indicator, join |
+| `css/layout.css` | `k-screen k-stack k-row k-wrap k-gap-0..6 k-grow k-fill k-scroll k-grid k-cols-2..4/auto k-split k-pad*`, navbar, side nav, drawer, divider, indicator, join |
 | `css/fx.css` | effect classes, skeleton, ripple, keyframes, reduced motion |
 | `css/controls.css` | button (intents × styles × sizes × shapes, toggle, loading), swap, FAB, segmented, input / textarea / select / input group / icon input, checkbox, radio, switch, range, file, rating, field, fieldset |
 | `css/display.css` | card, doc, log, empty, badge, chip, status, dot, avatar (+group, presence), table, data grid (`k-vtable`), tree (`k-tree`) |
@@ -293,9 +297,9 @@ Copy the `[data-theme="dark"]` block in `css/tokens.css` and rename it, change t
 | `css/color.css` | maps the optional color pack's `--cp-*` colors to kit tokens |
 | `css/chatbox.css` | `kit.chatbox`: head, message list, approval card, composer (`k-chat*`) |
 | `css/hud.css` | HUD pieces: `k-hud-panel` (+`k-hud-frame`, `k-hud-edge`), `k-hud-tag`, `k-hud-lead`, `k-hud-link` |
-| `css/skin-geo.css`, `css/skin-geo-ctl.css` | `[data-skin="geo"]` skin: tokens, then outline surfaces, cyan focus, mono caps labels, glow pulse (imported last) |
+| `css/skin-geo.css`, `css/skin-geo-ctl.css`, `css/skin-geo-more.css` | `[data-skin="geo"]` skin: tokens, then outline surfaces, cyan focus, mono caps labels, glow pulse, and extended control styling (imported last) |
 
-Not ported from daisyUI because they're web-page parts, not desktop controls: carousel, hero, footer, device mockups, mask, diff, hover gallery, countdown, calendar grid (native `input[type=date]` is styled instead).
+Not ported from daisyUI because they're web-page parts, not desktop controls: carousel, hero, footer, device mockups, mask, diff, hover gallery, countdown.
 
 ## Charts (`kit.chart`)
 
@@ -326,19 +330,20 @@ Colours are CSS variables, so switching theme recolours charts without a redraw.
 ## Tests
 
 ```sh
-go test ./...                                             # Go: router, dev server auth, assets, mounts, SSE, md pack
-python3 -m unittest discover -s tests -p "*_test.py"      # 79 Chromium tests: controls, effects, charts, Electron/Tauri/custom transports (needs playwright)
-node --test hosts/electron/test/*.test.cjs                # Electron host: router, IPC wiring, app:// path guard
+go test -race ./...                                       # Go: router, dev server auth, assets, mounts, SSE, packs
+(cd go/kitwails && go test -race ./...)                   # Go Wails host
+python3 -m unittest discover -s tests -p "*_test.py"      # 190+ static & Chromium tests: controls, effects, charts, transports (needs playwright)
+node --test hosts/electron/test/*.test.cjs                # Electron host: router, IPC wiring, app:// security & path guard
 (cd hosts/tauri && cargo test)                            # Tauri host: router
 ```
-Not run here:
+Not run in default CI:
 - `go/kitwails`: needs Go 1.26 and Wails.
 - `cargo check --features tauri`: needs the Tauri system libraries (GTK/WebKitGTK on Linux).
 - Real Electron and Tauri windows: the browser tests replace them with stand-ins that follow the same contract.
 
 ## Versioning
 
-Tag `v0.7.1` (root module: web, md, inspector, go/kit) and `go/kitwails/v0.7.1` (Go's submodule tag format). npm packages and the crate use the same version number.
+Tag `v0.8.0` (root module: web, md, inspector, color, go/kit) and `go/kitwails/v0.8.0` (Go's submodule tag format). npm packages (`@quansaritasa/dkit`, `@quansaritasa/dkit-electron`) and the Rust crate (`dkit-tauri`) use the same version number.
 
 ## Skins
 
