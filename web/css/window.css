@@ -22,8 +22,15 @@
 .k-win-user-name { font-weight: 600; color: var(--k-ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
 .k-win-user-sub { font-size: var(--k-fs-sm); color: var(--k-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
 .k-win-pane { flex: 1; min-width: 0; overflow: auto; padding: var(--k-s-5) var(--k-s-6) }
+/* Search bar across the top; nav + pane sit in k-win-set-main below it. Hits: one block per section, heading + Open */
+.k-win-set { flex-direction: column }
+.k-win-set-main { flex: 1; min-height: 0; display: flex }
+.k-win-search { flex: none; padding: var(--k-s-2) var(--k-s-3); border-bottom: var(--k-bw) solid var(--k-border); background: var(--k-soft) }
+.k-set-hit-head { display: flex; align-items: center; justify-content: space-between; gap: var(--k-s-2) }
+.k-set-hit-head > .k-h2 { margin: 0; min-width: 0; overflow-wrap: anywhere }
+::highlight(k-set-find) { background: var(--k-accent-soft); color: var(--k-ink) }
 @media (max-width: 40em) {
-  .k-win-flush { flex-direction: column }
+  .k-win-flush:not(.k-win-set), .k-win-set-main { flex-direction: column }
   .k-win-nav { width: auto; max-height: 40%; border-right: 0; border-bottom: var(--k-bw) solid var(--k-border) }
 }
 
@@ -42,3 +49,15 @@
 .k-set-line + .k-set-line { border-top: var(--k-bw) solid var(--k-border) }
 .k-set-line > :first-child { flex: none; white-space: nowrap }
 .k-set-line > :last-child:not(:first-child) { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+/* Phone: one column — each row stacks its control under the text, fields fill the width, and long text wraps instead of being cut off */
+@media (max-width: 40em) {
+  .k-win { min-width: 0 }
+  .k-win-pane { padding: var(--k-s-4) var(--k-s-3) }
+  .k-set-row { flex-direction: column; align-items: stretch; gap: var(--k-s-2) }
+  .k-set-control { flex: initial; min-width: 0; max-width: 100% }
+  .k-set-control > * { max-width: 100% }
+  .k-set-control :is(.k-row, .k-seg) { flex-wrap: wrap }
+  .k-set-line { flex-wrap: wrap }
+  .k-set-line > :first-child, .k-set-line > :last-child:not(:first-child) { white-space: normal; overflow: visible; overflow-wrap: anywhere }
+  .k-win-pane :is(.k-set-title, .k-set-desc, p, code) { overflow-wrap: anywhere }
+}

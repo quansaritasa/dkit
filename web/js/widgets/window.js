@@ -1,6 +1,7 @@
 // window.js — floating window (win) and settings window (settings): centered, movable, resizable, maximizable.
 import { closeOutside, el, focusInput, icon, iconBtn } from "../base/dom.js";
 import { avatar } from "../controls/avatar.js";
+import { settingsSearch } from "./settingssearch.js";
 
 const KEEP = 64; // px of the window that must stay on screen
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
@@ -72,6 +73,7 @@ export function settingsGroup(title, ...rows) {
 
 // settings({ title, sections: [{ id, label, group, title, desc, render }], user: { name, email, src, section }, active, onUser, ...winOpts })
 // render() -> Node | string. user.section opens that section; otherwise onUser(event) runs. Returns win's handle plus show(id).
+// A search box on top (Mod+F) searches every section's rows; clicking a tab while searching scrolls to that section's hits.
 export function settings({ title = "Settings", sections = [], user, active, onUser, ...rest } = {}) {
   const items = new Map(), pane = el("div", { className: "k-win-pane" });
   const list = el("div", { className: "k-win-nav-list k-sidenav" });
@@ -79,7 +81,7 @@ export function settings({ title = "Settings", sections = [], user, active, onUs
   for (const s of sections) {
     if (s.group && s.group !== group) list.append(el("div", { className: "k-win-nav-title", textContent: s.group }));
     group = s.group;
-    const b = el("button", { type: "button", className: "k-sidenav-item", textContent: s.label, onclick: () => show(s.id) });
+    const b = el("button", { type: "button", className: "k-sidenav-item", textContent: s.label, onclick: () => (find.searching() ? find.jump(s.id) : show(s.id)) });
     items.set(s.id, b); list.append(b);
   }
   const nav = el("nav", { className: "k-win-nav", ariaLabel: title }, list);
@@ -90,9 +92,12 @@ export function settings({ title = "Settings", sections = [], user, active, onUs
       el("span", { className: "k-win-user-text" }, el("span", { className: "k-win-user-name", textContent: user.name }), user.email ? el("span", { className: "k-win-user-sub", textContent: user.email }) : null));
     nav.append(el("div", { className: "k-win-nav-foot" }, userBtn));
   }
+  let cur;
+  const find = settingsSearch({ sections, pane, list, items, show: (id) => show(id), current: () => cur });
   function show(id) {
     const s = sections.find((x) => x.id === id) || sections[0];
     if (!s) return;
+    find.clear(); cur = s.id;
     const mark = (b, on) => (on ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"));
     for (const [k, b] of items) mark(b, k === s.id);
     if (userBtn) mark(userBtn, user.section === s.id);
@@ -102,7 +107,11 @@ export function settings({ title = "Settings", sections = [], user, active, onUs
       out));
     pane.scrollTop = 0;
   }
-  const w = win({ title, body: [nav, pane], flush: true, ...rest });
+  const modF = (e) => { if ((e.metaKey || e.ctrlKey) && !e.altKey && e.key.toLowerCase() === "f") { e.preventDefault(); find.input.focus(); find.input.select(); } }; // Mod+F jumps to the search box
+  const onClose = () => { document.removeEventListener("keydown", modF); if (rest.onClose) rest.onClose(); };
+  const w = win({ title, body: [find.bar, el("div", { className: "k-win-set-main" }, nav, pane)], flush: true, ...rest, onClose });
+  w.body.classList.add("k-win-set");
+  document.addEventListener("keydown", modF);
   show(active || (sections[0] && sections[0].id));
   return { ...w, show };
 }

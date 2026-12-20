@@ -192,7 +192,7 @@ kit.shortcuts.help();                                  // k-dialog.k-shortcuts l
 await kit.palette({ items: [{ id, label, group, hint, icon, run }] | () => items, placeholder, recent: true }); // command palette: k-dialog.k-palette, fuzzy match on label and group, arrows/Enter/Esc, recent ids kept in kit.store; resolves the chosen item or null; mod+k reopens the last palette
 const dz = kit.dropzone(target, { accept: "image/*", max: 8, maxBytes: 10e6, onChange(files) {} }); // attach files to a composer: drag-drop onto target (k-dropzone-over), paste, dz.open() picker; thumbnail strip .k-dropzone (-thumb, -remove); dz.files() -> File[], dz.clear(), dz.destroy(); rejects wrong type/size with kit.toast
 kit.sidebar(root, collapsed?);  // collapsible left nav: .k-sidebar + [data-k-sidebar-toggle]; [data-collapsed] = icon rail; optional .k-sidebar-grip child = drag to resize, dblclick to toggle. Top bar: .k-navbar
-kit.settings({ sections: [{ id, label, group, render }], user: { name, email, section } }); // kit.win({ title, body }): centered, movable, resizable, maximize, X
+kit.settings({ sections: [{ id, label, group, render }], user: { name, email, section } }); // kit.win({ title, body }): centered, movable, resizable, maximize, X — search box on top (Mod+F) filters rows across every section
 
 // Builders
 kit.combobox({ options, value, search, placeholder, onChange });  // searchable dropdown, one value
@@ -288,7 +288,7 @@ Copy the `[data-theme="dark"]` block in `css/tokens.css` and rename it, change t
 | `css/filter.css` | filter panel (`kit.filter`) |
 | `css/overlay.css` | menu, combobox, combochip, datepicker trigger, popover, dialog, toast, alert |
 | `css/calendar.css` | calendar, datepicker, daterange popover grid |
-| `css/window.css` | `k-win*` floating window, settings nav/pane/user button, `k-set-group/row/line` |
+| `css/window.css` | `k-win*` floating window, settings search bar/nav/pane/user button, phone one-column rows, `k-set-group/row/line` |
 | `css/chart.css` | chart grid/axes/marks/legend/tooltip/table, sparkline |
 | `css/color.css` | maps the optional color pack's `--cp-*` colors to kit tokens |
 | `css/chatbox.css` | `kit.chatbox`: head, message list, approval card, composer (`k-chat*`) |

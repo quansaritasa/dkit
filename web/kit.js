@@ -6,7 +6,7 @@
 // toast:    toast, toast.config({ position, ms })
 // controls: menu, dropdown, contextMenu, popover, combobox, combochip, filter, drawer, table, pagination, rating, avatar, bubble, bounce (opt-in press spring) (+ delegated ripple/toggle/swap/segmented/tabs/sort/range)
 // calendar: calendar (month grid, optional range), datepicker, daterange (select-style trigger + popover calendar); all take min / max / disabled; ISO "YYYY-MM-DD" values
-// window:   win (floating window: centered, movable, resizable, maximize, close), settings (nav + pane + user button), settingsGroup, settingsRow
+// window:   win (floating window: centered, movable, resizable, maximize, close), settings (search box + nav + pane + user button), settingsGroup, settingsRow
 // vtable:   vtable (virtualized table, 100k+ rows)
 // sidebar:  sidebar (collapsible left nav: .k-sidebar, [data-k-sidebar-toggle], [data-collapsed] icon rail)
 // tree:     tree (nav menu / folder view, keyboard, lazy children)
