@@ -3,7 +3,7 @@ module github.com/quansaritasa/dkit/go/kitwails
 go 1.26.0
 
 require (
-	github.com/quansaritasa/dkit v0.5.0
+	github.com/quansaritasa/dkit v0.8.0
 	github.com/wailsapp/wails/v3 v3.0.0
 	golang.org/x/sys v0.48.0
 )
