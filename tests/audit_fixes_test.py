@@ -196,13 +196,14 @@ class AuditFixes(KitPage):
           const drawerOk = !drwHeading.hasAttribute('id');
           drw.close();
 
-          // 4. scatter ignores null/NaN points and supports yMin: "auto"
+          // 4. scatter ignores null/NaN points and supports yMin: "auto" (dot stays inside plot bounds)
           const chHost = document.createElement('div');
           chHost.style.width = '300px';
           document.body.replaceChildren(chHost);
           const ch = kit.chart(chHost, { type: 'scatter', yMin: 'auto', series: [{ name: 'S', data: [null, { x: 10, y: 20 }, { x: NaN, y: 30 }] }] });
           const dot = chHost.querySelector('circle.k-chart-dot');
-          const scatterOk = chHost.querySelectorAll('circle.k-chart-dot').length === 1 && Number.isFinite(Number(dot.getAttribute('cy')));
+          const cy = Number(dot.getAttribute('cy'));
+          const scatterOk = chHost.querySelectorAll('circle.k-chart-dot').length === 1 && cy >= 0 && cy <= 220;
           ch.destroy();
 
           // 5. palette recovers if items() or render() throws, with no leaked dialog
@@ -329,9 +330,14 @@ class AuditFixes(KitPage):
           const collapsedAfterActionDbl = tr.querySelector('.k-tree-item').getAttribute('aria-expanded') === 'false';
           tr.destroy();
 
-          return [JSON.stringify(got) === '[1,2,3,4]', errCount === 0, collapsedAfterActionDbl];
+          const s = [...document.styleSheets].flatMap(sh => {
+            try { return [...sh.cssRules].flatMap(r => r.styleSheet ? [...r.styleSheet.cssRules] : [r]); } catch { return []; }
+          });
+          const fc = s.find(r => r.conditionText && r.conditionText.includes('forced-colors'));
+          const hasWebkitProgress = !!fc && [...fc.cssRules].some(r => r.selectorText === '.k-progress::-webkit-progress-value');
+          return [JSON.stringify(got) === '[1,2,3,4]', errCount === 0, collapsedAfterActionDbl, hasWebkitProgress];
         }""")
-        self.assertEqual(res, [True, True, True])
+        self.assertEqual(res, [True, True, True, True])
 
 
 if __name__ == "__main__":

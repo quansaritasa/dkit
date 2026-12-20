@@ -306,5 +306,9 @@ export interface ChatBackend {
 }
 export const chatBackend: ChatBackend;
 export function chatbox(node: Element, opts?: { backend?: ChatBackend; mode?: string; args?: unknown | ((mode: string) => unknown); placeholder?: string; empty?: string; onLink?: (href: string) => void }): { show(next?: { mode?: string; args?: unknown }): Promise<void> | void; destroy(): void };
+/** One block of an agent reply, as go/reply Parse returns it. `t` picks which fields matter. */
+export interface ReplyBlock { t: "header" | "md" | "table" | "code" | "plan" | "choice" | "end"; text?: string; model?: string; repo?: string; skill?: string; task?: string; lang?: string; cols?: string[]; rows?: string[][]; status?: string; options?: { label: string; value?: string; pick?: boolean }[]; steps?: { text: string; status?: string }[]; stale?: boolean }
+/** Draws a parsed agent reply. `key` caches markdown nodes across re-renders; `onChoice` turns choice options into buttons. */
+export function reply(blocks: ReplyBlock[], opts?: { key?: string; onChoice?: (value: string) => void }): HTMLDivElement;
 
 export function hudFrame(panel: Element): { destroy(): void };

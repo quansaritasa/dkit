@@ -27,7 +27,7 @@
   /* charts: categorical, fixed order (validated: adjacent CVD ΔE ≥ 11.8, normal-vision ΔE ≥ 20.5) */
   --k-chart-1: #257de0; --k-chart-2: #f47230; --k-chart-3: #00b894; --k-chart-4: #f2a600;
   --k-chart-5: #ee7fac; --k-chart-6: #008a17; --k-chart-7: #6a4ce2; --k-chart-8: #ec4647;
-  --k-chart-grid: #e8ecf2; --k-chart-axis: #64748b;
+  --k-chart-grid: #e8ecf2; --k-chart-axis: #57657a;
 }
 
 /* ---------- Theme: dark (the presets below start from it and override surfaces and ink) ---------- */

@@ -2,6 +2,18 @@
 
 All notable changes to `dkit` are documented in this file.
 
+## [0.8.3] - 2026-12-20
+
+### Added
+- `go/reply`: the agent reply format and its tolerant JSON Lines parser, moved from dcoder so every app shares them. `PromptFor(style)` is the chat format (header, md, table, code, choice, plan, end). `Worker()` is the new final-message format for headless runs (md, table, code, end). `Parse`, `PlainText`, `Plain`, `Wait` and `MarkStale` read replies.
+- `kit.reply(blocks, { key, onChoice })` and `css/reply.css`: draw a parsed reply as `k-reply*` markup. Choice options are static chips, or buttons when `onChoice` is given.
+
+### Fixed
+- `web/css/base.css`: Split `::-webkit-progress-value` and `::-moz-progress-bar` into separate `@media (forced-colors: active)` rules so browsers do not drop the combined vendor selector list.
+- `web/css/tokens.css`: Darkened light-theme `--k-chart-axis` to `#57657a` so chart axis labels maintain `≥ 4.5:1` contrast across all light surfaces.
+- `web/js/widgets/palette.js`: Saved `last` palette options only after `showModal()` and `render()` succeed.
+- `web/js/controls/table.js`: Ignored `[role="combobox"]` descendants (`combobox`, `combochip`, `datepicker`, `daterange`) on clickable rows.
+
 ## [0.8.2] - 2026-12-20
 
 ### Fixed

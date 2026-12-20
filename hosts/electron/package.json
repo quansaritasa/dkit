@@ -1,6 +1,6 @@
 {
   "name": "@quansaritasa/dkit-electron",
-  "version": "0.8.2",
+  "version": "0.8.3",
   "description": "dkit host for Electron: method router over IPC, event emit, app:// protocol serving /kit/",
   "license": "MIT",
   "repository": {

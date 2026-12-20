@@ -297,6 +297,7 @@ Copy the `[data-theme="dark"]` block in `css/tokens.css` and rename it, change t
 | `css/color.css` | maps the optional color pack's `--cp-*` colors to kit tokens (unlayered) |
 | `css/md.css` | resets the optional markdown pack's `.md-view.md-editor` box inside `.k-doc` and `.k-chat-bot` (unlayered) |
 | `css/chatbox.css` | `kit.chatbox`: head, message list, approval card, composer (`k-chat*`) |
+| `css/reply.css` | `kit.reply`: an agent reply drawn as typed blocks (`k-reply*`) |
 | `css/hud.css` | HUD pieces: `k-hud-panel` (+`k-hud-frame`, `k-hud-edge`), `k-hud-tag`, `k-hud-lead`, `k-hud-link` |
 | `css/skin-geo.css`, `css/skin-geo-ctl.css`, `css/skin-geo-more.css` | `[data-skin="geo"]` skin: tokens, then outline surfaces, cyan focus, mono caps labels, glow pulse, and extended control styling (imported last) |
 
@@ -355,6 +356,25 @@ Set `data-skin="geo"` on `<html>` or any container to re-skin every control: out
 Add a skin: one file `css/skin-<name>.css`, tokens first in a bare `[data-skin="<name>"]` block (custom properties only), then rules whose every selector starts with `[data-skin="<name>"]`; import it last in `kit.css`. Copy `tests/skin_geo_test.py` to guard it.
 
 Decision: a skin is a separate file that sets only the shape and behaviour tokens, so controls stay untouched and the classic look is the token defaults. `clip-path` clips the outer glow and the focus ring of the element it cuts, so chamfered controls carry glow as an inset shadow and border colour, and only unclipped surfaces use `--k-glow`; containers whose dropdown, tooltip or ring must overflow are never clipped. Reduced motion sets `animation: none` on the glow pulse, because the global rule only shortens it to 1ms, which would still flicker.
+
+## Agent reply (`kit.reply`, `go/reply`)
+
+Ask the agent for JSON Lines blocks, parse them in Go, draw them with one call. The parser finds block objects wherever they sit and keeps all other text as Markdown, so a reply that bends the format loses nothing.
+
+```go
+import "github.com/quansaritasa/dkit/go/reply"
+
+sys := reply.PromptFor(reply.StyleDirect) // chat: header, md, table, code, choice, plan, end
+sys := reply.Worker()                     // headless run: md, table, code, end; no header, choice or plan
+blocks := reply.Parse(finalText, true)    // []reply.Block, JSON-ready
+plain := reply.PlainText(finalText)       // the same reply as plain text
+```
+
+```js
+node.append(kit.reply(blocks, { key: "run-7", onChoice: (v) => send(v) })); // onChoice optional: static options without it
+```
+
+Decision: the format and the parser live here, not in each app, so every agent UI draws replies the same way. `reply.Parse` is the one source of truth; the page never parses JSON Lines itself.
 
 ## Chat box (`kit.chatbox`)
 
