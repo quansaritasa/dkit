@@ -1,0 +1,23 @@
+/* skin-ink.css — [data-skin="ink"]: pen on paper. Serif type, warm paper surfaces, ink-dark frames with uneven hand-drawn
+   corners, a hard offset shadow that the pen "presses" flat on click. Tokens only; rules live in skin-ink-ctl.css. */
+[data-skin="ink"] {
+  --k-ink-c: light-dark(#1f3c88, #a9bcff); /* fountain-pen blue */
+  --k-ink-paper: light-dark(#f7f0df, #1f1c17); /* paper tint, mixed into surfaces by skin-ink-ctl.css */
+  --k-ink-pen: color-mix(in srgb, var(--k-ink) 82%, transparent); /* frame and shadow colour */
+  --k-ink-wob: 16rem 1rem 14rem 1rem / 1rem 14rem 1rem 16rem; /* uneven corners: oversized radii scale down unevenly, a hand-drawn box */
+  --k-ink-wob-lg: 1.5rem .375rem 1.25rem .375rem / .375rem 1.25rem .375rem 1.5rem; /* the same, gentler, for large surfaces */
+  --k-ink-off: .1875rem .1875rem 0 var(--k-ink-pen); /* hard offset shadow */
+  --k-font: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --k-corner: round; --k-cut: .4375rem; --k-clip: none;
+  --k-surface-style: fill; --k-ctl-bg: transparent;
+  --k-bw: 1px; --k-bw-strong: 2px;
+  --k-border: var(--k-ink-pen); --k-border-strong: var(--k-ink);
+  --k-line: color-mix(in srgb, var(--k-ink) 30%, transparent); --k-line-strong: var(--k-ink-pen);
+  --k-glow: 0 0 0 0 transparent;
+  --k-focus-w: 2px; --k-focus-color: var(--k-ink-c);
+  --k-fx-focus: 0 0 0 var(--k-focus-w) color-mix(in srgb, var(--k-ink-c) 35%, transparent); --k-fx-ring-w: 0rem;
+  --k-ease-ctl: cubic-bezier(.3, 0, .2, 1); --k-fx-speed: .1s;
+  --k-shadow-xs: 0 0 0 0 transparent; --k-shadow-sm: var(--k-ink-off); --k-shadow: var(--k-ink-off);
+  --k-shadow-pop: .3125rem .3125rem 0 var(--k-ink-pen);
+  --k-thead-bg: color-mix(in srgb, var(--k-ink-c) 10%, var(--k-ink-paper)); /* blue-washed header band */
+}

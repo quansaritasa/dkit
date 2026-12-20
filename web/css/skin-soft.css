@@ -1,0 +1,20 @@
+/* skin-soft.css — [data-skin="soft"]: rounded, filled, elevated. Borderless fields on a sunken fill, pill buttons and tabs,
+   layered soft shadows, a gentle spring on controls. Follows the theme accent. Tokens only; rules live in skin-soft-ctl.css. */
+[data-skin="soft"] {
+  --k-soft-c: light-dark(var(--k-accent), var(--k-accent-text)); /* accent: the theme's, lighter text tone on dark themes */
+  --k-soft-sh: color-mix(in srgb, var(--k-ink) 9%, transparent); /* shadow tint that follows the theme ink */
+  --k-corner: round; --k-cut: .4375rem; --k-clip: none;
+  --k-surface-style: fill; --k-ctl-bg: var(--k-sunken);
+  --k-bw: 1px; --k-bw-strong: 2px;
+  --k-border: transparent; --k-border-strong: color-mix(in srgb, var(--k-ink) 16%, transparent);
+  --k-line: color-mix(in srgb, var(--k-ink) 8%, transparent);
+  --k-glow: 0 0 0 0 transparent;
+  --k-focus-w: .25rem; --k-focus-color: color-mix(in srgb, var(--k-soft-c) 30%, transparent);
+  --k-fx-focus: 0 0 0 var(--k-focus-w) var(--k-focus-color);
+  --k-ease-ctl: cubic-bezier(.34, 1.56, .64, 1); --k-fx-speed: .22s;
+  --k-r-xs: .375rem; --k-r-sm: .625rem; --k-r: .875rem; --k-r-lg: 1.25rem;
+  --k-shadow-xs: 0 1px 2px var(--k-soft-sh);
+  --k-shadow-sm: 0 1px 2px var(--k-soft-sh), 0 .5rem 1.5rem -.5rem color-mix(in srgb, var(--k-ink) 18%, transparent);
+  --k-shadow: 0 2px .5rem var(--k-soft-sh), 0 1rem 2rem -.75rem color-mix(in srgb, var(--k-ink) 22%, transparent);
+  --k-thead-bg: color-mix(in srgb, var(--k-soft-c) 9%, var(--k-sunken)); /* tinted header band */
+}

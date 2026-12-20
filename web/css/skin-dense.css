@@ -1,0 +1,21 @@
+/* skin-dense.css — [data-skin="dense"]: flat, compact, data-first. Smaller type, shorter controls, tighter spacing, small radii,
+   hairline frames, no elevation, quick transitions. Density is set through the size tokens only: no control rule sets a size.
+   Tokens only; rules live in skin-dense-ctl.css. */
+[data-skin="dense"] {
+  --k-dense-c: light-dark(var(--k-accent), var(--k-accent-text)); /* accent: the theme's, lighter text tone on dark themes */
+  --k-corner: round; --k-cut: .25rem; --k-clip: none;
+  --k-surface-style: fill; --k-ctl-bg: var(--k-surface);
+  --k-bw: 1px; --k-bw-strong: 1px;
+  --k-border: var(--k-line); --k-border-strong: var(--k-line-strong);
+  --k-glow: 0 0 0 0 transparent;
+  --k-focus-w: 2px; --k-focus-color: color-mix(in srgb, var(--k-dense-c) 40%, transparent);
+  --k-fx-focus: 0 0 0 var(--k-focus-w) var(--k-focus-color); --k-fx-ring-w: 1px;
+  --k-ease-ctl: ease-out; --k-fx-speed: .06s;
+  --k-r-xs: .125rem; --k-r-sm: .1875rem; --k-r: .25rem; --k-r-lg: .3125rem;
+  --k-fs-xs: .625rem; --k-fs-sm: .6875rem; --k-fs-md: .75rem; --k-fs-lg: .8125rem; --k-fs-xl: 1rem; --k-fs-2xl: 1.1875rem; --k-fs-3xl: 1.5rem;
+  --k-s-1: .1875rem; --k-s-2: .375rem; --k-s-3: .5rem; --k-s-4: .75rem; --k-s-5: 1rem; --k-s-6: 1.5rem;
+  --k-h-xs: 1.25rem; --k-h-sm: 1.375rem; --k-h: 1.625rem; --k-h-lg: 1.875rem; --k-h-xl: 2.25rem;
+  --k-head-h: var(--k-h); --k-ctl-h: var(--k-h); --k-ctl-fs: var(--k-fs-lg); --k-ctl-icon: 1rem; /* root tokens derived from the scale, re-derived here */
+  --k-shadow-xs: 0 0 0 0 transparent; --k-shadow-sm: 0 0 0 0 transparent;
+  --k-thead-bg: color-mix(in srgb, var(--k-dense-c) 7%, var(--k-soft)); /* grey header band with a hint of accent */
+}

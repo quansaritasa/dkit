@@ -26,3 +26,11 @@
 @import url("css/skin-geo.css") layer(dkit.skin);
 @import url("css/skin-geo-ctl.css") layer(dkit.skin);
 @import url("css/skin-geo-more.css") layer(dkit.skin);
+@import url("css/skin-soft.css") layer(dkit.skin);
+@import url("css/skin-soft-ctl.css") layer(dkit.skin);
+@import url("css/skin-dense.css") layer(dkit.skin);
+@import url("css/skin-dense-ctl.css") layer(dkit.skin);
+@import url("css/skin-ink.css") layer(dkit.skin);
+@import url("css/skin-ink-ctl.css") layer(dkit.skin);
+@import url("css/skin-wire.css") layer(dkit.skin);
+@import url("css/skin-wire-ctl.css") layer(dkit.skin);
