@@ -4,6 +4,8 @@ All notable changes to `dkit` are documented in this file.
 
 ## [Unreleased]
 
+- kitwails native shims (file clipboard, image clipboard, Trash, PDF export, print #12
+
 ### Added
 - `go/kitwails`: native shims `ClipboardFiles`, `SetClipboardFiles`, `SetClipboardImage`, `Trash`, `ExportPDF` and `Print` (macOS and Windows; linux returns `ErrUnsupported`), also bound as kit routes `clipboard/files-read`, `clipboard/files-write`, `clipboard/image-write`, `fs/trash`, `page/export-pdf` and `page/print`.
 - Skins `soft`, `dense`, `ink` and `wire` (`web/css/skin-<name>.css` and `skin-<name>-ctl.css`), listed in the gallery skin switch. Each one sets `--k-thead-bg`, so table headers keep a tinted band. `dense` changes size only through the type, spacing and height tokens.
