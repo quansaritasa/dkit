@@ -1,9 +1,11 @@
-"""The gallery renders every section and control in both skins (classic and geo) without page errors.
+"""The gallery renders every section and control in every skin (classic plus each skin-<name>*.css) without page errors.
 
 Run: cd tests && python3 -m unittest gallery_skin_test   (needs playwright and Go)
 """
 import unittest
 
+from skincss import skins, token
+from skin_tokens_test import DEFAULTS
 from ui_test import Server
 
 CONTROLS = ["btn", "input", "select", "textarea", "check", "radio", "switch", "seg", "tabs", "card", "badge", "vtable-th",
@@ -38,23 +40,23 @@ class GallerySkin(Server):
                     self.assertGreater(w, 0)
             clip = page.evaluate("getComputedStyle(document.querySelector('.k-btn')).clipPath")
             corner = page.evaluate("getComputedStyle(document.documentElement).getPropertyValue('--k-corner').trim()")
-            if skin:
-                self.assertNotEqual(clip, "none")
-                self.assertEqual(corner, "chamfer")
-            else:
-                self.assertEqual(clip, "none")
-                self.assertEqual(corner, "round")
+            want = (token(skin, "--k-corner"), token(skin, "--k-clip")) if skin else (DEFAULTS["--k-corner"], DEFAULTS["--k-clip"])
+            self.assertEqual(corner, want[0])
+            self.assertEqual(clip == "none", want[1] == "none")
             return page, errors
         finally:
             self.assertEqual(errors, [])
 
-    def test_classic(self):
-        page, _ = self.check_skin("")
+    def test_every_skin(self):
+        """The switch lists classic plus every skin file group, and each one renders."""
+        page, _ = self.open("")
+        opts = page.eval_on_selector_all("#skin-select option", "os => os.map(o => o.value)")
         page.close()
-
-    def test_geo(self):
-        page, _ = self.check_skin("geo")
-        page.close()
+        self.assertEqual(sorted(opts), sorted([""] + list(skins())))
+        for skin in opts:
+            with self.subTest(skin=skin or "classic"):
+                page, _ = self.check_skin(skin)
+                page.close()
 
     def test_reduced_motion_stops_pulse(self):
         page, _ = self.open("geo")

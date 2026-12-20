@@ -27,7 +27,7 @@ flowchart TB
 
   subgraph WEB["web/ — UI kit, plain CSS/JS (npm @quansaritasa/dkit)"]
     direction LR
-    CSS["kit.css<br/>tokens · base · layout · fx · controls · display<br/>dtree · lists · nav · filter · overlay · calendar<br/>window · chart · color · md · chatbox · hud · skin-geo*"]
+    CSS["kit.css<br/>tokens · base · layout · fx · controls · display<br/>dtree · lists · nav · filter · overlay · calendar<br/>window · chart · color · md · chatbox · hud · skin-geo* · skin-soft* · skin-dense* · skin-ink* · skin-wire*"]
     JS["kit.js<br/>base ← services ← controls ← widgets"]
     MD["md/<br/>optional markdown pack"]
     INS["inspector/<br/>optional ui-inspector pack"]
@@ -300,6 +300,10 @@ Copy the `[data-theme="dark"]` block in `css/tokens.css` and rename it, change t
 | `reply/reply.css` | `kit.reply`: an agent reply drawn as typed blocks (`k-reply*`); a self-contained pack with `reply/reply.js`, see `go/reply/README.md` |
 | `css/hud.css` | HUD pieces: `k-hud-panel` (+`k-hud-frame`, `k-hud-edge`), `k-hud-tag`, `k-hud-lead`, `k-hud-link` |
 | `css/skin-geo.css`, `css/skin-geo-ctl.css`, `css/skin-geo-more.css` | `[data-skin="geo"]` skin: tokens, then outline surfaces, cyan focus, mono caps labels, glow pulse, and extended control styling (imported last) |
+| `css/skin-soft.css`, `css/skin-soft-ctl.css` | `[data-skin="soft"]`: rounded, filled fields with no frame, pill buttons and tabs, layered shadows, spring easing, tinted table header band |
+| `css/skin-dense.css`, `css/skin-dense-ctl.css` | `[data-skin="dense"]`: compact sizing set only through the type, spacing and height tokens; flat hairline frames, spreadsheet-style table with a tinted header |
+| `css/skin-ink.css`, `css/skin-ink-ctl.css` | `[data-skin="ink"]`: serif type, paper-tinted surfaces, uneven hand-drawn corners, hard offset shadow, small-caps table header on a blue wash |
+| `css/skin-wire.css`, `css/skin-wire-ctl.css` | `[data-skin="wire"]`: hairlines only; transparent controls, outline buttons, badges and marks, light type, faint accent table header |
 
 Not ported from daisyUI because they're web-page parts, not desktop controls: carousel, hero, footer, device mockups, mask, diff, hover gallery, countdown.
 
@@ -349,11 +353,11 @@ Tag `vX.Y.Z` for the root module (web, md, inspector, color, `go/kit`), npm pack
 
 ## Skins
 
-Set `data-skin="geo"` on `<html>` or any container to re-skin every control: outline surfaces, cyan glow, chamfered corners (`clip-path` from `--k-cut`), mono caps labels. It works with every theme and sets its own cyan accent (`--k-geo-c`, brighter on dark themes). Without the attribute nothing changes. The gallery has a classic/geo switch (saved in `localStorage` key `kit-skin`); the kit itself does not persist it.
+Set `data-skin="geo"` on `<html>` or any container to re-skin every control: outline surfaces, cyan glow, chamfered corners (`clip-path` from `--k-cut`), mono caps labels. It works with every theme and sets its own cyan accent (`--k-geo-c`, brighter on dark themes). Without the attribute nothing changes. Four more skins follow the theme accent instead of setting their own: `soft` (rounded, filled, elevated), `dense` (compact, flat, for data-heavy screens), `ink` (serif, paper, hand-drawn corners) and `wire` (hairlines only). Each one sets `--k-thead-bg`, so table and vtable headers keep a tinted band. The gallery has a skin switch (saved in `localStorage` key `kit-skin`); the kit itself does not persist it.
 
 `geo` sets these tokens (defaults live in `css/tokens.css`): `--k-corner`, `--k-cut`, `--k-clip`, `--k-surface-style`, `--k-ctl-bg`, `--k-bw`, `--k-bw-strong`, `--k-border`, `--k-border-strong`, `--k-glow`, `--k-focus-w`, `--k-focus-color`, `--k-ease-ctl`, `--k-fx-speed`, `--k-hud-c`, `--k-hud-cut`.
 
-Add a skin: one file `css/skin-<name>.css`, tokens first in a bare `[data-skin="<name>"]` block (custom properties only), then rules whose every selector starts with `[data-skin="<name>"]`; import it last in `kit.css`. Copy `tests/skin_geo_test.py` to guard it.
+Add a skin: one file `css/skin-<name>.css`, tokens first in a bare `[data-skin="<name>"]` block (custom properties only), then rules whose every selector starts with `[data-skin="<name>"]`; import it after `hud.css` in `kit.css` under `layer(dkit.skin)`. `tests/skins_test.py` guards every skin with no edits; add the `<option>` to the gallery skin switch so `gallery_skin_test` renders it.
 
 Decision: a skin is a separate file that sets only the shape and behaviour tokens, so controls stay untouched and the classic look is the token defaults. `clip-path` clips the outer glow and the focus ring of the element it cuts, so chamfered controls carry glow as an inset shadow and border colour, and only unclipped surfaces use `--k-glow`; containers whose dropdown, tooltip or ring must overflow are never clipped. Reduced motion sets `animation: none` on the glow pulse, because the global rule only shortens it to 1ms, which would still flicker.
 
