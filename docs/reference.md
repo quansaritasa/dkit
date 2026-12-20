@@ -297,7 +297,7 @@ Copy the `[data-theme="dark"]` block in `css/tokens.css` and rename it, change t
 | `css/color.css` | maps the optional color pack's `--cp-*` colors to kit tokens (unlayered) |
 | `css/md.css` | resets the optional markdown pack's `.md-view.md-editor` box inside `.k-doc` and `.k-chat-bot` (unlayered) |
 | `css/chatbox.css` | `kit.chatbox`: head, message list, approval card, composer (`k-chat*`) |
-| `css/reply.css` | `kit.reply`: an agent reply drawn as typed blocks (`k-reply*`) |
+| `reply/reply.css` | `kit.reply`: an agent reply drawn as typed blocks (`k-reply*`); a self-contained pack with `reply/reply.js`, see `go/reply/README.md` |
 | `css/hud.css` | HUD pieces: `k-hud-panel` (+`k-hud-frame`, `k-hud-edge`), `k-hud-tag`, `k-hud-lead`, `k-hud-link` |
 | `css/skin-geo.css`, `css/skin-geo-ctl.css`, `css/skin-geo-more.css` | `[data-skin="geo"]` skin: tokens, then outline surfaces, cyan focus, mono caps labels, glow pulse, and extended control styling (imported last) |
 
@@ -374,7 +374,7 @@ plain := reply.PlainText(finalText)       // the same reply as plain text
 node.append(kit.reply(blocks, { key: "run-7", onChoice: (v) => send(v) })); // onChoice optional: static options without it
 ```
 
-Decision: the format and the parser live here, not in each app, so every agent UI draws replies the same way. `reply.Parse` is the one source of truth; the page never parses JSON Lines itself.
+Decision: the format and the parser live here, not in each app, so every agent UI draws replies the same way. `reply.Parse` is the one source of truth; the page never parses JSON Lines itself. The feature is kept separable: `go/reply/` is stdlib-only, and `web/reply/` reaches the rest of dkit only through `deps.js`. Both are guarded by boundary tests, and `go/reply/README.md` lists the steps to move it to its own repo.
 
 ## Chat box (`kit.chatbox`)
 

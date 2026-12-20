@@ -7,7 +7,7 @@ import (
 	"io/fs"
 )
 
-//go:embed kit.css kit.js css js qr
+//go:embed kit.css kit.js css js qr reply
 var files embed.FS
 
 // Files is the kit root: kit.css, kit.js, css/*, js/*, qr/*. Serve it under /kit/.

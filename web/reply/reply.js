@@ -1,7 +1,6 @@
 // reply.js — kit.reply: draws an agent reply parsed into typed blocks (Go side: go/reply Parse). Data in, k-reply markup out.
-import { el } from "../base/dom.js";
-import { markdown } from "../services/markdown.js";
-import { copyBtn } from "../services/clipboard.js";
+// Self-contained pack: see README.md. Every dkit dependency comes through deps.js.
+import { el, markdown, copyBtn } from "./deps.js";
 
 const TONE = { done: "success", partial: "warn", blocked: "danger" };
 

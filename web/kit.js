@@ -59,5 +59,5 @@ export * from "./js/widgets/palette.js";
 export * from "./js/widgets/dropzone.js";
 export * from "./js/widgets/inspector.js";
 export * from "./js/widgets/chatbox/index.js";
-export * from "./js/widgets/reply.js";
+export * from "./reply/reply.js";
 export * from "./js/widgets/hud.js";

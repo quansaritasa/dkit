@@ -21,7 +21,7 @@
 @import url("css/color.css");
 @import url("css/md.css");
 @import url("css/chatbox.css") layer(dkit.kit);
-@import url("css/reply.css") layer(dkit.kit);
+@import url("reply/reply.css") layer(dkit.kit);
 @import url("css/hud.css") layer(dkit.kit);
 @import url("css/skin-geo.css") layer(dkit.skin);
 @import url("css/skin-geo-ctl.css") layer(dkit.skin);

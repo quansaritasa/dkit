@@ -2,7 +2,7 @@
 
 ## CSS units
 
-Applies to `web/css/*`, `templates/*/web/*.css` and any new kit CSS. Not to `web/md/*`, `web/inspector/*`, `web/color/*`, or `web/qr/*`, which are vendored: fix upstream and re-vendor, never edit here.
+Applies to `web/css/*`, `web/reply/*.css`, `templates/*/web/*.css` and any new kit CSS. Not to `web/md/*`, `web/inspector/*`, `web/color/*`, or `web/qr/*`, which are vendored: fix upstream and re-vendor, never edit here.
 
 | Use | Unit | Rule |
 |---|---|---|
