@@ -289,6 +289,7 @@ Copy the `[data-theme="dark"]` block in `css/tokens.css` and rename it, change t
 | `css/dtree.css` | decision tree (`k-dtree`) |
 | `css/lists.css` | kbd, stat, list, item, timeline, accordion, fold, chat bubble (tip, typing, grow-in), markdown view |
 | `css/nav.css` | tabs (+pills, boxed), steps, breadcrumbs, pagination, progress (+indeterminate), radial, spinner, dots, tooltip (`data-tip`; with `kit.js` it is drawn above popups and scrollers) |
+| `css/toolbar.css` | toolbar: `.k-toolbar[role="toolbar"]` one row that scrolls sideways instead of wrapping, `.k-toolbar-sep` divider, `.k-toolbar-end` pushes the rest right, `.k-toolbar-grow` takes the free space. With `kit.js`, ←/→/Home/End move focus between its controls (not inside text fields or selects) |
 | `css/filter.css` | filter panel (`kit.filter`) |
 | `css/overlay.css` | menu, combobox, combochip, datepicker trigger, popover, dialog, toast, alert |
 | `css/calendar.css` | calendar, datepicker, daterange popover grid |

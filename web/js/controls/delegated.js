@@ -1,7 +1,8 @@
-// delegated.js — document-level behaviour installed once: ripple, toggle, swap, segmented, tabs, range fill.
+// delegated.js — document-level behaviour installed once: ripple, toggle, swap, segmented, tabs, toolbar keys, range fill.
 import { el } from "../base/dom.js";
 import { centerItem, installSegDrag } from "./segscroll.js";
 import { sortBy } from "./table.js";
+import { toolbarKey } from "./toolbar.js";
 
 function rangeFill(r) {
   const min = Number(r.min || 0), max = Number(r.max || 100), v = Number(r.value);
@@ -66,6 +67,7 @@ export function install(root = typeof document !== "undefined" ? document : null
     const th = hit(e, ".k-table th[aria-sort]");
     if (th) sortBy(th);
   }, opt);
+  root.addEventListener("keydown", toolbarKey, opt);
   root.addEventListener("keydown", (e) => {
     const tab = hit(e, ".k-tabs .k-tab");
     if (tab && (e.key === "ArrowRight" || e.key === "ArrowLeft" || e.key === "Home" || e.key === "End")) {
