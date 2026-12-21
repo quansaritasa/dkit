@@ -16,5 +16,5 @@
 .k-chat-input { flex: 1; min-width: 0; min-height: 3rem; max-height: 12rem; resize: vertical }
 .k-chat-prompt { width: 100% }
 /* In a drawer the box takes what the title leaves, instead of the whole panel plus the title. */
-.k-drawer-panel:has(> .k-chat) { display: flex; flex-direction: column }
-.k-drawer-panel > .k-chat { flex: 1; height: auto }
+.k-drawer-body:has(> .k-chat) { display: flex; flex-direction: column }
+.k-drawer-body > .k-chat { flex: 1; height: auto }

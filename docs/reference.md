@@ -187,10 +187,10 @@ kit.copyBtn("Copy ID", text); kit.busy(button, promise);
 kit.toast("Saved", "success" | "warn" | "danger" | "info", 5000);  // 3rd arg: ms, default 3500; 0 = stay until clicked
 kit.toast.config({ position: "top-center", ms: 6000 });          // defaults: top|bottom-left|center|right, bottom-right
 await kit.confirm("Delete?", { ok: "Delete", danger: true });
-await kit.dialog({ title, body, buttons: [{ label, value, variants }], size: "sm"|"lg", movable: false, focusInput });  // popups focus nothing on open; focusInput: true focuses the first text field (same on popover, drawer, win). A click on the dimmed background closes a dialog (resolves null), like Esc
+await kit.dialog({ title, body, buttons: [{ label, value, variants }], size: "sm"|"lg", movable: false, focusInput });  // popups focus nothing on open; focusInput: true focuses the first text field (same on popover, drawer, win). A click on the dimmed background closes a dialog (resolves null), like Esc. A title (or movable) adds the kit.win head: title, Maximize/Restore, Close (resolves null), a line across the full width
 await kit.menu(anchorOrPoint, items, { search, align, title });  // title: string | Node, read-only header on top. items: { label, value, icon, hint, danger, disabled, checked } | { sep } | { title }
 kit.dropdown(button, items, onSelect); kit.contextMenu(el, items, onSelect, { title: string | Node | (event) => string | Node });
-kit.popover(anchor, content); kit.drawer({ title, body, side: "left" | "right" | "top" | "bottom", width, height, resize, onresize });
+kit.popover(anchor, content); kit.drawer({ title, body, side: "left" | "right" | "top" | "bottom", width, height, resize, onresize });  // kit.win head on top (Maximize fills the screen, Close); body scrolls in .k-drawer-body
 kit.shortcuts.register({ keys: "mod+k", label, group, run, when, allowInInput });  // returns unregister; "mod" = Cmd on macOS, Ctrl elsewhere; chords like "g t"; skipped while typing unless allowInInput
 kit.shortcuts.help();                                  // k-dialog.k-shortcuts listing shortcuts by group; bound to ? by default
 await kit.palette({ items: [{ id, label, group, hint, icon, run }] | () => items, placeholder, recent: true }); // command palette: k-dialog.k-palette, fuzzy match on label and group, arrows/Enter/Esc, recent ids kept in kit.store; resolves the chosen item or null; mod+k reopens the last palette
@@ -292,7 +292,7 @@ Copy the `[data-theme="dark"]` block in `css/tokens.css` and rename it, change t
 | `css/filter.css` | filter panel (`kit.filter`) |
 | `css/overlay.css` | menu, combobox, combochip, datepicker trigger, popover, dialog, toast, alert |
 | `css/calendar.css` | calendar, datepicker, daterange popover grid |
-| `css/window.css` | `k-win*` floating window, settings search bar/nav/pane/user button, phone one-column rows, `k-set-group/row/line` |
+| `css/window.css` | `k-win*` floating window, `k-win-head` title row shared by win, dialog and drawer (`web/js/base/winhead.js`), settings search bar/nav/pane/user button, phone one-column rows, `k-set-group/row/line` |
 | `css/chart.css` | chart grid/axes/marks/legend/tooltip/table, sparkline |
 | `css/color.css` | maps the optional color pack's `--cp-*` colors to kit tokens (unlayered) |
 | `css/md.css` | resets the optional markdown pack's `.md-view.md-editor` box inside `.k-doc` and `.k-chat-bot` (unlayered) |

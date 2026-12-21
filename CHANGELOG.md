@@ -12,6 +12,7 @@ All notable changes to `dkit` are documented in this file.
 - Skins `soft`, `dense`, `ink` and `wire` (`web/css/skin-<name>.css` and `skin-<name>-ctl.css`), listed in the gallery skin switch. Each one sets `--k-thead-bg`, so table headers keep a tinted band. `dense` changes size only through the type, spacing and height tokens.
 
 ### Changed
+- `kit.dialog` (titled or movable), `kit.drawer` and `kit.shortcuts.help` take the `kit.win` head in every skin: title, Maximize/Restore, Close, and a line from the left border to the right. One helper, `web/js/base/winhead.js`, builds it for all four. A drawer's Maximize fills the screen; its body now scrolls in `.k-drawer-body`. A movable dialog drags by the whole head. `.k-dialog-title`, `.k-dialog-bar`, `.k-dialog-grip` and `.k-drawer-head` are gone. Guarded by `tests/winhead_test.py`.
 - Light themes (`light`, `sage`, `mint`, `mist`, `lavender`, `blush`): `--k-line` is a step darker, 1.4:1 against page and surface (was 1.17-1.27:1), so panel, field and table edges stay visible. Each mixes in its own `--k-line-strong`, so the hue is kept. Guarded by `tests/theme_line_test.py`.
 - `tests/skins_test.py` guards every `skin-<name>*.css` group (scope, tokens, import order and layer, reduced motion, units) with no per-skin copy; `tests/skincss.py` holds the shared helpers. `skin_geo_test.py` keeps only geo looks.
 - `tests/gallery_skin_test.py` renders every skin listed in the gallery switch and fails if a skin file has no option.

@@ -12,9 +12,10 @@ OPEN = """async () => {
 }"""
 
 STYLE = """() => {
-  const t = getComputedStyle(document.querySelector('.k-dialog-title'));
+  const t = getComputedStyle(document.querySelector('.k-dialog .k-win-title'));
+  const h = getComputedStyle(document.querySelector('.k-dialog .k-win-head'));
   const x = getComputedStyle(document.querySelector('.k-dialog-text'));
-  return { tf: parseFloat(t.fontSize), xf: parseFloat(x.fontSize), tc: t.color, xc: x.color, line: t.borderBottomStyle };
+  return { tf: parseFloat(t.fontSize), xf: parseFloat(x.fontSize), tc: t.color, xc: x.color, line: h.borderBottomStyle };
 }"""
 
 

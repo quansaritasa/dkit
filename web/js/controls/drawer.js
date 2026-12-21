@@ -1,20 +1,21 @@
 // drawer.js — side panel with focus trap.
-import { btn, closeOutside, el, focusInput } from "../base/dom.js";
+import { closeOutside, el, focusInput } from "../base/dom.js";
+import { winHead } from "../base/winhead.js";
 
 // ---------- Drawer ----------
 // drawer({ title, body, side: "left" | "right" | "top" | "bottom", width, height, resize, onresize, focusInput }) -> { el, close, setSide }
-// Nothing is focused on open; focusInput: true focuses the first text field.
+// Nothing is focused on open; focusInput: true focuses the first text field. The kit.win head (Maximize fills the screen, Close) sits above a scrolling body.
 // width sizes a left/right drawer, height a top/bottom one. resize adds a drag grip on the inner edge (arrows resize too, dblclick resets);
 // onresize(rem) fires when a drag or key press ends, so the app can remember the size. setSide moves an open drawer to another edge.
 const SIDES = ["left", "right", "top", "bottom"], RANGE = { min: 12, max: 90 }; // rem; CSS also caps the panel at 90vw / 90vh
 const FOCUSABLE = 'a[href], button:not(:disabled), input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex]:not([tabindex="-1"])';
 let drwSeq = 0;
 export function drawer({ title = "", body = "", side = "left", width, height, resize = false, onresize, focusInput: focusFirst = false } = {}) {
-  const closeBtn = btn("flat square sm", "x", null, { ariaLabel: "Close" });
   const tid = title ? "k-drw-t-" + ++drwSeq : "";
-  const heading = el("div", { className: "k-h3", textContent: title, attrs: { id: tid || null } });
+  const h = winHead(title, { movable: false, onClose: () => close(), onMax: () => h.setMax(root.toggleAttribute("data-max")) });
+  if (tid) h.title.id = tid;
   const panel = el("aside", { className: "k-drawer-panel", role: "dialog", ariaModal: "true", tabIndex: -1, attrs: { "aria-labelledby": tid || null } },
-    el("div", { className: "k-row k-between k-drawer-head" }, heading, closeBtn), body);
+    h.head, el("div", { className: "k-drawer-body" }, body));
   const root = el("div", { className: "k-drawer" }, panel);
   if (width) root.style.setProperty("--k-drawer-w", width);
   if (height) root.style.setProperty("--k-drawer-h", height);
@@ -50,7 +51,6 @@ export function drawer({ title = "", body = "", side = "left", width, height, re
   };
   if (grip) attachGrip(grip, panel, root, () => side, onresize, { ...RANGE, ...(resize === true ? {} : resize) });
   closeOutside(root, close);
-  closeBtn.onclick = close;
   document.addEventListener("keydown", key);
   requestAnimationFrame(() => { if (closed) return; root.setAttribute("open", ""); if (focusFirst) focusInput(panel); });
   return { el: root, close, setSide };

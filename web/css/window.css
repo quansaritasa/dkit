@@ -6,6 +6,7 @@
 .k-win[data-max] { inset: 0 !important; width: auto !important; height: auto !important; max-width: none; border-radius: 0; border: 0; resize: none }
 .k-win-head { flex: none; display: flex; align-items: center; box-sizing: border-box; min-height: var(--k-head-h); gap: var(--k-s-1); padding: var(--k-s-2) var(--k-s-2) var(--k-s-2) var(--k-s-4); border-bottom: var(--k-bw) solid var(--k-border); cursor: grab; user-select: none; touch-action: none }
 .k-win-head:active { cursor: grabbing }
+.k-win-head-fixed, .k-win-head-fixed:active { cursor: default }
 .k-win[data-max] .k-win-head { cursor: default }
 .k-win-title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--k-fs-lg); font-weight: 650; color: var(--k-ink) }
 .k-win-body { flex: 1; min-height: 0; overflow: auto; padding: var(--k-s-4) }

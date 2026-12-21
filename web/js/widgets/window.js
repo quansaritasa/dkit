@@ -1,5 +1,6 @@
 // window.js — floating window (win) and settings window (settings): centered, movable, resizable, maximizable.
-import { closeOutside, el, focusInput, icon, iconBtn } from "../base/dom.js";
+import { closeOutside, el, focusInput } from "../base/dom.js";
+import { winHead } from "../base/winhead.js";
 import { avatar } from "../controls/avatar.js";
 import { settingsSearch } from "./settingssearch.js";
 
@@ -11,9 +12,7 @@ const winStack = [];
 // win({ title, body, modal = true, flush, onClose, focusInput }) -> { el, body, close, toggleMax }
 // Size via --k-win-w / --k-win-h on el. Move: drag the header. Resize: bottom-right corner. Esc or X closes, and so does a click on a modal window's dimmed background. Nothing is focused on open; focusInput: true focuses the first text field.
 export function win({ title = "", body = "", modal = true, flush = false, onClose, focusInput: focusFirst = false } = {}) {
-  const maxBtn = iconBtn("flat sm", "maximize", "Maximize", { attrs: { "data-tip": "Maximize", "data-tip-pos": "bottom" } });
-  const closeBtn = iconBtn("flat sm", "x", "Close", { attrs: { "data-tip": "Close", "data-tip-pos": "bottom" } });
-  const head = el("div", { className: "k-win-head" }, el("div", { className: "k-win-title", textContent: title }), maxBtn, closeBtn);
+  const { head, setMax } = winHead(title, { onMax: () => toggleMax(), onClose: () => close() });
   const bodyEl = el("div", { className: "k-win-body" + (flush ? " k-win-flush" : "") }, body);
   const box = el("div", { className: "k-win", role: "dialog", ariaLabel: title, ariaModal: modal ? "true" : null, tabIndex: -1 }, head, bodyEl);
   const root = el("div", { className: "k-win-layer", attrs: { "data-modal": modal } }, box);
@@ -27,13 +26,8 @@ export function win({ title = "", body = "", modal = true, flush = false, onClos
   place((innerWidth - box.offsetWidth) / 2, (innerHeight - box.offsetHeight) / 2);
 
   const toggleMax = () => {
-    const on = box.toggleAttribute("data-max");
-    maxBtn.replaceChildren(icon(on ? "restore" : "maximize"));
-    const tip = on ? "Restore" : "Maximize";
-    maxBtn.setAttribute("aria-label", tip); maxBtn.dataset.tip = tip;
+    setMax(box.toggleAttribute("data-max"));
   };
-  maxBtn.onclick = toggleMax;
-  head.ondblclick = (e) => { if (!e.target.closest("button")) toggleMax(); };
   head.onpointerdown = (e) => {
     if (e.button || box.hasAttribute("data-max") || (e.target instanceof Element && e.target.closest("button"))) return;
     const dx = e.clientX - box.offsetLeft, dy = e.clientY - box.offsetTop;
@@ -58,7 +52,6 @@ export function win({ title = "", body = "", modal = true, flush = false, onClos
     if (onClose) onClose();
   };
   winStack.push(close);
-  closeBtn.onclick = close;
   closeOutside(root, close); // a non-modal layer takes no pointer events, so only modal windows close this way
   const onKey = (e) => {
     if (winStack[winStack.length - 1] !== close) return;

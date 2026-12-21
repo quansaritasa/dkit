@@ -192,7 +192,7 @@ class AuditFixes(KitPage):
 
           // 3. title-less drawer must not emit id="undefined"
           const drw = kit.drawer({ body: 'hi' });
-          const drwHeading = drw.el.querySelector('.k-h3');
+          const drwHeading = drw.el.querySelector('.k-win-title');
           const drawerOk = !drwHeading.hasAttribute('id');
           drw.close();
 

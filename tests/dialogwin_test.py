@@ -18,7 +18,7 @@ class DialogWin(KitPage):
         d = self.page.locator("dialog.k-dialog-win[open]")
         d.wait_for()
         d.evaluate("e => Promise.all(e.getAnimations().map(a => a.finished))")  # k-pop scales the box while it runs
-        g = self.page.locator(".k-dialog-grip").bounding_box()
+        g = self.page.locator(".k-dialog .k-win-title").bounding_box()
         before = d.bounding_box()
         self.page.mouse.move(g["x"] + 10, g["y"] + 5)
         self.page.mouse.down()
@@ -27,11 +27,11 @@ class DialogWin(KitPage):
         after = d.bounding_box()
         self.assertAlmostEqual(after["x"] - before["x"], 60, delta=2)
         self.assertAlmostEqual(after["y"] - before["y"], 40, delta=2)
-        self.page.locator(".k-dialog-bar button").click()
+        self.page.locator(".k-dialog .k-win-head [aria-label=Maximize]").click()
         self.assertTrue(d.evaluate("e => e.classList.contains('k-dialog-max')"))
         big = d.bounding_box()
         self.assertGreater(big["width"], before["width"])
-        self.page.locator(".k-dialog-bar button").click()
+        self.page.locator(".k-dialog .k-win-head [aria-label=Restore]").click()
         self.assertAlmostEqual(d.bounding_box()["x"], after["x"], delta=2)
 
 

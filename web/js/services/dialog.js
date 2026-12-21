@@ -1,10 +1,12 @@
 // dialog.js — styled async dialog and confirm (native confirm() is unreliable in webviews).
 import { btn, closeOutside, el, focusInput, mods } from "../base/dom.js";
 import { windowize } from "./dialogwin.js";
+import { winHead } from "../base/winhead.js";
 
 let dlgSeq = 0;
 
 // dialog({ title, body: Node|string, buttons: [{ label, value, variants }], size: "sm"|"lg", movable: bool, focusInput: bool })
+// A title (or movable) adds the kit.win head: title, Maximize/Restore, Close (resolves null), a full-width line under it.
 // Nothing is focused on open; focusInput: true focuses the first text field. -> Promise<value | null>
 export function dialog({ title = "", body = "", buttons = [{ label: "OK", value: true, variants: "primary" }], size = "", movable = false, focusInput: focusFirst = false } = {}) {
   return new Promise((resolve) => {
@@ -21,11 +23,15 @@ export function dialog({ title = "", body = "", buttons = [{ label: "OK", value:
     };
     const btns = buttons.map((b) => { const x = btn(b.variants || "", b.icon, b.label); x.onclick = () => done(b.value); return x; });
     const titleId = title ? "k-dlg-t-" + ++dlgSeq : "";
-    const head = movable ? windowize(d, title) : (title ? el("div", { className: "k-dialog-title", textContent: title }) : null);
-    if (head && titleId) { (head.querySelector(".k-dialog-grip") || head).id = titleId; d.setAttribute("aria-labelledby", titleId); }
+    let head = null;
+    if (title || movable) {
+      const h = winHead(title, { movable, onClose: () => done(null), onMax: () => h.setMax(d.classList.toggle("k-dialog-max")) });
+      head = movable ? windowize(d, h.head) : h.head;
+      if (titleId) { h.title.id = titleId; d.setAttribute("aria-labelledby", titleId); }
+    }
     // A string body is the detail under the title: its own block, so CSS can set it apart from the title.
     const main = typeof body === "string" ? (body ? el("div", { className: "k-dialog-text", textContent: body }) : null) : body;
-    d.append(el("div", { className: "k-dialog-body" }, head, main),
+    d.append(...(head ? [head] : []), el("div", { className: "k-dialog-body" }, main),
       el("div", { className: "k-dialog-foot" }, ...btns));
     d.oncancel = (e) => { e.preventDefault(); done(null); };
     closeOutside(d, () => done(null));

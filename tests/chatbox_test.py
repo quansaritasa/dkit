@@ -119,7 +119,7 @@ class Chatbox(KitPage):
         self.page.evaluate("(box.style.cssText = '', kit.drawer({ title: 'Chat', body: box, side: 'right', width: '36rem' }))")
         self.page.wait_for_timeout(400)
         over, head = self.page.evaluate("""() => { const p = document.querySelector('.k-drawer-panel');
-          return [p.scrollHeight - p.clientHeight, p.querySelector('.k-drawer-head').getBoundingClientRect().top]; }""")
+          return [p.scrollHeight - p.clientHeight, p.querySelector('.k-win-head').getBoundingClientRect().top]; }""")
         self.assertLessEqual(over, 1)
         self.assertGreaterEqual(head, 0)
 
