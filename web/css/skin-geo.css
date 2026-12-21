@@ -2,7 +2,7 @@
    Sets only the 1/2 skin tokens (tokens.css) and reuses --k-hud-*; rules live in skin-geo-ctl.css and skin-geo-more.css. Imported last in kit.css. */
 [data-skin="geo"] {
   --k-geo-c: light-dark(#0e7490, #22d3ee); /* cyan accent; follows the inherited color-scheme (dark themes set it) */
-  --k-geo-c2: #0284c7; /* second accent: check, radio, switch, choice */
+  --k-geo-c2: light-dark(#0273ae, #0284c7); /* second accent: check, radio, switch, choice */
   --k-corner: chamfer; --k-cut: .4375rem;
   --k-clip: polygon(var(--k-cut) 0, 100% 0, 100% calc(100% - var(--k-cut)), calc(100% - var(--k-cut)) 100%, 0 100%, 0 var(--k-cut));
   --k-surface-style: outline; --k-ctl-bg: transparent;
