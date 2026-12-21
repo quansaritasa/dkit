@@ -50,7 +50,7 @@
    Tip spot: --k-bubble-at = center of the tip along its edge, from the top/left (k-bubble-tip-end: from the bottom/right). Any length or %. ---------- */
 .k-bubble { --k-bubble-r: var(--k-r-lg); --k-bubble-line: var(--k-border); --k-bubble-tip: var(--k-s-3); --k-bubble-at: 0px; --k-bubble-pos: var(--k-bubble-at);
   --k-bubble-edge: calc(var(--k-bubble-r) + var(--k-bubble-tip) * .7072); --k-bubble-spot: clamp(var(--k-bubble-edge), var(--k-bubble-pos), 100% - var(--k-bubble-edge)); --k-bubble-from: 0 100%;
-  position: relative; max-width: 70%; padding: var(--k-s-2) var(--k-s-3); border-radius: var(--k-bubble-r) var(--k-bubble-r) var(--k-bubble-r) var(--k-r-xs); background: var(--k-soft); border: var(--k-bw) solid var(--k-bubble-line); color: var(--k-ink); width: fit-content; overflow-wrap: anywhere }
+  position: relative; max-width: 70%; padding: var(--k-s-2) var(--k-s-3); border-radius: var(--k-bubble-r) var(--k-bubble-r) var(--k-bubble-r) var(--k-r-xs); background: var(--k-soft); border: var(--k-bw) solid var(--k-bubble-line); color: var(--k-ink); width: fit-content; overflow-wrap: anywhere; box-shadow: var(--k-shadow-sm) } /* the skin's card lift: soft on Soft, none on Wire/Dense */
 .k-bubble-me { --k-bubble-from: 100% 100%; margin-left: auto; border-radius: var(--k-bubble-r) var(--k-bubble-r) var(--k-r-xs) var(--k-bubble-r); background: var(--k-accent); --k-bubble-line: var(--k-accent); color: var(--k-on-accent) }
 .k-bubble-meta { font-size: var(--k-fs-xs); color: var(--k-faint); margin: var(--k-s-0) var(--k-s-1) }
 /* Tip: a square turned 45deg, half outside the edge; it borrows the bubble's fill and border and draws only its two outer sides.
