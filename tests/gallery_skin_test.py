@@ -52,6 +52,7 @@ class GallerySkin(Server):
         page, _ = self.open("")
         opts = page.eval_on_selector_all("#skin-select option", "os => os.map(o => o.value)")
         page.close()
+        opts = [o for o in opts if o != "geo-old"]  # comparison-only option: pre-audit geo colours
         self.assertEqual(sorted(opts), sorted([""] + list(skins())))
         for skin in opts:
             with self.subTest(skin=skin or "classic"):

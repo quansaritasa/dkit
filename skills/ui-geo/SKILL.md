@@ -121,7 +121,7 @@ Files (all in `dkit/web/css/`, imported after `hud.css` in `web/kit.css` under `
 ### Geo corrections the owner has made before
 - Too rounded is the usual complaint: bubbles, dividers, list items, tree icons, timeline diamonds, tasks, accordion, list, navbar, sidebar, table, dropzone, filter, stat, sparkline, fieldset, file, context menu, radial, chart cards all get square/chamfered frames (grep the lists in `skin-geo-more.css` first).
 - Capitalised mono text widens buttons: keep the `.85` size and `.08em` tracking, so buttons do not grow.
-- Checks, radios, switches and choices use the second accent `--k-geo-c2` (`light-dark(#035388, #8ce0ff)`, a blue), not cyan. Use the token, never the hex.
+- Checks, radios, switches and choices use the second accent `--k-geo-c2` (`#0284c7`, a blue), not cyan. Use the token, never the hex.
 - Tab pills: selected fill is a cyan tint with cyan text, so the label stays readable.
 - Status and meter are outline pills, never default fills; borders follow the geo line.
 - Default dropdown lists are custom menus that must not pop over their trigger text.

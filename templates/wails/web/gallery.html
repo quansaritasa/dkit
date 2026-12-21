@@ -11,6 +11,8 @@
 <link rel="stylesheet" href="/kit/md/themes/modern.css">
 <link rel="stylesheet" href="/kit/md/base.css">
 <style>
+/* Compare only: geo accents from before the v0.8.x contrast audit (select "geo (pre-audit)"). */
+html[data-skin="geo"][data-geo="old"] { --k-geo-c: light-dark(#0e7490, #22d3ee); --k-geo-c2: light-dark(#0284c7, #0284c7); }
   .g-wrap { max-width: 76rem; margin: 0 auto; padding: var(--k-s-5) var(--k-s-5) var(--k-s-6) }
   .g-nav { position: sticky; top: var(--k-s-3); z-index: 50 }
   .g-sec { padding: var(--k-s-5) }
@@ -29,7 +31,7 @@
     <span class="k-divider k-divider-vertical" aria-hidden="true"></span>
     <ul class="k-breadcrumbs"><li><a href="/">Home</a></li><li><a href="#">Kit</a></li><li aria-current="page">Gallery</li></ul>
     <span class="k-navbar-end" id="nav-end">
-      <select id="skin-select" class="k-select k-select-sm" aria-label="Skin"><option value="">classic</option><option value="geo">geo</option><option value="soft">soft</option><option value="dense">dense</option><option value="ink">ink</option><option value="wire">wire</option></select>
+      <select id="skin-select" class="k-select k-select-sm" aria-label="Skin"><option value="">classic</option><option value="geo">geo</option><option value="geo-old">geo (pre-audit)</option><option value="soft">soft</option><option value="dense">dense</option><option value="ink">ink</option><option value="wire">wire</option></select>
     </span>
   </nav>
   <div id="sections" class="k-stack k-gap-4"></div>
