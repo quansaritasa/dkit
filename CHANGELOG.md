@@ -16,6 +16,9 @@ All notable changes to `dkit` are documented in this file.
 - `tests/gallery_skin_test.py` renders every skin listed in the gallery switch and fails if a skin file has no option.
 - `skills/ui-control`, `ui-geo`, `ui-new-skin`: correct test command, gallery file, `web/kit.css` path and skin import rules; fence the Geo bot rules off from controls.
 
+### Fixed
+- `win` / `settings`: Esc closes the window again when the page keeps a hidden `.k-menu` or `.k-popover`; only an open one takes Esc first (`tests/winesc_test.py`).
+
 ## [0.8.3] - 2026-12-20
 
 ### Added

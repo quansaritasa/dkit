@@ -62,7 +62,7 @@ export function win({ title = "", body = "", modal = true, flush = false, onClos
   closeOutside(root, close); // a non-modal layer takes no pointer events, so only modal windows close this way
   const onKey = (e) => {
     if (winStack[winStack.length - 1] !== close) return;
-    if (e.defaultPrevented || document.querySelector("dialog:modal, .k-menu, .k-popover")) return;
+    if (e.defaultPrevented || document.querySelector("dialog:modal") || [...document.querySelectorAll(".k-menu, .k-popover")].some((n) => n.getClientRects().length)) return; // only an open menu or popover takes Esc; a hidden one left in the page does not
     if (e.key === "Escape") return close();
     if (!modal || e.key !== "Tab") return;
     const list = [...box.querySelectorAll(FOCUSABLE)].filter((n) => !n.closest("[hidden]"));
