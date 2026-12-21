@@ -12,11 +12,14 @@ All notable changes to `dkit` are documented in this file.
 - Skins `soft`, `dense`, `ink` and `wire` (`web/css/skin-<name>.css` and `skin-<name>-ctl.css`), listed in the gallery skin switch. Each one sets `--k-thead-bg`, so table headers keep a tinted band. `dense` changes size only through the type, spacing and height tokens.
 
 ### Changed
+- Light themes (`light`, `sage`, `mint`, `mist`, `lavender`, `blush`): `--k-line` is a step darker, 1.4:1 against page and surface (was 1.17-1.27:1), so panel, field and table edges stay visible. Each mixes in its own `--k-line-strong`, so the hue is kept. Guarded by `tests/theme_line_test.py`.
 - `tests/skins_test.py` guards every `skin-<name>*.css` group (scope, tokens, import order and layer, reduced motion, units) with no per-skin copy; `tests/skincss.py` holds the shared helpers. `skin_geo_test.py` keeps only geo looks.
 - `tests/gallery_skin_test.py` renders every skin listed in the gallery switch and fails if a skin file has no option.
 - `skills/ui-control`, `ui-geo`, `ui-new-skin`: correct test command, gallery file, `web/kit.css` path and skin import rules; fence the Geo bot rules off from controls.
 
 ### Fixed
+- Table headers centre their text vertically in every skin: `.k-table th` trims its text box to cap height and baseline (`text-box`), and `ink` balances its thick double rule. Guarded by `tests/table_head_center_test.py`.
+- `soft` skin: `.k-tasks` and flat buttons (`.k-btn-flat`) take the panel shadow like cards, so they no longer lose their edge where soft drops borders. Guarded by `tests/skin_soft_test.py`.
 - `win` / `settings`: Esc closes the window again when the page keeps a hidden `.k-menu` or `.k-popover`; only an open one takes Esc first (`tests/winesc_test.py`).
 
 ## [0.8.3] - 2026-12-20

@@ -1,11 +1,13 @@
 /* skin-soft-ctl.css — [data-skin="soft"] rules: pill buttons, chips and tabs, floating cards, quiet hairlines. Imported after skin-soft.css. */
 /* surfaces: no frames, depth comes from shadow */
-[data-skin="soft"] :is(.k-card, .k-stat, .k-accordion, .k-list) { box-shadow: var(--k-shadow-sm) }
+[data-skin="soft"] :is(.k-card, .k-stat, .k-accordion, .k-list, .k-tasks) { box-shadow: var(--k-shadow-sm) }
 [data-skin="soft"] :is(.k-card-head, .k-card-foot) { border-color: transparent }
 [data-skin="soft"] :is(.k-menu, .k-dialog, .k-popover, .k-win, .k-toast) { border-color: transparent; box-shadow: var(--k-shadow-pop) }
 /* buttons: pills that rise a little on hover and settle on press */
 [data-skin="soft"] .k-btn { border-radius: var(--k-r-pill); --k-btn-shadow: var(--k-shadow-xs); transition: transform var(--k-fx-speed) var(--k-ease-ctl), background var(--k-fx-speed) ease, box-shadow var(--k-fx-speed) ease }
 [data-skin="soft"] .k-btn:not(:is(.k-btn-primary, .k-btn-success, .k-btn-warn, .k-btn-danger, .k-btn-info, .k-btn-neutral, .k-btn-flat)) { background: var(--k-surface); box-shadow: var(--k-shadow-sm) }
+/* flat buttons keep their transparent fill but take the panel shadow: with no frame in soft, a flat button would otherwise vanish */
+[data-skin="soft"] .k-btn.k-btn-flat { --k-btn-shadow: var(--k-shadow-sm) }
 [data-skin="soft"] .k-btn:hover:not(:disabled, [aria-disabled="true"]) { transform: translateY(-1px) }
 [data-skin="soft"] .k-btn:active:not(:disabled, [aria-disabled="true"]) { transform: translateY(0) scale(.97) }
 /* fields: filled, no frame; focus lifts the field to the surface with a soft ring */
