@@ -35,7 +35,7 @@
 .k-btn.k-btn-flat:not(.k-btn-primary, .k-btn-success, .k-btn-warn, .k-btn-danger, .k-btn-info) { color: var(--k-muted) }
 .k-btn.k-btn-flat:hover:not(:disabled, [aria-disabled="true"]) { background: var(--k-soft); border-color: transparent; color: var(--k-c-text) }
 .k-btn.k-btn-flat:not(.k-btn-primary, .k-btn-success, .k-btn-warn, .k-btn-danger, .k-btn-info):hover:not(:disabled, [aria-disabled="true"]) { color: var(--k-ink) }
-.k-btn.k-btn-link { background: none; --k-rest-line: transparent; --k-ring-line: var(--k-accent); color: var(--k-accent-text); height: auto; padding: 0 var(--k-s-0); --k-btn-shadow: 0 0 0 0 transparent; text-decoration: underline transparent; text-underline-offset: 3px }
+.k-btn.k-btn-link { background: none; --k-rest-line: transparent; --k-ring-line: var(--k-accent); color: var(--k-accent-text); height: auto; padding: 0 max(4px, var(--k-s-1)); --k-btn-shadow: 0 0 0 0 transparent; text-decoration: underline transparent; text-underline-offset: 3px }
 .k-btn.k-btn-link:hover:not(:disabled, [aria-disabled="true"]) { background: none; color: var(--k-accent-hover); text-decoration-color: currentColor }
 /* sizes */
 .k-btn-xs { --k-btn-h: var(--k-h-xs); --k-btn-px: var(--k-s-2); --k-btn-fs: var(--k-fs-xs); --k-btn-radius: var(--k-r-xs) }
