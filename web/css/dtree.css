@@ -10,5 +10,6 @@
 /* fields: a caption over each input, so a filled row still says what each box is */
 .k-dtree-row-cap { align-items: flex-end }
 .k-dtree-field { display: flex; flex-direction: column; gap: var(--k-s-0); flex: 1 1 9rem; min-width: 0 }
-.k-dtree-field > .k-input { width: 100%; min-width: 0 }
+/* flex: none, or the column flex of .k-dtree-field turns .k-dtree-then's 12rem basis into its height */
+.k-dtree-field > .k-input { flex: none; width: 100%; min-width: 0 }
 .k-dtree-cap { font-size: var(--k-fs-xs); color: var(--k-muted); line-height: normal }
