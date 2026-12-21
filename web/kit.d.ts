@@ -253,8 +253,10 @@ export interface DecisionNode {
   label?: string;
   text?: string;
   children?: DecisionNode[];
+  [key: string]: unknown;
 }
-export function decisiontree(nodes?: DecisionNode[], opts?: { whenLabel?: string; thenLabel?: string; maxDepth?: number; onChange?: (nodes: DecisionNode[]) => void }): HTMLDivElement & { value(): DecisionNode[]; setNodes(nodes: DecisionNode[]): void };
+export interface DecisionField { key: string; label: string; hint?: string; grow?: number }
+export function decisiontree(nodes?: DecisionNode[], opts?: { whenLabel?: string; thenLabel?: string; fields?: DecisionField[]; maxDepth?: number; onChange?: (nodes: DecisionNode[]) => void }): HTMLDivElement & { value(): DecisionNode[]; setNodes(nodes: DecisionNode[]): void };
 
 export function folderpicker(opts?: { title?: string; exclude?: string[]; git?: boolean }): Promise<string | null>;
 export function qrSvg(text: string): string;

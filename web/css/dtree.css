@@ -7,3 +7,8 @@
 .k-dtree-then { flex: 3 1 12rem; width: auto; min-width: 0 }
 .k-dtree-toggle[data-leaf] { visibility: hidden }
 .k-dtree-actions { display: flex; gap: var(--k-s-1); flex: none }
+/* fields: a caption over each input, so a filled row still says what each box is */
+.k-dtree-row-cap { align-items: flex-end }
+.k-dtree-field { display: flex; flex-direction: column; gap: var(--k-s-0); flex: 1 1 9rem; min-width: 0 }
+.k-dtree-field > .k-input { width: 100%; min-width: 0 }
+.k-dtree-cap { font-size: var(--k-fs-xs); color: var(--k-muted); line-height: normal }

@@ -58,5 +58,36 @@ class DecisionTree(KitPage):
     def test_max_depth_hides_add_on_last_level(self):
         self.assertTrue(self.page.is_hidden(".k-dtree-node >> nth=1 >> [aria-label='Add branch below']"))
 
+FIELDS = """async () => {
+  const kit = await import('/kit/kit.js');
+  window.changes = 0;
+  window.t = kit.decisiontree(
+    [{ id: 's1', name: 'dirty', find: 'uncommitted', text: 'cote', children: [] }],
+    { fields: [{ key: 'name', label: 'State' }, { key: 'find', label: 'Search', hint: 'phrases' }, { key: 'text', label: 'Reply', grow: 3 }], onChange: () => changes++ });
+  document.body.replaceChildren(t);
+}"""
+
+class DecisionTreeFields(KitPage):
+    def setUp(self):
+        super().setUp()
+        self.page.evaluate(FIELDS)
+        self.page.wait_for_selector(".k-dtree-node")
+
+    def test_one_captioned_input_per_field(self):
+        caps = self.page.eval_on_selector_all(".k-dtree-node >> nth=0 >> .k-dtree-cap", "c => c.map(x => x.textContent)")
+        self.assertEqual(caps, ["State", "Search", "Reply"])
+        self.assertEqual(self.page.get_attribute(".k-dtree-field >> nth=1", "title"), "phrases")
+
+    def test_value_keeps_other_props_and_reads_each_field(self):
+        self.page.fill(".k-dtree-f-find", "dirty tree")
+        v = self.page.evaluate("t.value()")
+        self.assertEqual(v, [{"id": "s1", "name": "dirty", "find": "dirty tree", "text": "cote", "children": []}])
+        self.assertEqual(self.page.evaluate("changes"), 1)
+
+    def test_add_focuses_the_first_field(self):
+        self.page.click(".k-dtree-add")
+        self.assertIn("k-dtree-f-name", self.page.evaluate("document.activeElement.className"))
+        self.assertEqual(self.page.evaluate("t.value()[1]"), {"name": "", "find": "", "text": "", "children": []})
+
 if __name__ == "__main__":
     unittest.main()
