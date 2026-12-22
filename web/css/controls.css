@@ -44,8 +44,8 @@
 .k-btn-xl { --k-btn-h: var(--k-h-xl); --k-btn-px: var(--k-s-5); --k-btn-fs: var(--k-fs-lg); --k-btn-radius: var(--k-r) }
 /* shapes */
 .k-btn-round { --k-btn-radius: var(--k-r-pill) }
-.k-btn-circle { --k-btn-radius: 50%; width: var(--k-btn-h, var(--k-h)); padding: 0 }
-.k-btn-square { width: var(--k-btn-h, var(--k-h)); padding: 0 }
+.k-btn-circle { --k-btn-radius: 50%; width: var(--k-btn-h, var(--k-h)); padding: 0; flex-shrink: 0 }
+.k-btn-square { width: var(--k-btn-h, var(--k-h)); padding: 0; flex-shrink: 0 } /* flex-shrink: a crowded row must not squeeze them into slivers */
 /* icon + label: the leading icon gives up the blank space left of its glyph (--k-icon-lead, set by icon() in viewBox units of 20; the svg is 1.05em),
    so the ink sits as far from the left edge as the label sits from the right. Icon-only shapes stay centred. */
 .k-btn:not(.k-btn-square, .k-btn-round, .k-btn-circle, .k-btn-link) > .k-icon:first-child,

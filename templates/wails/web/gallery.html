@@ -15,6 +15,7 @@
 html[data-skin="geo"][data-geo="old"] { --k-geo-c: light-dark(#0e7490, #22d3ee); --k-geo-c2: #0284c7; }
   .g-wrap { max-width: 76rem; margin: 0 auto; padding: var(--k-s-5) var(--k-s-5) var(--k-s-6) }
   .g-nav { position: sticky; top: var(--k-s-3); z-index: 50 }
+  .g-pick { display: inline-flex; align-items: center; gap: var(--k-s-2); flex: none }
   .g-sec { padding: var(--k-s-5) }
   .g-sec > h2 { margin: 0 0 var(--k-s-4); padding-bottom: var(--k-s-3); border-bottom: 1px solid var(--k-line) }
   .g-name { display: flex; flex-direction: column; width: 13rem; flex: none }
@@ -22,20 +23,40 @@ html[data-skin="geo"][data-geo="old"] { --k-geo-c: light-dark(#0e7490, #22d3ee);
   .g-name code { font: var(--k-fs-xs) var(--k-mono); color: var(--k-faint) }
   .g-chart { min-height: 16.25rem }
   .g-brand-mark { display: inline-grid; place-items: center; width: 1.625rem; height: 1.625rem; border-radius: var(--k-r-sm); background: var(--k-accent); color: var(--k-on-accent); font-size: var(--k-fs-xs); font-weight: 700; box-shadow: var(--k-shadow-xs), var(--k-inset-hi) }
+  /* two columns: the gallery, then the Customize panel (kit.custom) on the right */
+  .g-layout { display: grid; grid-template-columns: minmax(0, 1fr) clamp(15rem, 22%, 22rem); align-items: start }
+  .g-layout > .g-wrap { width: 100%; box-sizing: border-box }
+  .g-custom-col { position: sticky; top: 0; max-height: 100dvh; overflow: auto; box-sizing: border-box; padding: var(--k-s-5) var(--k-s-5) var(--k-s-5) 0 }
+  .g-custom { display: flex; flex-direction: column; gap: var(--k-s-3); padding: var(--k-s-4) }
+  .g-custom p { margin: 0 }
+  .g-cu-row { display: flex; align-items: center; justify-content: space-between; gap: var(--k-s-2); min-height: var(--k-h-sm); font-size: var(--k-fs-sm); color: var(--k-text) }
+  .g-cu-range { display: flex; flex-direction: column; gap: var(--k-s-1) }
+  .g-cu-out { font: var(--k-fs-sm) var(--k-mono); color: var(--k-muted) }
+  .g-cu-out.g-cu-set { color: var(--k-accent-text); font-weight: 600 }
+  .g-cu-def { display: block; font: var(--k-fs-xs) var(--k-mono); color: var(--k-faint) }
+  .g-cu-track { display: flex; align-items: center; gap: var(--k-s-2) }
+  .g-cu-end { flex: none; min-width: 4ch; font: var(--k-fs-xs) var(--k-mono); color: var(--k-faint) }
+  .g-cu-end:last-child { text-align: end }
+  .g-cu-pick { display: flex; justify-content: flex-end; min-width: 0 }
+  .g-cu-pick .cp-trigger-name { display: none } /* the row already names it; the trigger keeps its swatch and HEX */
+  @media (max-width: 64em) { .g-layout { grid-template-columns: minmax(0, 1fr) } .g-custom-col { position: static; max-height: none; padding: 0 var(--k-s-5) var(--k-s-5) } }
 </style>
 </head>
 <body>
+<div class="g-layout">
 <main class="g-wrap k-stack k-gap-4">
   <nav class="k-navbar g-nav">
     <span class="k-navbar-brand"><span class="g-brand-mark" aria-hidden="true">dk</span>dkit Gallery</span>
     <span class="k-divider k-divider-vertical" aria-hidden="true"></span>
     <ul class="k-breadcrumbs"><li><a href="/">Home</a></li><li><a href="#">Kit</a></li><li aria-current="page">Gallery</li></ul>
     <span class="k-navbar-end" id="nav-end">
-      <select id="skin-select" class="k-select k-select-sm" aria-label="Skin"><option value="">classic</option><option value="geo">geo</option><option value="geo-old">geo (pre-audit)</option><option value="soft">soft</option><option value="dense">dense</option><option value="ink">ink</option><option value="wire">wire</option></select>
+      <label class="g-pick"><span class="k-label">Skin</span><select id="skin-select" class="k-select k-select-sm"><option value="">classic</option><option value="geo">geo</option><option value="geo-old">geo (pre-audit)</option><option value="soft">soft</option><option value="dense">dense</option><option value="ink">ink</option><option value="wire">wire</option></select></label>
     </span>
   </nav>
   <div id="sections" class="k-stack k-gap-4"></div>
 </main>
+<div id="custom-col" class="g-custom-col"></div>
+</div>
 <template id="hud-demo">
   <h2 class="k-h2">HUD (k-hud-*)</h2>
   <p class="k-muted k-small">Each piece draws with currentColor; set --k-hud-c on any ancestor to recolour. kit.hudFrame draws the panel edge.</p>
@@ -67,5 +88,6 @@ html[data-skin="geo"][data-geo="old"] { --k-geo-c: light-dark(#0e7490, #22d3ee);
 <script src="/kit/inspector/ui-inspector.js"></script>
 <script type="module" src="/gallery-skin.js"></script>
 <script type="module" src="/gallery.js"></script>
+<script type="module" src="/dev-reload.js"></script>
 </body>
 </html>

@@ -20,7 +20,7 @@ Related: `ui-geo` (geo look and clip-path traps), `ui-new-skin` (adding a skin).
 9. Finish with the **Sweep matrix** on the new control, then Workflow steps 6 and 7.
 
 ## Workflow (fixing an existing control)
-1. **Reproduce** in the gallery (`make gallery`, port 47821; restart after CSS edits). Note the exact control, class (`k-xxx`) and the skin/theme/OS it fails in.
+1. **Reproduce** in the gallery (`make gallery`, or `pwsh scripts/gallery.ps1` on Windows; port 47821, served live from disk: reload after web edits, restart only after Go edits). Note the exact control, class (`k-xxx`) and the skin/theme/OS it fails in.
 2. **Find the owner**: dkit CSS (`web/css/*.css`), a skin file (`skin-<name>*.css`), or the host app (dcoder etc.). Say which; if it is the app, give the owner a prompt for that repo.
 3. **Fix at the root**: tokens and base rules first, a skin override only for a skin-specific look. No `!important`, no per-app hacks.
 4. **Sweep** (matrix below). Fix every sibling and variant in the same change.

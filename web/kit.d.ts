@@ -61,6 +61,22 @@ export const theme: {
   button(props?: ElProps): HTMLButtonElement;
 };
 
+/** User overrides on top of any skin (css/custom.css). Colours are CSS colour strings; bw and depth are px (depth = the largest shadow y offset); radius and scale are multipliers. */
+export interface CustomValues {
+  text?: string; bg?: string; panel?: string; head?: string; accent?: string; line?: string;
+  bw?: number; depth?: number; radius?: number; scale?: number;
+}
+export const customKeys: Record<keyof CustomValues, "color" | "px" | "number">;
+export const custom: {
+  readonly keys: typeof customKeys;
+  get(): CustomValues;
+  /** Merge; null or "" clears a key. Saved in localStorage "kit-custom"; fires "kit:custom". */
+  set(values: { [K in keyof CustomValues]?: CustomValues[K] | null | "" }): void;
+  reset(): void;
+  /** CSS text (a :root block plus the data-k-custom note) an app can ship instead of runtime calls. */
+  css(): string;
+};
+
 export interface DialogButton<T = unknown> {
   label: string;
   value: T;

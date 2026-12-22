@@ -15,7 +15,7 @@
   --k-fs-xs: .625rem; --k-fs-sm: .6875rem; --k-fs-md: .75rem; --k-fs-lg: .8125rem; --k-fs-xl: 1rem; --k-fs-2xl: 1.1875rem; --k-fs-3xl: 1.5rem;
   --k-s-1: .1875rem; --k-s-2: .375rem; --k-s-3: .5rem; --k-s-4: .75rem; --k-s-5: 1rem; --k-s-6: 1.5rem;
   --k-h-xs: 1.25rem; --k-h-sm: 1.375rem; --k-h: 1.625rem; --k-h-lg: 1.875rem; --k-h-xl: 2.25rem;
-  --k-head-h: var(--k-h); --k-ctl-h: var(--k-h); --k-ctl-fs: var(--k-fs-lg); --k-ctl-icon: 1rem; /* root tokens derived from the scale, re-derived here */
+  --k-head-h: var(--k-h); --k-head-h-compact: var(--k-h-sm); --k-ctl-h: var(--k-h); --k-ctl-fs: var(--k-fs-lg); --k-ctl-icon: 1rem; /* root tokens derived from the scale, re-derived here */
   --k-shadow-xs: 0 0 0 0 transparent; --k-shadow-sm: 0 0 0 0 transparent;
   --k-thead-bg: color-mix(in srgb, var(--k-dense-c) 7%, var(--k-soft)); /* grey header band with a hint of accent */
 }

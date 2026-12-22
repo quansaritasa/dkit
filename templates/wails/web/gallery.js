@@ -4,6 +4,7 @@ import { shellDemo } from "./gallery-shell.js";
 import { filterDemo } from "./gallery-filter.js";
 import { themePicker } from "./gallery-theme.js";
 import { hudDemo } from "./gallery-hud.js";
+import { customPanel } from "./gallery-custom.js";
 import { composerDemos, popupDemos } from "./gallery-popups.js";
 import { chatSections } from "./gallery-chat.js";
 import { displaySection } from "./gallery-display.js";
@@ -27,7 +28,8 @@ kit.inspector({
   ignore: ["[data-inspect-toggle]"],
   onToggle: (on) => document.querySelectorAll("[data-inspect-toggle]").forEach((b) => b.setAttribute("aria-pressed", String(!!on))),
 });
-$("nav-end").append(inspectBtn, themePicker(), kit.theme.button({ id: "theme-toggle" }), kit.avatar({ name: "Ada Lovelace", presence: "online", size: "sm" }));
+$("custom-col").append(customPanel());
+$("nav-end").append(inspectBtn, $("skin-select").closest("label"), themePicker(), kit.theme.button({ id: "theme-toggle" }), kit.avatar({ name: "Ada Lovelace", presence: "online", size: "sm" }));
 
 // ---------- Buttons ----------
 const loading = btn("primary", "refresh", "Save");

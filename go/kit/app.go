@@ -20,6 +20,9 @@ type App struct {
 	// Mount adds optional asset packs under /kit/<name>/, e.g. {"md": md.Files} -> /kit/md/md-editor.js.
 	// Packs live in their own Go packages, so apps that skip them don't embed them.
 	Mount  map[string]fs.FS
+	// Kit replaces the embedded kit files under /kit/ (nil: the embedded copy). A dev server sets it to the
+	// repo's web/ folder on disk so edits show on reload without a rebuild.
+	Kit    fs.FS
 	Router *Router
 	Events *Hub
 }
@@ -55,7 +58,11 @@ func Assets(a App, t Transport) fs.FS {
 	mode, _ := json.Marshal(t.Mode)
 	bridge, _ := json.Marshal(t.Bridge)
 	js := "export const mode = " + string(mode) + ";\nexport const bridge = " + string(bridge) + ";\n"
-	return overlay{app: a.Web, kit: web.Files, mounts: maps.Clone(a.Mount), transport: js}
+	kitFiles := a.Kit
+	if kitFiles == nil {
+		kitFiles = web.Files
+	}
+	return overlay{app: a.Web, kit: kitFiles, mounts: maps.Clone(a.Mount), transport: js}
 }
 
 type overlay struct {

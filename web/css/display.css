@@ -61,6 +61,7 @@ button.k-meter:hover, a.k-meter:hover { border-color: var(--k-line-strong); box-
 .k-table-hover tbody tr { transition: background var(--k-fx-speed) var(--k-ease-ctl) }
 .k-table-hover tbody tr:hover td { background: var(--k-soft) }
 .k-table-compact th, .k-table-compact td { padding: var(--k-s-1) var(--k-s-3) }
+.k-table-wrap:has(> .k-table-compact), .k-table-compact { --k-head-h: var(--k-head-h-compact) } /* compact rows are ~h-sm tall: a full header bar would dwarf them */
 .k-table-wrap:has(.k-table-sticky), .k-table-wrap.k-table-sticky { max-height: var(--k-table-h, 70dvh); scroll-padding-top: var(--k-head-h) }
 .k-table-sticky thead th { position: sticky; top: 0; z-index: 1 }
 /* scrollbar track starts below the header: ::-webkit-scrollbar only applies while scrollbar-width is auto; Firefox keeps thin */

@@ -1,0 +1,41 @@
+/* custom.css — user overrides on top of every skin and theme. Set --k-u-<name> and list <name> in data-k-custom
+   on the element that carries data-skin / data-theme (kit.custom.set does both on <html>). Imported last, in layer
+   dkit.custom, so it beats any skin. Names: text bg panel head accent line (colours), bw depth (px), radius scale (numbers). */
+[data-k-custom~="text"] { --k-text: var(--k-u-text); --k-ink: var(--k-u-text) }
+[data-k-custom~="bg"] { --k-bg: var(--k-u-bg); --k-bg-grad: var(--k-u-bg) }
+[data-k-custom~="panel"] { --k-surface: var(--k-u-panel); --k-raised: var(--k-u-panel) }
+[data-k-custom~="panel"] :is(.k-card, .k-dialog, .k-win, .k-drawer-panel) { background-color: var(--k-u-panel) } /* outline skins (geo) draw cards clear: the user asked for a fill */
+[data-k-custom~="head"] :is(.k-h1, .k-h2, .k-h3, .k-card-title, .k-card-head, .k-table th, .k-vtable-head) { color: var(--k-u-head) }
+[data-k-custom~="accent"] {
+  --k-accent: var(--k-u-accent);
+  --k-accent-hover: color-mix(in oklab, var(--k-u-accent) 85%, black);
+  --k-accent-text: light-dark(color-mix(in oklab, var(--k-u-accent) 75%, black), color-mix(in oklab, var(--k-u-accent) 70%, white));
+  --k-accent-soft: color-mix(in srgb, var(--k-u-accent) 12%, var(--k-surface));
+  --k-accent-ring: color-mix(in srgb, var(--k-u-accent) 18%, transparent);
+  /* each skin's own accent */
+  --k-geo-c: var(--k-u-accent); --k-geo-c2: var(--k-u-accent);
+  --k-soft-c: var(--k-u-accent); --k-dense-c: var(--k-u-accent); --k-ink-c: var(--k-u-accent); --k-wire-c: var(--k-u-accent);
+}
+[data-k-custom~="line"] {
+  --k-border: var(--k-u-line); --k-border-strong: var(--k-u-line);
+  --k-line: color-mix(in srgb, var(--k-u-line) 60%, transparent); --k-line-strong: var(--k-u-line);
+}
+[data-k-custom~="bw"] { --k-bw: var(--k-u-bw); --k-bw-strong: calc(var(--k-u-bw) + 1px) }
+/* depth: a px length, the largest y offset of the panel shadow (--k-shadow-sm): 0 flat, 1px classic, 8px soft, 10px heavy.
+   The other shadows scale from it. Shadow offsets stay px (hairline rule). */
+[data-k-custom~="depth"] {
+  --k-u-sh: color-mix(in srgb, var(--k-ink) 10%, transparent);
+  --k-u-sh2: color-mix(in srgb, var(--k-ink) 18%, transparent);
+  --k-shadow-xs: 0 calc(var(--k-u-depth) / 4) calc(var(--k-u-depth) / 2) var(--k-u-sh);
+  --k-shadow-sm: 0 calc(var(--k-u-depth) / 4) calc(var(--k-u-depth) / 2) var(--k-u-sh), 0 var(--k-u-depth) calc(var(--k-u-depth) * 3) calc(var(--k-u-depth) / -2) var(--k-u-sh2);
+  --k-shadow: 0 calc(var(--k-u-depth) / 2) var(--k-u-depth) var(--k-u-sh), 0 calc(var(--k-u-depth) * 2) calc(var(--k-u-depth) * 6) calc(var(--k-u-depth) * -1.5) var(--k-u-sh2);
+  --k-shadow-pop: 0 var(--k-u-depth) calc(var(--k-u-depth) * 3) var(--k-u-sh), 0 calc(var(--k-u-depth) * 4) calc(var(--k-u-depth) * 9) calc(var(--k-u-depth) * -1.5) var(--k-u-sh2);
+}
+/* radius: a multiplier on the default scale (0 square, 1 classic, 2 soft-like); also the geo chamfer cut */
+[data-k-custom~="radius"] {
+  --k-r-xs: calc(.25rem * var(--k-u-radius)); --k-r-sm: calc(.375rem * var(--k-u-radius));
+  --k-r: calc(.5rem * var(--k-u-radius)); --k-r-lg: calc(.75rem * var(--k-u-radius)); --k-cut: calc(.4375rem * var(--k-u-radius));
+}
+/* scale: text and spacing size; stays a % of the user's browser setting */
+html[data-k-custom~="scale"] { font-size: calc(100% * var(--k-u-scale)) }
+html[data-os="mac"][data-k-custom~="scale"] { font-size: calc(87.5% * var(--k-u-scale)) }

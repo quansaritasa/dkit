@@ -33,6 +33,7 @@ test:
 	python3 -m unittest discover -s tests -p "*_test.py"
 
 # Serve the gallery on a fixed port no other local app uses, and open it. Usage: make gallery [GALLERY_PORT=47821]
+# It serves web files live from disk; the page applies CSS edits in place and reloads on JS/HTML edits. Windows: pwsh scripts/gallery.ps1
 GALLERY_PORT ?= 47821
 gallery:
 	@lsof -nP -iTCP:$(GALLERY_PORT) -sTCP:LISTEN >/dev/null && { echo "port $(GALLERY_PORT) is busy: set GALLERY_PORT=..."; exit 1; } || true

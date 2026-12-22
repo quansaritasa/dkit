@@ -3,6 +3,7 @@
 // backend:  call, on, transportName, setTransport, electronTransport, tauriTransport, wailsTransport, httpTransport
 // os:       os ("mac" | "win" | "linux" | "other"); also sets <html data-os>, which scales the root font on macOS
 // core:     el, mods, icon, btn, iconBtn, caret, copyBtn, busy, dialog, confirm, theme, markdown, store, fmtDur, fmtNum, statusClass, statusPill
+// custom:   custom.set({ accent, bg, panel, text, head, line, bw, depth, radius, scale }), custom.get(), custom.reset(), custom.css() (overrides on top of any skin; css/custom.css)
 // toast:    toast, toast.config({ position, ms })
 // controls: menu, dropdown, contextMenu, popover, combobox, combochip, filter, drawer, table, pagination, rating, avatar, bubble, bounce (opt-in press spring) (+ delegated ripple/toggle/swap/segmented/tabs/sort/range)
 // calendar: calendar (month grid, optional range), datepicker, daterange (select-style trigger + popover calendar); all take min / max / disabled; ISO "YYYY-MM-DD" values
@@ -26,6 +27,7 @@ export { el, mods, icon, iconNames, btn, iconBtn, caret, busy } from "./js/base/
 export * from "./js/base/format.js";
 export * from "./js/base/store.js";
 export * from "./js/services/theme.js";
+export * from "./js/services/custom.js";
 export * from "./js/services/dialog.js";
 export * from "./js/services/clipboard.js";
 export * from "./js/services/markdown.js";

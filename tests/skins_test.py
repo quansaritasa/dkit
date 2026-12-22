@@ -75,6 +75,8 @@ class Skins(unittest.TestCase):
         imports = re.findall(r'@import url\("css/([^"]+)"\)\s*(layer\([\w.]+\))?', (WEB / "kit.css").read_text(encoding="utf-8"))
         names = [n for n, _ in imports]
         tail = imports[names.index("hud.css") + 1:]
+        self.assertEqual(tail[-1], ("custom.css", "layer(dkit.custom)"), "user overrides load after every skin")
+        tail = tail[:-1]
         self.assertEqual(sorted(n for n, _ in tail), sorted(f.name for f in ALL))
         for n, layer in tail:
             self.assertEqual(layer, "layer(dkit.skin)", n)

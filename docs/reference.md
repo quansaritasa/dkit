@@ -360,6 +360,8 @@ Set `data-skin="geo"` on `<html>` or any container to re-skin every control: out
 
 Add a skin: one file `css/skin-<name>.css`, tokens first in a bare `[data-skin="<name>"]` block (custom properties only), then rules whose every selector starts with `[data-skin="<name>"]`; import it after `hud.css` in `kit.css` under `layer(dkit.skin)`. `tests/skins_test.py` guards every skin with no edits; add the `<option>` to the gallery skin switch so `gallery_skin_test` renders it.
 
+User overrides on top of any skin: `kit.custom.set({ accent: "#e11d48", panel: "#fff7ed", bw: 2, depth: 3 })`. Keys: `text`, `bg`, `panel`, `head`, `accent`, `line` (CSS colours), `bw`, `depth` (px; depth = the panel shadow's largest y offset), `radius`, `scale` (multipliers; 1 = classic). It writes `--k-u-<key>` on `<html>` and lists the keys in `data-k-custom`; `css/custom.css` (layer `dkit.custom`, imported last) maps them onto the kit tokens and each skin's own accent, so they win over every skin. Saved in `localStorage` key `kit-custom` and applied on load; `custom.reset()` clears it, and `custom.css()` returns the same overrides as static CSS to ship instead.
+
 Decision: a skin is a separate file that sets only the shape and behaviour tokens, so controls stay untouched and the classic look is the token defaults. `clip-path` clips the outer glow and the focus ring of the element it cuts, so chamfered controls carry glow as an inset shadow and border colour, and only unclipped surfaces use `--k-glow`; containers whose dropdown, tooltip or ring must overflow are never clipped. Reduced motion sets `animation: none` on the glow pulse, because the global rule only shortens it to 1ms, which would still flicker.
 
 ## Agent reply (`kit.reply`, `go/reply`)

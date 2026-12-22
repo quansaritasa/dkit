@@ -19,8 +19,8 @@ TEXT_X = """e => { const t = [...e.querySelectorAll('*')].concat(e).flatMap(n =>
 SHIFTS = (0, .25, .5, .75)
 # The vtable head sits in its own scroller layer, snapped on its own, so even the average still moves by up to
 # 1 CSS px with the page's width and height; its cells get that much slack (device px, at 2x).
-SLACK = {".k-table th >> nth=1": 1, ".k-vtable-th >> nth=1": 2}
-CELLS = (".k-table th >> nth=1", ".k-vtable-th >> nth=1")  # not the first cell: a rounded frame curves into the corner one
+SLACK = {".k-table th >> nth=1": 1, ".k-vtable-th >> nth=1": 2, "#demo-reply th >> nth=1": 1}
+CELLS = (".k-table th >> nth=1", ".k-vtable-th >> nth=1", "#demo-reply th >> nth=1")  # not the first cell: a rounded frame curves into the corner one; the reply one is a k-table-compact
 
 
 def offset(png, x0, x1, bt, bb):
@@ -45,7 +45,7 @@ class TableHeadCenter(Server):
                 page.goto(self.url.replace("/#", f"/gallery.html?skin={skin}#"))
                 page.wait_for_selector("#demo-dtree")
                 for sel in CELLS:
-                    with self.subTest(skin=skin, cell=sel.split()[0]):
+                    with self.subTest(skin=skin, cell=sel.split(" >>")[0]):
                         el, ds = page.locator(sel), []
                         for shift in SHIFTS:
                             page.evaluate(f"document.body.style.paddingTop = '{shift}px'")

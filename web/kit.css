@@ -1,9 +1,9 @@
-/* kit.css — load this one file. Order matters: tokens first, effects before components, skins last.
-   Layered under @layer dkit.tokens, dkit.kit, dkit.skin so unlayered app CSS always overrides kit rules cleanly.
+/* kit.css — load this one file. Order matters: tokens first, effects before components, skins, then user overrides (custom.css) last.
+   Layered under @layer dkit.tokens, dkit.kit, dkit.skin, dkit.custom so unlayered app CSS always overrides kit rules cleanly.
    Naming: k-<control> · k-<control>-<modifier> · k-fx-<effect> · tokens --k-<group>-<name>.
    States are native/ARIA only (:hover :active :focus-visible :disabled [aria-pressed] [aria-busy] [aria-invalid] [aria-selected] [aria-current]).
    App CSS should use var(--k-*) tokens, never raw colors. */
-@layer dkit.tokens, dkit.kit, dkit.skin;
+@layer dkit.tokens, dkit.kit, dkit.skin, dkit.custom;
 @import url("css/tokens.css") layer(dkit.tokens);
 @import url("css/base.css") layer(dkit.kit);
 @import url("css/layout.css") layer(dkit.kit);
@@ -35,3 +35,4 @@
 @import url("css/skin-ink-ctl.css") layer(dkit.skin);
 @import url("css/skin-wire.css") layer(dkit.skin);
 @import url("css/skin-wire-ctl.css") layer(dkit.skin);
+@import url("css/custom.css") layer(dkit.custom);
