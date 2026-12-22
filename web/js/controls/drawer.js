@@ -32,7 +32,7 @@ export function drawer({ title = "", body = "", side = "left", width, height, re
   let closed = false;
   const key = (e) => {
     if (document.querySelector("dialog:modal")) return; // the dialog on top takes Escape and Tab
-    if (e.key === "Escape") return close();
+    if (e.key === "Escape") return panel.querySelector(".mermaid-fullscreen-overlay") ? undefined : close(); // Esc closes md-editor's full-screen chart first
     if (e.key !== "Tab") return;
     const list = [...panel.querySelectorAll(FOCUSABLE)].filter((n) => !n.closest("[hidden]"));
     if (!list.length) { e.preventDefault(); panel.focus(); return; }

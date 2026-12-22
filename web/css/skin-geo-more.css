@@ -134,6 +134,7 @@
 [data-skin="geo"] .k-menu { clip-path: var(--k-clip); box-shadow: inset 0 0 .5rem color-mix(in srgb, var(--k-geo-c) 30%, transparent) }
 /* other popups (dialog, window, popover, drawer, toast) share the menu frame: chamfer, inner glow, diagonal edge lines. clip-path would cut the outer glow and pop shadow, so those give way to the inner glow */
 [data-skin="geo"] :is(.k-dialog, .k-win, .k-popover, .k-drawer-panel, .k-toast) { clip-path: var(--k-clip); box-shadow: inset 0 0 .5rem color-mix(in srgb, var(--k-geo-c) 30%, transparent) }
+[data-skin="geo"] :is(.k-dialog, .k-win, .k-popover, .k-drawer-panel):has(.mermaid-fullscreen-overlay) { clip-path: none } /* a clip-path clips fixed children too: md-editor's full-screen chart would show only inside the panel */
 [data-skin="geo"] .k-toast { position: relative }
 /* the open animation scales the dialog; its own layer keeps the clipped buttons painted at the final position (a right border was left half drawn until hover) */
 [data-skin="geo"] .k-dialog[open] { will-change: transform }
