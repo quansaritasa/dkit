@@ -34,14 +34,15 @@ class PanelShadow(Server):
                     page.close()
 
     def test_chat_log_leaves_room_for_bubble_shadow(self):
-        """k-chat-log scrolls, so it clips at its padding edge: 8px cut the right side off the user's bubble shadow."""
+        """k-chat-log scrolls, so it clips at its padding edge: 8px cut the right side off the user's bubble shadow.
+        Layout snaps to 1/64 px, so 16px of room can read 15.984; the check allows that rounding, not less room."""
         page = self.browser.new_page(viewport={"width": 1280, "height": 900})
         try:
             page.goto(self.url.replace("/#", "/gallery.html?skin=soft#"))
             page.wait_for_selector("#demo-chatbox .k-bubble-me")
             gap = page.evaluate("""() => { const l = document.querySelector('#demo-chatbox .k-chat-log'), b = l.querySelector('.k-bubble-me');
               return l.getBoundingClientRect().right - (l.offsetWidth - l.clientWidth) - b.getBoundingClientRect().right }""")
-            self.assertGreaterEqual(gap, 16, "the user's bubble sits too close to the chat log's clipping edge")
+            self.assertGreaterEqual(gap, 16 - 1 / 32, "the user's bubble sits too close to the chat log's clipping edge")
             outer = page.evaluate(OUTER, "#demo-chatbox .k-bubble-me, #demo-reply .k-tasks")
             self.assertEqual(len(set(outer)), 1, f"bubble shadow differs from the panel shadow: {outer}")
         finally:
