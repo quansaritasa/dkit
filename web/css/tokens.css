@@ -165,6 +165,7 @@
   --k-surface-style: fill; --k-ctl-bg: var(--k-surface); /* fill | outline: an outline skin sets --k-ctl-bg: transparent */
   --k-bw: 1px; --k-bw-strong: 1.5px; --k-border: var(--k-line); --k-border-strong: var(--k-line-strong); /* border width and colour */
   --k-glow: 0 0 0 0 transparent; /* resting glow (a shadow list, never "none") */
+  --k-btn-sh: 0 0 0 0 transparent; --k-btn-hi: 0 0 0 0 transparent; /* framed button at rest: outer shadow, top highlight on solid intents. None on classic: a blurred shadow or inner line hugging the 1px border smears it at 125-150% scaling */
   --k-focus-w: 3px; --k-focus-color: var(--k-accent-ring); /* focus ring width and colour for check, radio, switch */
   --k-ease-ctl: ease; /* easing for control transitions; --k-ease stays for transforms */
 

@@ -22,10 +22,11 @@
 [data-skin="soft"] .k-tabs-boxed { border-radius: var(--k-r-pill); border-color: transparent }
 [data-skin="soft"] .k-tabs-boxed .k-tab { border-radius: var(--k-r-pill) }
 /* table: a tinted rounded header band, hairline rows */
-[data-skin="soft"] .k-table-wrap { border-color: transparent; box-shadow: var(--k-shadow-xs) }
+[data-skin="soft"] .k-table-wrap { border-color: transparent; box-shadow: var(--k-shadow-sm) }
+[data-skin="soft"] .k-reply-head { box-shadow: var(--k-shadow-sm) } /* no frame in soft: shadow only, like the other panels */
 [data-skin="soft"] .k-table th { text-transform: none; letter-spacing: 0; font-size: var(--k-fs-md); font-weight: 600; color: var(--k-ink); border-bottom-width: 0 } /* no rule, not a clear one: a clear 1px rule still takes space and lifts the text off centre */
 [data-skin="soft"] .k-table td { border-bottom-color: var(--k-line) }
-[data-skin="soft"] .k-vtable { border-color: transparent; box-shadow: var(--k-shadow-xs) }
+[data-skin="soft"] .k-vtable { border-color: transparent; box-shadow: var(--k-shadow-sm) }
 [data-skin="soft"] .k-vtable-th { text-transform: none; letter-spacing: 0; font-weight: 600 }
 /* status: rounder alerts without a frame, softer badges */
 [data-skin="soft"] .k-alert { border-color: transparent; border-radius: var(--k-r) }

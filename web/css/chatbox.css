@@ -1,7 +1,7 @@
 /* chatbox.css — kit.chatbox: header, scrolling message list, composer. The box fills its parent. */
 .k-chat { display: flex; flex-direction: column; gap: var(--k-s-2); height: 100%; min-height: 0; min-width: 0 }
 .k-chat-head { align-items: center; flex-wrap: wrap }
-.k-chat-log { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: var(--k-s-3); padding: var(--k-s-2) }
+.k-chat-log { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: var(--k-s-3); padding: var(--k-s-3) var(--k-s-4) } /* room for the bubble shadow: a scroller clips it at its padding edge */
 .k-chat-log > * { flex: none; min-width: 0 }
 .k-chat-user { white-space: pre-wrap; overflow-wrap: anywhere }
 .k-chat-bot { overflow-wrap: anywhere; white-space: pre-wrap }

@@ -25,7 +25,10 @@
 [data-skin="ink"] .k-tab[aria-selected="true"] { color: var(--k-ink-c); text-decoration: underline wavy var(--k-ink-c); text-underline-offset: .3125rem; text-decoration-thickness: 1px }
 [data-skin="ink"] .k-tabs-pills .k-tab[aria-selected="true"] { background: var(--k-ink-c); color: var(--k-surface); text-decoration: none; border-radius: var(--k-ink-wob); box-shadow: none }
 /* table: small-caps header on a blue wash, double rule under it, dashed rows */
-[data-skin="ink"] .k-table-wrap, [data-skin="ink"] .k-vtable { border-radius: var(--k-ink-wob-lg); border-color: var(--k-ink-pen); box-shadow: none }
+[data-skin="ink"] .k-table-wrap, [data-skin="ink"] .k-vtable { border-radius: var(--k-ink-wob-lg); border-color: var(--k-ink-pen) }
+/* log and reply head: pen frame and offset shadow, like the other panels */
+[data-skin="ink"] .k-log { border: var(--k-bw) solid var(--k-ink-pen); border-radius: var(--k-ink-wob-lg) }
+[data-skin="ink"] .k-reply-head { border-radius: var(--k-ink-wob-lg); box-shadow: inset 0 0 0 var(--k-bw) var(--k-ink-pen), var(--k-shadow-sm) }
 [data-skin="ink"] .k-table th { font-variant: small-caps; text-transform: none; letter-spacing: .04em; font-size: var(--k-fs-md); border-bottom: .1875rem double var(--k-ink-pen); padding-top: calc(var(--k-s-2) + .1875rem) } /* the extra top pad balances the thick rule, so the text sits in the middle of the band */
 [data-skin="ink"] .k-table-compact th { padding-top: calc(var(--k-s-1) + .1875rem) }
 [data-skin="ink"] .k-table td { border-bottom-style: dashed }

@@ -19,12 +19,12 @@
   position: relative; display: inline-flex; align-items: center; justify-content: center; gap: var(--k-s-2);
   height: var(--k-btn-h, var(--k-h)); padding: 0 var(--k-btn-px, var(--k-s-3)); appearance: none; border-style: solid; border-width: var(--k-bw, 1px); --k-rest-line: var(--k-border); border-color: var(--k-rest-line); --k-ring-line: var(--k-rest-line); border-radius: var(--k-btn-radius, var(--k-r)); clip-path: var(--k-clip);
   background: var(--k-surface); color: var(--k-ink); font-size: var(--k-btn-fs, var(--k-fs-md)); font-weight: 500; letter-spacing: -.005em;
-  --k-btn-shadow: var(--k-shadow-xs); box-shadow: var(--k-btn-shadow), 0 0 0 0 transparent, 0 0 0 var(--k-fx-ring-w) transparent; cursor: pointer; white-space: nowrap; user-select: none; text-decoration: none;
+  --k-btn-shadow: var(--k-btn-sh); box-shadow: var(--k-btn-shadow), 0 0 0 0 transparent, 0 0 0 var(--k-fx-ring-w) transparent; cursor: pointer; white-space: nowrap; user-select: none; text-decoration: none;
 }
 .k-btn:hover:not(:disabled, [aria-disabled="true"]) { background: var(--k-soft); border-color: var(--k-line-strong); color: var(--k-ink) }
 .k-btn:disabled, .k-btn[aria-disabled="true"] { opacity: .45; cursor: not-allowed; box-shadow: none }
 /* intent without a style = solid */
-.k-btn:is(.k-btn-primary, .k-btn-success, .k-btn-warn, .k-btn-danger, .k-btn-info, .k-btn-neutral) { background: var(--k-c); --k-rest-line: color-mix(in srgb, var(--k-c) 88%, var(--k-ink)); color: var(--k-c-ink); font-weight: 550; --k-btn-shadow: var(--k-shadow-xs), var(--k-inset-hi) }
+.k-btn:is(.k-btn-primary, .k-btn-success, .k-btn-warn, .k-btn-danger, .k-btn-info, .k-btn-neutral) { background: var(--k-c); --k-rest-line: color-mix(in srgb, var(--k-c) 88%, var(--k-ink)); color: var(--k-c-ink); font-weight: 550; --k-btn-shadow: var(--k-btn-sh), var(--k-btn-hi) }
 .k-btn:is(.k-btn-primary, .k-btn-success, .k-btn-warn, .k-btn-danger, .k-btn-info, .k-btn-neutral):hover:not(:disabled, [aria-disabled="true"]) { background: var(--k-c-hover); border-color: var(--k-c-hover); color: var(--k-c-ink) }
 /* styles */
 .k-btn.k-btn-outline { background: var(--k-surface); --k-rest-line: var(--k-c-line); color: var(--k-c-text) }

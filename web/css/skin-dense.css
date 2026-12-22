@@ -2,6 +2,7 @@
    hairline frames, no elevation, quick transitions. Density is set through the size tokens only: no control rule sets a size.
    Tokens only; rules live in skin-dense-ctl.css. */
 [data-skin="dense"] {
+  --k-btn-sh: var(--k-shadow-xs); --k-btn-hi: var(--k-inset-hi); /* keeps dense's solid-button highlight (classic drops it) */
   --k-dense-c: light-dark(var(--k-accent), var(--k-accent-text)); /* accent: the theme's, lighter text tone on dark themes */
   --k-corner: round; --k-cut: .25rem; --k-clip: none;
   --k-surface-style: fill; --k-ctl-bg: var(--k-surface);
