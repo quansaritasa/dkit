@@ -53,7 +53,7 @@ button.k-meter:hover, a.k-meter:hover { border-color: var(--k-line-strong); box-
 /* ---------- Table: k-table [k-table-striped] [k-table-hover] [k-table-compact] [k-table-sticky] (bounds its k-table-wrap to --k-table-h, default 70dvh, so the header has a scroller to stick to); th[aria-sort] for sortable. Header bg: --k-thead-bg (default accent 10% on surface), set on :root, a theme, or any ancestor ---------- */
 .k-table-wrap { overflow: auto; border: var(--k-bw) solid var(--k-border); border-radius: var(--k-r-lg); background: var(--k-surface); box-shadow: var(--k-shadow-sm) }
 .k-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: var(--k-fs-md); color: var(--k-text) }
-.k-table th { text-align: left; font-size: var(--k-fs-xs); font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--k-ink); background: var(--k-thead-bg, color-mix(in srgb, var(--k-accent) 10%, var(--k-surface))); padding: var(--k-s-2) var(--k-s-3); border-bottom: var(--k-bw) solid var(--k-border); white-space: nowrap; height: var(--k-head-h); box-sizing: border-box; text-box: trim-both cap alphabetic } /* trim to cap height and baseline: the text centres by its letters, whatever the font metrics */
+.k-table th { text-align: left; font-size: var(--k-fs-xs); font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--k-ink); background: var(--k-thead-bg, color-mix(in srgb, var(--k-accent) 10%, var(--k-surface))); padding: calc(var(--k-s-2) + .0625rem) var(--k-s-3) var(--k-s-2); border-bottom: var(--k-bw) solid var(--k-border); white-space: nowrap; height: var(--k-head-h); box-sizing: border-box; text-box: trim-both cap alphabetic } /* trim to cap height and baseline: the text centres by its letters, whatever the font metrics; the 1px extra top pad balances the bottom rule */
 .k-table td { padding: var(--k-s-2) var(--k-s-3); border-bottom: var(--k-bw) solid var(--k-border) }
 .k-table tr:last-child td { border-bottom: 0 }
 .k-table .k-num { text-align: right; font-variant-numeric: tabular-nums }
@@ -61,6 +61,7 @@ button.k-meter:hover, a.k-meter:hover { border-color: var(--k-line-strong); box-
 .k-table-hover tbody tr { transition: background var(--k-fx-speed) var(--k-ease-ctl) }
 .k-table-hover tbody tr:hover td { background: var(--k-soft) }
 .k-table-compact th, .k-table-compact td { padding: var(--k-s-1) var(--k-s-3) }
+.k-table-compact th { padding-top: calc(var(--k-s-1) + .0625rem) }
 .k-table-wrap:has(> .k-table-compact), .k-table-compact { --k-head-h: var(--k-head-h-compact) } /* compact rows are ~h-sm tall: a full header bar would dwarf them */
 .k-table-wrap:has(.k-table-sticky), .k-table-wrap.k-table-sticky { max-height: var(--k-table-h, 70dvh); scroll-padding-top: var(--k-head-h) }
 .k-table-sticky thead th { position: sticky; top: 0; z-index: 1 }
