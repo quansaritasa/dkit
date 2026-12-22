@@ -78,6 +78,7 @@ flowchart TB
 | `web/color/` | Go `…/dkit/web/color`; npm `@quansaritasa/dkit/color/*` | — | Optional color-picker pack (~73 KB) |
 | `web/inspector/` | Go `…/dkit/web/inspector`; npm `@quansaritasa/dkit/inspector/*` | — | Optional ui-inspector pack (~325 KB); `kit.js` binds Ctrl/Cmd + Shift + `,` or Ctrl/Cmd + `\` when its script is loaded |
 | `go/kit/` | Go `github.com/quansaritasa/dkit/go/kit` | Go 1.24, stdlib | Router, events, asset overlay, browser dev server |
+| `go/filelist/` | Go `github.com/quansaritasa/dkit/go/filelist` | Go 1.24, stdlib | File browser arranging, no I/O: `Kind`/`TypeKey` of a name, 8 sort modes (`name`, `mtime`, `btime`, `size` × asc/desc, natural name order), the Types filter (`TypeOK`, `ToggleType`, `IsolateType`, `ToggleAll`) and `Arrange(entries, Opts{Group, Sort, Types}, nameMatch, contentHits)` grouping by folder, date, type or flat. Type keys match `kit.js` `FILE_GLYPHS` |
 | `go/kitwails/` | Go module `github.com/quansaritasa/dkit/go/kitwails` | Go 1.26, Wails v3.0.0 | `kitwails.Run(app, opts)`: window, tray, bound `Bridge`, events |
 | `hosts/electron/` | npm `@quansaritasa/dkit-electron` | Electron | `Router`, `attach(router, ipcMain)`, `emitter(webContents)`, `serve()` for `app://`, `preload.cjs` |
 | `hosts/tauri/` | crate `dkit-tauri` | Tauri 2 (feature `tauri`) | `Router` (`handle`, `bind`), `dkit_call` command |

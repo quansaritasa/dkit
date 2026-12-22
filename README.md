@@ -74,6 +74,7 @@ Packages:
 | `web/` | The kit: `kit.css`, `kit.js`, layered `css/` and `js/` |
 | `web/md/`, `web/inspector/`, `web/color/`, `web/qr/` | Vendored packs. Fix upstream, never edit here |
 | `go/kit/`, `go/kitwails/` | Go router, dev server, and Wails v3 window |
+| `go/filelist/` | File browser sort, group and Types filter (pure Go) |
 | `hosts/electron/`, `hosts/tauri/` | Electron and Tauri hosts |
 | `templates/` | Starters for Wails, Electron, Tauri and Vite + React |
 | `bench/`, `tests/` | Cross-runtime benchmarks and Chromium tests |
