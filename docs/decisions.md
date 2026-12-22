@@ -5,6 +5,7 @@ dkit has no north star of its own; it follows `../dcoder/north-star.md` (its mai
 
 | Date | Decision | Reason | Rule |
 |---|---|---|---|
+| 2026-12-22 | `table_head_center_test` averages four quarter-px shots; `.k-vtable-th` gets 1px slack; dense `.k-table th` gets 1px more top pad | The vtable head is its own snapped scroller layer, so its reading moves up to 1px with page size even averaged; the four-shot average showed dense headers 0.75px high in every layout | 4 |
 | 2026-12-22 | Commit only this task's gallery/test/CSS changes; leave the uncommitted `kit.custom` work (and its hunks in shared files) out | The task did not create it, and it may not be finished; the owner commits it when ready | 5 |
 | 2026-12-22 | ink `.k-vtable-th` gets `padding-bottom: var(--k-s-0)`; soft `.k-table th` drops its clear bottom rule (`border-bottom-width: 0`) | With the averaged test they read +0.75px and -0.75px off centre; each fix is one line on the scale | 4 |
 | 2026-12-22 | `table_head_center_test` averages two shots half a CSS px apart | Glyphs snap to device pixels, so one shot reads up to 1px off depending on where the cell lands; any gallery change above the table flipped the result | 4 |
