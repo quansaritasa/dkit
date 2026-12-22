@@ -23,21 +23,21 @@ DEFAULTS = {
 
 class SkinTokens(unittest.TestCase):
     def test_default_values_unchanged(self):
-        css = (CSS / "tokens.css").read_text()
+        css = (CSS / "tokens.css").read_text(encoding="utf-8")
         for name, want in DEFAULTS.items():
             m = re.search(re.escape(name) + r":\s*([^;]+);", css)
             self.assertIsNotNone(m, name)
             self.assertEqual(m.group(1).strip(), want, name)
 
     def test_controls_read_tokens(self):
-        css = (CSS / "controls.css").read_text()
+        css = (CSS / "controls.css").read_text(encoding="utf-8")
         for tok in ("--k-bw", "--k-border", "--k-clip", "--k-ctl-bg", "--k-focus-w", "--k-ease-ctl"):
             self.assertIn(f"var({tok}", css, tok)
         self.assertNotIn("1px solid var(--k-line)", css)
 
     def test_file_sizes(self):
         for f in CSS.glob("*.css"):
-            self.assertLessEqual(len(f.read_text().splitlines()), 200, f.name)
+            self.assertLessEqual(len(f.read_text(encoding="utf-8").splitlines()), 200, f.name)
 
 
 if __name__ == "__main__":

@@ -20,14 +20,14 @@ CS = "sel => getComputedStyle(document.querySelector(sel)).%s"
 
 class HudStatic(unittest.TestCase):
     def test_css_rules(self):
-        css = (WEB / "css/hud.css").read_text()
+        css = (WEB / "css/hud.css").read_text(encoding="utf-8")
         self.assertNotIn("border-radius", css)
         self.assertEqual([v for v in re.findall(r"[\d.]+px", css) if v not in ("1px", "2px")], [])
         self.assertLessEqual(len(css.splitlines()), 200)
-        self.assertIn("css/hud.css", (WEB / "kit.css").read_text())
+        self.assertIn("css/hud.css", (WEB / "kit.css").read_text(encoding="utf-8"))
 
     def test_gallery_template(self):
-        html = (ROOT / "templates/wails/web/gallery.html").read_text()
+        html = (ROOT / "templates/wails/web/gallery.html").read_text(encoding="utf-8")
         for c in ("k-hud-panel", "k-hud-tag", "k-hud-lead", "k-hud-link"):
             self.assertIn(c, html)
 

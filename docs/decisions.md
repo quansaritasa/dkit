@@ -5,6 +5,13 @@ dkit has no north star of its own; it follows `../dcoder/north-star.md` (its mai
 
 | Date | Decision | Reason | Rule |
 |---|---|---|---|
+| 2026-12-22 | Commit only this task's gallery/test/CSS changes; leave the uncommitted `kit.custom` work (and its hunks in shared files) out | The task did not create it, and it may not be finished; the owner commits it when ready | 5 |
+| 2026-12-22 | ink `.k-vtable-th` gets `padding-bottom: var(--k-s-0)`; soft `.k-table th` drops its clear bottom rule (`border-bottom-width: 0`) | With the averaged test they read +0.75px and -0.75px off centre; each fix is one line on the scale | 4 |
+| 2026-12-22 | `table_head_center_test` averages two shots half a CSS px apart | Glyphs snap to device pixels, so one shot reads up to 1px off depending on where the cell lands; any gallery change above the table flipped the result | 4 |
+| 2026-12-22 | Moved the gallery's Display section to `gallery-display.js` | `gallery.js` was 258 lines; the 200-line rule. Same helper-passing shape as `gallery-popups.js` | 1, 3 |
+| 2026-12-22 | Every `read_text()` in `tests/` passes `encoding="utf-8"` | Windows defaults to cp1252 and the sources hold UTF-8 (…, ←); smallest fix, no behavior change elsewhere | 4 |
+| 2026-12-22 | Chat error rows use `k-alert k-alert-danger`, no new `k-alert-soft` rule | `.k-alert` is already soft; a rule would be dead CSS | 4 |
+| 2026-12-22 | Gallery chat demos run on a scripted in-page backend, not `kit.BindChat` | The starter app binds no chat routes; the gallery already fakes folderpicker/remote routes the same way | 3 |
 | 2026-12-21 | Commit on `main`; no push, no tag | North star: commit on the current branch, `main` included; never publish a release. Push stays the owner's call | 1 |
 | 2026-12-21 | Use dcoder's north star for dkit | dkit has none; dcoder is the main dkit host and its file sets the dkit rules (build in dkit first, 200-line files, tests) | 3 |
 | 2026-12-21 | Removed `.k-dialog-title`, `.k-dialog-bar`, `.k-dialog-grip`, `.k-drawer-head` and geo's mono-caps dialog title | One head class (`k-win-head`) means every skin styles all four the same; keeping the old classes would be dead CSS | 4 |

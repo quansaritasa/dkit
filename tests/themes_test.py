@@ -6,7 +6,7 @@ import re
 import unittest
 from pathlib import Path
 
-CSS = (Path(__file__).resolve().parent.parent / "web" / "css" / "tokens.css").read_text()
+CSS = (Path(__file__).resolve().parent.parent / "web" / "css" / "tokens.css").read_text(encoding="utf-8")
 THEMES = re.search(r'--k-themes:\s*"([^"]+)"', CSS).group(1).split()
 DARK = {"dark", "midnight", "charcoal"}
 NEED = ["bg", "surface", "raised", "soft", "sunken", "ink", "text", "muted", "faint", "line", "line-strong", "accent-soft"]

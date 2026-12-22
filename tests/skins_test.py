@@ -20,7 +20,7 @@ ALL = [f for fs in SKINS.values() for f in fs]
 class Skins(unittest.TestCase):
     def each(self):
         """(name, files, stripped css) per skin; callers open their own subTest."""
-        return [(n, fs, strip("".join(f.read_text() for f in fs))) for n, fs in SKINS.items()]
+        return [(n, fs, strip("".join(f.read_text(encoding="utf-8") for f in fs))) for n, fs in SKINS.items()]
 
     def test_skins_exist(self):
         self.assertIn("geo", SKINS)
@@ -30,7 +30,7 @@ class Skins(unittest.TestCase):
             with self.subTest(skin=name):
                 s = scope(name)
                 for f in files:
-                    for pre, _, _, kf in blocks(strip(f.read_text())):
+                    for pre, _, _, kf in blocks(strip(f.read_text(encoding="utf-8"))):
                         if kf:
                             continue
                         if pre.startswith("@"):
@@ -44,17 +44,17 @@ class Skins(unittest.TestCase):
         for name, files, _ in self.each():
             with self.subTest(skin=name):
                 for f in files:
-                    for pre, body, _, _ in blocks(strip(f.read_text())):
+                    for pre, body, _, _ in blocks(strip(f.read_text(encoding="utf-8"))):
                         if pre == scope(name):
                             for decl in filter(str.strip, body.split(";")):
                                 self.assertTrue(decl.strip().startswith("--"), f"{f.name}: {decl.strip()}")
 
     def test_classes_exist_in_kit(self):
-        others = "".join(f.read_text() for f in CSS.glob("*.css") if f not in ALL)
+        others = "".join(f.read_text(encoding="utf-8") for f in CSS.glob("*.css") if f not in ALL)
         for name, files, _ in self.each():
             with self.subTest(skin=name):
                 for f in files:
-                    for cls in set(re.findall(r"\.(k-[a-z][\w-]*)", strip(f.read_text()))):
+                    for cls in set(re.findall(r"\.(k-[a-z][\w-]*)", strip(f.read_text(encoding="utf-8")))):
                         if not cls.startswith(f"k-{name}-"):
                             self.assertRegex(others, r"\." + re.escape(cls) + r"(?![\w-])", f"{f.name}: .{cls}")
 
@@ -72,7 +72,7 @@ class Skins(unittest.TestCase):
 
     def test_imported_last_in_skin_layer(self):
         """Every skin file is imported after hud.css, in layer dkit.skin, each skin's files together."""
-        imports = re.findall(r'@import url\("css/([^"]+)"\)\s*(layer\([\w.]+\))?', (WEB / "kit.css").read_text())
+        imports = re.findall(r'@import url\("css/([^"]+)"\)\s*(layer\([\w.]+\))?', (WEB / "kit.css").read_text(encoding="utf-8"))
         names = [n for n, _ in imports]
         tail = imports[names.index("hud.css") + 1:]
         self.assertEqual(sorted(n for n, _ in tail), sorted(f.name for f in ALL))
@@ -98,7 +98,7 @@ class Skins(unittest.TestCase):
         for name, files, _ in self.each():
             with self.subTest(skin=name):
                 for f in files:
-                    text = f.read_text()
+                    text = f.read_text(encoding="utf-8")
                     self.assertLessEqual(len(text.splitlines()), 200, f.name)
                     code = strip(text)
                     for m in re.finditer(r"(?<![\w.#-])(\d+(?:\.\d+)?)px\b", code):

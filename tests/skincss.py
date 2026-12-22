@@ -58,6 +58,6 @@ def blocks(css, depth=0, kf=False):
 
 def token(name, tok):
     """Value a skin sets for a token in its bare block, or None."""
-    css = strip("".join(f.read_text() for f in skins()[name]))
+    css = strip("".join(f.read_text(encoding="utf-8") for f in skins()[name]))
     m = re.search(re.escape(scope(name)) + r" \{[^}]*?" + re.escape(tok) + r":\s*([^;}]+)", css)
     return m and m.group(1).strip()

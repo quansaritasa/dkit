@@ -11,7 +11,7 @@ from kitpage import WEB
 
 class BtnBorder(unittest.TestCase):
     def test_longhands_and_appearance(self):
-        css = (WEB / "css" / "controls.css").read_text()
+        css = (WEB / "css" / "controls.css").read_text(encoding="utf-8")
         body = re.search(r"^\.k-btn \{(.*?)\n\}", css, re.S | re.M).group(1)
         self.assertIn("appearance: none", body)
         self.assertIn("border-style: solid", body)

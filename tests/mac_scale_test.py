@@ -7,8 +7,8 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent / "web" / "css"
-TOKENS = (ROOT / "tokens.css").read_text()
-BASE = (ROOT / "base.css").read_text()
+TOKENS = (ROOT / "tokens.css").read_text(encoding="utf-8")
+BASE = (ROOT / "base.css").read_text(encoding="utf-8")
 BLOCK = re.search(r'html\[data-os="mac"\]\s*\{(.*?)\}', BASE, re.S)
 assert BLOCK is not None, 'html[data-os="mac"] rule missing from base.css'
 SPACING = BLOCK.group(1)

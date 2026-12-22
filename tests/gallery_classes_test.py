@@ -10,11 +10,11 @@ INTENT = re.compile(r"-(success|warn|danger|info|primary)$")  # styled by [class
 
 class GalleryClasses(unittest.TestCase):
     def test_classes_have_rules(self):
-        css = "\n".join(p.read_text() for p in (ROOT / "web/css").glob("*.css"))
+        css = "\n".join(p.read_text(encoding="utf-8") for p in (ROOT / "web/css").glob("*.css"))
         defined = set(re.findall(r"\.(k-[a-z0-9][a-z0-9-]*)", css))
         used = set()
         for p in [*GALLERY.glob("gallery*.js"), GALLERY / "gallery.html"]:
-            used |= set(re.findall(r"(?<![-\w])(k-[a-z0-9][a-z0-9-]*[a-z0-9])(?![-\w])", p.read_text()))
+            used |= set(re.findall(r"(?<![-\w])(k-[a-z0-9][a-z0-9-]*[a-z0-9])(?![-\w])", p.read_text(encoding="utf-8")))
         missing = sorted(c for c in used if c not in defined and INTENT.sub("", c) not in defined)
         self.assertEqual(missing, [], "gallery uses classes with no CSS rule")
 

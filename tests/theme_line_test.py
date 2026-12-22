@@ -8,7 +8,7 @@ import unittest
 
 from skincss import CSS
 
-TOKENS = (CSS / "tokens.css").read_text()
+TOKENS = (CSS / "tokens.css").read_text(encoding="utf-8")
 MIN = 1.4
 
 

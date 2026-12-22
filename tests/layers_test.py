@@ -16,14 +16,14 @@ class Layers(unittest.TestCase):
     def test_imports_point_down(self):
         bad = []
         for f in JS.rglob("*.js"):
-            for rel in IMPORT.findall(f.read_text()):
+            for rel in IMPORT.findall(f.read_text(encoding="utf-8")):
                 dst = (f.parent / rel).resolve()
                 if JS in dst.parents and layer(dst) > layer(f):
                     bad.append(f"{f.relative_to(JS)} -> {rel}")
         self.assertEqual(bad, [])
 
     def test_files_within_200_lines(self):
-        big = [str(f.relative_to(JS)) for f in JS.rglob("*.js") if len(f.read_text().splitlines()) > 200]
+        big = [str(f.relative_to(JS)) for f in JS.rglob("*.js") if len(f.read_text(encoding="utf-8").splitlines()) > 200]
         self.assertEqual(big, [])
 
 

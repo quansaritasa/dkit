@@ -83,7 +83,7 @@ export function chatLog(node, { onApprove, onLink, empty }) {
       if (m.id) tools.set(m.id, line);
       push(line);
     } else if (m.role === "approval") approval(m);
-    else push(el("div", { className: m.role === "error" ? "k-alert k-alert-soft" : "k-muted k-small", attrs: { role: m.role === "error" ? "alert" : null }, textContent: m.text }));
+    else push(el("div", { className: m.role === "error" ? "k-alert k-alert-danger" : "k-muted k-small", attrs: { role: m.role === "error" ? "alert" : null }, textContent: m.text }));
   }
 
   function clear(note = empty) {
