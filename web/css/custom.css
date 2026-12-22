@@ -30,7 +30,34 @@
   --k-shadow-sm: 0 calc(var(--k-u-depth) / 4) calc(var(--k-u-depth) / 2) var(--k-u-sh), 0 var(--k-u-depth) calc(var(--k-u-depth) * 3) calc(var(--k-u-depth) / -2) var(--k-u-sh2);
   --k-shadow: 0 calc(var(--k-u-depth) / 2) var(--k-u-depth) var(--k-u-sh), 0 calc(var(--k-u-depth) * 2) calc(var(--k-u-depth) * 6) calc(var(--k-u-depth) * -1.5) var(--k-u-sh2);
   --k-shadow-pop: 0 var(--k-u-depth) calc(var(--k-u-depth) * 3) var(--k-u-sh), 0 calc(var(--k-u-depth) * 4) calc(var(--k-u-depth) * 9) calc(var(--k-u-depth) * -1.5) var(--k-u-sh2);
+  --k-shadow-inset: inset 0 calc(var(--k-u-depth) / 4) calc(var(--k-u-depth) / 2) var(--k-u-sh2); /* sunken wells (doc, seg, boxed tabs, file drop, checks) and pressed buttons */
 }
+/* Skins hard-code some shadows (none on dense/wire panels, fixed popup shadows); depth puts the token shadow back on every
+   panel, popup and framed button so the slider reaches them all. --k-glow keeps geo's glow (transparent elsewhere).
+   Geo's chamfered surfaces clip any outer shadow, so there depth grows their inner glow and adds the inset shadow. */
+[data-k-custom~="depth"]:not([data-skin="geo"]) :is(.k-card, .k-stat, .k-navbar, .k-sidebar, .k-list, .k-accordion, .k-tasks, .k-bubble):not(.k-card-flat, .k-set-card, :is(.k-card-hover, .k-fx-lift, .k-fx-glow):hover),
+[data-k-custom~="depth"][data-skin="geo"] .k-card:not(.k-card-flat, .k-set-card, .k-stat, .k-filter, :has(.k-chart), :is(.k-card-hover, .k-fx-lift, .k-fx-glow):hover) { box-shadow: var(--k-glow), var(--k-shadow-sm) }
+[data-k-custom~="depth"]:not([data-skin="geo"]) :is(.k-table-wrap, .k-vtable) { box-shadow: var(--k-shadow-xs) }
+[data-k-custom~="depth"]:not([data-skin="geo"]) :is(.k-menu, .k-popover, .k-dialog, .k-win, .k-toast, .k-drawer-panel, .k-chart-tip) { box-shadow: var(--k-shadow-pop) }
+/* framed buttons at rest: the kit's own shadow list; hover, focus and press keep their skin rules */
+[data-k-custom~="depth"]:not([data-skin="geo"]) .k-btn:not(.k-btn-flat, .k-btn-link, .k-btn-soft, .k-btn-ghost, :disabled, [aria-disabled="true"], :hover, :focus-visible, :active) {
+  box-shadow: var(--k-btn-shadow), 0 0 0 0 transparent, 0 0 0 var(--k-fx-ring-w) transparent;
+}
+/* ink: the pen offset a button presses onto grows with depth (8px depth = the skin's own 2px) */
+[data-k-custom~="depth"][data-skin="ink"] .k-btn:not(.k-btn-flat, .k-btn-link, :active) { --k-btn-shadow: calc(var(--k-u-depth) / 4) calc(var(--k-u-depth) / 4) 0 var(--k-ink-pen) }
+/* geo: chamfered (clip-path) pieces lose any outer shadow, so depth grows their inner glow (--k-u-gg) and adds the inset shadow */
+[data-k-custom~="depth"][data-skin="geo"] { --k-u-gg: calc(.5rem + var(--k-u-depth)) }
+[data-k-custom~="depth"][data-skin="geo"] :is(.k-list, .k-accordion, .k-tasks, .k-navbar, .k-sidebar, .k-bubble, .k-table-wrap, .k-vtable, .k-menu, .k-popover, .k-dialog, .k-win, .k-toast,
+  .k-drawer-panel, .k-chart-tip, .k-card:has(.k-chart), .k-stat, .k-filter, .k-fieldset, .k-file:not(:hover, .k-file-over), .k-dropzone-thumb, .k-item:not([aria-current="true"])) {
+  box-shadow: inset 0 0 var(--k-u-gg) color-mix(in srgb, var(--k-geo-c) 30%, transparent), var(--k-shadow-inset) }
+[data-k-custom~="depth"][data-skin="geo"] :is(.k-item[aria-current="true"], .k-btn:is([aria-pressed="true"], [aria-current="page"]):not(.k-btn-flat, .k-btn-link, :hover, :focus-visible),
+  :is(.k-check, .k-radio, .k-switch):checked:not(:hover, :focus-visible)) { box-shadow: inset 0 0 var(--k-u-gg) color-mix(in srgb, var(--k-geo-c) 40%, transparent), var(--k-shadow-inset) }
+[data-k-custom~="depth"][data-skin="geo"] .k-meter:not(:hover) { box-shadow: inset 0 0 var(--k-u-gg) color-mix(in srgb, var(--k-geo-i) 20%, transparent), var(--k-shadow-inset) }
+[data-k-custom~="depth"][data-skin="geo"] .k-alert { box-shadow: inset 0 0 var(--k-u-gg) color-mix(in srgb, currentColor 25%, transparent), var(--k-shadow-inset) }
+[data-k-custom~="depth"][data-skin="geo"] :is(.k-seg, .k-tabs-boxed) { box-shadow: var(--k-glow), var(--k-shadow-inset) }
+[data-k-custom~="depth"][data-skin="geo"] :is(.k-btn:not(.k-btn-flat, .k-btn-link, .k-btn-soft, .k-btn-ghost, :disabled, [aria-disabled="true"], [aria-pressed="true"], [aria-current="page"], :hover, :focus-visible, :active),
+  :is(.k-input, .k-select, .k-textarea, .k-input-addon):not(:focus, :focus-within, :hover, :disabled, .k-input-flat),
+  :is(.k-check, .k-radio, .k-switch):not(:checked, :hover, :focus-visible, :disabled)) { box-shadow: var(--k-shadow-inset) }
 /* radius: a multiplier on the default scale (0 square, 1 classic, 2 soft-like); also the geo chamfer cut */
 [data-k-custom~="radius"] {
   --k-r-xs: calc(.25rem * var(--k-u-radius)); --k-r-sm: calc(.375rem * var(--k-u-radius));

@@ -248,6 +248,10 @@ export interface VTableElement<R = Record<string, unknown>> extends HTMLDivEleme
 export function vtable<R extends object = Record<string, unknown>>(columns: VTableColumn<R>[], rows: R[], opts?: { sortable?: boolean; resize?: boolean; pin?: number; select?: "single" | "multi"; checkbox?: boolean; rowKey?: (row: R) => unknown; onRow?: (row: R, el: HTMLElement | null) => void; onSelect?: (rows: R[]) => void; onEdit?: (row: R, key: string, value: unknown, old: unknown) => boolean | void; overscan?: number }): VTableElement<R>;
 
 export function sidebar(root: Element, collapsed?: boolean): boolean;
+/** Fold (true) or unfold (false) the side of a .k-split; omit to toggle. Returns the folded state. */
+export function split(root: Element, collapsed?: boolean): boolean;
+/** Put back the width and fold saved under the .k-split's data-k-split-key. */
+export function splitRestore(root: Element): void;
 
 export interface TreeNode {
   id: string;

@@ -10,6 +10,7 @@
 // window:   win (floating window: centered, movable, resizable, maximize, close), settings (search box + nav + pane + user button), settingsGroup, settingsRow
 // vtable:   vtable (virtualized table, 100k+ rows)
 // sidebar:  sidebar (collapsible left nav: .k-sidebar, [data-k-sidebar-toggle], [data-collapsed] icon rail)
+// split:    split(root, collapsed?), splitRestore(root) (.k-split two panes: optional .k-split-grip drag/fold, data-side="end", data-rail, [data-k-split-toggle], data-k-split-key saves width + fold)
 // tree:     tree (nav menu / folder view, keyboard, lazy children)
 // decisiontree: decisiontree(nodes, { whenLabel, thenLabel, maxDepth, onChange }) (editable if-this-then-that tree; .value(), .setNodes())
 // charts:   chart, sparkline
@@ -52,6 +53,7 @@ export * from "./js/widgets/datepicker.js";
 export * from "./js/widgets/window.js";
 export * from "./js/widgets/vtable/index.js";
 export * from "./js/widgets/sidebar.js";
+export * from "./js/widgets/split.js";
 export * from "./js/widgets/tree.js";
 export * from "./js/widgets/decisiontree.js";
 export * from "./js/widgets/folderpicker.js";

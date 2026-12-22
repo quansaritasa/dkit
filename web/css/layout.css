@@ -14,7 +14,24 @@
 .k-grid { display: grid; gap: var(--k-gap, var(--k-s-3)) }
 .k-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)) } .k-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)) }
 .k-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)) } .k-cols-auto { grid-template-columns: repeat(auto-fill, minmax(var(--k-col-min, 13.75rem), 1fr)) }
-.k-split { display: grid; grid-template-columns: var(--k-side, 21.25rem) minmax(0, 1fr); gap: var(--k-gap, var(--k-s-4)); min-height: 0 }
+/* Split: side of --k-side + fluid main. data-side="end" puts the side on the right; [data-collapsed] folds it to --k-side-rail (hidden unless data-rail).
+   The side never squeezes main below --k-split-main. --k-split-gap / --k-split-w are inherited copies so the grip can sit in the gap (--k-gap does not inherit) */
+.k-split { --k-split-gap: var(--k-gap, var(--k-s-4)); --k-split-w: min(var(--k-side, 21.25rem), max(0rem, 100% - var(--k-split-main, 10rem) - var(--k-split-gap)));
+  position: relative; display: grid; grid-template-columns: var(--k-split-w) minmax(0, 1fr); gap: var(--k-split-gap); min-height: 0; transition: grid-template-columns var(--k-med) var(--k-ease) }
+.k-split[data-side="end"] { grid-template-columns: minmax(0, 1fr) var(--k-split-w) }
+.k-split[data-collapsed] { --k-split-w: var(--k-side-rail, 0rem) }
+:where(.k-split[data-rail]) { --k-side-rail: 3.5rem }
+.k-split[data-resizing] { transition: none; user-select: none; cursor: col-resize }
+.k-split > :not(.k-split-grip) { min-width: 0 }
+.k-split[data-collapsed]:not([data-rail]):not([data-side="end"]) > :nth-child(1 of :not(.k-split-grip)),
+.k-split[data-collapsed]:not([data-rail])[data-side="end"] > :nth-last-child(1 of :not(.k-split-grip)) { visibility: hidden; overflow: hidden }
+/* Grip: optional drag handle in the gap (drag resizes, dblclick / Enter folds). The line stays visible while folded so the side can be pulled back */
+.k-split-grip { position: absolute; z-index: 1; inset-block: 0; inset-inline-start: calc(var(--k-split-w) + var(--k-split-gap) / 2 - var(--k-s-1)); width: var(--k-s-2); cursor: col-resize; touch-action: none; outline: none; transition: inset-inline-start var(--k-med) var(--k-ease) }
+.k-split[data-side="end"] > .k-split-grip { inset-inline-start: auto; inset-inline-end: calc(var(--k-split-w) + var(--k-split-gap) / 2 - var(--k-s-1)); transition-property: inset-inline-end }
+.k-split[data-resizing] > .k-split-grip { transition: none }
+.k-split-grip::after { content: ""; position: absolute; inset-block: 0; inset-inline-start: calc(50% - 1px); width: 2px; border-radius: 1px; background: transparent; transition: background var(--k-fast) }
+.k-split[data-collapsed] > .k-split-grip::after { background: var(--k-border) }
+.k-split-grip:hover::after, .k-split-grip:focus-visible::after, .k-split[data-resizing] > .k-split-grip::after { background: var(--k-accent) }
 .k-pad-sm { padding: var(--k-s-2) } .k-pad { padding: var(--k-s-3) } .k-pad-lg { padding: var(--k-s-4) var(--k-s-4) } .k-pad-xl { padding: var(--k-s-5) }
 
 /* Navbar: top bar with brand, actions */
@@ -30,7 +47,7 @@
 
 /* Sidebar: collapsible left nav. [data-collapsed] shrinks it to an icon rail; kit.sidebar() / [data-k-sidebar-toggle] flips it */
 .k-shell { display: flex; gap: var(--k-gap, var(--k-s-2)); min-height: 0; min-width: 0 }
-.k-sidebar { position: relative; flex: none; display: flex; flex-direction: column; gap: var(--k-s-2); width: var(--k-sidebar-w, 15rem); padding: var(--k-s-2); overflow: hidden; background: var(--k-surface); border: var(--k-bw) solid var(--k-border); border-radius: var(--k-r-lg); transition: width var(--k-med) var(--k-ease) }
+.k-sidebar { position: relative; flex: none; display: flex; flex-direction: column; gap: var(--k-s-2); width: var(--k-sidebar-w, 15rem); padding: var(--k-s-2); overflow: hidden; background: var(--k-surface); border: var(--k-bw) solid var(--k-border); border-radius: var(--k-r-lg); box-shadow: var(--k-shadow-sm); transition: width var(--k-med) var(--k-ease) }
 .k-sidebar[data-collapsed] { width: var(--k-sidebar-rail, 3.5rem) }
 .k-sidebar[data-resizing] { transition: none; user-select: none }
 /* Grip: optional right-edge drag handle (drag resizes, dblclick / Enter toggles). Hidden on the icon rail */
@@ -92,5 +109,8 @@
 
 @media (max-width: 56.25em) {
   .k-screen { height: auto; padding: var(--k-s-3) }
-  .k-split, .k-cols-2, .k-cols-3, .k-cols-4 { grid-template-columns: 1fr }
+  .k-split, .k-split[data-side], .k-cols-2, .k-cols-3, .k-cols-4 { grid-template-columns: 1fr }
+  .k-split > .k-split-grip { display: none }
+  .k-split[data-collapsed]:not([data-rail]):not([data-side="end"]) > :nth-child(1 of :not(.k-split-grip)),
+  .k-split[data-collapsed]:not([data-rail])[data-side="end"] > :nth-last-child(1 of :not(.k-split-grip)) { display: none }
 }

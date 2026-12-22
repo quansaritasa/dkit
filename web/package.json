@@ -28,6 +28,7 @@
     "js/controls/delegated.js",
     "js/controls/select.js",
     "js/widgets/sidebar.js",
+    "js/widgets/split.js",
     "js/widgets/inspector.js",
     "js/widgets/palette.js"
   ],

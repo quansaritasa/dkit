@@ -12,7 +12,7 @@
 .k-tabs-pills .k-tab { border-radius: var(--k-r-pill); padding: var(--k-s-1) var(--k-s-3) }
 .k-tabs-pills .k-tab::after { display: none }
 .k-tabs-pills .k-tab[aria-selected="true"] { background: var(--k-accent); color: var(--k-on-accent); box-shadow: var(--k-shadow-xs), var(--k-inset-hi) }
-.k-tabs-boxed { border: var(--k-bw) solid var(--k-border); border-radius: var(--k-r); padding: var(--k-s-0); background: var(--k-sunken); width: fit-content; max-width: 100% }
+.k-tabs-boxed { border: var(--k-bw) solid var(--k-border); border-radius: var(--k-r); padding: var(--k-s-0); background: var(--k-sunken); box-shadow: var(--k-shadow-inset); width: fit-content; max-width: 100% }
 .k-tabs-boxed .k-tab { border-radius: var(--k-r-sm) } .k-tabs-boxed .k-tab::after { display: none }
 .k-tabs-boxed .k-tab[aria-selected="true"] { background: var(--k-raised); color: var(--k-ink); box-shadow: var(--k-shadow-sm) }
 
@@ -30,7 +30,7 @@
 .k-step-error::before { content: "!"; background: var(--k-danger-soft); color: var(--k-danger-text); box-shadow: inset 0 0 0 1px var(--k-danger-line) }
 
 /* ---------- Tasks: k-tasks > k-task [k-task-done | k-task-active (4 dots chasing)]; plain = pending. Progress panel for agent/CI step lists ---------- */
-.k-tasks { display: flex; flex-direction: column; gap: var(--k-s-3); list-style: none; margin: 0; padding: var(--k-s-4); background: var(--k-surface); border: var(--k-bw) solid var(--k-border); border-radius: var(--k-r-lg) }
+.k-tasks { display: flex; flex-direction: column; gap: var(--k-s-3); list-style: none; margin: 0; padding: var(--k-s-4); background: var(--k-surface); border: var(--k-bw) solid var(--k-border); border-radius: var(--k-r-lg); box-shadow: var(--k-shadow-sm) }
 .k-task { display: flex; align-items: center; gap: var(--k-s-3); font-size: var(--k-task-fs, var(--k-ctl-fs)); color: var(--k-ink) }
 .k-task::before { content: ""; flex: none; width: 1.25em; height: 1.25em; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9.5'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9.5'/%3E%3C/svg%3E") center / contain no-repeat; opacity: .6 }
 .k-task-done { color: var(--k-faint) }

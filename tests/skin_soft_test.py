@@ -28,5 +28,6 @@ class SkinSoft(Server):
         self.assertTrue(flat.startswith(card), f"flat button shadow {flat!r} does not open with the panel shadow {card!r}")
 
     def test_classic_keeps_its_look(self):
-        card, tasks, _ = self.shadows("classic")
-        self.assertNotEqual(tasks, card, "classic .k-tasks must keep its frame, not take the card shadow")
+        card, tasks, flat = self.shadows("classic")
+        self.assertEqual(tasks, card, "classic .k-tasks is a panel: it takes the card shadow too")
+        self.assertFalse(flat.startswith(card), "classic flat buttons must not take soft's panel shadow")

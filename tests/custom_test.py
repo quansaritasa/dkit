@@ -28,6 +28,29 @@ class Custom(KitPage):
                 self.assertEqual(got["bw"], "3px")
                 self.assertEqual(got["head"], "rgb(124, 45, 18)")
 
+    def test_depth_reaches_panels_popups_buttons(self):
+        # every framed surface and sunken well follows the depth slider in every skin; geo's chamfered ones grow their inner glow
+        self.page.evaluate("""() => document.body.innerHTML = '<div class="k-card">c</div><ul class="k-list"><li>l</li></ul><div class="k-accordion">a</div>'
+          + '<ol class="k-tasks"></ol><aside class="k-sidebar"></aside><div class="k-table-wrap"></div><div class="k-popover">p</div><div class="k-toast">t</div>'
+          + '<div class="k-menu">m</div><div class="k-dialog" style="display:block">d</div><div class="k-win">w</div><div class="k-drawer-panel">dp</div><div class="k-chart-tip">ct</div>'
+          + '<button class="k-btn k-btn-primary">B</button><button class="k-btn">C</button><input class="k-input"><pre class="k-log">x</pre><div class="k-reply-head">h</div>'
+          + '<div class="k-card k-stat">s</div><div class="k-card" id="chartcard"><div class="k-chart"></div></div><style>*{transition:none!important}</style>'""")  # read end values, not mid-transition
+        sels = [".k-card", ".k-list", ".k-accordion", ".k-tasks", ".k-sidebar", ".k-table-wrap", ".k-popover", ".k-toast", ".k-menu", ".k-dialog", ".k-win", ".k-drawer-panel", ".k-chart-tip", ".k-btn.k-btn-primary", ".k-btn:not(.k-btn-primary)",
+                ".k-input", ".k-log", ".k-reply-head", ".k-stat", "#chartcard"]
+        read = "sels => sels.map(s => getComputedStyle(document.querySelector(s)).boxShadow)"
+        for skin in ("", "geo", "soft", "dense", "ink", "wire"):
+            self.page.evaluate("s => s ? document.documentElement.dataset.skin = s : delete document.documentElement.dataset.skin", skin)
+            self.page.evaluate(SET, {"depth": 0})
+            flat = self.page.evaluate(read, sels)
+            self.page.evaluate(SET, {"depth": 8})
+            deep = self.page.evaluate(read, sels)
+            for s, a, b in zip(sels, flat, deep):
+                if (skin == "ink" and s.startswith(".k-btn")):  # ink buttons keep the pen offset they press onto
+                    continue
+                with self.subTest(skin=skin or "classic", sel=s):
+                    self.assertNotEqual(a, b)
+            self.page.evaluate(SET, {"depth": None})
+
     def test_saved_and_reset(self):
         self.page.evaluate(SET, {"accent": "#16a34a", "depth": 2, "bogus": 1})
         self.assertEqual(self.page.evaluate("JSON.parse(localStorage.getItem('kit-custom'))"), {"accent": "#16a34a", "depth": 2})

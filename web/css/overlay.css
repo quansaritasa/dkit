@@ -87,7 +87,7 @@
 
 /* ---------- Alert: k-alert [k-alert-<intent>] (default danger, as an error banner) ---------- */
 .k-alert {
-  display: flex; align-items: center; gap: var(--k-s-2); color: var(--k-c-text); background: var(--k-c-soft); border: 1px solid var(--k-c-line); border-radius: var(--k-r); padding: var(--k-s-2) var(--k-s-3); font-size: var(--k-fs-md); overflow-wrap: anywhere; animation: k-in var(--k-med) var(--k-ease) }
+  display: flex; align-items: center; gap: var(--k-s-2); color: var(--k-c-text); background: var(--k-c-soft); border: 1px solid var(--k-c-line); border-radius: var(--k-r); box-shadow: var(--k-shadow-xs); padding: var(--k-s-2) var(--k-s-3); font-size: var(--k-fs-md); overflow-wrap: anywhere; animation: k-in var(--k-med) var(--k-ease) }
 .k-alert > button { margin-left: auto; background: none; border: 0; color: inherit; font-size: var(--k-fs-xl); line-height: 1; cursor: pointer }
 
 /* ---------- Remote connect (kit.remoteconnect): k-remote on the <dialog>. The QR stays black on white in every theme, or phones cannot scan it ---------- */

@@ -119,8 +119,21 @@ function moreDemo() {
         el("div", { className: "k-card" }, el("div", { className: "k-empty" }, el("div", { className: "k-empty-title", textContent: "No runs yet" }), "Start a run to see it here."))),
       el("div", { className: "k-stack" }, label("Log / output (k-log)"),
         el("pre", { className: "k-log", style: "margin:0;max-height:10rem", textContent: "$ go test ./...\nok   dkit/web     0.42s\nok   dkit/reply   0.08s\nFAIL dkit/chat    1.20s" }))),
-    el("div", { className: "k-stack", style: "margin-top:10px" }, label("Split layout (k-split: fixed side + fluid main, --k-side)"),
-      el("div", { className: "k-split", style: "--k-side:14rem" }, el("div", { className: "k-card k-pad", textContent: "Side" }), el("div", { className: "k-card k-pad", textContent: "Main" }))));
+    el("div", { className: "k-stack", style: "margin-top:10px" }, label("Split layout (k-split + k-split-grip: drag the line, double-click or Enter folds; data-k-split-key keeps it)"), splitDemo(),
+      label("Side on the right with a rail (data-side=\"end\" data-rail)"), splitDemo(true)));
+}
+
+function splitDemo(end) {
+  const grip = el("div", { className: "k-split-grip", tabIndex: 0, attrs: { role: "separator", "aria-orientation": "vertical", "aria-label": "Resize side panel" } });
+  const fold = iconBtn("flat sm", end ? "chevronRight" : "chevronLeft", "Fold side panel");
+  fold.setAttribute("data-k-split-toggle", "");
+  const sidePane = el("div", { className: "k-card k-pad", style: "overflow:hidden" }, end ? icon("info") : null, end ? null : "Side");
+  const main = el("div", { className: "k-card k-pad k-row k-gap-2" }, fold, el("span", { textContent: "Main" }));
+  const root = el("div", { id: end ? "demo-split-end" : "demo-split", className: "k-split", style: "--k-side:14rem;min-height:5rem",
+    attrs: { "data-side": end ? "end" : null, "data-rail": end || null, "data-k-split-key": end ? null : "gallery" } },
+    ...(end ? [main, sidePane] : [sidePane, main]), grip);
+  kit.splitRestore(root);
+  return root;
 }
 
 export const chatSections = () => [chatDemo(), moreDemo()];
