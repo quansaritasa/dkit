@@ -28,7 +28,7 @@ type PlanStep struct {
 
 // Block is one drawn piece of an answer. T picks which fields matter:
 // header (Model, Repo, Skill, Task, Text), md (Text), table (Cols, Rows), code (Lang, Text),
-// choice (Text, Options), plan (Steps), end (Status).
+// choice (Text, Options), plan (Steps), chart (Text, X, Y, Max, Points), end (Status).
 type Block struct {
 	T       string     `json:"t"`
 	Text    string     `json:"text,omitempty"`
@@ -42,10 +42,14 @@ type Block struct {
 	Status  string     `json:"status,omitempty"`
 	Options []Option   `json:"options,omitempty"`
 	Steps   []PlanStep `json:"steps,omitempty"`
-	Stale   bool       `json:"stale,omitempty"` // plan only: a later reply came and this plan still has unfinished steps
+	Stale   bool       `json:"stale,omitempty"`  // plan only: a later reply came and this plan still has unfinished steps
+	X       string     `json:"x,omitempty"`      // chart only: the x measure's name
+	Y       string     `json:"y,omitempty"`      // chart only: the y measure's name
+	Max     float64    `json:"max,omitempty"`    // chart only: both axes run 0..Max; 0 means ChartMax
+	Points  []Point    `json:"points,omitempty"` // chart only
 }
 
-var known = map[string]bool{"header": true, "md": true, "table": true, "code": true, "choice": true, "plan": true, "end": true}
+var known = map[string]bool{"header": true, "md": true, "table": true, "code": true, "choice": true, "plan": true, "chart": true, "end": true}
 
 // Parse splits text into blocks. While the answer still streams (final false) an unfinished block
 // object at the end is held back until it completes.
@@ -130,6 +134,8 @@ func Plain(blocks []Block) string {
 			parts = append(parts, table(b))
 		case "choice":
 			parts = append(parts, choice(b))
+		case "chart":
+			parts = append(parts, chart(b))
 		}
 	}
 	return strings.Join(parts, "\n\n")

@@ -1,6 +1,9 @@
 // reply.js — kit.reply: draws an agent reply parsed into typed blocks (Go side: go/reply Parse). Data in, k-reply markup out.
 // Self-contained pack: see README.md. Every dkit dependency comes through deps.js.
 import { el, markdown, copyBtn } from "./deps.js";
+import { chart } from "./chart.js";
+
+export { chart as replyChart }; // one chart block alone, for a page that draws the other blocks itself
 
 const TONE = { done: "success", partial: "warn", blocked: "danger" };
 
@@ -40,6 +43,7 @@ function one(key, b, opts) {
     case "code": return code(b);
     case "plan": return plan(b);
     case "choice": return choice(b, opts.onChoice);
+    case "chart": return chart(b, opts.onChoice); // a point with a value is clickable like a choice option
     case "end": return end(b);
     default: return markdown(key, b.text, { className: "md-view k-reply-md" });
   }
