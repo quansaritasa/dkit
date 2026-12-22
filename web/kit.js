@@ -11,7 +11,8 @@
 // vtable:   vtable (virtualized table, 100k+ rows)
 // sidebar:  sidebar (collapsible left nav: .k-sidebar, [data-k-sidebar-toggle], [data-collapsed] icon rail)
 // split:    split(root, collapsed?), splitRestore(root) (.k-split two panes: optional .k-split-grip drag/fold, data-side="end", data-rail, [data-k-split-toggle], data-k-split-key saves width + fold)
-// tree:     tree (nav menu / folder view, keyboard, lazy children)
+// tree:     tree (nav menu / folder view, keyboard, lazy children; icons: "emoji" for Qview-style file glyphs)
+// fileglyph: fileGlyph(name), kindGlyph(kind), folderGlyph(empty), fileGlyphKind(name), FILE_GLYPHS, hasFiles(node)
 // decisiontree: decisiontree(nodes, { whenLabel, thenLabel, maxDepth, onChange }) (editable if-this-then-that tree; .value(), .setNodes())
 // charts:   chart, sparkline
 // shortcuts: shortcuts.register({ keys: "mod+k", label, group, run, when, allowInInput }) -> unregister, shortcuts.help() (bound to ?)
@@ -55,6 +56,7 @@ export * from "./js/widgets/vtable/index.js";
 export * from "./js/widgets/sidebar.js";
 export * from "./js/widgets/split.js";
 export * from "./js/widgets/tree.js";
+export * from "./js/widgets/fileglyph.js";
 export * from "./js/widgets/decisiontree.js";
 export * from "./js/widgets/folderpicker.js";
 export * from "./js/widgets/remoteconnect.js";

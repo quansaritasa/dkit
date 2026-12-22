@@ -8,7 +8,7 @@ let uid = 0;
 
 // tree(nodes, { selected, expanded: [id], load(node) -> Promise<node[]>, onSelect(node, rowEl), actions(node) -> element[], toggleOnClick: true, icons: true, overscan }) -> element
 // node: { id, label, icon?, children?: node[], lazy?: true }; ids must be unique.
-// children => branch. lazy => branch whose children come from opts.load on first open. Anything else is a leaf. Branches default to the folder icon, leaves to the file icon; icons: false hides them.
+// children => branch. lazy => branch whose children come from opts.load on first open. Anything else is a leaf. Branches default to the folder icon, leaves to the file icon; icons: false hides them; icons: "emoji" draws 🗂/📂 and a per-kind file glyph. node.icon: a kit icon name, or any text (an emoji).
 // row: a <template> that fixes the layout inside every row (the markup stays in the page, code only fills it). Slots, all optional: [data-slot=caret], [data-slot=icon], [data-slot=label] (gets the text), [data-slot=actions] (gets the actions(node) elements, removed when there are none). Without it the row is built as described above.
 // toggleOnClick: false makes a click only select a branch; the caret, double-click and Left/Right toggle it (folder view).
 // actions: elements (icon buttons) shown at the row's right edge on hover, focus or selection; clicking one never selects or toggles the row. Each row also carries data-id (the node id).

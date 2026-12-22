@@ -1,7 +1,22 @@
 // tree-row.js — draws one row of kit.tree: the built-in layout, or the page's opts.row <template>.
-import { caret, el, icon } from "../base/dom.js";
+import { caret, el, icon, iconNames } from "../base/dom.js";
+import { fileGlyph, folderGlyph, hasFiles } from "./fileglyph.js";
 
 export const isBranch = (n) => !!(n.children || n.lazy);
+const svgName = new Set(iconNames);
+
+// rowIcon: a kit icon name draws the svg, any other text (an emoji) draws as a glyph.
+// icons: "emoji" gives folders 🗂/📂 and files the glyph of their label's kind (fileglyph.js).
+function rowIcon(m, branch, opts) {
+  const { n } = m;
+  if (!n.icon && opts.icons === "emoji") {
+    if (branch && n.children && m.empty == null) m.empty = !hasFiles(n);
+    return glyph(branch ? folderGlyph(!!m.empty) : fileGlyph(n.label));
+  }
+  const name = n.icon || (branch ? "folder" : "file");
+  return svgName.has(name) ? icon(name) : glyph(name);
+}
+const glyph = (text) => el("span", { className: "k-icon k-icon-glyph", textContent: text, attrs: { "aria-hidden": "true" } });
 
 // treeRow(m, { active, selected, expanded }, opts) -> element. m is the tree's record for one node.
 export function treeRow(m, { active, selected, expanded }, opts) {
@@ -13,7 +28,7 @@ export function treeRow(m, { active, selected, expanded }, opts) {
   row.style.setProperty("--lvl", m.level - 1);
   row.style.setProperty("--k-tree-i", m.i);
   const twisty = () => (branch ? caret(expanded) : el("span", { className: "k-tree-gap" }));
-  const glyph = () => icon(n.icon || (branch ? "folder" : "file"));
+  const glyph = () => rowIcon(m, branch, opts);
   const acts = opts.actions?.(n);
   if (opts.row) return layoutRow(row, n, acts, opts, twisty, glyph);
   row.append(twisty());
