@@ -531,7 +531,7 @@ html.dark .md-editor pre {
 .md-editor th { background: var(--table-head-bg); border-bottom: 2px solid var(--text); }
 .md-editor tr:nth-child(even) td { background: var(--table-even-row); }
 .md-editor th, .md-editor td { border-color: var(--border); }
-.md-editor code { border: 1px solid var(--border); }
+.md-editor code { border: 1px solid var(--border); border-radius: .375rem; }
 .md-editor pre { border: 1px solid var(--border); background: var(--surface); }
 /* Syntax colour has nowhere to go on grey paper: weight and slant carry it. */
 .md-editor [class*="hljs-"] { color: var(--text); }
