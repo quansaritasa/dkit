@@ -13,4 +13,5 @@
 [data-skin] .md-view.md-editor :is(pre, .md-block-card, .mermaid-wrapper) { border-inline-start-color: var(--k-border) } /* an example box keeps its good/bad stripe */
 [data-skin] .md-view.md-editor table { border-radius: var(--k-r); clip-path: inset(0 round var(--k-r)) }
 [data-skin="geo"] .md-view.md-editor { --radius: 0 }
+[data-skin="geo"] .md-view.md-editor :not(pre) > code { border-radius: .375rem } /* inline code chips stay round, as the md themes draw them (owner request); fenced blocks stay square */
 [data-skin="geo"] .md-view.md-editor :is(pre, .md-example-box, .md-block-card, .mermaid-wrapper, table) { border-radius: 0; clip-path: var(--k-clip); box-shadow: none }
