@@ -1,0 +1,119 @@
+/* display.css — things people read: card, badge, chip, status, dot, avatar, table, kbd, stat, list, item,
+   timeline, accordion, tabs, steps, breadcrumbs, pagination, progress, radial, spinner, tooltip, bubble, empty. */
+
+/* ---------- Card ---------- */
+.k-card { background: var(--k-surface); border: var(--k-bw) solid var(--k-border); border-radius: var(--k-r-lg); box-shadow: var(--k-shadow-sm) }
+.k-card-flat { box-shadow: none }
+.k-card-hover { cursor: pointer; --k-fx-shadow: var(--k-shadow); transition: transform var(--k-fx-speed) var(--k-ease), box-shadow var(--k-fx-speed) var(--k-ease-ctl), border-color var(--k-fx-speed) var(--k-ease-ctl) }
+.k-card-hover:hover { box-shadow: var(--k-fx-shadow); border-color: var(--k-line-strong) } /* add k-fx-lift to also lift it */
+.k-card-head { display: flex; align-items: center; gap: var(--k-s-3); box-sizing: border-box; min-height: var(--k-head-h); padding: 0 var(--k-s-4); border-bottom: var(--k-bw) solid var(--k-border) }
+.k-card-title { margin: 0; font-size: var(--k-fs-lg); font-weight: 650; letter-spacing: -.01em; color: var(--k-ink) }
+.k-card-body { padding: var(--k-s-4) var(--k-s-4) }
+.k-card-foot { display: flex; justify-content: flex-end; gap: var(--k-s-2); padding: var(--k-s-3) var(--k-s-4); border-top: var(--k-bw) solid var(--k-border) }
+.k-doc { background: var(--k-soft); border: var(--k-bw) solid var(--k-border); border-radius: var(--k-r); box-shadow: var(--k-shadow-inset); padding: var(--k-s-3) var(--k-s-4); overflow: auto }
+.k-log { background: var(--k-sunken); border: var(--k-bw) solid var(--k-border); border-radius: var(--k-r); box-shadow: var(--k-shadow-sm); padding: var(--k-s-3) var(--k-s-4); color: var(--k-ink); font: var(--k-fs-sm)/1.7 var(--k-mono); white-space: pre-wrap; overflow-wrap: anywhere; overflow: auto }
+.k-empty { color: var(--k-muted); text-align: center; padding: var(--k-s-6) var(--k-s-5); margin: auto }
+.k-empty-title { font-size: var(--k-fs-xl); font-weight: 700; color: var(--k-ink); margin-bottom: var(--k-s-2) }
+
+/* ---------- Badge (counts, labels), chip (tags), status (state word), dot ---------- */
+.k-badge { display: inline-flex; align-items: center; justify-content: center; gap: var(--k-s-1); min-width: 1.25rem; height: 1.25rem; padding: 0 var(--k-s-2); border-radius: var(--k-r-pill); font-size: var(--k-fs-xs); font-weight: 600; background: var(--k-c); color: var(--k-c-ink); white-space: nowrap }
+.k-badge-soft { background: var(--k-c-soft); color: var(--k-c-text); box-shadow: inset 0 0 0 1px var(--k-c-line) }
+.k-badge-outline { background: transparent; color: var(--k-c-text); box-shadow: inset 0 0 0 1px var(--k-c-line) }
+.k-badge-sm { height: 1rem; min-width: 1rem; padding: 0 max(4px, var(--k-s-1)); font-size: var(--k-fs-xs) } .k-badge-lg { height: 1.5rem; padding: 0 var(--k-s-3); font-size: var(--k-fs-sm) }
+.k-chip { display: inline-flex; align-items: center; gap: var(--k-s-1); font-size: var(--k-fs-xs); font-weight: 550; border-radius: var(--k-r-sm); padding: var(--k-s-0) var(--k-s-2); background: var(--k-neutral-soft); box-shadow: inset 0 0 0 1px var(--k-line); color: var(--k-ink); white-space: nowrap }
+.k-chip-remove { border: 0; background: none; padding: 0; margin-left: var(--k-s-0); color: var(--k-muted); cursor: pointer; opacity: .7; line-height: 1 }
+.k-chip-remove:hover { opacity: 1; color: var(--k-ink) }
+/* Meter: usage chip. Header cell left (5h), value right (6% · resets 2h). --k-pct (0-100%) draws a bar along the bottom edge. */
+.k-meter { --k-pct: 0%; position: relative; display: inline-flex; align-items: stretch; overflow: hidden; border-radius: var(--k-r); background: var(--k-surface); border: var(--k-bw) solid var(--k-border); box-shadow: var(--k-shadow-xs); font-size: var(--k-fs-sm); white-space: nowrap; font-variant-numeric: tabular-nums }
+.k-meter-h { display: inline-flex; align-items: center; padding: var(--k-s-1) var(--k-s-2); background: var(--k-c-soft, var(--k-neutral-soft)); color: var(--k-c-text, var(--k-muted)); font-weight: 650; border-right: var(--k-bw) solid var(--k-border) }
+.k-meter-v { display: inline-flex; align-items: center; gap: var(--k-s-1); padding: var(--k-s-1) var(--k-s-3) var(--k-s-1) var(--k-s-2); color: var(--k-ink) }
+.k-meter-v b { font-weight: 650 } .k-meter-v small { font-size: inherit; color: var(--k-muted) }
+.k-meter::after { content: ""; position: absolute; left: 0; bottom: 0; height: 2px; width: var(--k-pct); background: var(--k-c, var(--k-faint)); transition: width var(--k-med) }
+button.k-meter, a.k-meter { padding: 0; font: inherit; font-size: var(--k-fs-sm); color: inherit; text-decoration: none; cursor: pointer; transition: border-color var(--k-fast), box-shadow var(--k-fast) }
+button.k-meter:hover, a.k-meter:hover { border-color: var(--k-line-strong); box-shadow: var(--k-shadow-sm) }
+.k-status { display: inline-flex; align-items: center; gap: var(--k-s-1); background: var(--k-neutral-soft); color: var(--k-muted); box-shadow: inset 0 0 0 1px var(--k-line); border-radius: var(--k-r-pill); padding: var(--k-s-0) var(--k-s-2); font-size: var(--k-fs-xs); font-weight: 600; white-space: nowrap }
+.k-status::before { content: ""; width: .375rem; height: .375rem; border-radius: 50%; background: var(--k-faint) }
+.k-status:is([class*="-success"], [class*="-warn"], [class*="-danger"], [class*="-info"], [class*="-primary"]) { background: var(--k-c-soft); color: var(--k-c-text); box-shadow: inset 0 0 0 1px var(--k-c-line) }
+.k-status:is([class*="-success"], [class*="-warn"], [class*="-danger"], [class*="-info"], [class*="-primary"])::before { background: var(--k-c) }
+.k-dot { display: inline-block; width: .625rem; height: .625rem; border-radius: 50%; background: var(--k-faint); flex: none; transition: background var(--k-med), box-shadow var(--k-med) }
+.k-dot:is([class*="-success"], [class*="-warn"], [class*="-danger"], [class*="-info"], [class*="-primary"]) { background: var(--k-c) }
+.k-dot-live { --k-c: var(--k-success); --k-c-soft: var(--k-success-soft); background: var(--k-c); box-shadow: 0 0 0 4px var(--k-c-soft); animation: k-pulse-dot 1.8s ease-in-out infinite }
+
+/* ---------- Avatar ---------- */
+.k-avatar { position: relative; display: inline-grid; place-items: center; width: var(--k-avatar, 2.25rem); height: var(--k-avatar, 2.25rem); border-radius: 50%; background: var(--k-accent-soft); color: var(--k-accent-text); font-weight: 700; font-size: calc(var(--k-avatar, 2.25rem) * .38); overflow: visible; flex: none; user-select: none }
+.k-avatar > img { width: 100%; height: 100%; border-radius: inherit; object-fit: cover }
+.k-avatar-square { border-radius: var(--k-r) }
+.k-avatar-sm { --k-avatar: 1.75rem } .k-avatar-lg { --k-avatar: 3rem } .k-avatar-xl { --k-avatar: 4rem }
+.k-avatar[data-presence]::after { content: ""; position: absolute; right: 0; bottom: 0; width: 28%; height: 28%; border-radius: 50%; border: 2px solid var(--k-surface); background: var(--k-faint) }
+.k-avatar[data-presence="online"]::after { background: var(--k-success) } .k-avatar[data-presence="busy"]::after { background: var(--k-danger) } .k-avatar[data-presence="away"]::after { background: var(--k-warn) }
+.k-avatar-group { display: inline-flex }
+.k-avatar-group > .k-avatar { margin-left: calc(var(--k-avatar, 2.25rem) * -.3); box-shadow: 0 0 0 2px var(--k-surface) }
+.k-avatar-group > .k-avatar:first-child { margin-left: 0 }
+
+/* ---------- Table: k-table [k-table-striped] [k-table-hover] [k-table-compact] [k-table-sticky] (bounds its k-table-wrap to --k-table-h, default 70dvh, so the header has a scroller to stick to); th[aria-sort] for sortable. Header bg: --k-thead-bg (default accent 10% on surface), set on :root, a theme, or any ancestor ---------- */
+.k-table-wrap { overflow: auto; border: var(--k-bw) solid var(--k-border); border-radius: var(--k-r-lg); background: var(--k-surface); box-shadow: var(--k-shadow-sm) }
+.k-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: var(--k-fs-md); color: var(--k-text) }
+.k-table th { text-align: left; font-size: var(--k-fs-xs); font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--k-ink); background: var(--k-thead-bg, color-mix(in srgb, var(--k-accent) 10%, var(--k-surface))); padding: calc(var(--k-s-2) + .0625rem) var(--k-s-3) var(--k-s-2); border-bottom: var(--k-bw) solid var(--k-border); white-space: nowrap; height: var(--k-head-h); box-sizing: border-box; text-box: trim-both cap alphabetic } /* trim to cap height and baseline: the text centres by its letters, whatever the font metrics; the 1px extra top pad balances the bottom rule */
+.k-table td { padding: var(--k-s-2) var(--k-s-3); border-bottom: var(--k-bw) solid var(--k-border) }
+.k-table tr:last-child td { border-bottom: 0 }
+.k-table .k-num { text-align: right; font-variant-numeric: tabular-nums }
+.k-table-striped tbody tr:nth-child(even) td { background: var(--k-soft) }
+.k-table-hover tbody tr { transition: background var(--k-fx-speed) var(--k-ease-ctl) }
+.k-table-hover tbody tr:hover td { background: var(--k-soft) }
+.k-table-compact th, .k-table-compact td { padding: var(--k-s-1) var(--k-s-3) }
+.k-table-compact th { padding-top: calc(var(--k-s-1) + .0625rem) }
+.k-table-wrap:has(> .k-table-compact), .k-table-compact { --k-head-h: var(--k-head-h-compact) } /* compact rows are ~h-sm tall: a full header bar would dwarf them */
+.k-table-wrap:has(.k-table-sticky), .k-table-wrap.k-table-sticky { max-height: var(--k-table-h, 70dvh); scroll-padding-top: var(--k-head-h) }
+.k-table-sticky thead th { position: sticky; top: 0; z-index: 1 }
+/* scrollbar track starts below the header: ::-webkit-scrollbar only applies while scrollbar-width is auto; Firefox keeps thin */
+@supports selector(::-webkit-scrollbar) { .k-table-wrap:has(.k-table-sticky), .k-table-wrap.k-table-sticky, .k-vtable-body { scrollbar-width: auto; scrollbar-color: auto } }
+.k-table-wrap:has(.k-table-sticky)::-webkit-scrollbar-track, .k-table-wrap.k-table-sticky::-webkit-scrollbar-track { margin-top: var(--k-head-h) }
+.k-table-wrap:has(.k-table-sticky), .k-table-wrap.k-table-sticky { background: linear-gradient(var(--k-thead-bg, color-mix(in srgb, var(--k-accent) 10%, var(--k-surface))) calc(var(--k-head-h) - 1px), var(--k-line) 0) top / 100% var(--k-head-h) no-repeat, var(--k-surface) }
+.k-table tr[aria-selected="true"] td { background: var(--k-accent-soft) }
+.k-table th[aria-sort], .k-vtable-th[aria-sort] { cursor: pointer; user-select: none }
+.k-table th[aria-sort]:hover, .k-vtable-th[aria-sort]:hover { color: var(--k-ink) }
+.k-table th[aria-sort]::after, .k-vtable-th[aria-sort]::after { content: "↕"; display: inline-block; width: 1em; text-align: center; margin-left: var(--k-s-2); opacity: .35 } /* fixed box: ↕ ↑ ↓ differ in width, and the header text must not move when the sort state changes */
+.k-table th[aria-sort="ascending"]::after, .k-vtable-th[aria-sort="ascending"]::after { content: "↑"; opacity: 1; color: var(--k-accent-text) }
+.k-table th[aria-sort="descending"]::after, .k-vtable-th[aria-sort="descending"]::after { content: "↓"; opacity: 1; color: var(--k-accent-text) }
+
+/* ---------- Data grid: vtable(columns, rows). Every size is rem, so zoom and root font size scale it. Height: --k-vtable-h ---------- */
+.k-vtable { --k-vtable-row: 2.25rem; display: flex; flex-direction: column; height: var(--k-vtable-h, 24rem); min-height: 0; overflow: hidden; border: var(--k-bw) solid var(--k-border); border-radius: var(--k-r-lg); background: var(--k-surface); box-shadow: var(--k-shadow-sm); font-size: var(--k-fs-md); color: var(--k-text) }
+.k-vtable-body { flex: 1; min-height: 0; overflow: auto; overflow-anchor: none; outline: 0; scroll-padding-top: var(--k-vtable-row) }
+.k-vtable-body::-webkit-scrollbar-track { margin-top: var(--k-vtable-row) }
+.k-vtable-body { background: linear-gradient(var(--k-thead-bg, color-mix(in srgb, var(--k-accent) 10%, var(--k-surface))) calc(var(--k-vtable-row) - 1px), var(--k-line) 0) top / 100% var(--k-vtable-row) no-repeat }
+.k-vtable-head, .k-vtable-sizer { width: max(100%, var(--k-vtable-w, 0px)) }
+.k-vtable-head, .k-vtable-row { display: grid; grid-template-columns: var(--k-vtable-cols); align-items: center; box-sizing: border-box; height: var(--k-vtable-row); border-bottom: var(--k-bw) solid var(--k-border) }
+.k-vtable-head { position: sticky; top: 0; z-index: 2; background: var(--k-thead-bg, color-mix(in srgb, var(--k-accent) 10%, var(--k-surface))) }
+.k-vtable-th, .k-vtable-cell { box-sizing: border-box; height: 100%; display: flex; align-items: center; padding-inline: var(--k-s-3); overflow: hidden; white-space: nowrap }
+.k-vtable-th { position: relative; font-size: var(--k-fs-xs); font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--k-muted); text-overflow: ellipsis }
+.k-vtable-cell { text-overflow: ellipsis }
+.k-vtable-sizer { position: relative; height: calc(var(--k-vtable-n, 0) * var(--k-vtable-row)) }
+.k-vtable-probe { position: absolute; visibility: hidden; height: var(--k-vtable-row); width: 0; pointer-events: none }
+.k-vtable-row { position: absolute; inset-inline: 0; top: calc(var(--k-vtable-i) * var(--k-vtable-row)); background: var(--k-surface) }
+.k-vtable-row:hover { background: var(--k-soft) }
+.k-vtable-row[aria-selected="true"] { background: var(--k-accent-soft) }
+.k-vtable-click .k-vtable-row { cursor: pointer }
+.k-vtable-pin { position: sticky; z-index: 1; background: inherit }
+.k-vtable-head .k-vtable-pin { z-index: 3 }
+.k-vtable-pin-end { box-shadow: 1px 0 0 var(--k-line) }
+.k-vtable-body:focus-visible .k-vtable-active { outline: 2px solid var(--k-accent); outline-offset: -2px }
+.k-vtable-grip { position: absolute; inset-block: 0; inset-inline-end: 0; width: .5rem; cursor: col-resize; touch-action: none }
+.k-vtable-grip:hover, .k-vtable-grip:focus-visible, .k-vtable-grip[data-drag] { background: var(--k-accent-ring) }
+.k-vtable-editor { width: 100%; height: 100%; box-sizing: border-box; padding: 0 var(--k-s-3); border: 0; outline: 2px solid var(--k-accent); outline-offset: -2px; background: var(--k-surface); color: var(--k-ink); font: inherit }
+.k-vtable .k-num { justify-content: flex-end; font-variant-numeric: tabular-nums }
+
+/* ---------- Tree: tree(nodes, opts). Indent is rem per level, so zoom and root font size scale it ---------- */
+.k-tree { --k-tree-row: var(--k-h-sm); position: relative; overflow: auto; overflow-anchor: none; max-height: var(--k-tree-h, 100dvh); font-size: var(--k-fs-md); color: var(--k-text); outline: 0 }
+.k-tree-sizer { position: relative; min-width: 100%; height: calc(var(--k-tree-n, 0) * var(--k-tree-row)) }
+.k-tree-probe { position: absolute; visibility: hidden; height: var(--k-tree-row); width: 0; pointer-events: none }
+.k-tree-item { position: absolute; inset-inline: 0; top: calc(var(--k-tree-i) * var(--k-tree-row)); box-sizing: border-box; height: var(--k-tree-row); display: flex; align-items: center; gap: var(--k-s-2); padding: 0 var(--k-s-2); padding-inline-start: calc(var(--k-s-2) + var(--lvl, 0) * var(--k-s-4)); border-radius: var(--k-r); cursor: pointer; user-select: none; transition: background var(--k-fx-speed) var(--k-ease-ctl), color var(--k-fx-speed) var(--k-ease-ctl) }
+.k-tree-item:hover { background: var(--k-soft); color: var(--k-ink) }
+.k-tree-item[aria-selected="true"] { background: var(--k-accent-soft); color: var(--k-accent-text) }
+.k-tree:focus-visible .k-tree-active { outline: 2px solid var(--k-accent); outline-offset: -2px }
+.k-tree-item[aria-busy="true"] { opacity: .6 }
+.k-tree-gap { width: .875rem; flex: none }
+.k-icon-glyph { width: 1.25em; justify-content: center; line-height: 1 }
+.k-tree-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.k-tree-actions { margin-inline-start: auto; flex: none; display: flex; gap: var(--k-s-1); opacity: 0 }
+.k-tree-item:hover .k-tree-actions, .k-tree-item:focus-within .k-tree-actions, .k-tree-item[aria-selected="true"] .k-tree-actions { opacity: 1 }
+@media (hover: none) { .k-tree-actions { opacity: 1 } }

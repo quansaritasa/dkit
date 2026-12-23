@@ -1,0 +1,17 @@
+/* md.css — overrides the optional unlayered kit/md theme stylesheet so .md-view sits flush inside .k-doc and .k-chat-bot.
+   Imported unlayered in kit.css so it wins over unlayered web/md/themes/*.css by specificity (.md-view.md-editor > .md-editor). */
+.md-view.md-editor { max-width: none; width: 100%; margin: 0; padding: var(--k-s-4) var(--k-s-5); min-height: 0; border: 0; box-shadow: none; background: transparent; border-radius: 0 }
+.k-chat-bot .md-view.md-editor { padding: 0 }
+/* An .md-view that is also a .k-bubble (a chat reply) keeps the bubble's frame: border, corners and the skin's shadow come back from the kit and skin layers. */
+.md-view.md-editor.k-bubble { border: revert-layer; border-radius: revert-layer; box-shadow: revert-layer }
+/* Under a skin, the rendered markdown's panels (code, tables, example and block cards, diagrams) take the skin's shape like a .k-card:
+   its corner radius, border colour and small shadow (Soft: round, borderless, soft lift; Geo: square and chamfered). --radius is the
+   md theme's own small radius (inline code, copy buttons, quote ends). A table keeps the theme's clip trick, since Chrome ignores
+   radius on a collapsed table; the clip would cut a shadow, so tables get none. Classic (no data-skin) keeps the md theme's look. */
+[data-skin] .md-view.md-editor { --radius: var(--k-r-sm) }
+[data-skin] .md-view.md-editor :is(pre, .md-example-box, .md-block-card, .mermaid-wrapper) { border-block-color: var(--k-border); border-inline-end-color: var(--k-border); border-radius: var(--k-r); box-shadow: var(--k-shadow-xs) }
+[data-skin] .md-view.md-editor :is(pre, .md-block-card, .mermaid-wrapper) { border-inline-start-color: var(--k-border) } /* an example box keeps its good/bad stripe */
+[data-skin] .md-view.md-editor table { border-radius: var(--k-r); clip-path: inset(0 round var(--k-r)) }
+[data-skin="geo"] .md-view.md-editor { --radius: 0 }
+[data-skin="geo"] .md-view.md-editor :not(pre) > code { border-radius: .375rem } /* inline code chips stay round, as the md themes draw them (owner request); fenced blocks stay square */
+[data-skin="geo"] .md-view.md-editor :is(pre, .md-example-box, .md-block-card, .mermaid-wrapper, table) { border-radius: 0; clip-path: var(--k-clip); box-shadow: none }

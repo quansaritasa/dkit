@@ -1,0 +1,39 @@
+/* skin-ink-ctl.css — [data-skin="ink"] rules: paper surfaces, wobbly frames, offset shadows, small-caps headers, wavy tab mark.
+   Imported after skin-ink.css. */
+[data-skin="ink"]:not(:root) { font-family: var(--k-font) } /* an ink container inside a classic page */
+/* surfaces: paper tint over the theme surface, wobbly frame, offset shadow */
+[data-skin="ink"] :is(.k-card, .k-stat, .k-accordion, .k-list, .k-menu, .k-dialog, .k-popover, .k-win, .k-toast, .k-tasks) {
+  background: color-mix(in srgb, var(--k-ink-paper) 65%, var(--k-surface)); border-color: var(--k-ink-pen); border-radius: var(--k-ink-wob-lg)
+}
+[data-skin="ink"] :is(.k-card, .k-stat) { border-width: var(--k-bw-strong) }
+[data-skin="ink"] :is(.k-card-head, .k-card-foot) { border-color: var(--k-line) }
+[data-skin="ink"] .k-card-title { font-weight: 700; letter-spacing: 0 }
+/* buttons: wobbly frame and offset shadow; a press pushes the button onto its shadow */
+[data-skin="ink"] .k-btn { border-radius: var(--k-ink-wob); border-color: var(--k-ink-pen); --k-btn-shadow: .125rem .125rem 0 var(--k-ink-pen); font-weight: 600; letter-spacing: 0 }
+[data-skin="ink"] .k-btn:active:not(:disabled, [aria-disabled="true"]) { transform: translate(.125rem, .125rem); --k-btn-shadow: 0 0 0 0 transparent }
+[data-skin="ink"] .k-btn.k-btn-flat { --k-btn-shadow: 0 0 0 0 transparent }
+/* fields: transparent on the paper, wobbly frame; focus darkens the pen */
+[data-skin="ink"] :is(.k-input, .k-select, .k-textarea, .k-combobox, .k-combochip, .k-datepicker) { border-radius: var(--k-ink-wob); border-color: var(--k-ink-pen) }
+[data-skin="ink"] :is(.k-input, .k-select, .k-textarea):focus { border-color: var(--k-ink-c) }
+[data-skin="ink"] :is(.k-check, .k-radio, .k-switch) { --k-c: var(--k-ink-c); border-color: var(--k-ink-pen) }
+[data-skin="ink"] .k-check { border-radius: .25rem .125rem .3125rem .125rem }
+/* segmented control and tabs: the active tab is underlined with a wavy pen stroke */
+[data-skin="ink"] .k-seg { border-radius: var(--k-ink-wob); border-color: var(--k-ink-pen); background: transparent }
+[data-skin="ink"] .k-seg-item:is([aria-pressed="true"], [aria-checked="true"]) { background: color-mix(in srgb, var(--k-ink-c) 14%, transparent); box-shadow: none; color: var(--k-ink) }
+[data-skin="ink"] .k-tabs { border-bottom-color: var(--k-ink-pen) }
+[data-skin="ink"] .k-tab::after { display: none }
+[data-skin="ink"] .k-tab[aria-selected="true"] { color: var(--k-ink-c); text-decoration: underline wavy var(--k-ink-c); text-underline-offset: .3125rem; text-decoration-thickness: 1px }
+[data-skin="ink"] .k-tabs-pills .k-tab[aria-selected="true"] { background: var(--k-ink-c); color: var(--k-surface); text-decoration: none; border-radius: var(--k-ink-wob); box-shadow: none }
+/* table: small-caps header on a blue wash, double rule under it, dashed rows */
+[data-skin="ink"] .k-table-wrap, [data-skin="ink"] .k-vtable { border-radius: var(--k-ink-wob-lg); border-color: var(--k-ink-pen) }
+/* log and reply head: pen frame and offset shadow, like the other panels */
+[data-skin="ink"] .k-log { border: var(--k-bw) solid var(--k-ink-pen); border-radius: var(--k-ink-wob-lg) }
+[data-skin="ink"] .k-reply-head { border-radius: var(--k-ink-wob-lg); box-shadow: inset 0 0 0 var(--k-bw) var(--k-ink-pen), var(--k-shadow-sm) }
+[data-skin="ink"] .k-table th { font-variant: small-caps; text-transform: none; letter-spacing: .04em; font-size: var(--k-fs-md); border-bottom: .1875rem double var(--k-ink-pen); padding-top: calc(var(--k-s-2) + .1875rem) } /* the extra top pad balances the thick rule, so the text sits in the middle of the band */
+[data-skin="ink"] .k-table-compact th { padding-top: calc(var(--k-s-1) + .1875rem) }
+[data-skin="ink"] .k-table td { border-bottom-style: dashed }
+[data-skin="ink"] .k-vtable-th { font-variant: small-caps; text-transform: none; letter-spacing: .04em; padding-bottom: var(--k-s-0) } /* small caps sit low in the line box of the ink font; the pad lifts them to the middle of the head */
+/* status: inked outlines instead of fills */
+[data-skin="ink"] .k-alert { border-radius: var(--k-ink-wob-lg) }
+[data-skin="ink"] .k-badge { border-radius: var(--k-ink-wob); font-weight: 600 }
+[data-skin="ink"] .k-chip { border-radius: var(--k-ink-wob); box-shadow: inset 0 0 0 1px var(--k-ink-pen) }

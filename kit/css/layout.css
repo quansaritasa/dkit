@@ -1,0 +1,116 @@
+/* layout.css — flex/grid helpers, app shell, navbar, drawer, divider. */
+@property --k-gap { syntax: "*"; inherits: false } /* .k-gap-N sets this on its own element only, never on nested rows/stacks/grids */
+.k-screen { height: 100dvh; display: flex; flex-direction: column; gap: var(--k-gap, var(--k-s-3)); padding: var(--k-s-4) var(--k-s-5) }
+.k-stack { display: flex; flex-direction: column; gap: var(--k-gap, var(--k-s-2)); min-width: 0 }
+.k-row { display: flex; align-items: center; gap: var(--k-gap, var(--k-s-2)); min-width: 0 }
+.k-wrap { flex-wrap: wrap }
+.k-gap-0 { --k-gap: 0 } .k-gap-1 { --k-gap: var(--k-s-1) } .k-gap-2 { --k-gap: var(--k-s-2) } .k-gap-3 { --k-gap: var(--k-s-3) } .k-gap-4 { --k-gap: var(--k-s-4) } .k-gap-5 { --k-gap: var(--k-s-5) } .k-gap-6 { --k-gap: var(--k-s-6) }
+.k-grow { flex: 1 1 auto; min-width: 0 }
+.k-fill { flex: 1; min-height: 0; min-width: 0 }
+.k-none { flex: none }
+.k-scroll { overflow: auto; min-height: 0 }
+.k-between { justify-content: space-between } .k-end { justify-content: flex-end; margin-left: auto } .k-center { justify-content: center; align-items: center }
+.k-top { align-items: flex-start }
+.k-grid { display: grid; gap: var(--k-gap, var(--k-s-3)) }
+.k-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)) } .k-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)) }
+.k-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)) } .k-cols-auto { grid-template-columns: repeat(auto-fill, minmax(var(--k-col-min, 13.75rem), 1fr)) }
+/* Split: side of --k-side + fluid main. data-side="end" puts the side on the right; [data-collapsed] folds it to --k-side-rail (hidden unless data-rail).
+   The side never squeezes main below --k-split-main. --k-split-gap / --k-split-w are inherited copies so the grip can sit in the gap (--k-gap does not inherit) */
+.k-split { --k-split-gap: var(--k-gap, var(--k-s-4)); --k-split-w: min(var(--k-side, 21.25rem), max(0rem, 100% - var(--k-split-main, 10rem) - var(--k-split-gap)));
+  position: relative; display: grid; grid-template-columns: var(--k-split-w) minmax(0, 1fr); gap: var(--k-split-gap); min-height: 0; transition: grid-template-columns var(--k-med) var(--k-ease) }
+.k-split[data-side="end"] { grid-template-columns: minmax(0, 1fr) var(--k-split-w) }
+.k-split[data-collapsed] { --k-split-w: var(--k-side-rail, 0rem) }
+:where(.k-split[data-rail]) { --k-side-rail: 3.5rem }
+.k-split[data-resizing] { transition: none; user-select: none; cursor: col-resize }
+.k-split > :not(.k-split-grip) { min-width: 0 }
+.k-split[data-collapsed]:not([data-rail]):not([data-side="end"]) > :nth-child(1 of :not(.k-split-grip)),
+.k-split[data-collapsed]:not([data-rail])[data-side="end"] > :nth-last-child(1 of :not(.k-split-grip)) { visibility: hidden; overflow: hidden }
+/* Grip: optional drag handle in the gap (drag resizes, dblclick / Enter folds). The line stays visible while folded so the side can be pulled back */
+.k-split-grip { position: absolute; z-index: 1; inset-block: 0; inset-inline-start: calc(var(--k-split-w) + var(--k-split-gap) / 2 - var(--k-s-1)); width: var(--k-s-2); cursor: col-resize; touch-action: none; outline: none; transition: inset-inline-start var(--k-med) var(--k-ease) }
+.k-split[data-side="end"] > .k-split-grip { inset-inline-start: auto; inset-inline-end: calc(var(--k-split-w) + var(--k-split-gap) / 2 - var(--k-s-1)); transition-property: inset-inline-end }
+.k-split[data-resizing] > .k-split-grip { transition: none }
+.k-split-grip::after { content: ""; position: absolute; inset-block: 0; inset-inline-start: calc(50% - 1px); width: 2px; border-radius: 1px; background: transparent; transition: background var(--k-fast) }
+.k-split[data-collapsed] > .k-split-grip::after { background: var(--k-border) }
+.k-split-grip:hover::after, .k-split-grip:focus-visible::after, .k-split[data-resizing] > .k-split-grip::after { background: var(--k-accent) }
+.k-pad-sm { padding: var(--k-s-2) } .k-pad { padding: var(--k-s-3) } .k-pad-lg { padding: var(--k-s-4) var(--k-s-4) } .k-pad-xl { padding: var(--k-s-5) }
+
+/* Navbar: top bar with brand, actions */
+.k-navbar { display: flex; align-items: center; gap: var(--k-s-3); min-height: 3.25rem; padding: var(--k-s-2) var(--k-s-4); background: color-mix(in srgb, var(--k-surface) 92%, transparent); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border: var(--k-bw) solid var(--k-border); border-radius: var(--k-r-lg); box-shadow: var(--k-shadow-sm) }
+.k-navbar-brand { display: flex; align-items: center; gap: var(--k-s-2); font-weight: 700; letter-spacing: -.02em; color: var(--k-ink); font-size: var(--k-fs-lg) }
+.k-navbar-end { margin-left: auto; display: flex; align-items: center; gap: var(--k-s-2) }
+
+/* Sidebar nav (vertical menu inside an aside) */
+.k-sidenav { display: flex; flex-direction: column; gap: var(--k-s-0); padding: var(--k-s-2); min-height: 0; overflow: auto }
+.k-sidenav-item { display: flex; align-items: center; gap: var(--k-s-3); padding: var(--k-s-2) var(--k-s-3); border-radius: var(--k-r); color: var(--k-muted); text-decoration: none; cursor: pointer; border: 0; background: none; text-align: left; font-weight: 550; transition: background var(--k-fx-speed) var(--k-ease-ctl), color var(--k-fx-speed) var(--k-ease-ctl) }
+.k-sidenav-item:hover { background: var(--k-soft); color: var(--k-ink) }
+.k-sidenav-item[aria-current="page"], .k-sidenav-item[aria-selected="true"] { background: var(--k-accent-soft); color: var(--k-accent-text) }
+
+/* Sidebar: collapsible left nav. [data-collapsed] shrinks it to an icon rail; kit.sidebar() / [data-k-sidebar-toggle] flips it */
+.k-shell { display: flex; gap: var(--k-gap, var(--k-s-2)); min-height: 0; min-width: 0 }
+.k-sidebar { position: relative; flex: none; display: flex; flex-direction: column; gap: var(--k-s-2); width: var(--k-sidebar-w, 15rem); padding: var(--k-s-2); overflow: hidden; background: var(--k-surface); border: var(--k-bw) solid var(--k-border); border-radius: var(--k-r-lg); box-shadow: var(--k-shadow-sm); transition: width var(--k-med) var(--k-ease) }
+.k-sidebar[data-collapsed] { width: var(--k-sidebar-rail, 3.5rem) }
+.k-sidebar[data-resizing] { transition: none; user-select: none }
+/* Grip: optional right-edge drag handle (drag resizes, dblclick / Enter toggles). Hidden on the icon rail */
+.k-sidebar-grip { position: absolute; inset-block: 0; inset-inline-end: 0; width: var(--k-s-2); cursor: col-resize; touch-action: none; outline: none }
+.k-sidebar-grip::after { content: ""; position: absolute; inset-block: 0; inset-inline-end: 0; width: 2px; background: transparent; transition: background var(--k-fast) }
+.k-sidebar-grip:hover::after, .k-sidebar-grip:focus-visible::after, .k-sidebar[data-resizing] .k-sidebar-grip::after { background: var(--k-accent) }
+.k-sidebar[data-collapsed] .k-sidebar-grip { display: none }
+.k-sidebar-head { display: flex; align-items: center; justify-content: space-between; gap: var(--k-s-2); min-height: var(--k-head-h) }
+.k-sidebar .k-sidenav { padding: 0 }
+.k-sidenav-item { white-space: nowrap }
+.k-sidenav-item > .k-icon { font-size: 1.125rem }
+.k-sidebar[data-collapsed] .k-sidenav { overflow-x: hidden }
+.k-sidebar[data-collapsed] .k-sidenav-item { justify-content: center; aspect-ratio: 1; padding: 0 }
+.k-sidebar[data-collapsed] .k-sidenav-label, .k-sidebar[data-collapsed] .k-sidebar-title { display: none }
+.k-sidebar[data-collapsed] .k-sidebar-head { justify-content: center }
+
+/* Drawer: off-canvas panel (kit.drawer() or toggle [open]) */
+.k-drawer { position: fixed; inset: 0; z-index: 900; pointer-events: none }
+.k-drawer::before { content: ""; position: absolute; inset: 0; background: var(--k-backdrop); -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); opacity: 0; transition: opacity var(--k-med) }
+.k-drawer-panel { position: absolute; top: 0; bottom: 0; left: 0; width: min(var(--k-drawer-w, 22.5rem), 90vw); background: var(--k-surface); border-right: var(--k-bw) solid var(--k-border); box-shadow: var(--k-shadow-pop); transform: translateX(-100%); transition: transform var(--k-med) var(--k-ease); display: flex; flex-direction: column; overflow: hidden }
+.k-drawer-body { flex: 1; min-height: 0; overflow: auto; padding: var(--k-s-4) }
+.k-drawer-left[data-max] .k-drawer-panel, .k-drawer-right[data-max] .k-drawer-panel { width: 100vw }
+.k-drawer-top[data-max] .k-drawer-panel, .k-drawer-bottom[data-max] .k-drawer-panel { height: 100dvh }
+.k-drawer[data-max] .k-drawer-grip { display: none }
+.k-drawer-right .k-drawer-panel { left: auto; right: 0; border-right: 0; border-left: var(--k-bw) solid var(--k-border); transform: translateX(100%) }
+.k-drawer-top .k-drawer-panel, .k-drawer-bottom .k-drawer-panel { left: 0; right: 0; width: auto; height: min(var(--k-drawer-h, 22.5rem), 90dvh); border-left: 0; border-right: 0 }
+.k-drawer-top .k-drawer-panel { bottom: auto; border-bottom: var(--k-bw) solid var(--k-border); transform: translateY(-100%) }
+.k-drawer-bottom .k-drawer-panel { top: auto; bottom: 0; border-top: var(--k-bw) solid var(--k-border); transform: translateY(100%) }
+.k-drawer-grip { position: absolute; z-index: 1; touch-action: none; background: transparent }
+.k-drawer-grip:hover, .k-drawer-grip:focus-visible, .k-drawer-grip:active { background: var(--k-accent) }
+.k-drawer-left .k-drawer-grip, .k-drawer-right .k-drawer-grip { top: 0; bottom: 0; width: .25rem; cursor: col-resize }
+.k-drawer-left .k-drawer-grip { right: 0 }
+.k-drawer-right .k-drawer-grip { left: 0 }
+.k-drawer-top .k-drawer-grip, .k-drawer-bottom .k-drawer-grip { left: 0; right: 0; height: .25rem; cursor: row-resize }
+.k-drawer-top .k-drawer-grip { bottom: 0 }
+.k-drawer-bottom .k-drawer-grip { top: 0 }
+.k-drawer[open] { pointer-events: auto }
+.k-drawer[open]::before { opacity: 1 }
+.k-drawer[open] .k-drawer-panel { transform: none }
+
+/* Divider: <div class="k-divider">or</div> */
+.k-divider { display: flex; align-items: center; gap: var(--k-s-3); color: var(--k-faint); font-size: var(--k-fs-sm); margin: var(--k-s-2) 0 }
+.k-divider::before, .k-divider::after { content: ""; flex: 1; height: 1px; background: var(--k-line) }
+.k-divider:empty { gap: 0 }
+.k-divider-vertical { flex-direction: column; margin: 0 var(--k-s-2); align-self: stretch }
+.k-divider-vertical::before, .k-divider-vertical::after { width: 1px; height: auto }
+
+/* Indicator: positions a badge/dot on the corner of its child */
+.k-indicator { position: relative; display: inline-flex }
+.k-indicator-item { position: absolute; top: 0; right: 0; transform: translate(40%, -40%); z-index: 1 }
+
+/* Join: glue buttons/inputs into one group */
+.k-join { display: inline-flex; align-items: stretch }
+.k-join > * { border-radius: 0; margin-left: -1px }
+.k-join > *:first-child { border-radius: var(--k-r) 0 0 var(--k-r); margin-left: 0 }
+.k-join > *:last-child { border-radius: 0 var(--k-r) var(--k-r) 0 }
+.k-join > *:only-child { border-radius: var(--k-r) }
+.k-join > *:focus-visible, .k-join > *:hover { z-index: 1 }
+
+@media (max-width: 56.25em) {
+  .k-screen { height: auto; padding: var(--k-s-3) }
+  .k-split, .k-split[data-side], .k-cols-2, .k-cols-3, .k-cols-4 { grid-template-columns: 1fr }
+  .k-split > .k-split-grip { display: none }
+  .k-split[data-collapsed]:not([data-rail]):not([data-side="end"]) > :nth-child(1 of :not(.k-split-grip)),
+  .k-split[data-collapsed]:not([data-rail])[data-side="end"] > :nth-last-child(1 of :not(.k-split-grip)) { display: none }
+}

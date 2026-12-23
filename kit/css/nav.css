@@ -1,0 +1,79 @@
+/* nav.css — tabs, steps, breadcrumbs, pagination, progress, radial, spinner, dots, tooltip. All sizes follow the units rule in AGENTS.md. */
+
+/* ---------- Tabs: k-tabs [k-tabs-pills | k-tabs-boxed] > k-tab[aria-selected] ---------- */
+.k-tabs { display: flex; gap: var(--k-s-0); border-bottom: var(--k-bw) solid var(--k-border); flex: none; max-width: 100%; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none }
+.k-tabs::-webkit-scrollbar { display: none }
+.k-tab { flex: none; white-space: nowrap; position: relative; border: 0; border-radius: var(--k-r-sm) var(--k-r-sm) 0 0; background: none; padding: var(--k-s-2) var(--k-s-3); font-size: var(--k-fs-md); font-weight: 550; color: var(--k-muted); cursor: pointer; transition: color var(--k-fx-speed) var(--k-ease-ctl), background var(--k-fx-speed) var(--k-ease-ctl) }
+.k-tab:hover { background: var(--k-soft); color: var(--k-ink) }
+.k-tab::after { content: ""; position: absolute; left: var(--k-s-2); right: var(--k-s-2); bottom: 0; height: 2px; border-radius: var(--k-r-pill); background: var(--k-accent); transform: scaleX(0); transition: transform var(--k-med) var(--k-ease) }
+.k-tab[aria-selected="true"] { color: var(--k-accent-text); font-weight: 600 }
+.k-tab[aria-selected="true"]::after { transform: scaleX(1) }
+.k-tabs-pills { border: 0; gap: var(--k-s-1) }
+.k-tabs-pills .k-tab { border-radius: var(--k-r-pill); padding: var(--k-s-1) var(--k-s-3) }
+.k-tabs-pills .k-tab::after { display: none }
+.k-tabs-pills .k-tab[aria-selected="true"] { background: var(--k-accent); color: var(--k-on-accent); box-shadow: var(--k-shadow-xs), var(--k-inset-hi) }
+.k-tabs-boxed { border: var(--k-bw) solid var(--k-border); border-radius: var(--k-r); padding: var(--k-s-0); background: var(--k-sunken); box-shadow: var(--k-shadow-inset); width: fit-content; max-width: 100% }
+.k-tabs-boxed .k-tab { border-radius: var(--k-r-sm) } .k-tabs-boxed .k-tab::after { display: none }
+.k-tabs-boxed .k-tab[aria-selected="true"] { background: var(--k-raised); color: var(--k-ink); box-shadow: var(--k-shadow-sm) }
+
+/* ---------- Steps: k-steps > k-step [k-step-done | k-step-current | k-step-error]; numbered markers joined by a line ---------- */
+.k-steps { display: flex; align-items: center; flex-wrap: wrap; gap: var(--k-s-2); list-style: none; margin: 0; padding: 0; counter-reset: k-step }
+.k-step { display: flex; align-items: center; gap: var(--k-s-2); counter-increment: k-step; font-size: var(--k-fs-md); font-weight: 550; text-transform: capitalize; white-space: nowrap; color: var(--k-faint); transition: color var(--k-med) }
+.k-step::before { content: counter(k-step); flex: none; display: grid; place-items: center; width: 1.5rem; height: 1.5rem; border-radius: 50%; font-size: var(--k-fs-xs); font-weight: 700; color: var(--k-faint); box-shadow: inset 0 0 0 1px var(--k-line-strong); transition: background var(--k-med), box-shadow var(--k-med), color var(--k-med) }
+.k-step:not(:last-child)::after { content: ""; width: var(--k-step-link, 2rem); height: 2px; margin-left: var(--k-s-1); border-radius: var(--k-r-pill); background: var(--k-line) }
+.k-step-done { color: var(--k-muted) }
+.k-step-done::before { content: "\2713"; background: var(--k-success-soft); color: var(--k-success-text); box-shadow: inset 0 0 0 1px var(--k-success-line) }
+.k-step-done:not(:last-child)::after { background: var(--k-success) }
+.k-step-current { color: var(--k-ink); font-weight: 700 }
+.k-step-current::before { background: var(--k-accent); color: var(--k-on-accent); box-shadow: 0 0 0 var(--k-focus-w) var(--k-focus-color) }
+.k-step-error { color: var(--k-danger-text) }
+.k-step-error::before { content: "!"; background: var(--k-danger-soft); color: var(--k-danger-text); box-shadow: inset 0 0 0 1px var(--k-danger-line) }
+
+/* ---------- Tasks: k-tasks > k-task [k-task-done | k-task-active (4 dots chasing)]; plain = pending. Progress panel for agent/CI step lists ---------- */
+.k-tasks { display: flex; flex-direction: column; gap: var(--k-s-3); list-style: none; margin: 0; padding: var(--k-s-4); background: var(--k-surface); border: var(--k-bw) solid var(--k-border); border-radius: var(--k-r-lg); box-shadow: var(--k-shadow-sm) }
+.k-task { display: flex; align-items: center; gap: var(--k-s-3); font-size: var(--k-task-fs, var(--k-ctl-fs)); color: var(--k-ink) }
+.k-task::before { content: ""; flex: none; width: 1.25em; height: 1.25em; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9.5'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9.5'/%3E%3C/svg%3E") center / contain no-repeat; opacity: .6 }
+.k-task-done { color: var(--k-faint) }
+.k-task-done::before { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9.5'/%3E%3Cpath d='m8 12.5 3 3 5-6'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9.5'/%3E%3Cpath d='m8 12.5 3 3 5-6'/%3E%3C/svg%3E") }
+.k-task-active::before { background: none; -webkit-mask: none; mask: none; opacity: 1; animation: k-task-dots 1s step-end infinite }
+@keyframes k-task-dots { 0% { background-image: radial-gradient(circle at 25% 25%, var(--k-accent) .17em, transparent .18em), radial-gradient(circle at 75% 25%, var(--k-line-strong) .17em, transparent .18em), radial-gradient(circle at 75% 75%, var(--k-line-strong) .17em, transparent .18em), radial-gradient(circle at 25% 75%, var(--k-line-strong) .17em, transparent .18em) } 25% { background-image: radial-gradient(circle at 25% 25%, var(--k-line-strong) .17em, transparent .18em), radial-gradient(circle at 75% 25%, var(--k-accent) .17em, transparent .18em), radial-gradient(circle at 75% 75%, var(--k-line-strong) .17em, transparent .18em), radial-gradient(circle at 25% 75%, var(--k-line-strong) .17em, transparent .18em) } 50% { background-image: radial-gradient(circle at 25% 25%, var(--k-line-strong) .17em, transparent .18em), radial-gradient(circle at 75% 25%, var(--k-line-strong) .17em, transparent .18em), radial-gradient(circle at 75% 75%, var(--k-accent) .17em, transparent .18em), radial-gradient(circle at 25% 75%, var(--k-line-strong) .17em, transparent .18em) } 75% { background-image: radial-gradient(circle at 25% 25%, var(--k-line-strong) .17em, transparent .18em), radial-gradient(circle at 75% 25%, var(--k-line-strong) .17em, transparent .18em), radial-gradient(circle at 75% 75%, var(--k-line-strong) .17em, transparent .18em), radial-gradient(circle at 25% 75%, var(--k-accent) .17em, transparent .18em) } }
+
+/* ---------- Breadcrumbs & pagination ---------- */
+.k-breadcrumbs { display: flex; align-items: center; flex-wrap: wrap; gap: var(--k-s-1); list-style: none; margin: 0; padding: 0; font-size: var(--k-fs-md); color: var(--k-muted) }
+.k-breadcrumbs > li + li::before { content: "/"; margin-right: var(--k-s-1); color: var(--k-faint) }
+.k-breadcrumbs a { color: var(--k-muted); text-decoration: none } .k-breadcrumbs a:hover { color: var(--k-accent-text) }
+.k-breadcrumbs [aria-current="page"] { color: var(--k-ink); font-weight: 600 }
+.k-pagination { display: inline-flex; gap: var(--k-s-1); max-width: 100%; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none }
+.k-pagination::-webkit-scrollbar { display: none }
+.k-pagination > * { flex: none }
+.k-pagination > .k-btn { min-width: var(--k-h); padding: 0 var(--k-s-2) }
+.k-pagination > .k-btn[aria-current="page"] { background: var(--k-accent); border-color: var(--k-accent); color: var(--k-on-accent); font-weight: 700 }
+
+/* ---------- Progress, radial, spinner ---------- */
+.k-progress { appearance: none; width: 100%; height: var(--k-progress-h, 0.5rem); border: 0; border-radius: var(--k-r-pill); background: var(--k-line); overflow: hidden; color: var(--k-c) }
+.k-progress::-webkit-progress-bar { background: var(--k-line); border-radius: var(--k-r-pill) }
+.k-progress::-webkit-progress-value { background: var(--k-c); border-radius: var(--k-r-pill); transition: width var(--k-slow) var(--k-ease) }
+.k-progress::-moz-progress-bar { background: var(--k-c); border-radius: var(--k-r-pill) }
+.k-progress:indeterminate { position: relative }
+.k-progress:indeterminate::after { content: ""; position: absolute; top: 0; bottom: 0; width: 40%; border-radius: var(--k-r-pill); background: var(--k-c); animation: k-indeterminate 1.2s ease-in-out infinite }
+.k-progress:indeterminate::-moz-progress-bar { background: transparent }
+.k-progress-sm { --k-progress-h: 0.25rem } .k-progress-lg { --k-progress-h: 0.75rem }
+.k-radial { --k-value: 0; --k-size: 4rem; --k-thick: .4375rem; position: relative; display: inline-grid; place-items: center; width: var(--k-size); height: var(--k-size); border-radius: 50%; font-size: calc(var(--k-size) * .22); font-weight: 700; color: var(--k-ink); font-variant-numeric: tabular-nums;
+  background: radial-gradient(closest-side, var(--k-surface) calc(100% - var(--k-thick)), transparent calc(100% - var(--k-thick) + 1px)), conic-gradient(var(--k-c) calc(var(--k-value) * 1%), var(--k-line) 0) }
+.k-spinner { display: inline-block; width: var(--k-spin, 1.25em); height: var(--k-spin, 1.25em); border-radius: 50%; border: 2px solid var(--k-line); border-top-color: var(--k-c); animation: k-spin .7s linear infinite; flex: none }
+.k-spinner-sm { --k-spin: 0.875em } .k-spinner-lg { --k-spin: 2em }
+.k-dots { display: inline-flex; gap: var(--k-s-1) } .k-dots > i { width: 0.375rem; height: 0.375rem; border-radius: 50%; background: var(--k-accent); animation: k-bounce .9s var(--k-ease) infinite }
+.k-dots > i:nth-child(2) { animation-delay: .15s } .k-dots > i:nth-child(3) { animation-delay: .3s }
+
+/* ---------- Tooltip: data-tip="text" [data-tip-pos="bottom|left|right"] ---------- */
+:where(html:not([data-k-tips]) [data-tip]) { position: relative }
+[data-tip]::after { content: attr(data-tip); position: absolute; left: 50%; bottom: calc(100% + 0.5rem); transform: translate(-50%, 4px); padding: var(--k-s-1) var(--k-s-2); border-radius: var(--k-r-sm); background: var(--k-tip-bg); color: var(--k-tip-ink); box-shadow: var(--k-shadow); font-size: var(--k-fs-xs); font-weight: 500; line-height: 1.3; white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity var(--k-fx-speed) var(--k-ease-ctl), transform var(--k-fx-speed) var(--k-ease-ctl); z-index: 1000; text-transform: none; letter-spacing: 0 }
+[data-tip]:hover::after, [data-tip]:focus-visible::after { opacity: 1; transform: translate(-50%, 0); transition-delay: .25s }
+[data-tip-pos="bottom"]::after { bottom: auto; top: calc(100% + 0.5rem); transform: translate(-50%, -4px) }
+[data-tip-pos="left"]::after { left: auto; right: calc(100% + 0.5rem); bottom: 50%; transform: translate(4px, 50%) }
+[data-tip-pos="left"]:hover::after, [data-tip-pos="left"]:focus-visible::after { transform: translate(0, 50%) }
+[data-tip-pos="right"]::after { left: calc(100% + 0.5rem); bottom: 50%; transform: translate(-4px, 50%) }
+[data-tip-pos="right"]:hover::after, [data-tip-pos="right"]:focus-visible::after { transform: translate(0, 50%) }
+/* kit.js draws the tooltip in the top layer instead (js/services/tooltip.js), so no popup or scroller clips it */
+html[data-k-tips] [data-tip]::after { content: none }
+.k-tip { position: fixed; inset: auto; margin: 0; border: 0; overflow: visible; padding: var(--k-s-1) var(--k-s-2); border-radius: var(--k-r-sm); background: var(--k-tip-bg); color: var(--k-tip-ink); box-shadow: var(--k-shadow); font-size: var(--k-fs-xs); font-weight: 500; line-height: 1.3; white-space: nowrap; pointer-events: none; animation: k-fade var(--k-fx-speed) }

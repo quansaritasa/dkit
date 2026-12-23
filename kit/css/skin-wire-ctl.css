@@ -1,0 +1,36 @@
+/* skin-wire-ctl.css — [data-skin="wire"] rules: transparent surfaces, outline buttons and badges, light type. Imported after skin-wire.css. */
+/* surfaces: the frame is the only thing drawn */
+[data-skin="wire"] :is(.k-card, .k-stat, .k-accordion, .k-list, .k-tasks) { background: transparent }
+[data-skin="wire"] :is(.k-card-title, .k-h1, .k-h2, .k-h3) { font-weight: 400 }
+[data-skin="wire"] :is(.k-menu, .k-dialog, .k-popover, .k-win, .k-toast) { box-shadow: 0 .5rem 1.5rem -.75rem color-mix(in srgb, var(--k-ink) 25%, transparent) }
+/* buttons: outline only; intent colours the frame and the text, never the fill */
+[data-skin="wire"] .k-btn { background: transparent; font-weight: 400 }
+[data-skin="wire"] .k-btn:is(.k-btn-primary, .k-btn-success, .k-btn-warn, .k-btn-danger, .k-btn-info, .k-btn-neutral) {
+  background: transparent; color: var(--k-c-text, var(--k-c)); --k-rest-line: var(--k-c); border-color: var(--k-c); box-shadow: none
+}
+[data-skin="wire"] .k-btn:is(.k-btn-primary, .k-btn-success, .k-btn-warn, .k-btn-danger, .k-btn-info, .k-btn-neutral):hover:not(:disabled, [aria-disabled="true"]) {
+  background: color-mix(in srgb, var(--k-c) 8%, transparent); color: var(--k-c-text, var(--k-c))
+}
+[data-skin="wire"] .k-btn:hover:not(:disabled, [aria-disabled="true"]) { background: color-mix(in srgb, var(--k-ink) 4%, transparent) }
+/* check, radio, switch: outline marks */
+[data-skin="wire"] :is(.k-check, .k-radio):checked { background: transparent; border-color: var(--k-c) }
+[data-skin="wire"] .k-check::before { border-color: var(--k-c) }
+[data-skin="wire"] .k-radio:checked::before { background: var(--k-c) }
+[data-skin="wire"] .k-switch { background: transparent; border: var(--k-bw) solid var(--k-border-strong) }
+[data-skin="wire"] .k-switch:checked { background: transparent; border-color: var(--k-c) }
+[data-skin="wire"] .k-switch::before { background: var(--k-border-strong); box-shadow: none }
+[data-skin="wire"] .k-switch:checked::before { background: var(--k-c) }
+/* segmented control and tabs: a hairline frame marks the active item */
+[data-skin="wire"] .k-seg { background: transparent }
+[data-skin="wire"] .k-seg-item:is([aria-pressed="true"], [aria-checked="true"]) { background: transparent; box-shadow: inset 0 0 0 1px var(--k-wire-c); color: var(--k-wire-c); font-weight: 500 }
+[data-skin="wire"] .k-tab { font-weight: 400 }
+[data-skin="wire"] .k-tab::after { height: 1px }
+[data-skin="wire"] .k-tabs-pills .k-tab[aria-selected="true"] { background: transparent; color: var(--k-wire-c); box-shadow: inset 0 0 0 1px var(--k-wire-c) }
+/* table: one faint accent band for the header, hairline rows */
+[data-skin="wire"] .k-table-wrap { background: transparent }
+[data-skin="wire"] .k-table th { font-weight: 500; color: var(--k-muted); letter-spacing: .06em }
+[data-skin="wire"] .k-vtable-th { font-weight: 500; color: var(--k-muted) }
+/* status: outline badges, chips and alerts */
+[data-skin="wire"] .k-badge { background: transparent; color: var(--k-c-text, var(--k-c)); box-shadow: inset 0 0 0 1px currentColor; font-weight: 500 }
+[data-skin="wire"] .k-chip { background: transparent }
+[data-skin="wire"] .k-alert { background: transparent }

@@ -1,0 +1,22 @@
+/* skin-dense-ctl.css — [data-skin="dense"] rules: flat surfaces, spreadsheet table, square-ish chips. Imported after skin-dense.css.
+   No rule sets a height, padding or width: density comes from the tokens in skin-dense.css. */
+[data-skin="dense"]:not(:root) { font-size: var(--k-fs-lg) } /* a dense container inside a classic page */
+/* surfaces: flat, framed by a hairline */
+[data-skin="dense"] :is(.k-card, .k-stat, .k-table-wrap, .k-vtable) { box-shadow: none }
+[data-skin="dense"] .k-card-title { font-size: var(--k-fs-lg); font-weight: 600; letter-spacing: 0 }
+/* buttons: flat, medium weight, no inset highlight */
+[data-skin="dense"] .k-btn { font-weight: 500; letter-spacing: 0 }
+[data-skin="dense"] .k-btn:is(.k-btn-primary, .k-btn-success, .k-btn-warn, .k-btn-danger, .k-btn-info, .k-btn-neutral) { box-shadow: none }
+/* tabs and segmented control: a 2px underline, a flat active item */
+[data-skin="dense"] .k-seg-item:is([aria-pressed="true"], [aria-checked="true"]) { box-shadow: inset 0 0 0 1px var(--k-line) }
+[data-skin="dense"] .k-tabs-pills .k-tab[aria-selected="true"] { box-shadow: none }
+/* table: spreadsheet grid, sentence-case header on a tinted band */
+[data-skin="dense"] .k-table th { text-transform: none; letter-spacing: 0; font-size: var(--k-fs-md); font-weight: 600; border-bottom-color: var(--k-line-strong); padding-top: calc(var(--k-s-2) + .0625rem) } /* the 1px extra top pad brings the bigger header text down to the middle of the band */
+[data-skin="dense"] .k-table-compact th { padding-top: calc(var(--k-s-1) + .0625rem) }
+[data-skin="dense"] :is(.k-table th, .k-table td):not(:last-child) { border-right: var(--k-bw) solid var(--k-line) }
+[data-skin="dense"] .k-vtable-th { text-transform: none; letter-spacing: 0; font-weight: 600 }
+/* chips and badges: small squared corners, read as tags not pills */
+[data-skin="dense"] :is(.k-badge, .k-chip, .k-tabs-pills .k-tab, .k-switch) { border-radius: var(--k-r-sm) }
+[data-skin="dense"] .k-switch::before { border-radius: var(--k-r-xs) }
+/* popups: hairline frame, one small shadow */
+[data-skin="dense"] :is(.k-menu, .k-dialog, .k-popover, .k-win, .k-toast) { box-shadow: 0 .25rem .75rem color-mix(in srgb, var(--k-ink) 14%, transparent) }

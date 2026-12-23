@@ -1,0 +1,20 @@
+/* chatbox.css — kit.chatbox: header, scrolling message list, composer. The box fills its parent. */
+.k-chat { display: flex; flex-direction: column; gap: var(--k-s-2); height: 100%; min-height: 0; min-width: 0 }
+.k-chat-head { align-items: center; flex-wrap: wrap }
+.k-chat-log { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: var(--k-s-3); padding: var(--k-s-3) var(--k-s-4) } /* room for the bubble shadow: a scroller clips it at its padding edge */
+.k-chat-log > * { flex: none; min-width: 0 }
+.k-chat-user { white-space: pre-wrap; overflow-wrap: anywhere }
+.k-chat-bot { overflow-wrap: anywhere; white-space: pre-wrap }
+.k-chat-bot > .md-view { white-space: normal }
+.k-chat-tool { display: flex; gap: var(--k-s-2); align-items: baseline }
+.k-chat-tool > span { min-width: 0 }
+.k-chat-failed > strong { color: var(--k-danger-text) }
+.k-chat-approval { display: flex; flex-direction: column; gap: var(--k-s-2); padding: var(--k-s-3) }
+/* The whole command is readable before it is allowed: it wraps and scrolls, never truncates. */
+.k-chat-cmd { margin: 0; max-height: 12rem; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; font-size: var(--k-fs-sm) }
+.k-chat-composer { align-items: flex-end }
+.k-chat-input { flex: 1; min-width: 0; min-height: 3rem; max-height: 12rem; resize: vertical }
+.k-chat-prompt { width: 100% }
+/* In a drawer the box takes what the title leaves, instead of the whole panel plus the title. */
+.k-drawer-body:has(> .k-chat) { display: flex; flex-direction: column }
+.k-drawer-body > .k-chat { flex: 1; height: auto }

@@ -1,0 +1,40 @@
+/* reply.css — kit.reply: an agent reply drawn as typed blocks (k-reply*). Uses only --k-* tokens and the kit
+   classes k-row, k-chip, k-table, k-tasks, k-badge, k-log, k-btn (see README.md). */
+.k-reply { display: flex; flex-direction: column; gap: var(--k-s-3); align-items: flex-start; min-width: 0 }
+.k-reply > .k-reply-md, .k-reply > .k-reply-chart, .k-reply > .k-table-wrap, .k-reply > .k-reply-code, .k-reply > .k-reply-plan { align-self: stretch }
+.k-reply-md > :first-child { margin-top: 0 }
+.k-reply-md > :last-child { margin-bottom: 0 }
+.k-reply-head { display: flex; flex-direction: column; gap: var(--k-s-1); align-self: stretch; padding: var(--k-s-3) var(--k-s-4); border-radius: var(--k-r-lg); background: var(--k-sunken); box-shadow: inset 0 0 0 1px var(--k-line), var(--k-shadow-sm) } /* panel shadow, like k-card and k-tasks */
+.k-reply-chips { flex-wrap: wrap }
+.k-reply-summary { font-size: var(--k-fs-sm); color: var(--k-accent-text) }
+.k-reply-code { position: relative; max-width: 100% }
+.k-reply-code > pre { margin: 0 }
+.k-reply-copy { position: absolute; top: var(--k-s-1); right: var(--k-s-1); opacity: 0; background: var(--k-surface) }
+.k-reply-code:hover .k-reply-copy, .k-reply-copy:focus-visible { opacity: 1 }
+.k-reply-plan { padding: var(--k-s-3) var(--k-s-4); gap: var(--k-s-2) }
+.k-reply-choice { display: flex; flex-direction: column; gap: var(--k-s-2) }
+.k-reply-options { flex-wrap: wrap }
+/* chart: options weighed on two measures (chart.js); dots take --k-reply-c1..8 in order, labels stay in text inks.
+   The reply palette is the kit's chart palette reordered so a (the pick, listed first) is always green, and a host's
+   choice keys can use the same tokens. Neighbours stay far apart in hue; teal, close to green, comes last. */
+:root, [data-theme] { /* re-declared wherever a theme is set, so the tokens pick up that theme's chart colours */
+  --k-reply-c1: var(--k-chart-6); --k-reply-c2: var(--k-chart-1); --k-reply-c3: var(--k-chart-2); --k-reply-c4: var(--k-chart-7);
+  --k-reply-c5: var(--k-chart-4); --k-reply-c6: var(--k-chart-5); --k-reply-c7: var(--k-chart-8); --k-reply-c8: var(--k-chart-3);
+}
+.k-reply-chart { position: relative; display: flex; flex-direction: column; gap: var(--k-s-2); max-width: 100% } /* the host sets the width; the plot scales to it */
+.k-reply-chart-legend { flex-wrap: wrap }
+.k-reply-chart-key { display: inline-flex; align-items: center; gap: var(--k-s-1); font-size: var(--k-fs-sm); color: var(--k-muted) }
+.k-reply-chart-swatch { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: var(--k-s-1) }
+.k-reply-chart-plot { width: 100%; height: auto; overflow: visible }
+.k-reply-chart-plot text { fill: var(--k-chart-axis); font-size: 11px; font-variant-numeric: tabular-nums }
+.k-reply-chart-plot .k-reply-chart-axis { fill: var(--k-muted); font-size: 12px }
+.k-reply-chart-grid line { stroke: var(--k-chart-grid); stroke-width: 1 }
+.k-reply-chart-dot { fill: var(--c); stroke: var(--k-surface); stroke-width: 2; transition: r .15s }
+.k-reply-chart-ring { fill: none; stroke: var(--c); stroke-width: 1.5; stroke-dasharray: 3 3 }
+.k-reply-chart-hit { fill: transparent }
+.k-reply-chart-plot .k-reply-chart-label { fill: var(--k-text); font-size: 12px }
+.k-reply-chart-point.k-live { cursor: pointer; outline: none }
+.k-reply-chart-point.k-live:hover .k-reply-chart-dot, .k-reply-chart-point.k-live:focus-visible .k-reply-chart-dot { r: 9 }
+.k-reply-chart-point.k-live:focus-visible .k-reply-chart-hit { stroke: var(--k-accent-ring); stroke-width: 2 }
+.k-reply-chart-tip { position: absolute; z-index: 2; pointer-events: none; max-width: 240px; padding: var(--k-s-1) var(--k-s-2); border-radius: var(--k-r-sm); background: var(--k-surface); color: var(--k-text); font-size: var(--k-fs-xs); box-shadow: inset 0 0 0 1px var(--k-line), var(--k-shadow-sm) }
+.k-reply-chart-hint { color: var(--k-accent-text) }

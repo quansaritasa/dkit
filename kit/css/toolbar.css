@@ -1,0 +1,15 @@
+/* Toolbar: .k-toolbar[role="toolbar"] — one row of buttons, menu buttons, selects and switches.
+   It never wraps: when the row is too narrow it scrolls sideways (no visible bar), so every control stays one click away.
+   .k-toolbar-sep draws a thin divider between groups. .k-toolbar-end pushes itself and everything after it to the right edge.
+   .k-toolbar-grow takes the free space (a title, a search box). Arrow keys move focus between controls (delegated.js). */
+.k-toolbar {
+  display: flex; align-items: center; flex-wrap: nowrap; gap: var(--k-gap, var(--k-s-1));
+  min-width: 0; max-width: 100%; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain;
+  scrollbar-width: none; padding: var(--k-s-1) var(--k-s-2)
+}
+.k-toolbar::-webkit-scrollbar { display: none }
+.k-toolbar > * { flex: none }
+.k-toolbar > .k-toolbar-grow { flex: 1 1 auto; min-width: 0 }
+.k-toolbar-sep { flex: none; width: 1px; align-self: stretch; margin: var(--k-s-1) var(--k-s-1); background: var(--k-line, var(--k-border)) }
+.k-toolbar > .k-toolbar-end { margin-left: auto }
+.k-toolbar > [hidden] { display: none }

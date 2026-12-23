@@ -1,0 +1,77 @@
+/* base.css — reset, typography, focus ring, scrollbars, text helpers. */
+*, *::before, *::after { box-sizing: border-box }
+html, body { height: 100% }
+/* macOS native body is 13px; kit body is 15px (--k-fs-lg); set --k-fs-md or --k-fs-xs where a smaller size is wanted. html[data-os="mac"] scales the root to 87.5% and the spacing tokens --k-s-1..6 up by 1/.875, so fonts get denser but gaps keep their Windows pixel size; control heights --k-h-* get about 5% off, rounded so mac controls sit a bit smaller. Still follows the user's browser font size. */
+html[data-os="mac"] { font-size: 87.5%; --k-s-1: .285714rem; --k-s-2: .571429rem; --k-s-3: .857143rem; --k-s-4: 1.142857rem; --k-s-5: 1.714286rem; --k-s-6: 2.285714rem; --k-h-xs: 1.4rem; --k-h-sm: 1.65rem; --k-h: 2rem; --k-h-lg: 2.35rem; --k-h-xl: 2.7rem }
+body {
+  margin: 0; background: var(--k-bg-grad); background-attachment: fixed; color: var(--k-text);
+  font: var(--k-fs-lg)/1.5 var(--k-font); font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility;
+  transition: background-color var(--k-med), color var(--k-med);
+}
+button, input, select, textarea { font: inherit; color: inherit }
+[hidden] { display: none !important }
+::selection { background: var(--k-accent-ring) }
+:focus-visible { outline: 2px solid var(--k-accent); outline-offset: 2px }
+
+/* Slim native-feel scrollbars */
+* { scrollbar-width: thin; scrollbar-color: var(--k-scroll-thumb) transparent }
+::-webkit-scrollbar { width: .5rem; height: .5rem }
+::-webkit-scrollbar-track { background: transparent }
+::-webkit-scrollbar-thumb { background: var(--k-scroll-thumb); border-radius: var(--k-r-pill); border: 2px solid transparent; background-clip: content-box }
+::-webkit-scrollbar-thumb:hover { background: var(--k-scroll-thumb-hover); border: 2px solid transparent; background-clip: content-box }
+
+/* Typography */
+.k-h1, .k-h2, .k-h3 { margin: 0; color: var(--k-ink); line-height: 1.25 }
+.k-h1 { font-size: var(--k-fs-2xl); font-weight: 700; letter-spacing: -.025em }
+.k-h2 { font-size: var(--k-fs-xl); font-weight: 650; letter-spacing: -.018em }
+.k-h3 { font-size: var(--k-fs-lg); font-weight: 600; letter-spacing: -.01em }
+.k-label { font-size: var(--k-fs-xs); font-weight: 650; letter-spacing: .05em; text-transform: uppercase; color: var(--k-muted) }
+.k-link { color: var(--k-accent-text); text-decoration: none; cursor: pointer; border-radius: var(--k-r-xs); transition: color var(--k-fx-speed) var(--k-ease-ctl) }
+.k-link:hover { color: var(--k-accent-hover); text-decoration: underline; text-underline-offset: 3px }
+.k-mono { font-family: var(--k-mono) } .k-muted { color: var(--k-muted) } .k-faint { color: var(--k-faint) } .k-strong { color: var(--k-ink); font-weight: 600 }
+.k-small { font-size: var(--k-fs-sm) } .k-tabular { font-variant-numeric: tabular-nums }
+.k-truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0 }
+.k-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden }
+.k-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0 }
+
+/* Icons from kit.icon() */
+.k-icon { display: inline-flex; flex: none }
+.k-icon svg { width: 1.05em; height: 1.05em }
+/* [data-icon] slot in a button: filled with kit.icon(). A flex item is a block, so a bare span adds a line box and descender space under the glyph. */
+.k-btn > [data-icon] { display: inline-flex; flex: none }
+
+/* Single-line boxed controls: an explicit line-height leaves a fractional half-leading that Blink floors, so
+   labels sit up to 1px high. Inter ships line-gap 0, so `normal` has no leading and centres exactly. */
+:is(.k-btn, .k-badge, .k-chip, .k-status, .k-kbd, .k-input, .k-palette-input, .k-vtable-editor, .k-select, .k-combobox, .k-combochip, .k-datepicker,
+  .k-seg-item, .k-tab, .k-calendar-day, .k-input-addon, .k-avatar, .k-meter, .k-meter-h, .k-meter-v, .k-radial, .k-step,
+  .k-item, .k-tree-item, .k-tree-label, .k-vtable-cell, .k-vtable-th, .k-sidenav-item, .k-sidenav-label, .k-navbar-brand, .k-combobox-placeholder,
+  .k-combochip-placeholder, .k-datepicker-placeholder, .k-calendar-title, .k-menu-item, .k-menu-head, .k-menu-title,
+  .k-card-head, .k-win-head, .k-sidebar-head, .k-shortcuts-row) { line-height: normal }
+/* Kept out of the :is() above: its specificity is that of its most specific argument, so a compound selector there
+   would lift every class in the list above (0,1,0) and beat later single-class line-height rules. */
+.k-accordion > summary, .k-table th { line-height: normal }
+.k-file::file-selector-button { line-height: normal }
+/* macOS controls are narrower: side padding of text buttons, segmented items and menu rows is fixed at .5rem (7px at the 14px mac root). Icon-only shapes and heights are untouched. */
+html[data-os="mac"] { --k-pad-x: .5rem }
+html[data-os="mac"] .k-btn:not(.k-btn-link, .k-btn-square, .k-btn-circle, .k-fab) { padding-inline: var(--k-pad-x) }
+html[data-os="mac"] :is(.k-seg-item, .k-menu-item) { padding-inline: var(--k-pad-x) }
+/* Touch screens: iOS Safari zooms the page in on focus of any text field under 16px and never zooms back; kit
+   inputs are --k-fs-md (~14px). A real 16px (not rem: the mac root scale must not pull it under) is the floor
+   iOS checks. !important because size modifiers such as .k-input-sm set font-size with a class. */
+@media (pointer: coarse) {
+  textarea, select, [contenteditable]:not([contenteditable="false"]),
+  input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"], [type="button"], [type="submit"], [type="reset"], [type="image"], [type="hidden"]) { font-size: 16px !important }
+}
+/* Windows High Contrast (forced-colors): box-shadow and backgrounds are stripped, so preserve borders, check marks and focus rings. */
+@media (forced-colors: active) {
+  :focus-visible, .k-input:focus, .k-select:focus, .k-textarea:focus { outline: 2px solid Highlight !important; outline-offset: 2px }
+  .k-check:checked, .k-check:indeterminate, .k-radio:checked, .k-switch:checked { background: Highlight !important; border-color: Highlight !important; forced-color-adjust: none }
+  .k-check:checked::before, .k-check:indeterminate::before { border-color: HighlightText !important }
+  .k-radio:checked::before { background: HighlightText !important }
+  .k-switch::before { background: CanvasText !important; forced-color-adjust: none }
+  .k-switch:checked::before { background: HighlightText !important }
+  .k-progress::-webkit-progress-value { background: Highlight !important }
+  .k-progress:not(:indeterminate)::-moz-progress-bar { background: Highlight !important }
+  .k-progress:indeterminate::after { background: Highlight !important; forced-color-adjust: none }
+}

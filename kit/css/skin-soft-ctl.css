@@ -1,0 +1,36 @@
+/* skin-soft-ctl.css — [data-skin="soft"] rules: pill buttons, chips and tabs, floating cards, quiet hairlines. Imported after skin-soft.css. */
+/* surfaces: no frames, depth comes from shadow */
+[data-skin="soft"] :is(.k-card, .k-stat, .k-accordion, .k-list, .k-tasks) { box-shadow: var(--k-shadow-sm) }
+[data-skin="soft"] :is(.k-card-head, .k-card-foot) { border-color: transparent }
+[data-skin="soft"] :is(.k-menu, .k-dialog, .k-popover, .k-win, .k-toast) { border-color: transparent; box-shadow: var(--k-shadow-pop) }
+/* buttons: pills that rise a little on hover and settle on press */
+[data-skin="soft"] .k-btn { border-radius: var(--k-r-pill); --k-btn-shadow: var(--k-shadow-xs); transition: transform var(--k-fx-speed) var(--k-ease-ctl), background var(--k-fx-speed) ease, box-shadow var(--k-fx-speed) ease }
+[data-skin="soft"] .k-btn:not(:is(.k-btn-primary, .k-btn-success, .k-btn-warn, .k-btn-danger, .k-btn-info, .k-btn-neutral, .k-btn-flat)) { background: var(--k-surface); --k-btn-shadow: var(--k-shadow-sm) }
+/* flat buttons keep their transparent fill but take the panel shadow: with no frame in soft, a flat button would otherwise vanish */
+[data-skin="soft"] .k-btn.k-btn-flat { --k-btn-shadow: var(--k-shadow-sm) }
+[data-skin="soft"] .k-btn:hover:not(:disabled, [aria-disabled="true"]) { transform: translateY(-1px) }
+[data-skin="soft"] .k-btn:active:not(:disabled, [aria-disabled="true"]) { transform: translateY(0) scale(.97) }
+/* fields: filled, no frame; focus lifts the field to the surface with a soft ring */
+[data-skin="soft"] :is(.k-input, .k-select, .k-textarea):focus { background: var(--k-surface) }
+[data-skin="soft"] :is(.k-input, .k-select, .k-textarea):hover { border-color: var(--k-border-strong) }
+/* segmented control and tabs: a sunken pill track, the active item a raised pill */
+[data-skin="soft"] .k-seg { border-radius: var(--k-r-pill); border-color: transparent }
+[data-skin="soft"] .k-seg-item { border-radius: var(--k-r-pill) }
+[data-skin="soft"] .k-tabs:not(.k-tabs-pills, .k-tabs-boxed) { border-bottom-color: var(--k-line) }
+[data-skin="soft"] .k-tab { border-radius: var(--k-r-pill) var(--k-r-pill) var(--k-r-sm) var(--k-r-sm) }
+[data-skin="soft"] .k-tab::after { height: .1875rem; left: var(--k-s-3); right: var(--k-s-3) }
+[data-skin="soft"] .k-tabs-boxed { border-radius: var(--k-r-pill); border-color: transparent }
+[data-skin="soft"] .k-tabs-boxed .k-tab { border-radius: var(--k-r-pill) }
+/* table: a tinted rounded header band, hairline rows */
+[data-skin="soft"] .k-table-wrap { border-color: transparent; box-shadow: var(--k-shadow-sm) }
+[data-skin="soft"] .k-reply-head { box-shadow: var(--k-shadow-sm) } /* no frame in soft: shadow only, like the other panels */
+[data-skin="soft"] .k-table th { text-transform: none; letter-spacing: 0; font-size: var(--k-fs-md); font-weight: 600; color: var(--k-ink); border-bottom-width: 0 } /* no rule, not a clear one: a clear 1px rule still takes space and lifts the text off centre */
+[data-skin="soft"] .k-table td { border-bottom-color: var(--k-line) }
+[data-skin="soft"] .k-vtable { border-color: transparent; box-shadow: var(--k-shadow-sm) }
+[data-skin="soft"] .k-vtable-th { text-transform: none; letter-spacing: 0; font-weight: 600 }
+/* status: rounder alerts without a frame, softer badges */
+[data-skin="soft"] .k-alert { border-color: transparent; border-radius: var(--k-r) }
+[data-skin="soft"] :is(.k-badge-soft, .k-badge-outline) { box-shadow: none }
+[data-skin="soft"] .k-badge-outline { box-shadow: inset 0 0 0 1px var(--k-c-line) }
+[data-skin="soft"] :is(.k-check, .k-radio) { border-color: var(--k-border-strong) }
+[data-skin="soft"] .k-switch::before { box-shadow: 0 1px .25rem var(--k-soft-sh) }

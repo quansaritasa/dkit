@@ -1,0 +1,17 @@
+/* skin-wire.css — [data-skin="wire"]: hairlines only. Transparent controls, thin quiet frames, no elevation, light type,
+   outline buttons and badges; the theme accent marks only what is active. Tokens only; rules live in skin-wire-ctl.css. */
+[data-skin="wire"] {
+  --k-wire-c: light-dark(var(--k-accent), var(--k-accent-text)); /* accent: the theme's, lighter text tone on dark themes */
+  --k-corner: round; --k-cut: .25rem; --k-clip: none;
+  --k-surface-style: outline; --k-ctl-bg: transparent;
+  --k-bw: 1px; --k-bw-strong: 1px;
+  --k-border: color-mix(in srgb, var(--k-ink) 22%, transparent); --k-border-strong: color-mix(in srgb, var(--k-ink) 45%, transparent);
+  --k-line: color-mix(in srgb, var(--k-ink) 12%, transparent); --k-line-strong: color-mix(in srgb, var(--k-ink) 35%, transparent);
+  --k-glow: 0 0 0 0 transparent;
+  --k-focus-w: 2px; --k-focus-color: color-mix(in srgb, var(--k-wire-c) 45%, transparent);
+  --k-fx-focus: 0 0 0 1px var(--k-wire-c); --k-fx-ring-w: 1px;
+  --k-ease-ctl: ease; --k-fx-speed: .15s;
+  --k-r-xs: .125rem; --k-r-sm: .1875rem; --k-r: .25rem; --k-r-lg: .375rem;
+  --k-shadow-xs: 0 0 0 0 transparent; --k-shadow-sm: 0 0 0 0 transparent; --k-shadow: 0 0 0 0 transparent; --k-inset-hi: 0 0 0 0 transparent;
+  --k-thead-bg: color-mix(in srgb, var(--k-wire-c) 10%, var(--k-soft)); /* faint accent band: the only fill in a table */
+}

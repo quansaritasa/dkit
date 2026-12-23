@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kit gallery</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./kit/kit.css">
+<link rel="stylesheet" href="./kit/color/color-picker.css">
+<link rel="stylesheet" href="./kit/md/md-editor.css">
+<link rel="stylesheet" href="./kit/md/themes/modern.css">
+<link rel="stylesheet" href="./kit/md/base.css">
+<style>
+  .g-wrap { max-width: 76rem; margin: 0 auto; padding: var(--k-s-5) var(--k-s-5) var(--k-s-6) }
+  .g-nav { position: sticky; top: var(--k-s-3); z-index: 50 }
+  .g-pick { display: inline-flex; align-items: center; gap: var(--k-s-2); flex: none }
+  .g-sec { padding: var(--k-s-5) }
+  .g-sec > h2 { margin: 0 0 var(--k-s-4); padding-bottom: var(--k-s-3); border-bottom: 1px solid var(--k-line) }
+  .g-name { display: flex; flex-direction: column; width: 13rem; flex: none }
+  .g-name b { font-size: var(--k-fs-sm); font-weight: 600; color: var(--k-ink) }
+  .g-name code { font: var(--k-fs-xs) var(--k-mono); color: var(--k-faint) }
+  .g-chart { min-height: 16.25rem }
+  .g-brand-mark { display: inline-grid; place-items: center; width: 1.625rem; height: 1.625rem; border-radius: var(--k-r-sm); background: var(--k-accent); color: var(--k-on-accent); font-size: var(--k-fs-xs); font-weight: 700; box-shadow: var(--k-shadow-xs), var(--k-inset-hi) }
+  /* two columns: the gallery, then the Customize panel (kit.custom) on the right */
+  .g-layout { display: grid; grid-template-columns: minmax(0, 1fr) clamp(15rem, 22%, 22rem); align-items: start }
+  .g-layout > .g-wrap { width: 100%; box-sizing: border-box }
+  .g-custom-col { position: sticky; top: 0; max-height: 100dvh; overflow: auto; box-sizing: border-box; padding: var(--k-s-5) var(--k-s-5) var(--k-s-5) 0 }
+  .g-custom { display: flex; flex-direction: column; gap: var(--k-s-3); padding: var(--k-s-4) }
+  .g-custom p { margin: 0 }
+  .g-cu-row { display: flex; align-items: center; justify-content: space-between; gap: var(--k-s-2); min-height: var(--k-h-sm); font-size: var(--k-fs-sm); color: var(--k-text) }
+  .g-cu-range { display: flex; flex-direction: column; gap: var(--k-s-1) }
+  .g-cu-out { font: var(--k-fs-sm) var(--k-mono); color: var(--k-muted) }
+  .g-cu-out.g-cu-set { color: var(--k-accent-text); font-weight: 600 }
+  .g-cu-def { display: block; font: var(--k-fs-xs) var(--k-mono); color: var(--k-faint) }
+  .g-cu-track { display: flex; align-items: center; gap: var(--k-s-2) }
+  .g-cu-end { flex: none; min-width: 4ch; font: var(--k-fs-xs) var(--k-mono); color: var(--k-faint) }
+  .g-cu-end:last-child { text-align: end }
+  .g-cu-pick { display: flex; justify-content: flex-end; min-width: 0 }
+  .g-cu-pick .cp-trigger-name { display: none } /* the row already names it; the trigger keeps its swatch and HEX */
+  @media (max-width: 64em) { .g-layout { grid-template-columns: minmax(0, 1fr) } .g-custom-col { position: static; max-height: none; padding: 0 var(--k-s-5) var(--k-s-5) } }
+</style>
+</head>
+<body>
+<div class="g-layout">
+<main class="g-wrap k-stack k-gap-4">
+  <nav class="k-navbar g-nav">
+    <span class="k-navbar-brand"><span class="g-brand-mark" aria-hidden="true">dk</span>dkit Gallery</span>
+    <span class="k-divider k-divider-vertical" aria-hidden="true"></span>
+    <ul class="k-breadcrumbs"><li><a href="./">Home</a></li><li><a href="#">Kit</a></li><li aria-current="page">Gallery</li></ul>
+    <span class="k-navbar-end" id="nav-end">
+      <label class="g-pick"><span class="k-label">Skin</span><select id="skin-select" class="k-select k-select-sm"><option value="">classic</option><option value="geo">geo</option><option value="soft">soft</option><option value="dense">dense</option><option value="ink">ink</option><option value="wire">wire</option></select></label>
+    </span>
+  </nav>
+  <div id="sections" class="k-stack k-gap-4"></div>
+</main>
+<div id="custom-col" class="g-custom-col"></div>
+</div>
+<template id="hud-demo">
+  <h2 class="k-h2">HUD (k-hud-*)</h2>
+  <p class="k-muted k-small">Each piece draws with currentColor; set --k-hud-c on any ancestor to recolour. kit.hudFrame draws the panel edge.</p>
+  <div class="k-row k-gap-4 k-wrap" style="align-items:flex-start;padding:1rem">
+    <div class="k-hud-panel"><svg class="k-hud-frame"></svg><span class="k-hud-tag">Geo</span><div>HUD readout</div></div>
+    <div class="k-hud-lead" style="--k-hud-lead-len:4rem"></div>
+    <svg class="k-hud-link" width="120" height="24" viewBox="0 0 120 24">
+      <line class="k-hud-link-line" x1="4" y1="12" x2="104" y2="12"/>
+      <polygon class="k-hud-link-head" points="102,7 114,12 102,17"/>
+      <circle class="k-hud-link-dot" cx="4" cy="12" r="3"/>
+    </svg>
+  </div>
+  <div class="k-row k-gap-4 k-wrap" style="align-items:flex-start;padding:1rem">
+    <div class="k-hud-panel" style="--k-hud-c: var(--k-success)"><svg class="k-hud-frame"></svg><span class="k-hud-tag">ok</span></div>
+    <div class="k-hud-panel" style="--k-hud-c: var(--k-warn)"><svg class="k-hud-frame"></svg><span class="k-hud-tag">warn</span></div>
+    <div class="k-hud-panel" style="--k-hud-c: var(--k-danger)"><svg class="k-hud-frame"></svg><span class="k-hud-tag">danger</span></div>
+  </div>
+  <h2 class="k-h2">Hairlines (--k-line)</h2>
+  <p class="k-muted k-small">Panel outlines and dividers use --k-line; the geo skin tints it cyan, fainter than --k-border.</p>
+  <div class="k-stack k-gap-2" style="padding:1rem;box-shadow:inset 0 0 0 1px var(--k-line)">
+    <div>Outlined panel</div>
+    <div style="border-top:1px solid var(--k-line);padding-top:.5rem">Below a divider</div>
+  </div>
+</template>
+<script src="./kit/md/marked.min.js"></script>
+<script src="./kit/md/highlight.min.js"></script>
+<script src="./kit/md/purify.min.js"></script>
+<script src="./kit/md/md-editor.js"></script>
+<script src="./kit/inspector/ui-inspector.js"></script>
+<script type="module" src="./gallery-skin.js"></script>
+<script type="module" src="./gallery.js"></script>
+<script type="module" src="/dev-reload.js"></script>
+</body>
+</html>

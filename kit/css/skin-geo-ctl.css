@@ -1,0 +1,63 @@
+/* skin-geo-ctl.css — rules of the geo skin; every selector sits under [data-skin="geo"]. Tokens: skin-geo.css. */
+/* outline surfaces: transparent-ish fill, cyan line, glow. Never clip these (dropdowns, tooltips, rings overflow). */
+[data-skin="geo"] :is(.k-card, .k-dialog, .k-win, .k-drawer-panel, .k-popover, .k-menu, .k-table-wrap, .k-tabs-boxed, .k-seg, .k-toast, .k-tip) {
+  background: color-mix(in srgb, var(--k-surface) 90%, transparent); border-color: var(--k-border); box-shadow: var(--k-glow);
+}
+[data-skin="geo"] :is(.k-card, .k-dialog, .k-win, .k-drawer-panel, .k-popover, .k-menu, .k-table-wrap, .k-toast, .k-tip) { border-radius: 0 }
+/* popups (dialog, window, popover) float like the arcade window: the cyan glow plus the kit's pop shadow, so they lift off the page */
+[data-skin="geo"] :is(.k-dialog, .k-win, .k-popover) { box-shadow: var(--k-glow), var(--k-shadow-pop) }
+[data-skin="geo"] .k-table-wrap:has(.k-table-sticky), [data-skin="geo"] .k-table-wrap.k-table-sticky { background-color: var(--k-surface) }
+[data-skin="geo"] .k-seg { background: transparent; border-radius: 0 }
+[data-skin="geo"] .k-seg-item[aria-pressed="true"], [data-skin="geo"] .k-seg-item[aria-checked="true"] { background: color-mix(in srgb, var(--k-geo-c) 18%, transparent); color: var(--k-geo-c) }
+[data-skin="geo"] .k-tabs { border-bottom-color: var(--k-border) }
+[data-skin="geo"] .k-tab[aria-selected="true"] { color: var(--k-geo-c) }
+[data-skin="geo"] .k-tip { color: var(--k-ink) }
+/* controls: the kit already reads --k-clip, --k-ctl-bg, --k-bw, --k-border; add cyan hover/focus and currentColor glow */
+[data-skin="geo"] .k-btn:not(.k-btn-flat, .k-btn-link, .k-btn-soft, [aria-pressed="true"], [aria-current="page"]) { background: transparent; box-shadow: none; --k-rest-line: var(--k-border) }
+[data-skin="geo"] .k-btn:is([aria-pressed="true"], [aria-current="page"]) { background: color-mix(in srgb, var(--k-geo-c) 18%, transparent); --k-rest-line: var(--k-geo-c); border-color: var(--k-geo-c); color: var(--k-geo-c); box-shadow: inset 0 0 .5rem color-mix(in srgb, var(--k-geo-c) 35%, transparent) }
+[data-skin="geo"] .k-btn:hover:not(:disabled, [aria-disabled="true"], .k-btn-primary, .k-btn-success, .k-btn-danger, .k-btn-warn, .k-btn-info, .k-btn-neutral) { background: color-mix(in srgb, var(--k-geo-c) 14%, transparent); border-color: var(--k-border-strong); color: var(--k-geo-c); box-shadow: inset 0 0 .5rem color-mix(in srgb, var(--k-geo-c) 30%, transparent) }
+[data-skin="geo"] .k-btn:is(.k-btn-primary, .k-btn-success, .k-btn-danger, .k-btn-warn, .k-btn-info, .k-btn-neutral):hover:not(:disabled, [aria-disabled="true"]) { background: color-mix(in srgb, currentColor 14%, transparent); border-color: currentColor; color: var(--k-c-text, var(--k-c)); box-shadow: inset 0 0 .5rem color-mix(in srgb, currentColor 35%, transparent) }
+[data-skin="geo"] .k-btn:focus-visible, [data-skin="geo"] :is(.k-input, .k-select, .k-textarea):focus { border-color: var(--k-focus-color); box-shadow: inset 0 0 0 2px var(--k-focus-color), inset 0 0 .5rem color-mix(in srgb, var(--k-focus-color) 35%, transparent); outline: 2px solid transparent }
+/* intents recolour border and glow through currentColor */
+[data-skin="geo"] :is(.k-btn, .k-badge, .k-alert, .k-toast)[class*="-primary"], [data-skin="geo"] :is(.k-btn, .k-badge, .k-alert, .k-toast)[class*="-success"],
+[data-skin="geo"] :is(.k-btn, .k-badge, .k-alert, .k-toast)[class*="-danger"], [data-skin="geo"] :is(.k-btn, .k-badge, .k-alert, .k-toast)[class*="-warn"],
+[data-skin="geo"] :is(.k-btn, .k-badge, .k-alert, .k-toast)[class*="-info"], [data-skin="geo"] :is(.k-btn, .k-badge, .k-alert, .k-toast)[class*="-neutral"] { background: transparent; color: var(--k-c-text, var(--k-c)); border-color: currentColor; box-shadow: inset 0 0 .5rem color-mix(in srgb, currentColor 25%, transparent) }
+/* alerts: plain .k-alert (default danger) joins the intents above; square and chamfered like the bubble, inset glow since clip would cut an outer one */
+[data-skin="geo"] .k-alert { background: transparent; color: var(--k-c-text, var(--k-c)); border-color: currentColor; border-radius: 0; clip-path: var(--k-clip); box-shadow: inset 0 0 .5rem color-mix(in srgb, currentColor 25%, transparent) }
+[data-skin="geo"] :is(.k-check, .k-radio, .k-switch):focus-visible { outline: var(--k-focus-w) solid var(--k-focus-color); outline-offset: 2px }
+[data-skin="geo"] :is(.k-check, .k-radio, .k-switch):checked { border-color: var(--k-geo-c); box-shadow: inset 0 0 .375rem color-mix(in srgb, var(--k-geo-c) 45%, transparent) }
+[data-skin="geo"] .k-menu-item:hover, [data-skin="geo"] .k-menu-item[data-active] { background: color-mix(in srgb, var(--k-geo-c) 14%, transparent); color: var(--k-geo-c) }
+[data-skin="geo"] .k-table th { color: var(--k-geo-c); border-bottom-color: var(--k-border) }
+[data-skin="geo"] .k-table-hover tbody tr:hover td { background: color-mix(in srgb, var(--k-geo-c) 10%, transparent) }
+/* chat bubbles: chamfered through clip-path, outline surface, inset glow (clip would cut an outer one); no tip, it is a rounded-skin shape */
+[data-skin="geo"] .k-bubble { --k-bubble-r: 0; --k-bubble-line: var(--k-border); border-radius: 0; clip-path: var(--k-clip); background: color-mix(in srgb, var(--k-surface) 90%, transparent); color: var(--k-ink); box-shadow: inset 0 0 .5rem color-mix(in srgb, var(--k-geo-c) 30%, transparent) }
+[data-skin="geo"] .k-bubble-me { --k-bubble-line: var(--k-geo-c); background: color-mix(in srgb, var(--k-geo-c) 18%, transparent); color: var(--k-geo-c) }
+[data-skin="geo"] .k-bubble::before { display: none }
+[data-skin="geo"] .k-bubble-typing > i { background: var(--k-geo-c) }
+/* list items: square, chamfered like the bubble; the current item swaps the outer ring (clip would cut it) for an inset glow */
+[data-skin="geo"] .k-item { border-radius: 0; clip-path: var(--k-clip); border-color: var(--k-line) }
+[data-skin="geo"] .k-item[aria-current="true"] { border-color: var(--k-geo-c); background: color-mix(in srgb, var(--k-geo-c) 14%, transparent); box-shadow: inset 0 0 .5rem color-mix(in srgb, var(--k-geo-c) 35%, transparent) }
+/* task lists (agent steps, plans): the bubble frame, chamfer, quiet 1px line, inset glow; fill and radius stay the default skin's */
+[data-skin="geo"] .k-tasks { border-radius: 0; clip-path: var(--k-clip); border-color: var(--k-line); box-shadow: inset 0 0 .5rem color-mix(in srgb, var(--k-geo-c) 30%, transparent) }
+/* tasks: mono rows, chamfered octagon markers (cyan check when done, glowing chase dots when active), cyan accent for the dots */
+[data-skin="geo"] .k-tasks { --k-accent: var(--k-geo-c); gap: var(--k-s-2) }
+[data-skin="geo"] .k-task { font-family: var(--k-mono); letter-spacing: .03em }
+[data-skin="geo"] .k-task::before { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='square' stroke-linejoin='miter'%3E%3Cpath d='M7.5 3h9L21 7.5v9L16.5 21h-9L3 16.5v-9z'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='square' stroke-linejoin='miter'%3E%3Cpath d='M7.5 3h9L21 7.5v9L16.5 21h-9L3 16.5v-9z'/%3E%3C/svg%3E"); opacity: .55 }
+[data-skin="geo"] .k-task-done { color: var(--k-muted) }
+[data-skin="geo"] .k-task-done::before { background: var(--k-geo-c); opacity: 1; -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='square' stroke-linejoin='miter'%3E%3Cpath d='M7.5 3h9L21 7.5v9L16.5 21h-9L3 16.5v-9z'/%3E%3Cpath d='m8 12.5 3 3 5-6'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='square' stroke-linejoin='miter'%3E%3Cpath d='M7.5 3h9L21 7.5v9L16.5 21h-9L3 16.5v-9z'/%3E%3Cpath d='m8 12.5 3 3 5-6'/%3E%3C/svg%3E"); filter: drop-shadow(0 0 .25rem var(--k-geo-c)) }
+[data-skin="geo"] .k-task-active { color: var(--k-geo-c) }
+[data-skin="geo"] .k-task-active::before { opacity: 1; background-color: transparent; -webkit-mask: none; mask: none; filter: drop-shadow(0 0 .25rem var(--k-geo-c)) }
+/* mono caps labels (as .k-hud-tag); fixed-height controls keep line-height: normal from base.css */
+[data-skin="geo"] :is(.k-btn, .k-label, .k-table th, .k-tab, .k-badge, .k-chip, .k-menu-item, .k-menu-title, .k-seg-item) {
+  font-family: var(--k-mono); text-transform: uppercase; letter-spacing: .12em; font-weight: 600;
+}
+/* caps are wide: a smaller size and tighter tracking keep buttons from growing */
+[data-skin="geo"] .k-btn { font-size: calc(var(--k-btn-fs, var(--k-fs-md)) * .85); letter-spacing: .08em }
+/* calm glow pulse on focused and selected controls */
+@keyframes k-geo-pulse { 50% { filter: drop-shadow(0 0 .375rem var(--k-geo-c)) } }
+[data-skin="geo"] :is(.k-btn:focus-visible, .k-tab[aria-selected="true"], .k-seg-item[aria-pressed="true"], .k-seg-item[aria-checked="true"], :is(.k-check, .k-radio, .k-switch):checked) {
+  animation: k-geo-pulse 3s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-skin="geo"], [data-skin="geo"] * { animation: none !important; transition-property: opacity, color, background-color, border-color !important }
+}
