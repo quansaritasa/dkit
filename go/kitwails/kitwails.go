@@ -63,6 +63,7 @@ func Run(a kit.App, o Options) error {
 	var quitting atomic.Bool
 	var host atomic.Pointer[pickerHost]
 	bindPicker(a.Router, &host)
+	bindFilePicker(a.Router, &host)
 	bindNative(a.Router, &host)
 	var single *application.SingleInstanceOptions
 	if o.SingleInstanceID != "" {
