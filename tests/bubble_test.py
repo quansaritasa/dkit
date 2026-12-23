@@ -1,4 +1,4 @@
-"""bubble: tip side and spot (at, center, end), grow-in origin, typing dots then text, .say().
+"""bubble: text size, tip side and spot (at, center, end), grow-in origin, typing dots then text, .say().
 
 Run: cd tests && python3 -m unittest bubble_test   (needs playwright; no Go needed)
 """
@@ -25,6 +25,16 @@ class Bubble(KitPage):
 
     def tip(self, opts):
         return self.page.evaluate("(o) => { const b = add(o); b.getAnimations().forEach((a) => a.finish()); return tip(b); }", opts)
+
+    def test_text_size_matches_task_row(self):
+        sizes = "() => { const b = add({}), t = document.createElement('li'); t.className = 'k-task'; t.textContent = 'step'; box.appendChild(t); return [getComputedStyle(b).fontSize, getComputedStyle(t).fontSize]; }"
+        b, t = self.page.evaluate(sizes)
+        self.assertEqual(b, t)  # a chat reads at one size: bubble and step row share --k-ctl-fs
+        self.page.evaluate("document.documentElement.style.setProperty('--k-ctl-fs', '11px')")
+        b, t = self.page.evaluate(sizes)
+        self.assertEqual((b, t), ("11px", "11px"))
+        self.page.evaluate("document.documentElement.style.setProperty('--k-bubble-fs', '20px')")
+        self.assertEqual(self.page.evaluate("() => getComputedStyle(add({})).fontSize"), "20px")
 
     def test_no_tip_by_default(self):
         self.assertEqual(self.tip({})["content"], "none")
