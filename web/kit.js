@@ -59,6 +59,7 @@ export * from "./js/widgets/tree.js";
 export * from "./js/widgets/fileglyph.js";
 export * from "./js/widgets/decisiontree.js";
 export * from "./js/widgets/folderpicker.js";
+export * from "./js/widgets/pickpath.js";
 export * from "./js/widgets/remoteconnect.js";
 export * from "./js/widgets/chart/index.js";
 export * from "./js/widgets/palette.js";

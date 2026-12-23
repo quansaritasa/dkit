@@ -279,6 +279,8 @@ export interface DecisionField { key: string; label: string; hint?: string; grow
 export function decisiontree(nodes?: DecisionNode[], opts?: { whenLabel?: string; thenLabel?: string; fields?: DecisionField[]; maxDepth?: number; onChange?: (nodes: DecisionNode[]) => void }): HTMLDivElement & { value(): DecisionNode[]; setNodes(nodes: DecisionNode[]): void };
 
 export function folderpicker(opts?: { title?: string; exclude?: string[]; git?: boolean }): Promise<string | null>;
+export function pickFolder(opts?: { title?: string; path?: string }): Promise<string | null>;
+export function pickFile(opts?: { title?: string; path?: string }): Promise<string | null>;
 export function qrSvg(text: string): string;
 export function remoteconnect(opts?: { title?: string }): Promise<void>;
 
