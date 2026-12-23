@@ -14,8 +14,14 @@
 .k-reply-plan { padding: var(--k-s-3) var(--k-s-4); gap: var(--k-s-2) }
 .k-reply-choice { display: flex; flex-direction: column; gap: var(--k-s-2) }
 .k-reply-options { flex-wrap: wrap }
-/* chart: options weighed on two measures (chart.js); dots take --k-chart-N in order, labels stay in text inks */
-.k-reply-chart { position: relative; display: flex; flex-direction: column; gap: var(--k-s-2); max-width: 560px }
+/* chart: options weighed on two measures (chart.js); dots take --k-reply-c1..8 in order, labels stay in text inks.
+   The reply palette is the kit's chart palette reordered so a (the pick, listed first) is always green, and a host's
+   choice keys can use the same tokens. Neighbours stay far apart in hue; teal, close to green, comes last. */
+:root, [data-theme] { /* re-declared wherever a theme is set, so the tokens pick up that theme's chart colours */
+  --k-reply-c1: var(--k-chart-6); --k-reply-c2: var(--k-chart-1); --k-reply-c3: var(--k-chart-2); --k-reply-c4: var(--k-chart-7);
+  --k-reply-c5: var(--k-chart-4); --k-reply-c6: var(--k-chart-5); --k-reply-c7: var(--k-chart-8); --k-reply-c8: var(--k-chart-3);
+}
+.k-reply-chart { position: relative; display: flex; flex-direction: column; gap: var(--k-s-2); max-width: 100% } /* the host sets the width; the plot scales to it */
 .k-reply-chart-legend { flex-wrap: wrap }
 .k-reply-chart-key { display: inline-flex; align-items: center; gap: var(--k-s-1); font-size: var(--k-fs-sm); color: var(--k-muted) }
 .k-reply-chart-swatch { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: var(--k-s-1) }

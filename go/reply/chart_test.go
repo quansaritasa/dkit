@@ -24,3 +24,17 @@ func TestChart(t *testing.T) {
 		t.Fatal("a headless worker has nobody to click a chart")
 	}
 }
+
+func TestChartPickedPointMovesFirst(t *testing.T) {
+	b := Parse(`{"t":"chart","points":[{"label":"a. Leave"},{"label":"b. Commit","pick":true},{"label":"c. Stash"}]}`, true)
+	if len(b) != 1 {
+		t.Fatalf("parse: %v", b)
+	}
+	got := []string{}
+	for _, p := range b[0].Points {
+		got = append(got, p.Label)
+	}
+	if strings.Join(got, ",") != "b. Commit,a. Leave,c. Stash" {
+		t.Fatalf("order %v", got)
+	}
+}

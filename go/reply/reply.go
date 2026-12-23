@@ -17,7 +17,7 @@ type Option struct {
 	Key   string `json:"key,omitempty"`
 	Label string `json:"label"`
 	Value string `json:"value,omitempty"`
-	Pick  bool   `json:"pick,omitempty"` // the recommended answer; Parse moves it first
+	Pick  bool   `json:"pick,omitempty"` // the recommended answer; Parse moves it first, as it does a chart's picked point
 }
 
 // PlanStep is one line of a plan block; Status is todo, doing or done.
@@ -100,6 +100,7 @@ func line(s string) (Block, bool) {
 		return Block{}, false
 	}
 	sort.SliceStable(b.Options, func(i, j int) bool { return b.Options[i].Pick && !b.Options[j].Pick })
+	sort.SliceStable(b.Points, func(i, j int) bool { return b.Points[i].Pick && !b.Points[j].Pick }) // same order as the choice, so point colours match its keys
 	return b, true
 }
 

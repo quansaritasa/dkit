@@ -24,7 +24,7 @@ const ChartMax = 10
 const objChart = `{"t":"chart","text":"<title>","x":"<x measure, which end is better>","y":"<y measure, which end is better>","max":10,"points":[{"label":"a. <choice>","x":2,"y":6,"note":"<one-line reason>","value":"<message sent if clicked>","pick":true}]}` + "\n"
 
 // chartRule says when to send a chart: weighing choices on two measures, beside the choice object, not instead of it.
-const chartRule = `When the user asks to compare or weigh options on two measures, send a chart object (one point per option, scores 0 to max, labels matching the choice options, the same value and pick) and a table of the scores, before the choice object. Never draw a chart with characters.`
+const chartRule = `When the user asks to compare or weigh options on two measures, send a chart object (one point per option in the same order as the choice options, scores 0 to max, labels matching them, the same value and pick) and a table of the scores with a final Weight column, each choice's weight worked out by one formula of x and y that you state under the table (e.g. weight = 0.6x + 0.4y, the factors set by what matters most for the request), before the choice object. Never draw a chart with characters.`
 
 // chart is a chart block as Markdown: its title and a table of the points.
 func chart(b Block) string {

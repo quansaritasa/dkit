@@ -4,8 +4,8 @@
 import { el } from "./deps.js";
 
 const NS = "http://www.w3.org/2000/svg";
-const MAXC = 8; // --k-chart-1..8; a ninth point reuses no colour, it is drawn grey
-const V = { w: 480, h: 300, l: 44, r: 16, t: 14, b: 46 };
+const MAXC = 8; // --k-reply-c1..8 (reply.css); a ninth point reuses no colour, it is drawn grey
+const V = { w: 760, h: 440, l: 44, r: 16, t: 14, b: 46 };
 
 function svg(name, attrs = {}, parent) {
   const n = document.createElementNS(NS, name);
@@ -14,7 +14,7 @@ function svg(name, attrs = {}, parent) {
   return n;
 }
 
-const colour = (i) => (i < MAXC ? `var(--k-chart-${i + 1})` : "var(--k-faint)");
+const colour = (i) => (i < MAXC ? `var(--k-reply-c${i + 1})` : "var(--k-faint)"); // reply.css: a is green
 const name = (p) => p.label + (p.pick ? " ★" : "");
 
 // ticks are five even steps from 0 to max, rounded for the axis text.
