@@ -3,7 +3,7 @@ MD_DIR := web/md
 CP ?= ../color-picker
 CP_DIR := web/color
 
-.PHONY: sync-md sync-color test gallery
+.PHONY: sync-md sync-color test gallery pages
 
 # Rebuild md-editor and copy its browser build into web/md. Usage: make sync-md [MD=path/to/md-editor]
 sync-md:
@@ -39,3 +39,9 @@ gallery:
 	@lsof -nP -iTCP:$(GALLERY_PORT) -sTCP:LISTEN >/dev/null && { echo "port $(GALLERY_PORT) is busy: set GALLERY_PORT=..."; exit 1; } || true
 	@(sleep 2; open http://127.0.0.1:$(GALLERY_PORT)/gallery.html) &
 	cd templates/wails && go run ./cmd/web -addr 127.0.0.1:$(GALLERY_PORT)
+
+# Builds the gallery site and force-pushes it to the gh-pages branch that https://quansaritasa.github.io/dkit/ serves.
+# Run it after pushing main; it publishes HEAD's files, so commit first.
+pages:
+	@git diff --quiet HEAD -- templates/wails/web web || { echo "uncommitted changes in the site files: commit first"; exit 1; }
+	sh scripts/pages.sh publish

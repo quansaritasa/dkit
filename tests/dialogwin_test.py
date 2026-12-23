@@ -27,6 +27,8 @@ class DialogWin(KitPage):
         after = d.bounding_box()
         self.assertAlmostEqual(after["x"] - before["x"], 60, delta=2)
         self.assertAlmostEqual(after["y"] - before["y"], 40, delta=2)
+        # The offset is the dialog's own translate, not an inherited custom property: one restyles the whole body per move (lag on a big body).
+        self.assertEqual(d.evaluate("e => [e.style.cssText.includes('--'), e.style.translate]"), [False, "60px 40px"])
         self.page.locator(".k-dialog .k-win-head [aria-label=Maximize]").click()
         self.assertTrue(d.evaluate("e => e.classList.contains('k-dialog-max')"))
         big = d.bounding_box()

@@ -1,5 +1,6 @@
 // dialogwin.js — makes a dialog() movable: drag its kit.win-style head (not its buttons).
-// windowize(d, head) -> head; d gets `k-dialog-win`, its offset lives in --k-dx / --k-dy.
+// windowize(d, head) -> head; d gets `k-dialog-win`, its offset is its inline `translate`.
+// Not a custom property: an inherited one restyles the whole body on every move, so a big body drags with lag.
 export function windowize(d, head) {
   d.classList.add("k-dialog-win");
   let x = 0, y = 0;
@@ -14,7 +15,7 @@ export function windowize(d, head) {
     head.onpointermove = (m) => {
       x = Math.max(minX, Math.min(maxX, m.clientX - sx));
       y = Math.max(minY, Math.min(maxY, m.clientY - sy));
-      d.style.setProperty("--k-dx", x + "px"); d.style.setProperty("--k-dy", y + "px");
+      d.style.translate = x + "px " + y + "px";
     };
     head.onpointerup = head.onpointercancel = head.onlostpointercapture = end;
   };
