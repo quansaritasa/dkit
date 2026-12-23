@@ -7,6 +7,7 @@ import (
 	"context"
 	"net/http"
 	"reflect"
+	"runtime"
 	"sync/atomic"
 
 	"github.com/quansaritasa/dkit/go/kit"
@@ -47,6 +48,10 @@ type Options struct {
 	// Apps lists sibling apps to switch between: buttons in the title bar on macOS, a "Switch app" menu on Windows
 	// (two or more entries needed). Include the running app itself; on Windows it is found by SingleInstanceID.
 	Apps []App
+	// AppTitleBar lets the page draw the title bar. macOS hides the strip and keeps the traffic lights over the page's
+	// top-left corner; Windows and Linux go frameless and the page draws min/max/close (routes window/*). The page
+	// marks drag areas with CSS "--wails-draggable: drag"; window/chrome says which mode is on.
+	AppTitleBar bool
 	// OnReady runs after the window is created, before the event loop starts.
 	OnReady func(app *application.App, win *application.WebviewWindow)
 }
@@ -65,6 +70,7 @@ func Run(a kit.App, o Options) error {
 	bindPicker(a.Router, &host)
 	bindFilePicker(a.Router, &host)
 	bindNative(a.Router, &host)
+	bindWindow(a.Router, &host, o)
 	var single *application.SingleInstanceOptions
 	if o.SingleInstanceID != "" {
 		single = &application.SingleInstanceOptions{UniqueID: o.SingleInstanceID, OnSecondInstanceLaunch: func(d application.SecondInstanceData) {
@@ -93,8 +99,10 @@ func Run(a kit.App, o Options) error {
 	win := app.Window.NewWithOptions(application.WebviewWindowOptions{
 		Title: a.Title, Width: a.Width, Height: a.Height, MinWidth: o.MinWidth, MinHeight: o.MinHeight,
 		URL: "/", DevToolsEnabled: o.DevTools, Windows: application.WindowsWindow{Menu: switchMenu(o.Apps, self)},
+		Mac: macWindow(o), Frameless: titleMode(o, runtime.GOOS) == TitleFrameless,
 	})
 	host.Store(&pickerHost{app: app, win: win})
+	emitWindowState(app, win)
 	cancel := a.Events.Subscribe(func(e kit.Event) {
 		if quitting.Load() {
 			return
