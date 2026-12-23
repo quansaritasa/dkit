@@ -14,13 +14,13 @@
 .k-fx-lift:hover:not(:disabled, [aria-disabled="true"]) { transform: translateY(var(--k-fx-lift)) }
 .k-fx-press:active:not(:disabled, [aria-disabled="true"]) { transform: translateY(var(--k-fx-lift)) scale(var(--k-fx-press)) }
 
-/* Ring mode is the default. Put data-fx="no-ring" on :root, a theme or any container to go back to the plain strong-border hover inside it. Every control gets a soft 2px ring on hover and keeps its
-   resting border colour, so the ring is not framed by a darker edge. The ring colour is the control's --k-ring-line: its border colour, or the accent when the border is transparent. A control joins by declaring --k-rest-line and using it as its border-color.
+/* Ring mode is the default. Put data-fx="no-ring" on :root, a theme or any container to go back to the plain strong-border hover inside it. Every control gets a soft 2px ring on hover and its
+   border turns the ring colour, so the two read as one accent edge. The ring colour is the control's --k-ring-line: the accent by default. A control joins by declaring --k-rest-line and using it as its border-color.
    The doubled class and the :not() lift the specificity above each variant's own hover rule. */
 [data-fx~="no-ring"] { --k-fx-ring-w: 0px }
 .k-btn.k-btn:hover:not(:disabled, [aria-disabled="true"], [data-fx~="no-ring"], [data-fx~="no-ring"] *) {
-  border-color: var(--k-rest-line);
-  box-shadow: var(--k-btn-shadow), var(--k-fx-shadow), 0 0 0 var(--k-fx-ring-w) color-mix(in srgb, var(--k-ring-line) 55%, transparent);
+  border-color: var(--k-ring-line);
+  box-shadow: var(--k-btn-shadow), var(--k-fx-shadow), 0 0 0 var(--k-fx-ring-w) color-mix(in srgb, var(--k-ring-line) 22%, transparent);
 }
 .k-item.k-item:hover:not([data-fx~="no-ring"], [data-fx~="no-ring"] *) { border-color: var(--k-line) }
 

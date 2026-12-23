@@ -17,7 +17,7 @@
 /* ---------- Button: k-btn [intent] [style] [size] [shape] ---------- */
 .k-btn {
   position: relative; display: inline-flex; align-items: center; justify-content: center; gap: var(--k-s-2);
-  height: var(--k-btn-h, var(--k-h)); padding: 0 var(--k-btn-px, var(--k-s-3)); appearance: none; border-style: solid; border-width: var(--k-bw, 1px); --k-rest-line: var(--k-border); border-color: var(--k-rest-line); --k-ring-line: var(--k-rest-line); border-radius: var(--k-btn-radius, var(--k-r)); clip-path: var(--k-clip);
+  height: var(--k-btn-h, var(--k-h)); padding: 0 var(--k-btn-px, var(--k-s-3)); appearance: none; border-style: solid; border-width: var(--k-bw, 1px); --k-rest-line: var(--k-border); border-color: var(--k-rest-line); --k-ring-line: var(--k-accent); border-radius: var(--k-btn-radius, var(--k-r)); clip-path: var(--k-clip);
   background: var(--k-surface); color: var(--k-ink); font-size: var(--k-btn-fs, var(--k-fs-md)); font-weight: 500; letter-spacing: -.005em;
   --k-btn-shadow: var(--k-btn-sh); box-shadow: var(--k-btn-shadow), 0 0 0 0 transparent, 0 0 0 var(--k-fx-ring-w) transparent; cursor: pointer; white-space: nowrap; user-select: none; text-decoration: none;
 }
