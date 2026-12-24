@@ -38,8 +38,8 @@
 .k-accordion + .k-accordion { margin-top: var(--k-s-1) }
 .k-accordion > summary { list-style: none; display: flex; align-items: center; box-sizing: border-box; min-height: var(--k-head-h); gap: var(--k-s-2); padding: var(--k-s-2) var(--k-s-3); cursor: pointer; font-weight: 600; color: var(--k-ink); user-select: none; transition: background var(--k-fx-speed) var(--k-ease-ctl) }
 .k-accordion > summary::-webkit-details-marker { display: none }
-.k-accordion > summary::after { content: ""; margin-left: auto; width: 0.4375rem; height: 0.4375rem; border: solid var(--k-faint); border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform var(--k-med) var(--k-ease) }
-.k-accordion[open] > summary::after { transform: rotate(-135deg) }
+.k-accordion > summary::after { content: ""; margin-left: auto; width: 0.4375rem; height: 0.4375rem; border: solid var(--k-faint); border-width: 0 2px 2px 0; --k-acc-v: calc((0.4375rem - 2px) / 4); transform-origin: calc(50% + var(--k-acc-v)) calc(50% + var(--k-acc-v)); transform: translate(calc(-1 * var(--k-acc-v)), calc(-1 * var(--k-acc-v))) rotate(45deg); transition: transform var(--k-med) var(--k-ease) }
+.k-accordion[open] > summary::after { transform: translate(calc(-1 * var(--k-acc-v)), calc(-1 * var(--k-acc-v))) rotate(-135deg) }
 .k-accordion > summary:hover { background: var(--k-soft) }
 .k-accordion > :not(summary) { padding: var(--k-s-3); animation: k-in var(--k-med) var(--k-ease) }
 .k-fold { display: flex; align-items: center; gap: var(--k-s-1); cursor: pointer; user-select: none }
