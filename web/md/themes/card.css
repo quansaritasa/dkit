@@ -38,22 +38,14 @@
     --pre-bg: #eef3f7;
     --pre-text: #1e293b;
     --code-bg: #FBF6AE;
-    --code-text: #CF222EE6;
+    --code-text: #BB3841E6;
     --block-card-bg: #fbfcfd;
     --header-bg-start: #ffffff;
     --header-bg-end: #f7fbfb;
     --table-bg: #fff;
     --mermaid-bg: #f6f8fa;
     --mermaid-er-blue: #0ea5e9;
-    --mermaid-er-ink: color-mix(in srgb, var(--mermaid-er-blue) 70%, #1f2937);
     --mermaid-er-header: color-mix(in srgb, var(--mermaid-er-blue) 45%, var(--mermaid-bg));
-    /* Degree scale: a table's title band says how many other tables it links to.
-       The middle bucket is the sky blue above, so an ordinary table is unchanged
-       and only the two ends read as special — slate for one nothing references,
-       amber for a hub. Both are mixed against the same paper as the header. */
-    --mermaid-er-deg-0: color-mix(in srgb, #64748b 30%, var(--mermaid-bg));
-    --mermaid-er-deg-low: var(--mermaid-er-header);
-    --mermaid-er-deg-high: color-mix(in srgb, #f59e0b 55%, var(--mermaid-bg));
     --copy-btn-bg: rgba(30, 41, 59, 0.9);
     --copy-btn-border: rgba(229, 238, 252, 0.2);
     --note-amber: #7c5c00;
@@ -720,24 +712,9 @@ html.dark .md-editor ::selection { background: #2dd4bf; color: #0f172a; }
    the accent.
 
    --mermaid-er-blue is a fixed colour rather than a tint of --accent because a
-   diagram's paper stays light in dark mode too — one value serves both. The
-   mixes copy the formulas in features/mermaid/mermaid-theme.js, so the band, the rows
-   and the rules keep the same order of depth as the rest of a diagram.
+   diagram's paper stays light in dark mode too — one value serves both.
 
-   The row fills need !important: mermaid draws them with rough.js, which writes
-   the colour onto the path itself (and, for even rows, into an inline style),
-   where an ordinary rule cannot reach. The stroke rule only has to out-specify
-   the one in css/base.css, hence the svg.erDiagram in front of it. */
-.md-editor .mermaid svg.erDiagram g.node .row-rect-odd path[stroke="none"] {
-    fill: color-mix(in srgb, var(--mermaid-er-ink) 3%, var(--mermaid-bg)) !important;
-}
-.md-editor .mermaid svg.erDiagram g.node .row-rect-even path[stroke="none"] {
-    fill: color-mix(in srgb, var(--mermaid-er-ink) 8%, var(--mermaid-bg)) !important;
-}
-.md-editor .mermaid svg.erDiagram .row-rect-odd path[fill="none"],
-.md-editor .mermaid svg.erDiagram .row-rect-even path[fill="none"],
-.md-editor .mermaid svg.erDiagram .divider path[fill="none"] {
-    stroke: color-mix(in srgb, color-mix(in srgb, var(--mermaid-er-blue) 60%, #1f2937) 30%, var(--mermaid-bg));
-}
+   Rows, row lines and the table outline come from css/base.css's ER card
+   (white rows, faint lines); Card keeps only its sky title band. */
 .md-editor strong { color: #3730a3; }
 html.dark .md-editor strong { color: var(--strong); }
