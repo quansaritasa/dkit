@@ -12,7 +12,9 @@ let uid = 0;
 // row: a <template> that fixes the layout inside every row (the markup stays in the page, code only fills it). Slots, all optional: [data-slot=caret], [data-slot=icon], [data-slot=label] (gets the text), [data-slot=actions] (gets the actions(node) elements, removed when there are none). Without it the row is built as described above.
 // toggleOnClick: false makes a click only select a branch; the caret, double-click and Left/Right toggle it (folder view).
 // actions: elements (icon buttons) shown at the row's right edge on hover, focus or selection; clicking one never selects or toggles the row. Each row also carries data-id (the node id).
-// Keyboard: arrows, Home/End, PageUp/Down, Enter/Space. Height: grows to fit, capped by --k-tree-h (default 100dvh), or fill a flex parent. The element has .setNodes(nodes), .select(id), .expand(id), .collapse(id).
+// reveal: false keeps select() and setNodes() from opening the selected node's ancestors; a hidden selection points at its nearest
+// visible ancestor instead, and .select(id, true) still reveals on demand. The user opens branches by hand.
+// Keyboard: arrows, Home/End, PageUp/Down, Enter/Space. Height: grows to fit, capped by --k-tree-h (default 100dvh), or fill a flex parent. The element has .setNodes(nodes), .select(id, reveal), .expand(id), .collapse(id).
 export function tree(nodes, opts = {}) {
   const prefix = `k-tree-${++uid}-`, overscan = opts.overscan ?? 6;
   const open = new Set(opts.expanded || []);
@@ -114,12 +116,12 @@ export function tree(nodes, opts = {}) {
 
   const toggle = (m) => setOpen(m, !isOpen(m));
 
-  function select(id) {
+  function select(id, show = opts.reveal !== false) {
     const m = meta.get(id);
     if (!m) return;
     sel = id;
     let hidden = false;
-    for (let p = m.parent; p; p = p.parent) if (!open.has(p.n.id)) { open.add(p.n.id); hidden = true; } // reveal
+    if (show) for (let p = m.parent; p; p = p.parent) if (!open.has(p.n.id)) { open.add(p.n.id); hidden = true; } // reveal
     hidden ? flatten() : render(true);
     return m;
   }
@@ -138,7 +140,7 @@ export function tree(nodes, opts = {}) {
     later.length = 0;
     meta.clear();
     index(next, 1, null);
-    for (let p = meta.get(sel)?.parent; p; p = p.parent) open.add(p.n.id);
+    if (opts.reveal !== false) for (let p = meta.get(sel)?.parent; p; p = p.parent) open.add(p.n.id);
     act = meta.has(sel) ? sel : meta.has(act) ? act : next[0]?.id ?? null;
     flatten();
   }
@@ -180,7 +182,8 @@ export function tree(nodes, opts = {}) {
   ro.observe(probe);
 
   root.setNodes = setNodes;
-  root.select = (id) => { const m = select(id); if (m) { go(m); root.focus({ preventScroll: true }); } };
+  const shown = (m) => { while (m && flat[m.i] !== m) m = m.parent; return m; }; // m, or its nearest visible ancestor
+  root.select = (id, show) => { const m = shown(select(id, show)); if (m) { go(m); root.focus({ preventScroll: true }); } };
   root.expand = (id) => meta.has(id) && setOpen(meta.get(id), true);
   root.collapse = (id) => meta.has(id) && setOpen(meta.get(id), false);
   root.destroy = () => { gen++; if (frame) { cancelAnimationFrame(frame); frame = 0; } ro.disconnect(); };

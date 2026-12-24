@@ -88,6 +88,19 @@ class Tree(KitPage):
         self.page.evaluate("t.select('a2x')")
         self.assertEqual(self.visible(), ["a", "a1", "a2", "a2x", "b", "c"])
 
+    def test_reveal_false_leaves_branches_shut(self):
+        self.page.evaluate("""async () => {
+          const kit = await import('/kit/kit.js');
+          window.t = kit.tree([{ id: 'a', label: 'A', children: [{ id: 'a1', label: 'A1' }] }, { id: 'c', label: 'C' }], { reveal: false });
+          document.body.replaceChildren(t);
+          t.select('a1');
+          t.setNodes([{ id: 'a', label: 'A', children: [{ id: 'a1', label: 'A1' }, { id: 'a2', label: 'A2' }] }, { id: 'c', label: 'C' }]);
+        }""")
+        self.assertEqual(self.visible(), ["a", "c"])
+        self.assertEqual(self.page.evaluate(ACTIVE), "a")  # the hidden pick points at its visible parent
+        self.page.evaluate("t.select('a1', true)")
+        self.assertEqual(self.visible(), ["a", "a1", "a2", "c"])
+
     def test_indent_is_rem_so_scales_with_font_size(self):
         self.page.evaluate("t.expand('a'); t.expand('a2')")
         pad = "parseFloat(getComputedStyle(t.querySelectorAll('.k-tree-item')[3]).paddingInlineStart)"  # a2x, level 3
