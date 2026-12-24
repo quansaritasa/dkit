@@ -20,7 +20,12 @@
 [data-fx~="no-ring"] { --k-fx-ring-w: 0px }
 .k-btn.k-btn:hover:not(:disabled, [aria-disabled="true"], [data-fx~="no-ring"], [data-fx~="no-ring"] *) {
   border-color: var(--k-ring-line);
-  box-shadow: var(--k-btn-shadow), var(--k-fx-shadow), 0 0 0 var(--k-fx-ring-w) color-mix(in srgb, var(--k-ring-line) 22%, transparent);
+  box-shadow: var(--k-btn-shadow), var(--k-fx-shadow), 0 0 0 var(--k-fx-ring-w) color-mix(in srgb, var(--k-ring-line) 22%, transparent), var(--k-fx-glow);
+}
+/* Classic and its close kin (dense, soft) swap the flat ring for the halo of a chat suggestion bubble: a crisp 1px edge plus a soft 6px glow.
+   Geo, ink and wire keep their own hover look. */
+.k-btn.k-btn:hover:not(:disabled, [aria-disabled="true"], [data-fx~="no-ring"], [data-fx~="no-ring"] *, :is([data-skin="geo"], [data-skin="ink"], [data-skin="wire"]) *) {
+  box-shadow: var(--k-btn-shadow), var(--k-fx-shadow), 0 0 0 1px color-mix(in srgb, var(--k-ring-line) 45%, transparent), 0 0 6px 1px color-mix(in srgb, var(--k-ring-line) 35%, transparent), var(--k-fx-glow);
 }
 .k-item.k-item:hover:not([data-fx~="no-ring"], [data-fx~="no-ring"] *) { border-color: var(--k-line) }
 
@@ -28,7 +33,7 @@
    They use !important on purpose: an effect put on one element beats any theme or control default. */
 .k-fx-lift   { --k-fx-lift: -2px !important; --k-fx-shadow: var(--k-shadow) !important }
 .k-fx-press  { --k-fx-press: .94 !important }
-.k-fx-glow   { --k-fx-glow: 0 0 0 4px var(--k-accent-ring) !important }
+.k-fx-glow   { --k-fx-glow: 0 0 0 1px color-mix(in srgb, var(--k-accent) 45%, transparent), 0 0 6px 1px color-mix(in srgb, var(--k-accent) 35%, transparent) !important } /* the suggestion-bubble halo */
 .k-fx-ripple { --k-fx-ripple: 1 !important; position: relative }
 .k-fx-none   { --k-fx-press: 1 !important; --k-fx-lift: 0px !important; --k-fx-shadow: 0 0 0 0 transparent !important; --k-fx-glow: 0 0 0 0 transparent !important; --k-fx-ripple: 0 !important; --k-fx-speed: 0s !important }
 .k-fx-slow   { --k-fx-speed: var(--k-slow) !important }

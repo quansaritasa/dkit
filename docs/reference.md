@@ -261,8 +261,8 @@ Every interactive control reads the same effect tokens:
 | `--k-fx-press` | `1` | scale while pressed (`1` = off); only on elements with `k-fx-press` |
 | `--k-fx-lift` | `0px` | translateY on hover, only on elements with `k-fx-lift` |
 | `--k-fx-shadow` | none | shadow on hover |
-| `--k-fx-glow` | none | extra ring on hover |
-| `--k-fx-ring-w` | `2px` | hover ring width. The ring is on by default: every control keeps its resting border colour on hover and gets a ring coloured from its border (`--k-ring-line`, the accent when the border is transparent). `data-fx="no-ring"` on `:root`, a theme or a container turns it off inside, back to the strong-border hover. A control joins by declaring `--k-rest-line` and `--k-ring-line` |
+| `--k-fx-glow` | none | extra glow on hover; `k-fx-glow` sets it to the chat suggestion-bubble halo (1px accent edge plus a soft 6px glow) |
+| `--k-fx-ring-w` | `2px` | hover ring width. The ring is on by default: every control keeps its resting border colour on hover and gets a ring coloured from its border (`--k-ring-line`, the accent when the border is transparent). `data-fx="no-ring"` on `:root`, a theme or a container turns it off inside, back to the strong-border hover. A control joins by declaring `--k-rest-line` and `--k-ring-line`. On classic, dense and soft, a button's hover ring is the suggestion-bubble halo instead; geo, ink and wire keep the flat ring |
 | `--k-fx-ripple` | `0` | `1` = click ripple |
 | `--k-fx-focus` | accent ring | focus ring on inputs |
 
