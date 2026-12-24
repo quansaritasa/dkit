@@ -38,7 +38,7 @@
     --pre-bg: #eef3f7;
     --pre-text: #1e293b;
     --code-bg: #FBF6AE;
-    --code-text: #AE375F;
+    --code-text: #CF222EE6;
     --block-card-bg: #fbfcfd;
     --header-bg-start: #ffffff;
     --header-bg-end: #f7fbfb;
@@ -416,7 +416,6 @@ html.dark .md-editor ::selection { background: #2dd4bf; color: #0f172a; }
 .md-editor code{
     background: var(--code-bg);
     color: var(--code-text);
-    padding: .125em 0.25em 0.1em 0.3em;
     border-radius: var(--radius);
     font-size: 0.88em;
     font-family:
@@ -439,7 +438,6 @@ html.dark .md-editor ::selection { background: #2dd4bf; color: #0f172a; }
 .md-editor td code{
     background: var(--code-bg);
     color: var(--code-text);
-    padding: .125rem .5rem;
     border-radius: var(--radius);
     font-size: 0.88em;
 }
@@ -723,7 +721,7 @@ html.dark .md-editor ::selection { background: #2dd4bf; color: #0f172a; }
 
    --mermaid-er-blue is a fixed colour rather than a tint of --accent because a
    diagram's paper stays light in dark mode too — one value serves both. The
-   mixes copy the formulas in features/mermaid-theme.js, so the band, the rows
+   mixes copy the formulas in features/mermaid/mermaid-theme.js, so the band, the rows
    and the rules keep the same order of depth as the rest of a diagram.
 
    The row fills need !important: mermaid draws them with rough.js, which writes

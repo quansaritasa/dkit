@@ -515,7 +515,7 @@ html.dark .md-editor-source {
 }
 .md-editor .mermaid-relations-kind { opacity: 0.7; font-size: .6875rem; }
 
-/* ---------- callouts: > [!NOTE] and ::: containers (src/callouts.js) ---------- */
+/* ---------- callouts: > [!NOTE] and ::: containers (src/render/callouts.js) ---------- */
 /* One hue per kind, mixed toward the theme's own text and background so the
    same rule reads in light and dark themes alike. An unknown container name
    keeps the neutral --callout-c. */
@@ -589,6 +589,11 @@ html.dark .md-editor .callout-title {
 .md-editor .hljs-name, .md-editor .hljs-bullet, .md-editor .hljs-subst {
   color: var(--text);
 }
+/* Diff lines: a faint wash of the line's own ink, so light and dark themes
+   both mark + and - without a host highlight.js stylesheet. */
+.md-editor .hljs-addition, .md-editor .hljs-deletion {
+  background: color-mix(in srgb, currentColor 12%, transparent);
+}
 /* Markup marks, not colours: inherit so they never bring the host's ink in. */
 .md-editor .hljs-emphasis {
   color: inherit;
@@ -597,4 +602,20 @@ html.dark .md-editor .callout-title {
 .md-editor .hljs-strong {
   color: inherit;
   font-weight: 700;
+}
+
+/* ---------- inline code chip ---------- */
+/* One chip for every theme: a small pad and a hairline border mixed from the
+   theme's body --text, so it follows light and dark alike. Not --border: in
+   nord and glass that equals the chip fill and the line vanished. Colours and radius
+   stay with the theme (--code-bg, --code-text, --radius). :not(pre) keeps a
+   fenced block's <code> flat. Loads after the theme, so it wins the tie with
+   `p code` / `li code` rules at equal specificity. */
+.md-editor :not(pre) > code {
+  padding: 0.025rem 0.2rem;
+  border: 1px solid color-mix(in srgb, var(--text) 20%, transparent);
+}
+.md-editor li > code {
+  padding-top: 0.04rem;
+  padding-bottom: 0.02rem;
 }

@@ -27,7 +27,7 @@
 .k-reply-chart-swatch { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: var(--k-s-1) }
 .k-reply-chart-plot { width: 100%; height: auto; overflow: visible }
 .k-reply-chart-plot text { fill: var(--k-chart-axis); font-size: 11px; font-variant-numeric: tabular-nums }
-.k-reply-chart-plot .k-reply-chart-axis { fill: var(--k-muted); font-size: 12px }
+.k-reply-chart-plot .k-reply-chart-axis { fill: var(--k-muted); font-size: 15px } /* viewBox units: the 760-wide plot is drawn ~550px, so 15 reads as ~11px */
 .k-reply-chart-grid line { stroke: var(--k-chart-grid); stroke-width: 1 }
 .k-reply-chart-dot { fill: var(--c); stroke: var(--k-surface); stroke-width: 2; transition: r .15s }
 .k-reply-chart-ring { fill: none; stroke: var(--c); stroke-width: 1.5; stroke-dasharray: 3 3 }

@@ -33,7 +33,7 @@
        and the eyebrow chip. */
     --link-ink: var(--accent);
     --code-bg: #FBF6AE;
-    --code-text: #cf222e;
+    --code-text: #CF222EE6;
     --radius: .375rem;
     --max-w: 56.25rem;
     --note-amber: #7c5c00;
@@ -216,7 +216,6 @@ html.dark .md-editor .hljs-attr { color: #d97706; }html.dark .md-editor {
 .md-editor code {
     background: var(--code-bg);
     color: var(--code-text);
-    padding: .125em 0.25em 0.1em 0.3em;
     border-radius: var(--radius);
     font-size: 0.88em;
     font-family:

@@ -15,8 +15,8 @@
     --heading-ink: color-mix(in srgb, var(--accent) 60%, var(--text));
     --strong-ink: color-mix(in srgb, var(--accent) 42%, var(--text));
     --link-ink: #1d63ee;
-    --code-bg: #dce0e8;
-    --code-text: #8f4a7d;
+    --code-bg: #E7E0F4;
+    --code-text: #6526AE;
     --radius: .5rem;
     --max-w: 56.25rem;
     --note-amber: #915C12;
@@ -41,8 +41,8 @@ html.dark .md-editor {
     --table-head-bg: #283d59;
     --table-even-row: #1c2330;
     --link-ink: var(--accent);
-    --code-bg: #181825;
-    --code-text: #f5c2e7;
+    --code-bg: #2A2640;
+    --code-text: #C3A2EC;
     --note-amber: #f9e2af;
     --note-amber-lt: #2e2a24;
     --note-amber-border: #f9e2af;
@@ -206,7 +206,6 @@ html.dark .md-editor .hljs-attr { color: #f9e2af; }
 .md-editor code {
     background: var(--code-bg);
     color: var(--code-text);
-    padding: .125em 0.25em 0.1em 0.3em;
     border-radius: var(--radius);
     font-size: 0.88em;
     font-family:

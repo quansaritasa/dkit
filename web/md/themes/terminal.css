@@ -205,7 +205,6 @@ html.dark .md-editor .hljs-attr { color: #F0C674; }
 .md-editor code {
     background: var(--code-bg);
     color: var(--code-text);
-    padding: .125em 0.25em 0.1em 0.3em;
     border-radius: var(--radius);
     font-size: 0.88em;
     font-family:
@@ -540,7 +539,7 @@ html.dark .md-editor pre {
 .md-editor a { text-decoration: underline; text-decoration-style: dotted; text-underline-offset: 3px; }
 .md-editor a:hover { text-decoration-style: solid; background: var(--accent-soft); }
 .md-editor strong { color: var(--accent); font-weight: 700; }
-.md-editor code { padding: .125em 0.25em 0.1em 0.3em; border: 1px solid var(--border); border-radius: .375rem; }
+.md-editor code { border-radius: .375rem; }
 .md-editor pre { font-size: 0.9rem; border-left: .1875rem solid var(--accent); }
 .md-editor pre code { font-size: inherit; }
 .md-editor blockquote, .md-editor .md-blockquotes { background: none; border-left: .1875rem solid var(--text-secondary); color: var(--text-secondary); }
