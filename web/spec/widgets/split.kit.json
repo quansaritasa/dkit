@@ -1,44 +1,49 @@
 {
+  "format": 1,
   "control": "split",
+  "api": "kit.split",
+  "level": "core",
   "source": "html",
   "about": "Two panes: a side of a set width and a main that takes the rest. A grip or a [data-k-split-toggle] button resizes or folds the side.",
   "functions": [
-    {"name": "split", "ts": "export function split(root: Element, collapsed?: boolean): boolean;", "doc": "fold, unfold, or toggle when the second argument is left out"},
-    {"name": "splitRestore", "ts": "export function splitRestore(root: Element): void;", "doc": "put back what data-k-split-key saved, for a split added after load"}
+    {"name": "split", "ts": "export function split(root: Element, collapsed?: boolean): boolean;", "args": [{"name": "root", "type": "element"}, {"name": "collapsed", "type": "boolean", "optional": true}], "returns": "boolean", "doc": "fold, unfold, or toggle when the second argument is left out"},
+    {"name": "splitRestore", "ts": "export function splitRestore(root: Element): void;", "args": [{"name": "root", "type": "element"}], "returns": "none", "doc": "put back what data-k-split-key saved, for a split added after load"}
   ],
   "anatomy": [
     {"part": "k-split", "required": true},
     {"part": "k-split-grip", "role": "separator", "in": "k-split", "doc": "needs tabindex=0"}
   ],
   "attrs": {
-    "k-split": {"data-side": "end: the side is on the right", "data-rail": "fold to a rail instead of nothing", "data-min": "smallest side, rem", "data-max": "largest side, rem", "data-k-split-key": "remember width and fold under this name"}
+    "k-split": {"data-side": {"type": "enum", "values": ["end"], "doc": "the side is on the right"}, "data-rail": {"type": "flag", "doc": "fold to a rail instead of nothing"}, "data-min": {"type": "number", "doc": "smallest side, rem"}, "data-max": {"type": "number", "doc": "largest side, rem"}, "data-k-split-key": {"type": "string", "doc": "remember width and fold under this name"}}
   },
   "states": {
-    "k-split": {"data-collapsed": "side folded", "data-resizing": "the grip is being dragged"},
-    "k-split-grip": {"aria-valuenow": "side width in rem", "aria-valuemax": "largest width", "aria-valuemin": "always 0"}
+    "k-split": {"data-collapsed": {"type": "flag", "doc": "side folded"}, "data-resizing": {"type": "flag", "doc": "the grip is being dragged"}},
+    "k-split-grip": {"aria-valuenow": {"type": "number", "doc": "side width in rem"}, "aria-valuemax": {"type": "number", "doc": "largest width"}, "aria-valuemin": {"type": "number", "doc": "always 0"}}
   },
   "events": {
-    "k-split": {"on": "k-split", "detail": "{ width: number, collapsed: boolean }", "bubbles": true}
+    "k-split": {"on": "k-split", "detail": {"object": {"width": {"type": "number"}, "collapsed": {"type": "boolean"}}}, "bubbles": true, "doc": "width in rem and fold, after a resize or fold"}
   },
   "keys": {
     "k-split-grip": {"ArrowLeft": "1rem left", "ArrowRight": "1rem right", "Home": "smallest side", "End": "largest side", "Enter": "fold or unfold", "Space": "fold or unfold"}
   },
   "tokens": {
-    "--k-side": "side width",
-    "--k-side-rail": "folded width",
-    "--k-split-main": "least width kept for main",
-    "--k-split-gap": "copy of the gap, for the grip",
-    "--k-split-w": "computed side width"
+    "--k-side": {"doc": "side width"},
+    "--k-side-rail": {"doc": "folded width"},
+    "--k-split-main": {"doc": "least width kept for main"},
+    "--k-split-gap": {"internal": true, "doc": "copy of the gap, for the grip"},
+    "--k-split-w": {"internal": true, "doc": "computed side width"}
   },
   "examples": [
     {"title": "Basic", "html": "<div class=\"k-split\"><aside>Side</aside><main>Main <button type=\"button\" data-k-split-toggle>Fold</button></main><div class=\"k-split-grip\" role=\"separator\" aria-orientation=\"vertical\" aria-label=\"Resize\" tabindex=\"0\"></div></div>"}
   ],
   "checks": [
     {"title": "Enter folds, Space unfolds", "steps": [["press", ".k-split-grip", "Enter"], ["press", ".k-split-grip", "Space"]], "expect": {".k-split[data-collapsed]": 0}, "fires": {"event": "k-split"}},
-    {"title": "arrows resize", "steps": [["press", ".k-split-grip", "ArrowRight"], ["press", ".k-split-grip", "ArrowLeft"]], "expect": {".k-split[style*=\"--k-side\"]": 1}},
     {"title": "End, then Home", "steps": [["press", ".k-split-grip", "End"], ["press", ".k-split-grip", "Home"]], "expect": {".k-split-grip@aria-valuenow": "10"}},
     {"title": "the toggle folds", "steps": [["click", "[data-k-split-toggle]"]], "expect": {".k-split[data-collapsed]": 1}},
-    {"title": "drag resizes", "steps": [["drag", ".k-split-grip", -40, 0]], "expect": {".k-split[style*=\"--k-side\"]": 1}}
+    {"title": "drag resizes", "steps": [["drag", ".k-split-grip", -40, 0]], "expect": {".k-split[style*=\"--k-side\"]": 1}},
+    {"title": "ArrowRight by 1rem", "html": "<div class=\"k-split\" style=\"--k-side: 15rem\"><aside>Side</aside><main>Main <button type=\"button\" data-k-split-toggle>Fold</button></main><div class=\"k-split-grip\" role=\"separator\" aria-orientation=\"vertical\" aria-label=\"Resize\" tabindex=\"0\"></div></div>", "steps": [["press", ".k-split-grip", "ArrowRight"]], "expect": {".k-split-grip@aria-valuenow": "16"}},
+    {"title": "ArrowLeft by 1rem", "html": "<div class=\"k-split\" style=\"--k-side: 15rem\"><aside>Side</aside><main>Main <button type=\"button\" data-k-split-toggle>Fold</button></main><div class=\"k-split-grip\" role=\"separator\" aria-orientation=\"vertical\" aria-label=\"Resize\" tabindex=\"0\"></div></div>", "steps": [["press", ".k-split-grip", "ArrowLeft"]], "expect": {".k-split-grip@aria-valuenow": "14"}},
+    {"title": "End is the largest side", "html": "<div class=\"k-split\" data-max=\"18\" style=\"--k-side: 15rem\"><aside>Side</aside><main>Main <button type=\"button\" data-k-split-toggle>Fold</button></main><div class=\"k-split-grip\" role=\"separator\" aria-orientation=\"vertical\" aria-label=\"Resize\" tabindex=\"0\"></div></div>", "steps": [["press", ".k-split-grip", "End"]], "expect": {".k-split-grip@aria-valuenow": "18"}}
   ],
   "testedBy": ["tests/split_test.py"]
 }

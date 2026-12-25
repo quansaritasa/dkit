@@ -1,5 +1,7 @@
 {
+  "format": 1,
   "control": "divider",
+  "level": "core",
   "source": "html",
   "about": "A hairline, with optional text in the middle.",
   "anatomy": [

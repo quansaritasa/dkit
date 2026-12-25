@@ -1,5 +1,7 @@
 {
+  "format": 1,
   "control": "navbar",
+  "level": "core",
   "source": "html",
   "about": "Top bar: brand on the left, actions on the right.",
   "uses": ["btn"],

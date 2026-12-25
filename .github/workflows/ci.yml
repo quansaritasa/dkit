@@ -72,4 +72,9 @@ jobs:
           pip install playwright
           playwright install --with-deps chromium
       - name: Run static and Chromium UI tests
-        run: python3 -m unittest discover -s tests -p "*_test.py"
+        run: SPEC_PART=0/1 python3 -m unittest discover -s tests -p "*_test.py"
+      - name: Break each key, option and method; a contract check must notice
+        run: |
+          cd tests && pids=()
+          for i in 1 2 3 4; do SPEC_PART=$i/4 python3 -m unittest spec_proof_test & pids+=($!); done
+          for p in "${pids[@]}"; do wait "$p"; done

@@ -1,15 +1,18 @@
 {
+  "format": 1,
   "control": "menu",
+  "api": "kit.menu",
+  "level": "core",
   "source": "builder",
   "about": "Popup list of actions: under a button (dropdown), at the pointer (contextMenu) or anywhere (menu). Typing a letter jumps to the next item that starts with it.",
   "functions": [
-    {"name": "menu", "ts": "export function menu<T = unknown>(anchor: Element | { x: number; y: number }, items: MenuEntry<T>[], opts?: MenuOptions<T>): Promise<T | null>;", "doc": "opens at an element or a point; resolves to the value, or null when dismissed"},
-    {"name": "dropdown", "ts": "export function dropdown<T = unknown, E extends HTMLElement = HTMLElement>(button: E, items: MenuEntry<T>[] | (() => MenuEntry<T>[]), onSelect?: (value: T) => void, opts?: MenuOptions<T>): E & { destroy(): void };", "doc": "opens the menu when the button is clicked or gets ArrowDown"},
-    {"name": "contextMenu", "ts": "export function contextMenu<T = unknown, E extends HTMLElement = HTMLElement>(target: E, items: MenuEntry<T>[] | ((e: MouseEvent) => MenuEntry<T>[]), onSelect?: (value: T, e: MouseEvent) => void, opts?: Omit<MenuOptions<T>, \"title\"> & { title?: string | Node | ((e: MouseEvent) => string | Node) }): E & { destroy(): void };", "doc": "opens the menu at the pointer on right-click"}
+    {"name": "menu", "ts": "export function menu<T = unknown>(anchor: Element | { x: number; y: number }, items: MenuEntry<T>[], opts?: MenuOptions<T>): Promise<T | null>;", "args": [{"name": "anchor", "type": {"union": ["element", {"object": {"x": {"type": "number"}, "y": {"type": "number"}}}]}}, {"name": "items", "type": {"list": {"ref": "MenuEntry"}}}, {"name": "opts", "type": {"ref": "MenuOptions"}, "optional": true}], "returns": {"promise": {"union": [{"param": "T"}, "null"]}}, "doc": "opens at an element or a point; resolves to the value, or null when dismissed"},
+    {"name": "dropdown", "ts": "export function dropdown<T = unknown, E extends HTMLElement = HTMLElement>(button: E, items: MenuEntry<T>[] | (() => MenuEntry<T>[]), onSelect?: (value: T) => void, opts?: MenuOptions<T>): E & { destroy(): void };", "args": [{"name": "button", "type": "element"}, {"name": "items", "type": {"union": [{"list": {"ref": "MenuEntry"}}, {"function": {"args": [], "returns": {"list": {"ref": "MenuEntry"}}}}]}}, {"name": "onSelect", "type": {"function": {"args": [{"name": "value", "type": {"param": "T"}}], "returns": "none"}}, "optional": true}, {"name": "opts", "type": {"ref": "MenuOptions"}, "optional": true}], "returns": {"all": ["element", {"object": {"destroy": {"type": {"function": {"args": [], "returns": "none"}}}}}]}, "doc": "opens the menu when the button is clicked or gets ArrowDown"},
+    {"name": "contextMenu", "ts": "export function contextMenu<T = unknown, E extends HTMLElement = HTMLElement>(target: E, items: MenuEntry<T>[] | ((e: MouseEvent) => MenuEntry<T>[]), onSelect?: (value: T, e: MouseEvent) => void, opts?: Omit<MenuOptions<T>, \"title\"> & { title?: string | Node | ((e: MouseEvent) => string | Node) }): E & { destroy(): void };", "args": [{"name": "target", "type": "element"}, {"name": "items", "type": {"union": [{"list": {"ref": "MenuEntry"}}, {"function": {"args": [{"name": "e", "type": "event"}], "returns": {"list": {"ref": "MenuEntry"}}}}]}}, {"name": "onSelect", "type": {"function": {"args": [{"name": "value", "type": {"param": "T"}}, {"name": "e", "type": "event"}], "returns": "none"}}, "optional": true}, {"name": "opts", "type": {"all": [{"omit": {"ref": "MenuOptions"}, "keys": ["title"]}, {"object": {"title": {"type": {"union": ["string", "node", {"function": {"args": [{"name": "e", "type": "event"}], "returns": {"union": ["string", "node"]}}}]}, "optional": true}}}]}, "optional": true}], "returns": {"all": ["element", {"object": {"destroy": {"type": {"function": {"args": [], "returns": "none"}}}}}]}, "doc": "opens the menu at the pointer on right-click"}
   ],
   "types": [
-    "export type MenuEntry<T = unknown> =\n  | { sep: true }\n  | { title: string }\n  | { label: string; value?: T; icon?: string; hint?: string; badge?: string; more?: boolean; feature?: boolean; danger?: boolean; disabled?: boolean; checked?: boolean; sub?: MenuEntry<T>[] };",
-    "export interface MenuOptions<T = unknown> {\n  align?: \"start\" | \"end\" | \"side\";\n  search?: boolean;\n  keepOpen?: boolean;\n  minWidth?: number;\n  title?: string | Node;\n  onPick?: (value: T, item: MenuEntry<T>) => void;\n}"
+    {"name": "MenuEntry", "ts": "export type MenuEntry<T = unknown> =\n  | { sep: true }\n  | { title: string }\n  | { label: string; value?: T; icon?: string; hint?: string; badge?: string; more?: boolean; feature?: boolean; danger?: boolean; disabled?: boolean; checked?: boolean; sub?: MenuEntry<T>[] };", "type": {"union": [{"object": {"sep": {"type": {"enum": [true]}}}}, {"object": {"title": {"type": "string"}}}, {"object": {"label": {"type": "string"}, "value": {"type": {"param": "T"}, "optional": true}, "icon": {"type": "string", "optional": true}, "hint": {"type": "string", "optional": true}, "badge": {"type": "string", "optional": true}, "more": {"type": "boolean", "optional": true}, "feature": {"type": "boolean", "optional": true}, "danger": {"type": "boolean", "optional": true}, "disabled": {"type": "boolean", "optional": true}, "checked": {"type": "boolean", "optional": true}, "sub": {"type": {"list": {"ref": "MenuEntry"}}, "optional": true}}}]}},
+    {"name": "MenuOptions", "ts": "export interface MenuOptions<T = unknown> {\n  align?: \"start\" | \"end\" | \"side\";\n  search?: boolean;\n  keepOpen?: boolean;\n  minWidth?: number;\n  title?: string | Node;\n  onPick?: (value: T, item: MenuEntry<T>) => void;\n}", "type": {"object": {"align": {"type": {"enum": ["start", "end", "side"]}, "optional": true}, "search": {"type": "boolean", "optional": true}, "keepOpen": {"type": "boolean", "optional": true}, "minWidth": {"type": "number", "optional": true}, "title": {"type": {"union": ["string", "node"]}, "optional": true}, "onPick": {"type": {"function": {"args": [{"name": "value", "type": {"param": "T"}}, {"name": "item", "type": {"ref": "MenuEntry"}}], "returns": "none"}}, "optional": true}}}}
   ],
   "uses": ["btn", "input"],
   "anatomy": [
@@ -29,30 +32,30 @@
     "k-menu-item-feature": "highlighted"
   },
   "props": {
-    "align": {"default": "start", "doc": "start, end, or side (a submenu)"},
-    "search": {"default": false, "doc": "search box on top"},
-    "keepOpen": {"default": false, "doc": "stay open after a pick; picking flips checked"},
-    "minWidth": {"doc": "px"},
-    "title": {"doc": "read-only header"},
-    "onPick": {"doc": "called with the value and the item on each pick"}
+    "align": {"type": {"enum": ["start", "end", "side"]}, "default": "start", "doc": "start, end, or side (a submenu)"},
+    "search": {"type": "boolean", "default": false, "doc": "search box on top"},
+    "keepOpen": {"type": "boolean", "default": false, "doc": "stay open after a pick; picking flips checked"},
+    "minWidth": {"type": "number", "doc": "px"},
+    "title": {"type": {"union": ["string", "node"]}, "doc": "read-only header"},
+    "onPick": {"type": {"function": {"args": [{"name": "value", "type": {"param": "T"}}, {"name": "item", "type": {"ref": "MenuEntry"}}], "returns": "none"}}, "doc": "called with the value and the item on each pick"}
   },
   "states": {
-    "k-menu": {"aria-activedescendant": "id of the active item"},
-    "k-menu-item": {"data-active": "the active item", "aria-checked": "ticked", "aria-selected": "true: chosen, in the listbox of combobox, combochip and select", "aria-disabled": "true: cannot be picked", "aria-haspopup": "menu: opens a submenu"}
+    "k-menu": {"aria-activedescendant": {"type": "id", "doc": "the active item"}},
+    "k-menu-item": {"data-active": {"type": "flag", "doc": "the active item"}, "aria-checked": {"type": "boolean", "doc": "ticked"}, "aria-selected": {"type": "boolean", "doc": "chosen, in the listbox of combobox, combochip and select"}, "aria-disabled": {"type": "boolean", "doc": "cannot be picked"}, "aria-haspopup": {"type": "enum", "values": ["menu"], "doc": "opens a submenu"}}
   },
   "keys": {
     "k-menu": {"ArrowDown": "next item", "ArrowUp": "previous item", "Home": "first item", "End": "last item", "Enter": "pick", "Space": "pick", "ArrowRight": "open the submenu", "ArrowLeft": "close the submenu", "Escape": "close, focus the button", "Tab": "close"}
   },
   "tokens": {
-    "--k-menu-fs": "text size",
-    "--k-menu-item-h": "row height",
-    "--k-menu-icon": "icon size",
-    "--k-menu-min-w": "smallest width"
+    "--k-menu-fs": {"doc": "text size"},
+    "--k-menu-item-h": {"doc": "row height"},
+    "--k-menu-icon": {"doc": "icon size"},
+    "--k-menu-min-w": {"doc": "smallest width"}
   },
   "examples": [
     {"title": "Dropdown", "js": "(box.append(kit.dropdown(kit.btn(\"\", null, \"File\"), [{ title: \"File\" }, { label: \"Open\", value: \"open\", icon: \"folder\", hint: \"Ctrl+O\" }, { sep: true }, { label: \"Plan\", badge: \"New\", feature: true, sub: [{ label: \"Pro\", value: \"pro\" }] }, { label: \"Delete\", value: \"del\", danger: true }, { label: \"Locked\", disabled: true }])), box.firstChild.click())"},
     {"title": "Checked, with search", "js": "(box.append(kit.btn(\"\", null, \"Show\")), kit.menu(box.firstChild, [{ label: \"Name\", value: 1, checked: true }, { label: \"Size\", value: 2, checked: false }], { search: true, title: \"Columns\", keepOpen: true }))"},
-    {"title": "As a listbox (internal: combobox, combochip, select)", "js": "(box.append(kit.btn(\"\", null, \"City\")), kit.menu(box.firstChild, [{ label: \"Hue\", value: 1, checked: true }], { listbox: true }))"}
+    {"title": "As a listbox: combobox, combochip, select", "js": "(box.append(kit.btn(\"\", null, \"City\")), kit.menu(box.firstChild, [{ label: \"Hue\", value: 1, checked: true }], { listbox: true }))", "internal": true}
   ],
   "checks": [
     {"title": "arrows move the active item", "steps": [["press", null, "ArrowDown"], ["press", null, "ArrowUp"]], "expect": {"[data-active]@.textContent": "OpenCtrl+O"}},
@@ -63,6 +66,10 @@
     {"title": "Escape closes and gives focus back", "steps": [["press", null, "Escape"]], "expect": {".k-menu": 0, "#box .k-btn:focus": 1}},
     {"title": "Tab closes", "steps": [["press", null, "Tab"]], "expect": {".k-menu": 0}},
     {"title": "search with no match", "example": 1, "steps": [["fill", ".k-menu-search", "zzz"]], "expect": {".k-menu-empty": 1, ".k-menu-item": 0}},
-    {"title": "as a listbox", "example": 2, "steps": [["wait", ".k-menu-item[aria-selected]"]], "expect": {".k-menu [role=\"listbox\"]": 1}}
+    {"title": "as a listbox", "example": 2, "steps": [["wait", ".k-menu-item[aria-selected]"]], "expect": {".k-menu [role=\"listbox\"]": 1}},
+    {"title": "End", "js": "(box.append(kit.btn(\"\", null, \"Show\", { style: \"margin-left: 20rem\" })), kit.menu(box.firstChild, [{ label: \"One\", value: 1 }, { label: \"Two\", value: 2 }, { label: \"Three\", value: 3 }], {}), null)", "steps": [["press", null, "End"]], "expect": {"[data-active]@.textContent": "Three"}},
+    {"title": "search, title and least width", "js": "(box.append(kit.btn(\"\", null, \"Show\", { style: \"margin-left: 20rem\" })), kit.menu(box.firstChild, [{ label: \"One\", value: 1 }, { label: \"Two\", value: 2 }, { label: \"Three\", value: 3 }], { search: true, title: \"Columns\", minWidth: 333 }), null)", "expect": {".k-menu-search": 1, ".k-menu-head@.textContent": "Columns", ".k-menu[style*=\"min-width: 333px\"]": 1}},
+    {"title": "keepOpen and onPick", "js": "(box.append(kit.btn(\"\", null, \"Show\", { style: \"margin-left: 20rem\" })), kit.menu(box.firstChild, [{ label: \"One\", value: 1 }, { label: \"Two\", value: 2 }, { label: \"Three\", value: 3 }], { keepOpen: true, onPick: (v, item) => { box.dataset.v = v + item.label; } }), null)", "steps": [["click", ".k-menu-item:nth-child(2)"]], "expect": {"#box@data-v": "2Two", ".k-menu": 1}},
+    {"title": "align: end lines up the right edges", "js": "(box.append(kit.btn(\"\", null, \"Show\", { style: \"margin-left: 20rem\" })), kit.menu(box.firstChild, [{ label: \"One\", value: 1 }, { label: \"Two\", value: 2 }, { label: \"Three\", value: 3 }], { align: \"end\" }), box.dataset.lined = Math.abs(box.firstChild.getBoundingClientRect().right - document.querySelector(\".k-menu\").getBoundingClientRect().right) < 5, null)", "expect": {"#box@data-lined": "true"}}
   ]
 }

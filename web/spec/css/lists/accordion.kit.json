@@ -1,5 +1,7 @@
 {
+  "format": 1,
   "control": "accordion",
+  "level": "core",
   "source": "html",
   "about": "A native details element: one title row that opens its content.",
   "anatomy": [
@@ -7,16 +9,16 @@
     {"part": "summary", "in": "k-accordion", "required": true}
   ],
   "states": {
-    "k-accordion": {"open": "content shown"}
+    "k-accordion": {"open": {"type": "flag", "doc": "content shown"}}
   },
   "events": {
-    "toggle": {"on": "k-accordion", "detail": null, "bubbles": false, "doc": "native event"}
+    "toggle": {"on": "k-accordion", "native": true, "detail": null, "bubbles": false, "doc": "opened or closed"}
   },
   "keys": {
     "summary": {"Enter": "open or close", "Space": "open or close"}
   },
   "tokens": {
-    "--k-acc-v": "chevron offset, set by the CSS"
+    "--k-acc-v": {"internal": true, "doc": "chevron offset, set by the CSS"}
   },
   "examples": [
     {"title": "Basic", "html": "<details class=\"k-accordion\"><summary>What is dkit?</summary><div>A desktop UI kit.</div></details>"}

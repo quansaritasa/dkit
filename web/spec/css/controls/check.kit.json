@@ -1,5 +1,7 @@
 {
+  "format": 1,
   "control": "check",
+  "level": "core",
   "source": "html",
   "about": "Checkbox: a native input, restyled. Set .indeterminate in JS for the mixed state; wrap it in k-choice for a clickable label.",
   "anatomy": [
@@ -11,16 +13,16 @@
     "k-check-lg": "large"
   },
   "states": {
-    "k-check": {":checked": "ticked", ":indeterminate": "partly ticked: set .indeterminate in JS", ":disabled": "cannot be changed"}
+    "k-check": {":checked": {"doc": "ticked"}, ":indeterminate": {"doc": "partly ticked: set .indeterminate in JS"}, ":disabled": {"doc": "cannot be changed"}}
   },
   "events": {
-    "change": {"on": "k-check", "detail": null, "bubbles": true, "doc": "native event"}
+    "change": {"on": "k-check", "native": true, "detail": null, "bubbles": true, "doc": "the value changed"}
   },
   "keys": {
     "k-check": {"Space": "toggle"}
   },
   "tokens": {
-    "--k-check-size": "width and height"
+    "--k-check-size": {"doc": "width and height"}
   },
   "examples": [
     {"title": "Basic", "html": "<input type=\"checkbox\" class=\"k-check\" aria-label=\"Remember me\">"},

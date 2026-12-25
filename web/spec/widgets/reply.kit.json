@@ -1,13 +1,16 @@
 {
+  "format": 1,
   "control": "reply",
+  "api": "kit.reply",
+  "level": "app",
   "source": "builder",
   "about": "An agent reply drawn from typed blocks: header, md, table, code, plan, choice, chart and end.",
   "functions": [
-    {"name": "reply", "ts": "export function reply(blocks: ReplyBlock[], opts?: { key?: string; onChoice?: (value: string) => void }): HTMLDivElement;", "doc": "draws all blocks"},
-    {"name": "replyChart", "ts": "export function replyChart(block: ReplyBlock, onChoice?: (value: string) => void): HTMLDivElement;", "doc": "draws one chart block"}
+    {"name": "reply", "ts": "export function reply(blocks: ReplyBlock[], opts?: { key?: string; onChoice?: (value: string) => void }): HTMLDivElement;", "args": [{"name": "blocks", "type": {"list": {"ref": "ReplyBlock"}}}, {"name": "opts", "type": {"object": {"key": {"type": "string", "optional": true}, "onChoice": {"type": {"function": {"args": [{"name": "value", "type": "string"}], "returns": "none"}}, "optional": true}}}, "optional": true}], "returns": "element", "doc": "draws all blocks"},
+    {"name": "replyChart", "ts": "export function replyChart(block: ReplyBlock, onChoice?: (value: string) => void): HTMLDivElement;", "args": [{"name": "block", "type": {"ref": "ReplyBlock"}}, {"name": "onChoice", "type": {"function": {"args": [{"name": "value", "type": "string"}], "returns": "none"}}, "optional": true}], "returns": "element", "doc": "draws one chart block"}
   ],
   "types": [
-    "export interface ReplyBlock { t: \"header\" | \"md\" | \"table\" | \"code\" | \"plan\" | \"choice\" | \"chart\" | \"end\"; text?: string; model?: string; repo?: string; skill?: string; task?: string; lang?: string; cols?: string[]; rows?: string[][]; status?: string; options?: { label: string; value?: string; pick?: boolean }[]; steps?: { text: string; status?: string }[]; stale?: boolean; x?: string; y?: string; max?: number; points?: { label: string; x: number; y: number; note?: string; value?: string; pick?: boolean }[] }"
+    {"name": "ReplyBlock", "ts": "export interface ReplyBlock { t: \"header\" | \"md\" | \"table\" | \"code\" | \"plan\" | \"choice\" | \"chart\" | \"end\"; text?: string; model?: string; repo?: string; skill?: string; task?: string; lang?: string; cols?: string[]; rows?: string[][]; status?: string; options?: { label: string; value?: string; pick?: boolean }[]; steps?: { text: string; status?: string }[]; stale?: boolean; x?: string; y?: string; max?: number; points?: { label: string; x: number; y: number; note?: string; value?: string; pick?: boolean }[] }", "type": {"object": {"t": {"type": {"enum": ["header", "md", "table", "code", "plan", "choice", "chart", "end"]}}, "text": {"type": "string", "optional": true}, "model": {"type": "string", "optional": true}, "repo": {"type": "string", "optional": true}, "skill": {"type": "string", "optional": true}, "task": {"type": "string", "optional": true}, "lang": {"type": "string", "optional": true}, "cols": {"type": {"list": "string"}, "optional": true}, "rows": {"type": {"list": {"list": "string"}}, "optional": true}, "status": {"type": "string", "optional": true}, "options": {"type": {"list": {"object": {"label": {"type": "string"}, "value": {"type": "string", "optional": true}, "pick": {"type": "boolean", "optional": true}}}}, "optional": true}, "steps": {"type": {"list": {"object": {"text": {"type": "string"}, "status": {"type": "string", "optional": true}}}}, "optional": true}, "stale": {"type": "boolean", "optional": true}, "x": {"type": "string", "optional": true}, "y": {"type": "string", "optional": true}, "max": {"type": "number", "optional": true}, "points": {"type": {"list": {"object": {"label": {"type": "string"}, "x": {"type": "number"}, "y": {"type": "number"}, "note": {"type": "string", "optional": true}, "value": {"type": "string", "optional": true}, "pick": {"type": "boolean", "optional": true}}}}, "optional": true}}}}
   ],
   "uses": ["chip", "badge", "table", "log", "tasks", "btn"],
   "anatomy": [
@@ -43,8 +46,8 @@
     "k-pick": "marker: the recommended chart point"
   },
   "props": {
-    "key": {"doc": "caches markdown between redraws of the same reply"},
-    "onChoice": {"doc": "called with the value; makes options and chart points clickable"}
+    "key": {"type": "string", "doc": "caches markdown between redraws of the same reply"},
+    "onChoice": {"type": {"function": {"args": [{"name": "value", "type": "string"}], "returns": "none"}}, "doc": "called with the value; makes options and chart points clickable"}
   },
   "keys": {
     "k-reply-chart-point": {"Enter": "choose", "Space": "choose"}
@@ -56,7 +59,8 @@
   "checks": [
     {"title": "an option answers", "steps": [["click", ".k-reply-options .k-btn"]], "expect": {"#box@data-choice": "yes"}},
     {"title": "Enter on a point answers", "steps": [["press", ".k-reply-chart-point", "Enter"]], "expect": {"#box@data-choice": "a", ".k-reply-chart-hint": 1}},
-    {"title": "Space on a point answers", "steps": [["press", ".k-reply-chart-point", "Space"]], "expect": {"#box@data-choice": "a"}}
+    {"title": "Space on a point answers", "steps": [["press", ".k-reply-chart-point", "Space"]], "expect": {"#box@data-choice": "a"}},
+    {"title": "key keeps two replies apart", "js": "box.append(kit.reply([{ t: \"md\", text: \"Hi\" }], { key: \"a\" }), kit.reply([{ t: \"md\", text: \"Hi\" }], { key: \"b\" }))", "expect": {".k-reply-md": 2}}
   ],
   "testedBy": ["tests/reply_test.py"]
 }

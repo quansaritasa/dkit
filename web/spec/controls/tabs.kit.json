@@ -1,5 +1,7 @@
 {
+  "format": 1,
   "control": "tabs",
+  "level": "core",
   "source": "html",
   "about": "Tabs that show one panel at a time. A click or an arrow key selects; the panel named by aria-controls is shown and the others get hidden.",
   "anatomy": [
@@ -11,14 +13,14 @@
     "k-tabs-boxed": "inside a sunken box"
   },
   "attrs": {
-    "k-tabs": {"data-manual": "the app switches tabs itself"},
-    "k-tab": {"aria-controls": "id of the panel to show", "data-value": "value sent in change; default is the tab's text"}
+    "k-tabs": {"data-manual": {"type": "flag", "doc": "the app switches tabs itself"}},
+    "k-tab": {"aria-controls": {"type": "id", "doc": "the panel to show"}, "data-value": {"type": "string", "doc": "value sent in change; default is the tab's text"}}
   },
   "states": {
-    "k-tab": {"aria-selected": "true on the current tab", "aria-disabled": "true: skipped"}
+    "k-tab": {"aria-selected": {"type": "boolean", "doc": "on the current tab"}, "aria-disabled": {"type": "boolean", "doc": "skipped"}}
   },
   "events": {
-    "change": {"on": "k-tabs", "detail": "string", "bubbles": true}
+    "change": {"on": "k-tabs", "detail": "string", "bubbles": true, "doc": "the shown tab: its data-value, else its text"}
   },
   "keys": {
     "k-tab": {"ArrowRight": "next tab", "ArrowLeft": "previous tab", "Home": "first tab", "End": "last tab"}
@@ -30,6 +32,7 @@
     {"title": "a click shows the panel", "steps": [["click", ".k-tab:nth-child(2)"]], "expect": {"#p1:not([hidden])": 0, "#p2:not([hidden])": 1}, "fires": {"event": "change", "detail": "Activity"}},
     {"title": "ArrowRight selects, then wraps past the disabled tab", "steps": [["press", ".k-tab", "ArrowRight"], ["press", null, "ArrowRight"]], "expect": {".k-tab:nth-child(1)@aria-selected": "true"}, "fires": {"event": "change", "detail": "one"}},
     {"title": "ArrowLeft wraps", "steps": [["press", ".k-tab", "ArrowLeft"]], "expect": {".k-tab:nth-child(2):focus": 1}},
-    {"title": "End and Home", "steps": [["press", ".k-tab", "End"], ["press", null, "Home"]], "expect": {".k-tab:nth-child(1):focus": 1}}
+    {"title": "Home", "steps": [["press", ".k-tab:nth-child(2)", "Home"]], "expect": {".k-tab:nth-child(1):focus": 1}},
+    {"title": "End skips the disabled tab", "steps": [["press", ".k-tab", "End"]], "expect": {".k-tab:nth-child(2):focus": 1}}
   ]
 }

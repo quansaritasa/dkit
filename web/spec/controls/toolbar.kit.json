@@ -1,5 +1,7 @@
 {
+  "format": 1,
   "control": "toolbar",
+  "level": "core",
   "source": "html",
   "about": "One row of controls that scrolls sideways instead of wrapping. Arrow keys move focus between its controls.",
   "uses": ["btn"],
@@ -17,7 +19,8 @@
   ],
   "checks": [
     {"title": "ArrowRight and ArrowLeft", "steps": [["press", ".k-btn", "ArrowRight"], ["press", null, "ArrowRight"], ["press", null, "ArrowLeft"]], "expect": {".k-toolbar-sep + .k-btn:focus": 1}},
-    {"title": "End and Home", "steps": [["press", ".k-btn", "End"], ["press", null, "Home"]], "expect": {".k-btn:first-child:focus": 1}}
+    {"title": "End and Home", "steps": [["press", ".k-btn", "End"], ["press", null, "Home"]], "expect": {".k-btn:first-child:focus": 1}},
+    {"title": "End", "steps": [["press", ".k-btn", "End"]], "expect": {".k-toolbar-end:focus": 1}}
   ],
   "testedBy": ["tests/toolbar_test.py"]
 }

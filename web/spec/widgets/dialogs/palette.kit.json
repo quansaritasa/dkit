@@ -1,12 +1,15 @@
 {
+  "format": 1,
   "control": "palette",
+  "api": "kit.palette",
+  "level": "core",
   "source": "builder",
   "about": "Command palette: type to filter, Enter to run. Recent choices come first. Mod+K reopens the last one.",
   "functions": [
-    {"name": "palette", "ts": "export function palette(opts?: { items?: PaletteItem[] | (() => PaletteItem[]); placeholder?: string; recent?: boolean }): Promise<PaletteItem | null>;", "doc": "resolves to the chosen item, or null"}
+    {"name": "palette", "ts": "export function palette(opts?: { items?: PaletteItem[] | (() => PaletteItem[]); placeholder?: string; recent?: boolean }): Promise<PaletteItem | null>;", "args": [{"name": "opts", "type": {"object": {"items": {"type": {"union": [{"list": {"ref": "PaletteItem"}}, {"function": {"args": [], "returns": {"list": {"ref": "PaletteItem"}}}}]}, "optional": true}, "placeholder": {"type": "string", "optional": true}, "recent": {"type": "boolean", "optional": true}}}, "optional": true}], "returns": {"promise": {"union": [{"ref": "PaletteItem"}, "null"]}}, "doc": "resolves to the chosen item, or null"}
   ],
   "types": [
-    "export interface PaletteItem {\n  id?: string;\n  label: string;\n  group?: string;\n  hint?: string;\n  icon?: string;\n  run?: (item: PaletteItem) => void;\n}"
+    {"name": "PaletteItem", "ts": "export interface PaletteItem {\n  id?: string;\n  label: string;\n  group?: string;\n  hint?: string;\n  icon?: string;\n  run?: (item: PaletteItem) => void;\n}", "type": {"object": {"id": {"type": "string", "optional": true}, "label": {"type": "string"}, "group": {"type": "string", "optional": true}, "hint": {"type": "string", "optional": true}, "icon": {"type": "string", "optional": true}, "run": {"type": {"function": {"args": [{"name": "item", "type": {"ref": "PaletteItem"}}], "returns": "none"}}, "optional": true}}}}
   ],
   "uses": ["dialog", "input", "menu"],
   "anatomy": [
@@ -21,20 +24,20 @@
     {"part": "k-menu-empty", "in": "k-palette-list", "when": "no match", "from": "menu"}
   ],
   "props": {
-    "items": {"default": [], "doc": "id, label, group, hint, icon, run; or a function that returns them"},
-    "placeholder": {"default": "Type a command…", "doc": "input hint and accessible name"},
-    "recent": {"default": true, "doc": "remember and show recent choices"}
+    "items": {"type": {"union": [{"list": {"ref": "PaletteItem"}}, {"function": {"args": [], "returns": {"list": {"ref": "PaletteItem"}}}}]}, "default": [], "doc": "id, label, group, hint, icon, run; or a function that returns them"},
+    "placeholder": {"type": "string", "default": "Type a command…", "doc": "input hint and accessible name"},
+    "recent": {"type": "boolean", "default": true, "doc": "remember and show recent choices"}
   },
   "states": {
-    "k-palette-input": {"aria-activedescendant": "id of the active row"},
-    "k-menu-item": {"aria-selected": "true: the active row", "data-active": "the active row"}
+    "k-palette-input": {"aria-activedescendant": {"type": "id", "doc": "the active row"}},
+    "k-menu-item": {"aria-selected": {"type": "boolean", "doc": "the active row"}, "data-active": {"type": "flag", "doc": "the active row"}}
   },
   "keys": {
     "k-palette-input": {"ArrowDown": "next row", "ArrowUp": "previous row", "Enter": "run", "Escape": "close"}
   },
   "tokens": {
-    "--k-palette-input-h": "input height",
-    "--k-palette-input-fs": "input text size"
+    "--k-palette-input-h": {"doc": "input height"},
+    "--k-palette-input-fs": {"doc": "input text size"}
   },
   "examples": [
     {"title": "Basic", "js": "kit.palette({ recent: false, items: [{ id: \"n\", label: \"New file\", group: \"File\", hint: \"Ctrl+N\" }, { id: \"o\", label: \"Open\", group: \"File\" }] })"}
@@ -43,7 +46,10 @@
     {"title": "arrows move, Enter runs", "steps": [["press", null, "ArrowDown"], ["press", null, "ArrowUp"], ["press", null, "Enter"]], "expect": {".k-palette": 0}},
     {"title": "typing marks the match", "steps": [["fill", ".k-palette-input", "op"]], "expect": {".k-menu-item": 1, ".k-palette-mark@.textContent": "Op"}},
     {"title": "no match", "steps": [["fill", ".k-palette-input", "zzz"]], "expect": {".k-menu-empty": 1}},
-    {"title": "Escape closes", "steps": [["press", null, "Escape"]], "expect": {".k-palette": 0}}
+    {"title": "Escape closes", "steps": [["press", null, "Escape"]], "expect": {".k-palette": 0}},
+    {"title": "ArrowDown twice", "js": "kit.palette({ recent: false, items: [{ id: \"a\", label: \"Alpha\" }, { id: \"b\", label: \"Beta\" }, { id: \"c\", label: \"Gamma\" }] })", "steps": [["press", null, "ArrowDown"], ["press", null, "ArrowDown"]], "expect": {".k-menu-item[data-active] .k-palette-label@.textContent": "Gamma"}},
+    {"title": "ArrowUp goes round to the last", "js": "kit.palette({ recent: false, items: [{ id: \"a\", label: \"Alpha\" }, { id: \"b\", label: \"Beta\" }, { id: \"c\", label: \"Gamma\" }] })", "steps": [["press", null, "ArrowUp"]], "expect": {".k-menu-item[data-active] .k-palette-label@.textContent": "Gamma"}},
+    {"title": "placeholder names the box; recent: false ignores the last choices", "js": "(kit.store.set(\"kit-palette-recent\", [\"c\"]), kit.palette({ recent: false, placeholder: \"Do what?\", items: [{ id: \"a\", label: \"Alpha\" }, { id: \"b\", label: \"Beta\" }, { id: \"c\", label: \"Gamma\" }] }))", "expect": {".k-palette-input@placeholder": "Do what?", ".k-menu-item[data-active] .k-palette-label@.textContent": "Alpha"}}
   ],
   "testedBy": ["tests/palette_test.py"]
 }

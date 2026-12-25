@@ -1,5 +1,7 @@
 {
+  "format": 1,
   "control": "join",
+  "level": "core",
   "source": "html",
   "about": "Glues buttons or inputs into one group with shared edges.",
   "uses": ["btn"],

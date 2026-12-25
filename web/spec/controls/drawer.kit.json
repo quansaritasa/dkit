@@ -1,12 +1,15 @@
 {
+  "format": 1,
   "control": "drawer",
+  "api": "kit.drawer",
+  "level": "core",
   "source": "builder",
   "about": "Side panel over a dimmed page; traps focus while open. Nothing is focused on open unless focusInput is set.",
   "functions": [
-    {"name": "drawer", "ts": "export function drawer(opts?: { title?: string; body?: Child; side?: \"left\" | \"right\" | \"top\" | \"bottom\"; width?: string; height?: string; resize?: boolean | { min?: number; max?: number }; onresize?: (rem: number, side: string) => void; focusInput?: boolean }): DrawerHandle;", "doc": "opens it; returns { el, close, setSide }"}
+    {"name": "drawer", "ts": "export function drawer(opts?: { title?: string; body?: Child; side?: \"left\" | \"right\" | \"top\" | \"bottom\"; width?: string; height?: string; resize?: boolean | { min?: number; max?: number }; onresize?: (rem: number, side: string) => void; focusInput?: boolean }): DrawerHandle;", "args": [{"name": "opts", "type": {"object": {"title": {"type": "string", "optional": true}, "body": {"type": "content", "optional": true}, "side": {"type": {"enum": ["left", "right", "top", "bottom"]}, "optional": true}, "width": {"type": "string", "optional": true}, "height": {"type": "string", "optional": true}, "resize": {"type": {"union": ["boolean", {"object": {"min": {"type": "number", "optional": true}, "max": {"type": "number", "optional": true}}}]}, "optional": true}, "onresize": {"type": {"function": {"args": [{"name": "rem", "type": "number"}, {"name": "side", "type": "string"}], "returns": "none"}}, "optional": true}, "focusInput": {"type": "boolean", "optional": true}}}, "optional": true}], "returns": {"ref": "DrawerHandle"}, "doc": "opens it; returns { el, close, setSide }"}
   ],
   "types": [
-    "export interface DrawerHandle {\n  el: HTMLDivElement;\n  close(): void;\n  setSide(side: \"left\" | \"right\" | \"top\" | \"bottom\"): void;\n}"
+    {"name": "DrawerHandle", "ts": "export interface DrawerHandle {\n  el: HTMLDivElement;\n  close(): void;\n  setSide(side: \"left\" | \"right\" | \"top\" | \"bottom\"): void;\n}", "type": {"object": {"el": {"type": "element"}, "close": {"type": {"function": {"args": [], "returns": "none"}}}, "setSide": {"type": {"function": {"args": [{"name": "side", "type": {"enum": ["left", "right", "top", "bottom"]}}], "returns": "none"}}}}}}
   ],
   "uses": ["win", "btn"],
   "anatomy": [
@@ -23,25 +26,29 @@
     "k-drawer-bottom": "opens from the bottom"
   },
   "props": {
-    "title": {"default": "", "doc": "heading and accessible name"},
-    "body": {"default": "", "doc": "content"},
-    "side": {"default": "left", "doc": "left, right, top or bottom"},
-    "width": {"doc": "CSS length for a left or right drawer"},
-    "height": {"doc": "CSS length for a top or bottom drawer"},
-    "resize": {"default": false, "doc": "adds the drag grip; { min, max } in rem"},
-    "onresize": {"doc": "called with the size in rem and the side when a resize ends"},
-    "focusInput": {"default": false, "doc": "focus the first text field on open"}
+    "title": {"type": "string", "default": "", "doc": "heading and accessible name"},
+    "body": {"type": "content", "default": "", "doc": "content"},
+    "side": {"type": {"enum": ["left", "right", "top", "bottom"]}, "default": "left", "doc": "left, right, top or bottom"},
+    "width": {"type": "string", "doc": "CSS length for a left or right drawer"},
+    "height": {"type": "string", "doc": "CSS length for a top or bottom drawer"},
+    "resize": {"type": {"union": ["boolean", {"object": {"min": {"type": "number", "optional": true}, "max": {"type": "number", "optional": true}}}]}, "default": false, "doc": "adds the drag grip; { min, max } in rem"},
+    "onresize": {"type": {"function": {"args": [{"name": "rem", "type": "number"}, {"name": "side", "type": "string"}], "returns": "none"}}, "doc": "called with the size in rem and the side when a resize ends"},
+    "focusInput": {"type": "boolean", "default": false, "doc": "focus the first text field on open"}
+  },
+  "methods": {
+    "close": {"args": [], "returns": "none", "doc": "close it"},
+    "setSide": {"args": [{"name": "side", "type": {"enum": ["left", "right", "top", "bottom"]}}], "returns": "none", "doc": "move the open drawer to another edge"}
   },
   "states": {
-    "k-drawer": {"open": "slid in", "data-max": "fills the screen"}
+    "k-drawer": {"open": {"type": "flag", "doc": "slid in"}, "data-max": {"type": "flag", "doc": "fills the screen"}}
   },
   "keys": {
     "document": {"Escape": "close", "Tab": "cycles inside the panel"},
     "k-drawer-grip": {"ArrowLeft": "move the edge left 1rem", "ArrowRight": "move the edge right 1rem", "ArrowUp": "top and bottom drawers: move the edge up 1rem", "ArrowDown": "top and bottom drawers: move the edge down 1rem"}
   },
   "tokens": {
-    "--k-drawer-w": "width, left and right",
-    "--k-drawer-h": "height, top and bottom"
+    "--k-drawer-w": {"doc": "width, left and right"},
+    "--k-drawer-h": {"doc": "height, top and bottom"}
   },
   "examples": [
     {"title": "Basic", "js": "kit.drawer({ title: \"Filters\", body: \"Body\" })"},
@@ -52,8 +59,14 @@
     {"title": "Escape closes", "steps": [["wait", ".k-drawer[open]"], ["press", null, "Escape"]], "expect": {".k-drawer": 0}},
     {"title": "Tab goes into the panel", "steps": [["wait", ".k-drawer[open]"], ["press", null, "Tab"]], "expect": {".k-drawer-panel button:focus": 1}},
     {"title": "Maximize fills", "steps": [["wait", ".k-drawer[open]"], ["click", ".k-win-head button"]], "expect": {".k-drawer[data-max]": 1}},
-    {"title": "arrows resize", "example": 1, "steps": [["wait", ".k-drawer[open]"], ["press", ".k-drawer-grip", "ArrowLeft"], ["press", ".k-drawer-grip", "ArrowRight"]], "expect": {".k-drawer[style*=\"--k-drawer-w\"]": 1}},
-    {"title": "arrows resize a bottom drawer", "example": 2, "steps": [["wait", ".k-drawer[open]"], ["press", ".k-drawer-grip", "ArrowUp"], ["press", ".k-drawer-grip", "ArrowDown"]], "expect": {".k-drawer[style*=\"--k-drawer-h\"]": 1}}
+    {"title": "size, title, body and focus", "js": "kit.drawer({ title: \"Filters\", body: kit.el(\"input\"), width: \"30rem\", focusInput: true })", "steps": [["wait", ".k-drawer[open]"]], "expect": {".k-drawer .k-win-title@.textContent": "Filters", ".k-drawer-body input:focus": 1, ".k-drawer[style*=\"--k-drawer-w: 30rem\"]": 1}},
+    {"title": "height of a bottom drawer", "js": "kit.drawer({ side: \"bottom\", height: \"20rem\" })", "steps": [["wait", ".k-drawer[open]"]], "expect": {".k-drawer-bottom[style*=\"--k-drawer-h: 20rem\"]": 1}},
+    {"title": "ArrowRight grows a left drawer", "js": "kit.drawer({ side: \"left\", width: \"30rem\", resize: true, onresize: (rem, side) => { box.dataset.size = Math.round(rem) + side; } })", "steps": [["wait", ".k-drawer[open]"], ["press", ".k-drawer-grip", "ArrowRight"]], "expect": {"#box@data-size": "31left"}},
+    {"title": "ArrowLeft shrinks a left drawer", "js": "kit.drawer({ side: \"left\", width: \"30rem\", resize: true, onresize: (rem, side) => { box.dataset.size = Math.round(rem) + side; } })", "steps": [["wait", ".k-drawer[open]"], ["press", ".k-drawer-grip", "ArrowLeft"]], "expect": {"#box@data-size": "29left"}},
+    {"title": "ArrowDown grows a top drawer", "js": "kit.drawer({ side: \"top\", height: \"30rem\", resize: true, onresize: (rem, side) => { box.dataset.size = Math.round(rem) + side; } })", "steps": [["wait", ".k-drawer[open]"], ["press", ".k-drawer-grip", "ArrowDown"]], "expect": {"#box@data-size": "31top"}},
+    {"title": "ArrowUp shrinks a top drawer", "js": "kit.drawer({ side: \"top\", height: \"30rem\", resize: true, onresize: (rem, side) => { box.dataset.size = Math.round(rem) + side; } })", "steps": [["wait", ".k-drawer[open]"], ["press", ".k-drawer-grip", "ArrowUp"]], "expect": {"#box@data-size": "29top"}},
+    {"title": "setSide", "js": "kit.drawer({ side: \"left\" }).setSide(\"right\")", "steps": [["wait", ".k-drawer[open]"]], "expect": {".k-drawer-right": 1}},
+    {"title": "close", "js": "kit.drawer().close()", "expect": {".k-drawer": 0}}
   ],
   "testedBy": ["tests/drawer_test.py"]
 }

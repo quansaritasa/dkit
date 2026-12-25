@@ -1,5 +1,7 @@
 {
+  "format": 1,
   "control": "file",
+  "level": "core",
   "source": "html",
   "about": "Native file input with a drop area look.",
   "anatomy": [

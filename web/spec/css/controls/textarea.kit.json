@@ -1,19 +1,21 @@
 {
+  "format": 1,
   "control": "textarea",
+  "level": "core",
   "source": "html",
   "about": "Multi-line text input; the user can drag it taller.",
   "anatomy": [
     {"part": "k-textarea", "role": "textbox", "required": true}
   ],
   "states": {
-    "k-textarea": {"aria-invalid": "true: red frame", ":disabled": "cannot be edited"}
+    "k-textarea": {"aria-invalid": {"type": "boolean", "doc": "red frame"}, ":disabled": {"doc": "cannot be edited"}}
   },
   "events": {
-    "input": {"on": "k-textarea", "detail": null, "bubbles": true, "doc": "native event, each edit"}
+    "input": {"on": "k-textarea", "native": true, "detail": null, "bubbles": true, "doc": "each edit"}
   },
   "tokens": {
-    "--k-input-h": "overridden by min-height; set height instead",
-    "--k-input-radius": "corner radius"
+    "--k-input-h": {"doc": "overridden by min-height; set height instead"},
+    "--k-input-radius": {"doc": "corner radius"}
   },
   "examples": [
     {"title": "Basic", "html": "<textarea class=\"k-textarea\" aria-label=\"Notes\"></textarea>"},

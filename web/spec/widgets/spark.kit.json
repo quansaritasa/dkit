@@ -1,24 +1,30 @@
 {
+  "format": 1,
   "control": "spark",
+  "api": "kit.sparkline",
+  "level": "core",
   "source": "builder",
   "about": "A tiny trend line for tables and stat tiles.",
   "functions": [
-    {"name": "sparkline", "ts": "export function sparkline(data: (number | null | undefined)[], opts?: { slot?: number; width?: number; height?: number; area?: boolean }): SVGSVGElement;", "doc": "builds the svg"}
+    {"name": "sparkline", "ts": "export function sparkline(data: (number | null | undefined)[], opts?: { slot?: number; width?: number; height?: number; area?: boolean }): SVGSVGElement;", "args": [{"name": "data", "type": {"list": {"union": ["number", "null", "none"]}}}, {"name": "opts", "type": {"object": {"slot": {"type": "number", "optional": true}, "width": {"type": "number", "optional": true}, "height": {"type": "number", "optional": true}, "area": {"type": "boolean", "optional": true}}}, "optional": true}], "returns": "element", "doc": "builds the svg"}
   ],
   "anatomy": [
     {"part": "k-spark", "role": "img", "required": true}
   ],
   "props": {
-    "slot": {"default": 0, "doc": "chart colour, from 0"},
-    "width": {"default": 96, "doc": "drawing width"},
-    "height": {"default": 26, "doc": "drawing height"},
-    "area": {"default": false, "doc": "tint under the line"}
+    "slot": {"type": "number", "default": 0, "doc": "chart colour, from 0"},
+    "width": {"type": "number", "default": 96, "doc": "drawing width"},
+    "height": {"type": "number", "default": 26, "doc": "drawing height"},
+    "area": {"type": "boolean", "default": false, "doc": "tint under the line"}
   },
   "tokens": {
-    "--k-spark-w": "width",
-    "--k-spark-h": "height"
+    "--k-spark-w": {"doc": "width"},
+    "--k-spark-h": {"doc": "height"}
   },
   "examples": [
     {"title": "Basic", "js": "kit.sparkline([3, 4, 6, 5], { area: true })"}
+  ],
+  "checks": [
+    {"title": "colour, size and fill", "js": "kit.sparkline([3, 4, 6], { slot: 2, width: 50, height: 20, area: true })", "expect": {".k-spark[viewBox=\"0 0 50 20\"] path": 2, ".k-spark circle@fill": "var(--k-chart-3)"}}
   ]
 }

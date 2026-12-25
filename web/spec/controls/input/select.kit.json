@@ -1,5 +1,7 @@
 {
+  "format": 1,
   "control": "select",
+  "level": "core",
   "source": "html",
   "about": "Native select whose list is a k-menu. The select stays the source of truth; touch devices keep the native picker.",
   "uses": ["menu"],
@@ -13,20 +15,20 @@
     "k-select-lg": "large"
   },
   "states": {
-    "k-select": {"aria-expanded": "true while the list is open", "aria-invalid": "true: red frame", ":disabled": "off", "multiple": "native list box, no k-menu"},
-    "k-menu-item": {"aria-selected": "true: the current option"}
+    "k-select": {"aria-expanded": {"type": "boolean", "doc": "while the list is open"}, "aria-invalid": {"type": "boolean", "doc": "red frame"}, ":disabled": {"doc": "off"}, "multiple": {"type": "flag", "doc": "native list box, no k-menu"}},
+    "k-menu-item": {"aria-selected": {"type": "boolean", "doc": "the current option"}}
   },
   "events": {
-    "input": {"on": "k-select", "detail": null, "bubbles": true},
-    "change": {"on": "k-select", "detail": null, "bubbles": true}
+    "input": {"on": "k-select", "native": true, "detail": null, "bubbles": true, "doc": "a new option was picked"},
+    "change": {"on": "k-select", "native": true, "detail": null, "bubbles": true, "doc": "a new option was picked"}
   },
   "keys": {
     "k-select": {"ArrowDown": "open", "ArrowUp": "open", "Enter": "open", "Space": "open"},
     "k-menu": {"ArrowDown": "next option", "Enter": "pick", "Escape": "close, focus the select"}
   },
   "tokens": {
-    "--k-input-h": "height",
-    "--k-input-radius": "corner radius"
+    "--k-input-h": {"doc": "height"},
+    "--k-input-radius": {"doc": "corner radius"}
   },
   "examples": [
     {"title": "Basic", "html": "<select class=\"k-select\" aria-label=\"Theme\"><option>Light</option><option>Dark</option></select>"},

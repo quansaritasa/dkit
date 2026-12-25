@@ -1,9 +1,12 @@
 {
+  "format": 1,
   "control": "avatar",
+  "api": "kit.avatar",
+  "level": "core",
   "source": "both",
   "about": "A person: picture or initials, with an optional presence dot.",
   "functions": [
-    {"name": "avatar", "ts": "export function avatar(opts?: { name?: string; src?: string; size?: \"\" | \"sm\" | \"lg\" | \"xl\"; presence?: \"\" | \"online\" | \"busy\" | \"away\" | \"offline\"; square?: boolean }): HTMLSpanElement;", "doc": "builds the avatar"}
+    {"name": "avatar", "ts": "export function avatar(opts?: { name?: string; src?: string; size?: \"\" | \"sm\" | \"lg\" | \"xl\"; presence?: \"\" | \"online\" | \"busy\" | \"away\" | \"offline\"; square?: boolean }): HTMLSpanElement;", "args": [{"name": "opts", "type": {"object": {"name": {"type": "string", "optional": true}, "src": {"type": "string", "optional": true}, "size": {"type": {"enum": ["", "sm", "lg", "xl"]}, "optional": true}, "presence": {"type": {"enum": ["", "online", "busy", "away", "offline"]}, "optional": true}, "square": {"type": "boolean", "optional": true}}}, "optional": true}], "returns": "element", "doc": "builds the avatar"}
   ],
   "anatomy": [
     {"part": "k-avatar", "required": true},
@@ -17,17 +20,17 @@
     "k-avatar-square": "square corners"
   },
   "props": {
-    "name": {"default": "", "doc": "full name: initials, title and alt"},
-    "src": {"default": "", "doc": "picture address"},
-    "size": {"default": "", "doc": "sm, lg or xl"},
-    "presence": {"default": "", "doc": "online, busy, away or offline"},
-    "square": {"default": false, "doc": "square corners"}
+    "name": {"type": "string", "default": "", "doc": "full name: initials, title and alt"},
+    "src": {"type": "string", "default": "", "doc": "picture address"},
+    "size": {"type": {"enum": ["", "sm", "lg", "xl"]}, "default": "", "doc": "sm, lg or xl"},
+    "presence": {"type": {"enum": ["", "online", "busy", "away", "offline"]}, "default": "", "doc": "online, busy, away or offline"},
+    "square": {"type": "boolean", "default": false, "doc": "square corners"}
   },
   "states": {
-    "k-avatar": {"data-presence": "online, busy, away or offline"}
+    "k-avatar": {"data-presence": {"type": "enum", "values": ["online", "busy", "away", "offline"], "doc": "the presence dot"}}
   },
   "tokens": {
-    "--k-avatar": "diameter"
+    "--k-avatar": {"doc": "diameter"}
   },
   "examples": [
     {"title": "Built", "js": "kit.avatar({ name: \"Ada Lovelace\", presence: \"online\" })"},
@@ -35,6 +38,7 @@
     {"title": "Group", "html": "<span class=\"k-avatar-group\"><span class=\"k-avatar\" title=\"Ada\">A</span><span class=\"k-avatar\" title=\"Bob\">B</span></span>"}
   ],
   "checks": [
-    {"title": "initials from the name", "expect": {".k-avatar@.textContent": "AL", ".k-avatar@data-presence": "online"}}
+    {"title": "initials from the name", "expect": {".k-avatar@.textContent": "AL", ".k-avatar@data-presence": "online"}},
+    {"title": "size, picture and shape", "example": 1, "expect": {".k-avatar-sm.k-avatar-square img@src": "data:,"}}
   ]
 }

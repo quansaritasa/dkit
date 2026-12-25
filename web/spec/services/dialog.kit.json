@@ -1,14 +1,17 @@
 {
+  "format": 1,
   "control": "dialog",
+  "api": "kit.dialog",
+  "level": "core",
   "source": "builder",
   "about": "Modal dialog that resolves to the pressed button. A title adds the window head; confirm is the yes/no form. Nothing is focused on open unless focusInput is set.",
   "functions": [
-    {"name": "dialog", "ts": "export function dialog<T = unknown>(opts?: DialogOptions<T>): Promise<T | null>;", "doc": "resolves to the button value, or null when dismissed"},
-    {"name": "confirm", "ts": "export function confirm(message: string, opts?: { title?: string; ok?: string; cancel?: string; danger?: boolean }): Promise<boolean>;", "doc": "resolves to true or false"}
+    {"name": "dialog", "ts": "export function dialog<T = unknown>(opts?: DialogOptions<T>): Promise<T | null>;", "args": [{"name": "opts", "type": {"ref": "DialogOptions"}, "optional": true}], "returns": {"promise": {"union": [{"param": "T"}, "null"]}}, "doc": "resolves to the button value, or null when dismissed"},
+    {"name": "confirm", "ts": "export function confirm(message: string, opts?: { title?: string; ok?: string; cancel?: string; danger?: boolean }): Promise<boolean>;", "args": [{"name": "message", "type": "string"}, {"name": "opts", "type": {"object": {"title": {"type": "string", "optional": true}, "ok": {"type": "string", "optional": true}, "cancel": {"type": "string", "optional": true}, "danger": {"type": "boolean", "optional": true}}}, "optional": true}], "returns": {"promise": "boolean"}, "doc": "resolves to true or false"}
   ],
   "types": [
-    "export interface DialogButton<T = unknown> {\n  label: string;\n  value: T;\n  variants?: string;\n  icon?: string;\n}",
-    "export interface DialogOptions<T = unknown> {\n  title?: string;\n  body?: Node | string;\n  buttons?: DialogButton<T>[];\n  size?: \"\" | \"sm\" | \"lg\";\n  movable?: boolean;\n  focusInput?: boolean;\n}"
+    {"name": "DialogButton", "ts": "export interface DialogButton<T = unknown> {\n  label: string;\n  value: T;\n  variants?: string;\n  icon?: string;\n}", "type": {"object": {"label": {"type": "string"}, "value": {"type": {"param": "T"}}, "variants": {"type": "string", "optional": true}, "icon": {"type": "string", "optional": true}}}},
+    {"name": "DialogOptions", "ts": "export interface DialogOptions<T = unknown> {\n  title?: string;\n  body?: Node | string;\n  buttons?: DialogButton<T>[];\n  size?: \"\" | \"sm\" | \"lg\";\n  movable?: boolean;\n  focusInput?: boolean;\n}", "type": {"object": {"title": {"type": "string", "optional": true}, "body": {"type": {"union": ["node", "string"]}, "optional": true}, "buttons": {"type": {"list": {"ref": "DialogButton"}}, "optional": true}, "size": {"type": {"enum": ["", "sm", "lg"]}, "optional": true}, "movable": {"type": "boolean", "optional": true}, "focusInput": {"type": "boolean", "optional": true}}}}
   ],
   "uses": ["win", "btn"],
   "anatomy": [
@@ -26,22 +29,22 @@
     "k-dialog-win": "marker: a movable dialog"
   },
   "props": {
-    "title": {"default": "", "doc": "heading and accessible name"},
-    "body": {"default": "", "doc": "text or a node"},
-    "buttons": {"default": [{"label": "OK", "value": true, "variants": "primary"}], "doc": "label, value, variants, icon"},
-    "size": {"default": "", "doc": "sm or lg"},
-    "movable": {"default": false, "doc": "drag it by the head"},
-    "focusInput": {"default": false, "doc": "focus the first text field"}
+    "title": {"type": "string", "default": "", "doc": "heading and accessible name"},
+    "body": {"type": {"union": ["node", "string"]}, "default": "", "doc": "text or a node"},
+    "buttons": {"type": {"list": {"ref": "DialogButton"}}, "default": [{"label": "OK", "value": true, "variants": "primary"}], "doc": "label, value, variants, icon"},
+    "size": {"type": {"enum": ["", "sm", "lg"]}, "default": "", "doc": "sm or lg"},
+    "movable": {"type": "boolean", "default": false, "doc": "drag it by the head"},
+    "focusInput": {"type": "boolean", "default": false, "doc": "focus the first text field"}
   },
   "states": {
-    "k-dialog": {"open": "shown"}
+    "k-dialog": {"open": {"type": "flag", "doc": "shown"}}
   },
   "keys": {
     "document": {"Escape": "dismiss: null, or false for confirm"}
   },
   "tokens": {
-    "--k-dialog-w": "width",
-    "--k-dialog-h": "height"
+    "--k-dialog-w": {"doc": "width"},
+    "--k-dialog-h": {"doc": "height"}
   },
   "examples": [
     {"title": "Basic", "js": "kit.dialog({ title: \"Export\", body: \"Choose a format.\", movable: true })"},
@@ -50,7 +53,9 @@
   "checks": [
     {"title": "Escape dismisses", "steps": [["press", null, "Escape"]], "expect": {".k-dialog": 0}},
     {"title": "Maximize", "steps": [["click", ".k-win-head button"]], "expect": {".k-dialog-max": 1}},
-    {"title": "a button closes it", "example": 1, "steps": [["click", ".k-btn-danger"]], "expect": {".k-dialog": 0}}
+    {"title": "a button closes it", "example": 1, "steps": [["click", ".k-btn-danger"]], "expect": {".k-dialog": 0}},
+    {"title": "title, body, buttons, size and focus", "js": "kit.dialog({ title: \"Name it\", body: kit.el(\"input\"), size: \"lg\", focusInput: true, buttons: [{ label: \"Keep\", value: 7 }] }).then((v) => { box.dataset.v = v; })", "steps": [["wait", ".k-dialog-lg .k-dialog-body input:focus"], ["wait", ".k-win-title:text-is(\"Name it\")"], ["click", ".k-dialog-foot .k-btn:has-text(\"Keep\")"]], "expect": {"#box@data-v": "7"}},
+    {"title": "movable can be dragged", "js": "kit.dialog({ title: \"A\", movable: true })", "expect": {".k-dialog-win": 1}}
   ],
   "testedBy": ["tests/dialogtext_test.py", "tests/dialogwin_test.py", "tests/backdrop_test.py", "tests/winhead_test.py"]
 }

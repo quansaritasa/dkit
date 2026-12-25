@@ -90,7 +90,7 @@ export function chart(target, spec) {
       for (const i of [...hidden]) if (i >= len) hidden.delete(i);
       draw();
     },
-    destroy() { ro.disconnect(); host.replaceChildren(); },
+    destroy() { ro.disconnect(); host.replaceChildren(); host.classList.remove("k-chart"); host.removeAttribute("data-static"); },
   };
 }
 

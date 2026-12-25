@@ -1,5 +1,7 @@
 {
+  "format": 1,
   "control": "range",
+  "level": "core",
   "source": "html",
   "about": "Native slider with a filled track.",
   "anatomy": [
@@ -7,17 +9,17 @@
   ],
   "intents": "k-range",
   "states": {
-    "k-range": {":disabled": "off"}
+    "k-range": {":disabled": {"doc": "off"}}
   },
   "events": {
-    "input": {"on": "k-range", "detail": null, "bubbles": true, "doc": "native event, while moving"},
-    "change": {"on": "k-range", "detail": null, "bubbles": true, "doc": "native event, on release"}
+    "input": {"on": "k-range", "native": true, "detail": null, "bubbles": true, "doc": "while moving"},
+    "change": {"on": "k-range", "native": true, "detail": null, "bubbles": true, "doc": "on release"}
   },
   "keys": {
     "k-range": {"ArrowRight": "one step up", "ArrowLeft": "one step down", "Home": "smallest", "End": "largest"}
   },
   "tokens": {
-    "--k-range-pct": "filled part, set by kit.js on input"
+    "--k-range-pct": {"internal": true, "doc": "filled part, set by kit.js on input"}
   },
   "examples": [
     {"title": "Basic", "html": "<input type=\"range\" class=\"k-range\" min=\"0\" max=\"10\" value=\"5\" aria-label=\"Volume\">"},
@@ -26,6 +28,7 @@
   "checks": [
     {"title": "ArrowRight steps up", "steps": [["press", ".k-range", "ArrowRight"]], "expect": {".k-range@.value": "6", ".k-range[style*=\"60%\"]": 1}, "fires": {"event": "input"}},
     {"title": "ArrowLeft steps down", "steps": [["press", ".k-range", "ArrowLeft"]], "expect": {".k-range@.value": "4"}, "fires": {"event": "change"}},
-    {"title": "End and Home", "steps": [["press", ".k-range", "End"], ["press", ".k-range", "Home"]], "expect": {".k-range@.value": "0"}}
+    {"title": "End and Home", "steps": [["press", ".k-range", "End"], ["press", ".k-range", "Home"]], "expect": {".k-range@.value": "0"}},
+    {"title": "End", "steps": [["press", ".k-range", "End"]], "expect": {".k-range@.value": "10"}}
   ]
 }

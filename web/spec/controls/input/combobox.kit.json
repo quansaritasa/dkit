@@ -1,13 +1,16 @@
 {
+  "format": 1,
   "control": "combobox",
+  "api": "kit.combobox",
+  "level": "core",
   "source": "builder",
   "about": "Searchable dropdown for one value.",
   "functions": [
-    {"name": "combobox", "ts": "export function combobox<T = string>(opts?: PickerOptions<T>): HTMLDivElement & { value: T | null };", "doc": "builds the trigger; .value is the value or null"}
+    {"name": "combobox", "ts": "export function combobox<T = string>(opts?: PickerOptions<T>): HTMLDivElement & { value: T | null };", "args": [{"name": "opts", "type": {"ref": "PickerOptions"}, "optional": true}], "returns": {"all": ["element", {"object": {"value": {"type": {"union": [{"param": "T"}, "null"]}}}}]}, "doc": "builds the trigger; .value is the value or null"}
   ],
   "types": [
-    "export type PickerOption<T = string> = T | { label: string; value: T };",
-    "export interface PickerOptions<T = string> {\n  options?: PickerOption<T>[];\n  value?: T | null;\n  search?: boolean;\n  placeholder?: string;\n  label?: string;\n  className?: string;\n  onChange?: (value: T | null) => void;\n}"
+    {"name": "PickerOption", "ts": "export type PickerOption<T = string> = T | { label: string; value: T };", "type": {"union": [{"param": "T"}, {"object": {"label": {"type": "string"}, "value": {"type": {"param": "T"}}}}]}},
+    {"name": "PickerOptions", "ts": "export interface PickerOptions<T = string> {\n  options?: PickerOption<T>[];\n  value?: T | null;\n  search?: boolean;\n  placeholder?: string;\n  label?: string;\n  className?: string;\n  onChange?: (value: T | null) => void;\n}", "type": {"object": {"options": {"type": {"list": {"ref": "PickerOption"}}, "optional": true}, "value": {"type": {"union": [{"param": "T"}, "null"]}, "optional": true}, "search": {"type": "boolean", "optional": true}, "placeholder": {"type": "string", "optional": true}, "label": {"type": "string", "optional": true}, "className": {"type": "string", "optional": true}, "onChange": {"type": {"function": {"args": [{"name": "value", "type": {"union": [{"param": "T"}, "null"]}}], "returns": "none"}}, "optional": true}}}}
   ],
   "uses": ["menu", "select"],
   "anatomy": [
@@ -18,18 +21,18 @@
     {"part": "k-menu-item", "role": "option", "in": "k-menu", "many": true, "from": "menu"}
   ],
   "props": {
-    "options": {"default": [], "doc": "choices; a string is both label and value"},
-    "search": {"default": true, "doc": "search box on top"},
-    "placeholder": {"default": "Select…", "doc": "text while empty"},
-    "label": {"default": "", "doc": "accessible name"},
-    "className": {"default": "", "doc": "extra classes"},
-    "value": {"default": null, "doc": "chosen value"},
-    "onChange": {"doc": "called with the new value"}
+    "options": {"type": {"list": {"ref": "PickerOption"}}, "default": [], "doc": "choices; a string is both label and value"},
+    "search": {"type": "boolean", "default": true, "doc": "search box on top"},
+    "placeholder": {"type": "string", "default": "Select…", "doc": "text while empty"},
+    "label": {"type": "string", "default": "", "doc": "accessible name"},
+    "className": {"type": "string", "default": "", "doc": "extra classes"},
+    "value": {"type": {"union": [{"param": "T"}, "null"]}, "default": null, "doc": "chosen value"},
+    "onChange": {"type": {"function": {"args": [{"name": "value", "type": {"union": [{"param": "T"}, "null"]}}], "returns": "none"}}, "doc": "called with the new value"}
   },
   "states": {
-    "k-combobox": {"aria-expanded": "true while the list is open", "aria-controls": "id of the open listbox", "aria-disabled": "true: the list does not open"},
-    "k-menu-item": {"aria-selected": "true: the current value", "data-active": "the highlighted option"},
-    "k-menu-search": {"aria-activedescendant": "id of the highlighted option"}
+    "k-combobox": {"aria-expanded": {"type": "boolean", "doc": "while the list is open"}, "aria-controls": {"type": "id", "doc": "the open listbox"}, "aria-disabled": {"type": "boolean", "doc": "the list does not open"}},
+    "k-menu-item": {"aria-selected": {"type": "boolean", "doc": "the current value"}, "data-active": {"type": "flag", "doc": "the highlighted option"}},
+    "k-menu-search": {"aria-activedescendant": {"type": "id", "doc": "the highlighted option"}}
   },
   "events": {
     "change": {"on": "k-combobox", "detail": null, "bubbles": true, "doc": "read .value"}
@@ -47,6 +50,11 @@
     {"title": "Enter opens, Enter picks", "steps": [["press", ".k-combobox", "Enter"], ["press", null, "ArrowDown"], ["press", null, "Enter"]], "expect": {".k-combobox@.value": "Hanoi", ".k-menu": 0}, "fires": {"event": "change"}},
     {"title": "Space opens, Escape closes", "steps": [["press", ".k-combobox", "Space"], ["press", null, "Escape"]], "expect": {".k-menu": 0, ".k-combobox:focus": 1}},
     {"title": "Home, End, then Tab closes", "steps": [["press", ".k-combobox", "Enter"], ["press", null, "End"], ["press", null, "Home"], ["press", null, "Tab"]], "expect": {".k-menu": 0}},
-    {"title": "off: a click does nothing", "example": 1, "steps": [["press", ".k-combobox", "Enter"]], "expect": {".k-menu": 0, ".k-combobox@.value": 2}}
+    {"title": "off: a click does nothing", "example": 1, "steps": [["press", ".k-combobox", "Enter"]], "expect": {".k-menu": 0, ".k-combobox@.value": 2}},
+    {"title": "Space opens", "steps": [["press", ".k-combobox", "Space"]], "expect": {".k-menu [role=\"listbox\"]": 1}},
+    {"title": "ArrowDown, ArrowUp", "js": "kit.combobox({ options: [\"Hanoi\", \"Hue\", \"Saigon\"], label: \"City\" })", "steps": [["press", ".k-combobox", "Enter"], ["press", null, "ArrowDown"], ["press", null, "ArrowDown"], ["press", null, "ArrowDown"], ["press", null, "ArrowUp"]], "expect": {".k-menu-item[data-active]@.textContent": "Hue"}},
+    {"title": "End", "js": "kit.combobox({ options: [\"Hanoi\", \"Hue\", \"Saigon\"], label: \"City\" })", "steps": [["press", ".k-combobox", "Enter"], ["press", null, "End"]], "expect": {".k-menu-item[data-active]@.textContent": "Saigon"}},
+    {"title": "Home", "js": "kit.combobox({ options: [\"Hanoi\", \"Hue\", \"Saigon\"], label: \"City\" })", "steps": [["press", ".k-combobox", "Enter"], ["press", null, "ArrowDown"], ["press", null, "ArrowDown"], ["press", null, "Home"]], "expect": {".k-menu-item[data-active]@.textContent": "Hanoi"}},
+    {"title": "no search box, hint, class and onChange", "js": "kit.combobox({ options: [\"Hanoi\", \"Hue\", \"Saigon\"], label: \"City\", search: false, placeholder: \"Where?\", className: \"mine\", onChange: (v) => { box.dataset.v = JSON.stringify(v); } })", "steps": [["wait", ".k-combobox-placeholder:text-is(\"Where?\")"], ["press", ".k-combobox", "Enter"], ["wait", ".k-menu"], ["wait", ".k-menu:not(:has(.k-menu-search))"], ["click", ".k-menu-item"]], "expect": {"#box@data-v": "\"Hanoi\"", ".k-combobox.mine[aria-label=\"City\"]": 1}}
   ]
 }

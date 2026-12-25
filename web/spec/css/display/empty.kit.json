@@ -1,5 +1,7 @@
 {
+  "format": 1,
   "control": "empty",
+  "level": "core",
   "source": "html",
   "about": "What a list shows when it has no rows.",
   "anatomy": [

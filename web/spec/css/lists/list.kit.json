@@ -1,5 +1,7 @@
 {
+  "format": 1,
   "control": "list",
+  "level": "core",
   "source": "html",
   "about": "A framed list of rows.",
   "anatomy": [

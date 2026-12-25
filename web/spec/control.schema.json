@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "dkit control contract, format 1",
+  "type": "object",
+  "required": ["format", "control", "level", "source", "about", "anatomy", "examples"],
+  "additionalProperties": false,
+  "properties": {
+    "format": {"const": 1},
+    "control": {"type": "string", "pattern": "^[a-z]+$"},
+    "api": {"type": "string", "pattern": "^kit\\.[A-Za-z.]+$"},
+    "level": {"enum": ["core", "app"]},
+    "source": {"enum": ["html", "builder", "both"]},
+    "about": {"type": "string", "minLength": 1},
+    "functions": {"type": "array", "minItems": 1, "items": {
+      "type": "object", "required": ["name", "ts", "doc"], "additionalProperties": false,
+      "properties": {"name": {"type": "string"}, "ts": {"type": "string"}, "args": {"$ref": "#/$defs/args"}, "returns": {"$ref": "#/$defs/type"}, "type": {"$ref": "#/$defs/type"}, "doc": {"type": "string"}}}},
+    "types": {"type": "array", "minItems": 1, "items": {
+      "type": "object", "required": ["name", "ts", "type"], "additionalProperties": false,
+      "properties": {"name": {"type": "string"}, "ts": {"type": "string"}, "type": {"$ref": "#/$defs/type"}}}},
+    "uses": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+    "anatomy": {"type": "array", "minItems": 1, "items": {
+      "type": "object", "required": ["part"], "additionalProperties": false,
+      "properties": {
+        "part": {"type": "string"}, "with": {"type": "array", "items": {"type": "string"}},
+        "role": {"$ref": "#/$defs/names"}, "in": {"$ref": "#/$defs/names"}, "order": {"type": "integer"},
+        "required": {"const": true}, "many": {"const": true}, "when": {"type": "string"}, "from": {"type": "string"},
+        "portal": {"const": true}, "internal": {"const": true}, "doc": {"type": "string"}}}},
+    "intents": {"type": "string"},
+    "variants": {"type": "object", "minProperties": 1, "additionalProperties": {"type": "string"}},
+    "props": {"type": "object", "minProperties": 1, "additionalProperties": {
+      "type": "object", "required": ["type", "doc"], "additionalProperties": false,
+      "properties": {"type": {"$ref": "#/$defs/type"}, "required": {"const": true}, "default": {}, "doc": {"type": "string"}}}},
+    "methods": {"type": "object", "minProperties": 1, "additionalProperties": {
+      "type": "object", "required": ["args", "returns", "doc"], "additionalProperties": false,
+      "properties": {"args": {"$ref": "#/$defs/args"}, "returns": {"$ref": "#/$defs/type"}, "when": {"type": "string"}, "doc": {"type": "string"}}}},
+    "attrs": {"$ref": "#/$defs/attributes"},
+    "states": {"$ref": "#/$defs/attributes"},
+    "events": {"type": "object", "minProperties": 1, "additionalProperties": {
+      "type": "object", "required": ["on", "detail", "bubbles", "doc"], "additionalProperties": false,
+      "properties": {"on": {"type": "string"}, "native": {"const": true}, "detail": {"anyOf": [{"type": "null"}, {"$ref": "#/$defs/type"}]}, "bubbles": {"type": "boolean"}, "doc": {"type": "string"}}}},
+    "keys": {"type": "object", "minProperties": 1, "additionalProperties": {"type": "object", "minProperties": 1, "additionalProperties": {"type": "string"}}},
+    "tokens": {"type": "object", "minProperties": 1, "additionalProperties": {
+      "type": "object", "required": ["doc"], "additionalProperties": false,
+      "properties": {"internal": {"const": true}, "doc": {"type": "string"}}}},
+    "examples": {"type": "array", "minItems": 1, "items": {
+      "type": "object", "required": ["title"], "additionalProperties": false,
+      "properties": {"title": {"type": "string"}, "internal": {"const": true}, "html": {"type": "string"}, "js": {"type": "string"}}}},
+    "checks": {"type": "array", "minItems": 1, "items": {
+      "type": "object", "required": ["title"], "additionalProperties": false,
+      "properties": {
+        "title": {"type": "string"}, "example": {"type": "integer"}, "html": {"type": "string"}, "js": {"type": "string"},
+        "steps": {"type": "array", "minItems": 1, "items": {"type": "array", "minItems": 2}},
+        "expect": {"type": "object", "minProperties": 1},
+        "fires": {"type": "object", "required": ["event"], "additionalProperties": false, "properties": {"event": {"type": "string"}, "detail": {}}}}}},
+    "testedBy": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+    "gaps": {"type": "array", "minItems": 1, "items": {"type": "string"}}
+  },
+  "$defs": {
+    "names": {"anyOf": [{"type": "string"}, {"type": "array", "minItems": 1, "items": {"type": "string"}}]},
+    "args": {"type": "array", "items": {
+      "type": "object", "required": ["name", "type"], "additionalProperties": false,
+      "properties": {"name": {"type": "string"}, "type": {"$ref": "#/$defs/type"}, "optional": {"const": true}, "rest": {"const": true}}}},
+    "signature": {
+      "type": "object", "required": ["args", "returns"], "additionalProperties": false,
+      "properties": {"args": {"$ref": "#/$defs/args"}, "returns": {"$ref": "#/$defs/type"}}},
+    "type": {"anyOf": [
+      {"enum": ["string", "number", "boolean", "null", "none", "any", "element", "node", "content", "event", "file"]},
+      {"type": "object", "minProperties": 1, "additionalProperties": false, "properties": {
+        "enum": {"type": "array", "minItems": 1}, "list": {"$ref": "#/$defs/type"}, "map": {"$ref": "#/$defs/type"},
+        "tuple": {"type": "array", "items": {"$ref": "#/$defs/type"}}, "union": {"type": "array", "minItems": 2, "items": {"$ref": "#/$defs/type"}},
+        "all": {"type": "array", "minItems": 2, "items": {"$ref": "#/$defs/type"}}, "promise": {"$ref": "#/$defs/type"}, "partial": {"$ref": "#/$defs/type"},
+        "function": {"$ref": "#/$defs/signature"}, "call": {"$ref": "#/$defs/signature"}, "others": {"$ref": "#/$defs/type"},
+        "object": {"type": "object", "additionalProperties": {
+          "type": "object", "required": ["type"], "additionalProperties": false,
+          "properties": {"type": {"$ref": "#/$defs/type"}, "optional": {"const": true}}}},
+        "omit": {"$ref": "#/$defs/type"}, "keys": {"type": "array", "items": {"type": "string"}},
+        "ref": {"type": "string"}, "param": {"type": "string"}}}]},
+    "attributes": {"type": "object", "minProperties": 1, "additionalProperties": {"type": "object", "minProperties": 1, "additionalProperties": {
+      "type": "object", "required": ["doc"], "additionalProperties": false,
+      "properties": {"type": {"enum": ["boolean", "flag", "enum", "id", "number", "string"]}, "values": {"type": "array", "minItems": 1, "items": {"type": "string"}}, "doc": {"type": "string"}}}}}
+  }
+}

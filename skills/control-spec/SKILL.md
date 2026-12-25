@@ -14,13 +14,15 @@ Python is `.local/venv/Scripts/python.exe` on Windows (`python3` elsewhere, with
 1. **Draft the facts:** `python tests/speclib.py draft <control>` lists its classes, tokens, CSS attributes, JS files, tests and types. Then read those JS and CSS files in full. Never write a spec from memory or from `docs/reference.md`.
 2. **Pick the folder** from the Control list in `control-spec.md`. A new control also gets a row there; 15 specs per folder at most.
 3. **Write the file** with the rules below. Leave out empty fields.
-4. **Format and check:** `python tests/speclib.py fmt <control>`, then `python tests/speclib.py check`. Always check without a name before finishing: only the full check sees a class claimed twice or by nobody.
-5. **Prove it:** `cd tests && python -m unittest spec_conformance_test.Conformance.test_<control>`.
+4. **Format and check:** `python tests/speclib.py fmt <control>` (it also fills in types, args, options and methods from `kit.d.ts`), then `python tests/speclib.py check`. Always check without a name before finishing: only the full check sees a class claimed twice or by nobody.
+5. **Prove it:** `cd tests && python -m unittest spec_conformance_test.Conformance.test_<control> spec_proof_test.Proof.test_<control>`. The second breaks each key, option and method in turn and names those no check notices.
 6. **When they disagree, find out which is wrong.** A spec mistake: fix the spec. A control bug: fix the control when small and safe, with a behaviour test; else add a line to `gaps` and tell the owner. Never weaken a check just to pass.
-7. **Finish:** run the whole `spec_conformance_test` (about 30 s), since other specs use this one. Then update this skill, see the last section.
+7. **Finish:** run the whole `spec_conformance_test` (about 30 s), since other specs use this one, and `spec_proof_test` in parallel parts (`SPEC_PART=1/8` to `8/8`). Then update this skill, see the last section.
 
 ## Rules for each field
-- **functions, types:** copy `ts` word for word from `web/kit.d.ts`. The first function's options must equal `props`.
+- **functions, types:** write `name`, `ts` (from `web/kit.d.ts`) and `doc`; `fmt` fills in the rest, and refreshes `ts` when the declaration changed.
+- **level:** `app` when it serves one kind of app or needs a dkit backend route, else `core`.
+- **internal:** mark parts and tokens a page must not touch: what JS measures, computes or sets for itself.
 - **anatomy:** the first part is the root. Give `in`, `role`, `order`, `many` and `required` only when they are always true. `when` is a short phrase for people.
 - **A part of another control** gets `from`, and that control goes in `uses`. `uses` means "built from", not "seen together in an example".
 - **Shared helpers** (`k-truncate`, `k-row`, `k-icon`) are not parts. They are in `HELPERS` in `speclib.py`.
@@ -42,7 +44,9 @@ Python is `.local/venv/Scripts/python.exe` on Windows (`python3` elsewhere, with
 - A state only JS can set uses `eval`; one that needs a new size uses `resize`; one that exists while dragging uses `drag`.
 - A backend is faked in the example: `kit.setTransport({ name: "spec", call: async () => (...) })`, or the `backend` option.
 - Check the result, not that a key was pressed: the new value, the focused element, the closed popup.
-- Expect a change: a check that already passes before its steps proves nothing.
+- Never press a key and then its opposite and expect the start: `ArrowDown ArrowDown ArrowUp` proves both, `ArrowDown ArrowUp` proves neither.
+- Options and callbacks get a check with its own `js`, so the examples stay short. Use a value that is not the default. A callback writes to `box.dataset`, read back as `#box@data-<name>`.
+- `expect` takes CSS selectors only; `:has-text` and `:text-is` work in steps.
 - A part no input can produce is dead code: remove it from the kit. Something only a test cannot reach goes in `gaps`, with the exact class or attribute name; the test then excuses it.
 
 ## Traps already hit

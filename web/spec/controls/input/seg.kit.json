@@ -1,5 +1,7 @@
 {
+  "format": 1,
   "control": "seg",
+  "level": "core",
   "source": "html",
   "about": "Segmented control: a few choices in one strip, one pressed. It scrolls by drag when it is too narrow.",
   "anatomy": [
@@ -7,21 +9,21 @@
     {"part": "k-seg-item", "role": ["button", "radio"], "in": "k-seg", "required": true, "many": true}
   ],
   "attrs": {
-    "k-seg-item": {"data-value": "value sent in change; default is the item's text"}
+    "k-seg-item": {"data-value": {"type": "string", "doc": "value sent in change; default is the item's text"}}
   },
   "states": {
-    "k-seg-item": {"aria-pressed": "true on the chosen item", "aria-checked": "true on the chosen item, when the app makes it a radio group; it then handles clicks itself"},
-    "k-seg": {"data-more-l": "items hidden on the left", "data-more-r": "items hidden on the right"}
+    "k-seg-item": {"aria-pressed": {"type": "boolean", "doc": "on the chosen item"}, "aria-checked": {"type": "boolean", "doc": "on the chosen item, when the app makes it a radio group; it then handles clicks itself"}},
+    "k-seg": {"data-more-l": {"type": "flag", "doc": "items hidden on the left"}, "data-more-r": {"type": "flag", "doc": "items hidden on the right"}}
   },
   "events": {
-    "change": {"on": "k-seg", "detail": "string", "bubbles": true}
+    "change": {"on": "k-seg", "detail": "string", "bubbles": true, "doc": "the chosen item: its data-value, else its text"}
   },
   "keys": {
     "k-seg-item": {"Enter": "choose", "Space": "choose"}
   },
   "tokens": {
-    "--k-seg-fl": "left fade width",
-    "--k-seg-fr": "right fade width"
+    "--k-seg-fl": {"doc": "left fade width"},
+    "--k-seg-fr": {"doc": "right fade width"}
   },
   "examples": [
     {"title": "Basic", "html": "<div class=\"k-seg\"><button type=\"button\" class=\"k-seg-item\" aria-pressed=\"true\" data-value=\"d\">Day</button><button type=\"button\" class=\"k-seg-item\" aria-pressed=\"false\">Week</button></div>"},
@@ -31,6 +33,7 @@
   "checks": [
     {"title": "a click chooses", "steps": [["click", ".k-seg-item:nth-child(2)"]], "expect": {".k-seg-item:nth-child(1)@aria-pressed": "false"}, "fires": {"event": "change", "detail": "Week"}},
     {"title": "Enter chooses", "steps": [["press", ".k-seg-item:nth-child(2)", "Enter"]], "expect": {".k-seg-item:nth-child(2)@aria-pressed": "true"}},
-    {"title": "Space chooses, and the strip scrolls to it", "example": 1, "steps": [["press", ".k-seg-item:nth-child(3)", "Space"]], "expect": {".k-seg[data-more-l]": 1}}
+    {"title": "Space chooses, and the strip scrolls to it", "example": 1, "steps": [["press", ".k-seg-item:nth-child(3)", "Space"]], "expect": {".k-seg[data-more-l]": 1}},
+    {"title": "Space chooses", "steps": [["press", ".k-seg-item:nth-child(2)", "Space"]], "expect": {".k-seg-item:nth-child(2)@aria-pressed": "true"}}
   ]
 }

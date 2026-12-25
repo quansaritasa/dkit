@@ -1,5 +1,7 @@
 {
+  "format": 1,
   "control": "radio",
+  "level": "core",
   "source": "html",
   "about": "Radio button: a native input, restyled. Radios with the same name form a group; wrap each in k-choice for a label.",
   "anatomy": [
@@ -11,23 +13,23 @@
     "k-radio-lg": "large"
   },
   "states": {
-    "k-radio": {":checked": "chosen", ":disabled": "cannot be chosen"}
+    "k-radio": {":checked": {"doc": "chosen"}, ":disabled": {"doc": "cannot be chosen"}}
   },
   "events": {
-    "change": {"on": "k-radio", "detail": null, "bubbles": true, "doc": "native event"}
+    "change": {"on": "k-radio", "native": true, "detail": null, "bubbles": true, "doc": "the value changed"}
   },
   "keys": {
     "k-radio": {"ArrowDown": "choose the next one", "ArrowUp": "choose the previous one", "Space": "choose"}
   },
   "tokens": {
-    "--k-check-size": "width and height"
+    "--k-check-size": {"doc": "width and height"}
   },
   "examples": [
     {"title": "Group", "html": "<label class=\"k-choice\"><input type=\"radio\" class=\"k-radio\" name=\"plan\" checked> Monthly</label><label class=\"k-choice\"><input type=\"radio\" class=\"k-radio\" name=\"plan\"> Yearly</label><label class=\"k-choice\"><input type=\"radio\" class=\"k-radio k-radio-lg\" name=\"plan\" disabled> Lifetime</label>"}
   ],
   "checks": [
     {"title": "ArrowDown chooses the next", "steps": [["press", ".k-radio", "ArrowDown"]], "expect": {"label:nth-child(2) .k-radio:checked": 1}, "fires": {"event": "change"}},
-    {"title": "ArrowUp chooses the previous", "steps": [["press", "label:nth-child(2) .k-radio", "ArrowUp"]], "expect": {"label:nth-child(1) .k-radio:checked": 1}},
+    {"title": "ArrowUp chooses the previous", "steps": [["press", "label:nth-child(2) .k-radio", "Space"], ["press", null, "ArrowUp"]], "expect": {"label:nth-child(1) .k-radio:checked": 1}},
     {"title": "Space chooses", "steps": [["press", "label:nth-child(2) .k-radio", "Space"]], "expect": {"label:nth-child(2) .k-radio:checked": 1}}
   ]
 }

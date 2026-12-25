@@ -1,5 +1,7 @@
 {
+  "format": 1,
   "control": "dots",
+  "level": "core",
   "source": "html",
   "about": "Three bouncing dots: waiting for something short. Say what is loading in nearby text.",
   "anatomy": [

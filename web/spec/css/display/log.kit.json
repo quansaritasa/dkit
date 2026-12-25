@@ -1,5 +1,7 @@
 {
+  "format": 1,
   "control": "log",
+  "level": "core",
   "source": "html",
   "about": "Monospace output that scrolls: a terminal log or a code block.",
   "anatomy": [

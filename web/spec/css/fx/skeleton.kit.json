@@ -1,5 +1,7 @@
 {
+  "format": 1,
   "control": "skeleton",
+  "level": "core",
   "source": "html",
   "about": "A shimmering placeholder while content loads. Size it with width and height.",
   "anatomy": [

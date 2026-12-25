@@ -1,10 +1,13 @@
 {
+  "format": 1,
   "control": "status",
+  "api": "kit.statusPill",
+  "level": "core",
   "source": "both",
   "about": "A state word as a pill. kit.statusPill picks the intent from the word.",
   "functions": [
-    {"name": "statusPill", "ts": "export function statusPill(status: string): HTMLSpanElement;", "doc": "builds the pill; the word sets the intent"},
-    {"name": "statusClass", "ts": "export function statusClass(status: string): string;", "doc": "the intent for a state word, or \"\""}
+    {"name": "statusPill", "ts": "export function statusPill(status: string): HTMLSpanElement;", "args": [{"name": "status", "type": "string"}], "returns": "element", "doc": "builds the pill; the word sets the intent"},
+    {"name": "statusClass", "ts": "export function statusClass(status: string): string;", "args": [{"name": "status", "type": "string"}], "returns": "string", "doc": "the intent for a state word, or \"\""}
   ],
   "anatomy": [
     {"part": "k-status", "required": true}

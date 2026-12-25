@@ -1,5 +1,7 @@
 {
+  "format": 1,
   "control": "kbd",
+  "level": "core",
   "source": "html",
   "about": "A keyboard key.",
   "anatomy": [

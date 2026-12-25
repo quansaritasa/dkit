@@ -1,5 +1,7 @@
 {
+  "format": 1,
   "control": "timeline",
+  "level": "core",
   "source": "html",
   "about": "Events in order along a line.",
   "anatomy": [
@@ -9,8 +11,8 @@
   ],
   "intents": "k-timeline-item",
   "tokens": {
-    "--k-tl-x": "line position from the left",
-    "--k-tl-dot": "dot size"
+    "--k-tl-x": {"doc": "line position from the left"},
+    "--k-tl-dot": {"doc": "dot size"}
   },
   "examples": [
     {"title": "Basic", "html": "<ol class=\"k-timeline\"><li class=\"k-timeline-item k-timeline-item-success\"><div class=\"k-timeline-time\">09:12</div>Spec written</li><li class=\"k-timeline-item\">Build started</li></ol>"}

@@ -1,22 +1,21 @@
 """Control specs (web/spec/**/*.kit.json): loading, static checks and a draft from the code. Format: control-spec.md.
 
   python tests/speclib.py check [control...]   static checks (no browser); no name = all, plus kit-wide coverage
-  python tests/speclib.py fmt [control...]     rewrite the files in the one layout: one entry per line, fields in order
+  python tests/speclib.py fmt [control...]     refill what comes from kit.d.ts (types, args, required) and rewrite the one layout
   python tests/speclib.py draft <control>      facts from the CSS, JS and kit.d.ts to write a spec from
-The browser half is spec_conformance_test.py.
+The browser half is spec_conformance_test.py and spec_proof_test.py. The shape is web/spec/control.schema.json.
 """
 import json
 import re
 import sys
 from pathlib import Path
 
+import spectypes
+
 ROOT = Path(__file__).resolve().parent.parent
 WEB, SPEC = ROOT / "web", ROOT / "web" / "spec"
-FIELDS = {"control": str, "source": str, "about": str, "functions": list, "types": list, "uses": list, "anatomy": list, "intents": str,
-          "variants": dict, "props": dict, "methods": dict, "attrs": dict, "states": dict, "events": dict, "keys": dict,
-          "tokens": dict, "examples": list, "checks": list, "testedBy": list, "gaps": list}
-NEEDED = ("control", "source", "about", "anatomy", "examples")
-PART = {"part", "with", "role", "in", "order", "required", "many", "when", "from", "portal", "doc"}
+SCHEMA = json.loads((SPEC / "control.schema.json").read_text(encoding="utf-8"))
+FIELDS = list(SCHEMA["properties"])
 STEPS = {"press", "click", "dblclick", "hover", "fill", "focus", "wait", "drag", "resize", "eval"}
 MAX_FILES = 15
 INTERNAL = {"listbox", "nested"}  # kit.menu options only the kit itself passes
@@ -42,7 +41,7 @@ def layout(s):
     """The file text: fields in FIELDS order, one entry per line, so diffs and reading stay easy."""
     j = lambda x: json.dumps(x, ensure_ascii=False)
     out = []
-    for k in sorted(s, key=lambda k: list(FIELDS).index(k) if k in FIELDS else 99):
+    for k in sorted(s, key=lambda k: FIELDS.index(k) if k in FIELDS else 99):
         v = s[k]
         if isinstance(v, dict) and v:
             out.append(f"  {j(k)}: {{\n" + ",\n".join(f"    {j(a)}: {j(b)}" for a, b in v.items()) + "\n  }")
@@ -51,6 +50,11 @@ def layout(s):
         else:
             out.append(f"  {j(k)}: {j(v)}")
     return "{\n" + ",\n".join(out) + "\n}\n"
+
+
+def shown(spec, check):
+    """What a check mounts: its own js or html, else one of the examples."""
+    return check if {"js", "html"} & set(check) else spec["examples"][check.get("example", 0)]
 
 
 def css_rules():
@@ -87,43 +91,82 @@ def own(spec):
             | {f"{spec['intents']}-{i}" for i in INTENTS if "intents" in spec})
 
 
-def top_names(ts):
-    """Option names in the last `opts?: {...}` or an interface body, one level deep."""
-    body, depth, cur, names = ts, 0, "", []
-    for ch in body:
-        if ch in "{([<":
-            depth += 1
-        elif ch in "})]>" and not cur.endswith("="):
-            depth -= 1
-        if depth == 0 and ch in ";\n":
-            names.append(cur); cur = ""
-        else:
-            cur += ch
-    names.append(cur)
-    return {m.group(1) for n in names if (m := re.match(r"\s*(?:/\*\*.*?\*/\s*)?(?:readonly )?(\w+)\??\s*[:(]", n))}
+def known_types(dts):
+    return {n for n, v in dts.items() if re.match(r"export (interface|type) ", v[0]) and n not in spectypes.NAMES}
 
 
-def opt_names(spec):
-    """Option names of the first builder: its inline opts object plus any *Options/*Spec interface it names."""
+def all_types(dts):
+    known = known_types(dts)
+    return {n: spectypes.declaration(dts[n][0], known)["type"] for n in known}
+
+
+def options(spec, types):
+    """The option fields of the main function: name -> {"type", "optional"}."""
     if not spec.get("functions"):
-        return set()
-    ts = spec["functions"][0]["ts"]
-    names, m = set(), re.search(r"(?:opts|spec)\??: (.*)$", ts, re.S)
-    if not m:
-        return set()
-    rest = m.group(1)
-    depth = 0
-    for i, ch in enumerate(rest):  # cut at the parameter list's end
-        depth += (ch in "({[") - (ch in ")}]")
-        if depth < 0:
-            rest = rest[:i]; break
-    dropped = set(re.findall(r'"(\w+)"', "".join(re.findall(r"Omit<\w+(?:<\w+>)?, ([^>]*)>", rest))))
-    for name in re.findall(r"\b(\w+(?:Options|Spec))\b", rest):
-        ts2 = exports()[name][0]
-        names |= top_names(ts2[ts2.index("{") + 1:ts2.rindex("}")]) - dropped
-    if "{" in rest:
-        names |= top_names(rest[rest.index("{") + 1:rest.rindex("}")])
-    return names
+        return {}
+    f = spec["functions"][0]
+    sigs = [f] if "args" in f else [m["type"]["function"] for m in spectypes.fields(f["type"], types).values() if "function" in m["type"]]
+    return next((spectypes.fields(a["type"], types) for sig in sigs for a in sig["args"] if a["name"] == "spec" or (a["name"] == "opts" and "args" in f)), {})
+
+
+def derive(spec, dts):
+    """The spec with everything kit.d.ts already says filled in: signatures, types, option types, methods, the public name."""
+    s, known, types = json.loads(json.dumps(spec)), known_types(dts), all_types(dts)
+    pick = lambda old, new, *keep: {**new, **{k: old[k] for k in keep if k in old}}
+    for x in s.get("functions", []) + s.get("types", []):
+        if x["ts"] not in dts[x["name"]]:
+            x["ts"] = dts[x["name"]][0]
+    if s.get("functions"):
+        s["api"] = "kit." + s["functions"][0]["name"]
+        s["functions"] = [pick(f, {"name": f["name"], "ts": f["ts"], **spectypes.declaration(f["ts"], known)}, "doc") for f in s["functions"]]
+    if s.get("types"):
+        s["types"] = [{"name": t["name"], "ts": t["ts"], **spectypes.declaration(t["ts"], known)} for t in s["types"]]
+    opts, old = options(s, types), s.get("props", {})
+    props = {k: {"type": opts[k]["type"], **({} if opts[k].get("optional") else {"required": True}), **{x: v[x] for x in ("default", "doc") if x in v}} for k, v in old.items() if k in opts}
+    props |= {k: pick({}, {"type": v["type"], **({} if v.get("optional") else {"required": True})}) for k, v in opts.items() if k not in props}
+    main = s["functions"][0] if s.get("functions") else {}
+    made = spectypes.fields(main.get("returns") or main.get("type"), types)
+    methods = {k: {**v["type"]["function"], **({"doc": s["methods"][k]["doc"]} if k in s.get("methods", {}) else {})}
+               for k, v in made.items() if isinstance(v["type"], dict) and "function" in v["type"]}
+    for field, v in (("props", props), ("methods", methods)):
+        s.pop(field, None)
+        if v:
+            s[field] = v
+    return s
+
+
+def refs(x):
+    """Every type name a piece of a spec refers to."""
+    if isinstance(x, dict):
+        return {x["ref"]} if isinstance(x.get("ref"), str) else {r for v in x.values() for r in refs(v)}
+    return {r for v in x for r in refs(v)} if isinstance(x, list) else set()
+
+
+def invalid(v, rule, at=""):
+    """Problems of a value against the part of JSON Schema that control.schema.json uses."""
+    if "$ref" in rule:
+        return invalid(v, SCHEMA["$defs"][rule["$ref"].rsplit("/", 1)[1]], at)
+    if "anyOf" in rule:
+        tries = [invalid(v, r, at) for r in rule["anyOf"]]
+        return [] if [] in tries else min(tries, key=len)
+    if ("const" in rule and v != rule["const"]) or ("enum" in rule and v not in rule["enum"]):
+        return [f"{at}: {json.dumps(v)} is not {rule.get('const', rule.get('enum'))}"]
+    kind = rule.get("type")
+    if kind and not isinstance(v, {"object": dict, "array": list, "string": str, "boolean": bool, "integer": int, "null": type(None)}[kind]):
+        return [f"{at}: must be {kind}"]
+    bad = []
+    if isinstance(v, (dict, list, str)) and len(v) < rule.get({dict: "minProperties", list: "minItems", str: "minLength"}[type(v)], 0):
+        bad.append(f"{at} is empty: leave it out")
+    if kind == "string" and not re.search(rule.get("pattern", ""), v):
+        bad.append(f"{at}: {v!r} does not match {rule['pattern']}")
+    if kind == "array":
+        bad += [b for i, x in enumerate(v) for b in invalid(x, rule.get("items", {}), f"{at}[{i}]")]
+    if kind == "object":
+        bad += [f"{at} lacks {k}" for k in rule.get("required", []) if k not in v]
+        for k, x in v.items():
+            sub = rule.get("properties", {}).get(k, rule.get("additionalProperties", {}))
+            bad += [f"{at} has unknown {k}"] if sub is False else invalid(x, sub, f"{at}.{k}")
+    return bad
 
 
 def own_tokens(spec, rules, shared):
@@ -168,22 +211,21 @@ def shared_tokens():
 def check(name, path, s, specs, rules, shared, dts):
     bad = []
     say = lambda t: bad.append(f"{name}: {t}")
-    for k, v in s.items():
-        if k not in FIELDS:
-            say(f"unknown field {k!r}")
-        elif not isinstance(v, FIELDS[k]):
-            say(f"{k} must be a {FIELDS[k].__name__}")
-        elif not v:
-            say(f"{k} is empty: leave it out")
-    missing = [k for k in NEEDED if k not in s]
-    if bad or missing:
-        return bad + [f"{name}: missing {k}" for k in missing]
+    if wrong := invalid(s, SCHEMA):
+        return [f"{name}{w}" for w in wrong]
     if path.read_text(encoding="utf-8") != layout(s):
         say("layout is off: run speclib.py fmt")
+    if gone := [x["name"] for x in s.get("functions", []) + s.get("types", []) if x["name"] not in dts]:
+        return bad + [f"{name}: {gone} not in kit.d.ts"]
+    full = derive(s, dts)
+    for field in ("api", "functions", "types", "props", "methods"):
+        if s.get(field) != full.get(field):
+            say(f"{field} is not what kit.d.ts says: run speclib.py fmt, then write any missing doc")
+    near = {t["name"] for n in {name, *s.get("uses", [])} if n in specs for t in specs[n][1].get("types", [])}
+    if missing := refs([s.get(k, {}) for k in ("functions", "types", "props", "methods", "events")]) - near:
+        say(f"types {sorted(missing)} are neither here nor in a control it uses")
     if s["control"] != name:
         say(f"control is {s['control']!r}, file is {name}")
-    if s["source"] not in ("html", "builder", "both"):
-        say("source must be html, builder or both")
     if s["source"] != "html" and not s.get("functions"):
         say(f"source {s['source']} needs functions")
     kinds = {k for e in s["examples"] for k in ("html", "js") if k in e}
@@ -193,8 +235,6 @@ def check(name, path, s, specs, rules, shared, dts):
     code = "\0".join(p.read_text(encoding="utf-8") for p in [*(WEB / "js").rglob("*.js"), *(WEB / "reply").glob("*.js")])
     parts = [p.get("part") for p in s["anatomy"]]
     for p in s["anatomy"]:
-        if set(p) - PART:
-            say(f"part {p.get('part')}: unknown key {set(p) - PART}")
         for parent in [p["in"]] if isinstance(p.get("in"), str) else p.get("in", []):
             if parent not in parts:
                 say(f"part {p['part']}: parent {parent} is not in anatomy")
@@ -221,6 +261,8 @@ def check(name, path, s, specs, rules, shared, dts):
     for u in s.get("uses", []):
         if u not in specs:
             say(f"uses {u}, which has no spec")
+        elif s["level"] == "core" and specs[u][1]["level"] == "app":
+            say(f"is core but uses {u}, which is for one kind of app")
     for field in ("attrs", "states", "keys"):
         for part in s.get(field, {}):
             if part not in parts and part != "document":
@@ -228,26 +270,24 @@ def check(name, path, s, specs, rules, shared, dts):
     for ev, e in s.get("events", {}).items():
         if e.get("on") not in parts:
             say(f"event {ev}: on {e.get('on')} is not in anatomy")
-        if "detail" not in e or "bubbles" not in e:
-            say(f"event {ev} needs detail and bubbles")
-    for b in s.get("functions", []):
-        if b["ts"] not in dts.get(b["name"], []):
-            say(f"function {b['name']}: ts differs from kit.d.ts")
-    for t in s.get("types", []):
-        if not any(t in v for v in dts.values()):
-            say(f"type not in kit.d.ts verbatim: {t[:60]}")
-    want, have = opt_names(s), set(s.get("props", {}))
-    if want != have:
-        say(f"props differ from kit.d.ts: missing {sorted(want - have)}, extra {sorted(have - want)}")
+        if e.get("native") and e["detail"] is not None:
+            say(f"event {ev}: a native event has no detail")
     for t in sorted(own_tokens(s, rules, shared) - set(s.get("tokens", {}))):
         say(f"token {t} is read by its CSS but not listed")
-    for t in s.get("tokens", {}):
+    for t, v in s.get("tokens", {}).items():
+        if not v.get("internal") and re.search(r"computed|set by (JS|kit|the CSS)", v["doc"]):
+            say(f"token {t} is set by the kit: mark it internal")
         if not any(t in body or t in sel for sel, body, _ in rules) and t not in code:
             say(f"token {t} is not used anywhere")
     listed = {a for f in ("states", "attrs") for m in s.get(f, {}).values() for a in m} | set(re.findall(r"[a-z-]+", " ".join(k for m in s.get("attrs", {}).values() for k in m)))
     for c, a in sorted(styled_states(s, rules)):
         if a not in listed:
             say(f"{c} is styled by {a}, which is not in states or attrs")
+    for field in ("states", "attrs"):
+        for part, m in s.get(field, {}).items():
+            for a, v in m.items():
+                if a.startswith(":") == ("type" in v) or (v.get("type") == "enum") != ("values" in v):
+                    say(f"{field} {part} {a}: an attribute needs a type, an enum its values, a pseudo-class neither")
     for k, v in defaults(s, code).items():
         if k in s.get("props", {}) and v != s["props"][k].get("default", v if v in ("", None, [], False) else "none given"):
             say(f"prop {k}: default is {v!r} in the code")
@@ -257,6 +297,8 @@ def check(name, path, s, specs, rules, shared, dts):
     for c in s.get("checks", []):
         if not c.get("title") or not (c.get("expect") or c.get("fires")):
             say("a check needs a title, and expect or fires")
+        if len({"example", "js", "html"} & set(c)) > 1:
+            say(f"check {c['title']}: use one of example, js or html")
         if c.get("example", 0) >= len(s["examples"]):
             say(f"check {c.get('title')}: no example {c['example']}")
         for st in c.get("steps", []):
@@ -287,7 +329,7 @@ def check_all(only=()):
     for sel, _, f in rules:
         bad += [f"class {c} ({f}.css) is in no spec and is not a helper" for c in classes(sel) if c not in owners and not HELPERS.match(c)]
     claimed = {b["name"] for _, s in specs.values() for b in s.get("functions", [])}
-    claimed |= {re.match(r"export \w+ (\w+)", t).group(1) for _, s in specs.values() for t in s.get("types", [])}
+    claimed |= {t["name"] for _, s in specs.values() for t in s.get("types", [])}
     bad += [f"kit.d.ts export {n} is in no spec" for n in dts if n not in claimed and n not in NOT_CONTROLS]
     for d in {p.parent for p, _ in specs.values()}:
         n = len(list(d.glob("*.kit.json")))
@@ -326,7 +368,7 @@ if __name__ == "__main__":
     elif cmd == "fmt":
         for n, (p, s) in load().items():
             if not names or n in names:
-                p.write_text(layout(s), encoding="utf-8", newline="\n")
+                p.write_text(layout(derive(s, exports())), encoding="utf-8", newline="\n")
     else:
         problems = check_all(names)
         print("\n".join(problems) or "specs ok")

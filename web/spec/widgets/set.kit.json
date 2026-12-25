@@ -1,14 +1,17 @@
 {
+  "format": 1,
   "control": "set",
+  "api": "kit.settings",
+  "level": "core",
   "source": "builder",
   "about": "Settings window: a search box over all settings, a list of sections, and the open section. Rows put text left and the control right.",
   "functions": [
-    {"name": "settings", "ts": "export function settings(opts?: { title?: string; sections?: SettingsSection[]; user?: { name: string; email?: string; src?: string; section?: string }; active?: string; onUser?: (e: MouseEvent) => void; modal?: boolean; onClose?: () => void; focusInput?: boolean }): WinHandle & { show(id: string): void };", "doc": "opens the window; returns the kit.win handle plus show(id)"},
-    {"name": "settingsGroup", "ts": "export function settingsGroup(title: string, ...rows: Child[]): HTMLElement;", "doc": "a titled card of rows"},
-    {"name": "settingsRow", "ts": "export function settingsRow(title: string, desc?: string | null, control?: Child): HTMLDivElement;", "doc": "title, description, control"}
+    {"name": "settings", "ts": "export function settings(opts?: { title?: string; sections?: SettingsSection[]; user?: { name: string; email?: string; src?: string; section?: string }; active?: string; onUser?: (e: MouseEvent) => void; modal?: boolean; onClose?: () => void; focusInput?: boolean }): WinHandle & { show(id: string): void };", "args": [{"name": "opts", "type": {"object": {"title": {"type": "string", "optional": true}, "sections": {"type": {"list": {"ref": "SettingsSection"}}, "optional": true}, "user": {"type": {"object": {"name": {"type": "string"}, "email": {"type": "string", "optional": true}, "src": {"type": "string", "optional": true}, "section": {"type": "string", "optional": true}}}, "optional": true}, "active": {"type": "string", "optional": true}, "onUser": {"type": {"function": {"args": [{"name": "e", "type": "event"}], "returns": "none"}}, "optional": true}, "modal": {"type": "boolean", "optional": true}, "onClose": {"type": {"function": {"args": [], "returns": "none"}}, "optional": true}, "focusInput": {"type": "boolean", "optional": true}}}, "optional": true}], "returns": {"all": [{"ref": "WinHandle"}, {"object": {"show": {"type": {"function": {"args": [{"name": "id", "type": "string"}], "returns": "none"}}}}}]}, "doc": "opens the window; returns the kit.win handle plus show(id)"},
+    {"name": "settingsGroup", "ts": "export function settingsGroup(title: string, ...rows: Child[]): HTMLElement;", "args": [{"name": "title", "type": "string"}, {"name": "rows", "type": {"list": "content"}, "rest": true}], "returns": "element", "doc": "a titled card of rows"},
+    {"name": "settingsRow", "ts": "export function settingsRow(title: string, desc?: string | null, control?: Child): HTMLDivElement;", "args": [{"name": "title", "type": "string"}, {"name": "desc", "type": {"union": ["string", "null"]}, "optional": true}, {"name": "control", "type": "content", "optional": true}], "returns": "element", "doc": "title, description, control"}
   ],
   "types": [
-    "export interface SettingsSection {\n  id: string;\n  label: string;\n  group?: string;\n  title?: string;\n  desc?: string;\n  render?: () => Child;\n  destroy?: () => void;\n}"
+    {"name": "SettingsSection", "ts": "export interface SettingsSection {\n  id: string;\n  label: string;\n  group?: string;\n  title?: string;\n  desc?: string;\n  render?: () => Child;\n  destroy?: () => void;\n}", "type": {"object": {"id": {"type": "string"}, "label": {"type": "string"}, "group": {"type": "string", "optional": true}, "title": {"type": "string", "optional": true}, "desc": {"type": "string", "optional": true}, "render": {"type": {"function": {"args": [], "returns": "content"}}, "optional": true}, "destroy": {"type": {"function": {"args": [], "returns": "none"}}, "optional": true}}}}
   ],
   "uses": ["win", "sidenav", "card", "btn", "input", "avatar"],
   "anatomy": [
@@ -37,17 +40,22 @@
     {"part": "k-set-none", "in": "k-win-pane", "when": "searching"}
   ],
   "props": {
-    "title": {"default": "Settings", "doc": "window title"},
-    "sections": {"default": [], "doc": "id, label, group, title, desc, render, destroy"},
-    "user": {"doc": "button at the bottom: name, email, src, section"},
-    "active": {"doc": "section to open first"},
-    "onUser": {"doc": "called when the user button has no section"},
-    "modal": {"default": true, "doc": "dims the page"},
-    "onClose": {"doc": "called after it closes"},
-    "focusInput": {"default": false, "doc": "focus the search box"}
+    "title": {"type": "string", "default": "Settings", "doc": "window title"},
+    "sections": {"type": {"list": {"ref": "SettingsSection"}}, "default": [], "doc": "id, label, group, title, desc, render, destroy"},
+    "user": {"type": {"object": {"name": {"type": "string"}, "email": {"type": "string", "optional": true}, "src": {"type": "string", "optional": true}, "section": {"type": "string", "optional": true}}}, "doc": "button at the bottom: name, email, src, section"},
+    "active": {"type": "string", "doc": "section to open first"},
+    "onUser": {"type": {"function": {"args": [{"name": "e", "type": "event"}], "returns": "none"}}, "doc": "called when the user button has no section"},
+    "modal": {"type": "boolean", "default": true, "doc": "dims the page"},
+    "onClose": {"type": {"function": {"args": [], "returns": "none"}}, "doc": "called after it closes"},
+    "focusInput": {"type": "boolean", "default": false, "doc": "focus the search box"}
+  },
+  "methods": {
+    "close": {"args": [], "returns": "none", "doc": "close it"},
+    "toggleMax": {"args": [], "returns": "none", "doc": "maximize or restore"},
+    "show": {"args": [{"name": "id", "type": "string"}], "returns": "none", "doc": "open a section by id"}
   },
   "states": {
-    "k-win-user": {"aria-current": "page: the user's section is open"}
+    "k-win-user": {"aria-current": {"type": "enum", "values": ["page"], "doc": "the user's section is open"}}
   },
   "keys": {
     "document": {"ControlOrMeta+f": "go to the search box"}
@@ -58,7 +66,11 @@
   "checks": [
     {"title": "Mod+F goes to the search box", "steps": [["press", null, "ControlOrMeta+f"]], "expect": {".k-win-search input:focus": 1}},
     {"title": "search hides what does not match", "steps": [["fill", ".k-win-search input", "emails"], ["wait", ".k-set-hit"]], "expect": {".k-set-hit:not([hidden])": 1}},
-    {"title": "the user button opens its section", "steps": [["click", ".k-win-user"]], "expect": {".k-win-user@aria-current": "page", ".k-set-line": 1}}
+    {"title": "the user button opens its section", "steps": [["click", ".k-win-user"]], "expect": {".k-win-user@aria-current": "page", ".k-set-line": 1}},
+    {"title": "title, first section, user button and focus", "js": "kit.settings({ title: \"Options\", active: \"b\", sections: [{ id: \"a\", label: \"A\" }, { id: \"b\", label: \"B\" }], user: { name: \"Ada\" }, onUser: () => { box.dataset.user = \"yes\"; }, modal: false, focusInput: true, onClose: () => { box.dataset.closed = \"yes\"; } })", "steps": [["wait", ".k-win-search input:focus"], ["click", ".k-win-user"]], "expect": {".k-win-layer[data-modal=\"false\"], .k-win-layer:not([data-modal])": 1, ".k-win[aria-label=\"Options\"]": 1, ".k-win-pane .k-h2@.textContent": "B", "#box@data-user": "yes"}},
+    {"title": "onClose", "js": "kit.settings({ sections: [{ id: \"a\", label: \"A\" }], onClose: () => { box.dataset.closed = \"yes\"; } })", "steps": [["press", null, "Escape"]], "expect": {"#box@data-closed": "yes"}},
+    {"title": "show opens a section, toggleMax fills the screen", "js": "((w) => { w.show(\"b\"); w.toggleMax(); })(kit.settings({ sections: [{ id: \"a\", label: \"A\" }, { id: \"b\", label: \"B\" }] }))", "expect": {".k-win-pane .k-h2@.textContent": "B", ".k-win[data-max]": 1}},
+    {"title": "close", "js": "kit.settings({ sections: [{ id: \"a\", label: \"A\" }, { id: \"b\", label: \"B\" }] }).close()", "expect": {".k-win": 0}}
   ],
   "testedBy": ["tests/settingssearch_test.py"]
 }

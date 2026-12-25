@@ -1,5 +1,7 @@
 {
+  "format": 1,
   "control": "swap",
+  "level": "core",
   "source": "html",
   "about": "A button that swaps two faces, such as play and pause. Clicking flips aria-pressed.",
   "uses": ["btn"],
@@ -9,7 +11,7 @@
     {"part": "k-swap-on", "in": "k-swap", "required": true, "doc": "shown while pressed"}
   ],
   "states": {
-    "k-swap": {"aria-pressed": "true: shows k-swap-on"}
+    "k-swap": {"aria-pressed": {"type": "boolean", "doc": "shows k-swap-on"}}
   },
   "events": {
     "change": {"on": "k-swap", "detail": null, "bubbles": true, "doc": "read aria-pressed"}

@@ -1,13 +1,16 @@
 {
+  "format": 1,
   "control": "chat",
+  "api": "kit.chatbox",
+  "level": "app",
   "source": "builder",
   "about": "AI chat box: message list, tool lines, approval cards and a composer. The app supplies the backend.",
   "functions": [
-    {"name": "chatbox", "ts": "export function chatbox(node: Element, opts?: { backend?: ChatBackend; mode?: string; args?: unknown | ((mode: string) => unknown); placeholder?: string; empty?: string; onLink?: (href: string) => void }): { show(next?: { mode?: string; args?: unknown }): Promise<void> | void; destroy(): void };", "doc": "fills the node; returns { show, destroy }"},
-    {"name": "chatBackend", "ts": "export const chatBackend: ChatBackend;", "doc": "the default backend: the routes of kit.BindChat"}
+    {"name": "chatbox", "ts": "export function chatbox(node: Element, opts?: { backend?: ChatBackend; mode?: string; args?: unknown | ((mode: string) => unknown); placeholder?: string; empty?: string; onLink?: (href: string) => void }): { show(next?: { mode?: string; args?: unknown }): Promise<void> | void; destroy(): void };", "args": [{"name": "node", "type": "element"}, {"name": "opts", "type": {"object": {"backend": {"type": {"ref": "ChatBackend"}, "optional": true}, "mode": {"type": "string", "optional": true}, "args": {"type": {"union": ["any", {"function": {"args": [{"name": "mode", "type": "string"}], "returns": "any"}}]}, "optional": true}, "placeholder": {"type": "string", "optional": true}, "empty": {"type": "string", "optional": true}, "onLink": {"type": {"function": {"args": [{"name": "href", "type": "string"}], "returns": "none"}}, "optional": true}}}, "optional": true}], "returns": {"object": {"show": {"type": {"function": {"args": [{"name": "next", "type": {"object": {"mode": {"type": "string", "optional": true}, "args": {"type": "any", "optional": true}}}, "optional": true}], "returns": {"union": [{"promise": "none"}, "none"]}}}}, "destroy": {"type": {"function": {"args": [], "returns": "none"}}}}}, "doc": "fills the node; returns { show, destroy }"},
+    {"name": "chatBackend", "ts": "export const chatBackend: ChatBackend;", "type": {"ref": "ChatBackend"}, "doc": "the default backend: the routes of kit.BindChat"}
   ],
   "types": [
-    "export interface ChatBackend {\n  modes(): Promise<{ id: string; label: string; prompt?: string; default?: string; custom?: string }[]>;\n  open(mode: string, args: unknown): Promise<{ thread: string; rows?: Record<string, unknown>[]; busy?: boolean }>;\n  send(mode: string, args: unknown, text: string): Promise<unknown>;\n  stop(thread: string): Promise<unknown>;\n  approve(thread: string, request: string, allow: boolean): Promise<unknown>;\n  reset(mode: string, args: unknown): Promise<unknown>;\n  setPrompt(mode: string, prompt: string): Promise<{ id: string; label: string; prompt?: string; default?: string; custom?: string }[]>;\n  subscribe(cb: (ev: Record<string, unknown>) => void): () => void;\n}"
+    {"name": "ChatBackend", "ts": "export interface ChatBackend {\n  modes(): Promise<{ id: string; label: string; prompt?: string; default?: string; custom?: string }[]>;\n  open(mode: string, args: unknown): Promise<{ thread: string; rows?: Record<string, unknown>[]; busy?: boolean }>;\n  send(mode: string, args: unknown, text: string): Promise<unknown>;\n  stop(thread: string): Promise<unknown>;\n  approve(thread: string, request: string, allow: boolean): Promise<unknown>;\n  reset(mode: string, args: unknown): Promise<unknown>;\n  setPrompt(mode: string, prompt: string): Promise<{ id: string; label: string; prompt?: string; default?: string; custom?: string }[]>;\n  subscribe(cb: (ev: Record<string, unknown>) => void): () => void;\n}", "type": {"object": {"modes": {"type": {"function": {"args": [], "returns": {"promise": {"list": {"object": {"id": {"type": "string"}, "label": {"type": "string"}, "prompt": {"type": "string", "optional": true}, "default": {"type": "string", "optional": true}, "custom": {"type": "string", "optional": true}}}}}}}}, "open": {"type": {"function": {"args": [{"name": "mode", "type": "string"}, {"name": "args", "type": "any"}], "returns": {"promise": {"object": {"thread": {"type": "string"}, "rows": {"type": {"list": {"map": "any"}}, "optional": true}, "busy": {"type": "boolean", "optional": true}}}}}}}, "send": {"type": {"function": {"args": [{"name": "mode", "type": "string"}, {"name": "args", "type": "any"}, {"name": "text", "type": "string"}], "returns": {"promise": "any"}}}}, "stop": {"type": {"function": {"args": [{"name": "thread", "type": "string"}], "returns": {"promise": "any"}}}}, "approve": {"type": {"function": {"args": [{"name": "thread", "type": "string"}, {"name": "request", "type": "string"}, {"name": "allow", "type": "boolean"}], "returns": {"promise": "any"}}}}, "reset": {"type": {"function": {"args": [{"name": "mode", "type": "string"}, {"name": "args", "type": "any"}], "returns": {"promise": "any"}}}}, "setPrompt": {"type": {"function": {"args": [{"name": "mode", "type": "string"}, {"name": "prompt", "type": "string"}], "returns": {"promise": {"list": {"object": {"id": {"type": "string"}, "label": {"type": "string"}, "prompt": {"type": "string", "optional": true}, "default": {"type": "string", "optional": true}, "custom": {"type": "string", "optional": true}}}}}}}}, "subscribe": {"type": {"function": {"args": [{"name": "cb", "type": {"function": {"args": [{"name": "ev", "type": {"map": "any"}}], "returns": "none"}}}], "returns": {"function": {"args": [], "returns": "none"}}}}}}}}
   ],
   "uses": ["btn", "textarea", "bubble", "card", "empty", "dialog", "win"],
   "anatomy": [
@@ -28,15 +31,19 @@
     "k-chat-failed": "a tool line that failed"
   },
   "props": {
-    "backend": {"doc": "default is kit.chatBackend"},
-    "mode": {"doc": "first mode id; default is the backend's first"},
-    "args": {"doc": "sent with each call; a function gets the mode; a string says why chat is off"},
-    "placeholder": {"doc": "composer hint"},
-    "empty": {"doc": "text for an empty chat"},
-    "onLink": {"doc": "called with a link's address; default opens it"}
+    "backend": {"type": {"ref": "ChatBackend"}, "doc": "default is kit.chatBackend"},
+    "mode": {"type": "string", "doc": "first mode id; default is the backend's first"},
+    "args": {"type": {"union": ["any", {"function": {"args": [{"name": "mode", "type": "string"}], "returns": "any"}}]}, "doc": "sent with each call; a function gets the mode; a string says why chat is off"},
+    "placeholder": {"type": "string", "doc": "composer hint"},
+    "empty": {"type": "string", "doc": "text for an empty chat"},
+    "onLink": {"type": {"function": {"args": [{"name": "href", "type": "string"}], "returns": "none"}}, "doc": "called with a link's address; default opens it"}
+  },
+  "methods": {
+    "show": {"args": [{"name": "next", "type": {"object": {"mode": {"type": "string", "optional": true}, "args": {"type": "any", "optional": true}}}, "optional": true}], "returns": {"union": [{"promise": "none"}, "none"]}, "doc": "switch mode or args and load that thread"},
+    "destroy": {"args": [], "returns": "none", "doc": "stop listening to the backend"}
   },
   "states": {
-    "k-chat-log": {"aria-busy": "true while a reply streams"}
+    "k-chat-log": {"aria-busy": {"type": "boolean", "doc": "while a reply streams"}}
   },
   "keys": {
     "k-chat-input": {"Enter": "send", "Shift+Enter": "new line"}
@@ -51,7 +58,11 @@
     {"title": "Shift+Enter adds a line", "steps": [["wait", ".k-chat-approval"], ["fill", ".k-chat-input", "Go"], ["press", ".k-chat-input", "Shift+Enter"]], "expect": {".k-chat-input@.value": "Go\n"}},
     {"title": "the prompt editor opens", "steps": [["wait", ".k-chat-approval"], ["click", "[aria-label=\"System prompt\"]"], ["wait", ".k-chat-prompt"]], "expect": {".k-chat-prompt@.value": "Hi"}},
     {"title": "a streaming reply marks the log busy", "example": 2, "steps": [["wait", ".k-chat-approval"], ["fill", ".k-chat-input", "Go"], ["press", ".k-chat-input", "Enter"]], "expect": {".k-chat-log@aria-busy": "true"}},
-    {"title": "nothing yet", "example": 1, "steps": [["wait", ".k-chat-input:enabled"]], "expect": {".k-chat-empty": 1}}
+    {"title": "nothing yet", "example": 1, "steps": [["wait", ".k-chat-input:enabled"]], "expect": {".k-chat-empty": 1}},
+    {"title": "mode, args, hint and empty text", "js": "kit.chatbox(box, { backend: { modes: async () => [{ id: \"ask\", label: \"Ask\" }, { id: \"do\", label: \"Do\" }], open: async (mode, args) => { box.dataset.open = JSON.stringify([mode, args]); return { thread: \"t\", rows: [] }; }, send: async () => {}, stop: async () => {}, approve: async () => {}, reset: async () => {}, setPrompt: async () => [], subscribe: () => () => { box.dataset.off = \"yes\"; } }, mode: \"do\", args: { repo: 1 }, placeholder: \"Ask me\", empty: \"Nothing here\" })", "steps": [["wait", ".k-chat-input:enabled"]], "expect": {"#box@data-open": "[\"do\",{\"repo\":1}]", ".k-chat-input@placeholder": "Ask me", ".k-chat-empty@.textContent": "Nothing here"}},
+    {"title": "onLink takes a click on a link", "js": "(window.MdEditor = { mount: async (n) => { n.innerHTML = \"<a href=https://example.com/a>docs</a>\"; } }, kit.chatbox(box, { backend: { modes: async () => [{ id: \"ask\", label: \"Ask\" }, { id: \"do\", label: \"Do\" }], open: async (mode, args) => { box.dataset.open = JSON.stringify([mode, args]); return { thread: \"t\", rows: [{ role: \"bot\", text: \"docs\" }] }; }, send: async () => {}, stop: async () => {}, approve: async () => {}, reset: async () => {}, setPrompt: async () => [], subscribe: () => () => { box.dataset.off = \"yes\"; } }, onLink: (href) => { box.dataset.href = href; } }))", "steps": [["click", ".k-chat-bot a"]], "expect": {"#box@data-href": "https://example.com/a"}},
+    {"title": "show switches the mode", "js": "((c) => setTimeout(() => c.show({ mode: \"do\" }), 100))(kit.chatbox(box, { backend: { modes: async () => [{ id: \"ask\", label: \"Ask\" }, { id: \"do\", label: \"Do\" }], open: async (mode, args) => { box.dataset.open = JSON.stringify([mode, args]); return { thread: \"t\", rows: [] }; }, send: async () => {}, stop: async () => {}, approve: async () => {}, reset: async () => {}, setPrompt: async () => [], subscribe: () => () => { box.dataset.off = \"yes\"; } } }))", "steps": [["wait", ".k-chat-input:enabled"]], "expect": {"#box@data-open": "[\"do\",{}]"}},
+    {"title": "destroy stops listening and empties the node", "js": "kit.chatbox(box, { backend: { modes: async () => [{ id: \"ask\", label: \"Ask\" }, { id: \"do\", label: \"Do\" }], open: async (mode, args) => { box.dataset.open = JSON.stringify([mode, args]); return { thread: \"t\", rows: [] }; }, send: async () => {}, stop: async () => {}, approve: async () => {}, reset: async () => {}, setPrompt: async () => [], subscribe: () => () => { box.dataset.off = \"yes\"; } } }).destroy()", "expect": {"#box@data-off": "yes", ".k-chat": 0}}
   ],
   "testedBy": ["tests/chatbox_test.py"]
 }

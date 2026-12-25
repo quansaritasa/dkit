@@ -1,5 +1,7 @@
 {
+  "format": 1,
   "control": "chip",
+  "level": "core",
   "source": "html",
   "about": "A tag; add k-chip-remove when the user can take it away. The app removes the chip.",
   "anatomy": [

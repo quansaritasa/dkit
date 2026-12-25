@@ -1,5 +1,7 @@
 {
+  "format": 1,
   "control": "switch",
+  "level": "core",
   "source": "html",
   "about": "On/off switch: a native checkbox with role=\"switch\".",
   "anatomy": [
@@ -11,17 +13,17 @@
     "k-switch-lg": "large"
   },
   "states": {
-    "k-switch": {":checked": "on", ":disabled": "cannot be changed"}
+    "k-switch": {":checked": {"doc": "on"}, ":disabled": {"doc": "cannot be changed"}}
   },
   "events": {
-    "change": {"on": "k-switch", "detail": null, "bubbles": true, "doc": "native event"}
+    "change": {"on": "k-switch", "native": true, "detail": null, "bubbles": true, "doc": "the value changed"}
   },
   "keys": {
     "k-switch": {"Space": "toggle"}
   },
   "tokens": {
-    "--k-sw-w": "track width",
-    "--k-sw-h": "track height"
+    "--k-sw-w": {"doc": "track width"},
+    "--k-sw-h": {"doc": "track height"}
   },
   "examples": [
     {"title": "Basic", "html": "<input type=\"checkbox\" role=\"switch\" class=\"k-switch\" aria-label=\"Notifications\">"},

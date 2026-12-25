@@ -1,5 +1,7 @@
 {
+  "format": 1,
   "control": "breadcrumbs",
+  "level": "core",
   "source": "html",
   "about": "The path to the open page.",
   "anatomy": [
@@ -7,7 +9,7 @@
     {"part": "li", "in": "k-breadcrumbs", "many": true}
   ],
   "states": {
-    "li": {"aria-current": "page: the open page"}
+    "li": {"aria-current": {"type": "enum", "values": ["page"], "doc": "the open page"}}
   },
   "examples": [
     {"title": "Basic", "html": "<nav aria-label=\"Breadcrumb\"><ol class=\"k-breadcrumbs\"><li><a href=\"#\">Home</a></li><li aria-current=\"page\">Runs</li></ol></nav>"}

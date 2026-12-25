@@ -1,5 +1,7 @@
 {
+  "format": 1,
   "control": "progress",
+  "level": "core",
   "source": "html",
   "about": "A native progress bar. Leave out value for unknown progress.",
   "anatomy": [
@@ -11,10 +13,10 @@
     "k-progress-lg": "large"
   },
   "states": {
-    "k-progress": {":indeterminate": "no value: a moving bar"}
+    "k-progress": {":indeterminate": {"doc": "no value: a moving bar"}}
   },
   "tokens": {
-    "--k-progress-h": "height"
+    "--k-progress-h": {"doc": "height"}
   },
   "examples": [
     {"title": "Known", "html": "<progress class=\"k-progress k-progress-success\" value=\"35\" max=\"100\" aria-label=\"Upload\"></progress>"},

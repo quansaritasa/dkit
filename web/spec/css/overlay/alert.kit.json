@@ -1,5 +1,7 @@
 {
+  "format": 1,
   "control": "alert",
+  "level": "core",
   "source": "html",
   "about": "An inline message. With no intent it is an error. Add role=\"alert\" when it appears after the page has loaded.",
   "anatomy": [

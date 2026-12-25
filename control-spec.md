@@ -76,26 +76,59 @@ Read `web/spec/controls/tabs.kit.json` (written as HTML) and `web/spec/controls/
 
 | Field | Meaning |
 |---|---|
+| `format` | version of this format, now 1. A change that breaks readers raises it |
 | `control` | name; the CSS class is `k-<control>` |
+| `api` | public JS name of the main function, such as `kit.settings` for `set`. Left out when there is none |
+| `level` | `core`: any app can use it. `app`: made for one kind of app or tied to a dkit backend route (`chat`, `folderpicker`, `remote`, `reply`). A core control never uses an app one |
 | `source` | who writes the markup: `html` (the page), `builder` (JS) or `both`. Examples are `html`, `js` or both to match |
 | `about` | what it is and when to use it, in a sentence or two |
-| `functions` | its JS functions, main one first: `name`, `ts` (word for word from `kit.d.ts`), `doc` |
-| `types` | the exported types it needs, word for word from `kit.d.ts` |
+| `functions` | its JS functions, main one first: `name`, `ts` (word for word from `kit.d.ts`), `args` and `returns` (or `type`), `doc` |
+| `types` | the exported types it needs: `name`, `ts`, `type` |
 | `uses` | controls it is built from; their specs hold the details |
 | `anatomy` | parts, see below; the first is the root |
 | `intents` | the class that takes `-primary`, `-success`, `-warn`, `-danger`, `-info` and `-neutral` |
 | `variants` | other modifier classes and what each does; a trailing `-` means the app picks the end |
-| `props` | options of the main function: `default`, `doc` |
-| `methods` | methods on the returned element |
-| `attrs` | per part: attributes the page author sets |
-| `states` | per part: attributes and pseudo-classes that show state |
-| `events` | DOM events: part (`on`), `detail` type (`null` for none), `bubbles`, `doc` |
+| `props` | options of the main function: `type`, `required`, `default`, `doc` |
+| `methods` | methods of what the main function returns: `args`, `returns`, `doc` |
+| `attrs` | per part: attributes the page author sets, each with a `type`, `values` for an enum, and `doc` |
+| `states` | per part: attributes (as in `attrs`) and pseudo-classes (`doc` only) that show state |
+| `events` | DOM events: part (`on`), `native` for a browser event, `detail` type (`null` for none), `bubbles`, `doc` |
 | `keys` | per part with focus, or `document`: key → action, in Playwright's key names |
-| `tokens` | the control's own CSS variables. Shared ones in `tokens.css` are left out |
+| `tokens` | the control's own CSS variables: `doc`. Shared ones in `tokens.css` are left out |
 | `examples` | `title` with `html`, or `js`: an expression that sees `kit` and `box`, the element it is shown in |
 | `checks` | what the browser test does with an example, see below |
 | `testedBy` | other tests of this control |
 | `gaps` | known problems. A part or state named here may stay unproven |
+
+The exact shape is `web/spec/control.schema.json` (JSON Schema), which ships with the specs.
+
+**Internal** parts, tokens and examples carry `"internal": true`. The kit needs them, but they may change in any
+release: pages, skins and ports must not rely on them. Everything else is a promise.
+
+`api`, `args`, `returns`, `type`, `required` and the list of options and methods come from `kit.d.ts`: `speclib.py fmt`
+fills them in, so only `default` and `doc` are written by hand.
+
+### Types
+
+Types are plain JSON, so a reader needs no TypeScript.
+
+| Form | Meaning |
+|---|---|
+| `"string"`, `"number"`, `"boolean"`, `"null"`, `"any"` | as in JSON |
+| `"none"` | no value |
+| `"element"`, `"node"`, `"event"`, `"file"` | the platform's own object |
+| `"content"` | what can be put inside: a node, text, or a list of those |
+| `{"enum": […]}` | one of these values |
+| `{"list": T}`, `{"tuple": [T…]}`, `{"map": T}` | many T, a fixed list, values by name |
+| `{"union": [T…]}`, `{"all": [T…]}` | one of, all of |
+| `{"object": {name: {"type": T, "optional": true}}}` | fields; `others` is the type of any further field, `call` its signature when it can be called |
+| `{"function": {"args": […], "returns": T}}`, `{"promise": T}` | a callback, a value that comes later |
+| `{"ref": "Name"}` | a type in `types`, here or in a control in `uses` |
+| `{"param": "T"}` | whatever type the app uses |
+| `{"partial": T}`, `{"omit": T, "keys": […]}` | T with every field optional, T without some fields |
+
+The type of an attribute is `boolean` ("true" or "false"), `flag` (there or not), `enum`, `number`, `id` (of another
+element) or `string`.
 
 Anatomy keys:
 
@@ -108,9 +141,11 @@ Anatomy keys:
 | `when` | when the part is there, as a short phrase |
 | `from` | the part belongs to a control in `uses` |
 | `portal` | rendered outside the root |
+| `internal` | not for pages or ports, see above |
 | `doc` | anything a reader would miss |
 
-A check has a `title`, `example` (index, default 0), `steps`, and `expect` or `fires`:
+A check has a `title`, `steps`, and `expect` or `fires`. It mounts an example (`example` is its index, default 0) or a page
+of its own (`js` or `html`):
 
 - **Steps:** `["press", selector or null, key]`, `["click", selector]`, also `dblclick`, `hover`, `focus` and `wait`;
   `["fill", selector, text]`, `["drag", selector, dx, dy]`, `["resize", selector, width]`, `["eval", selector, js]`.
@@ -122,7 +157,8 @@ A check has a `title`, `example` (index, default 0), `steps`, and `expect` or `f
 | Check | Catches |
 |---|---|
 | `python tests/speclib.py check` | a class, token, option, default or styled state that is in the code but not in the spec, or the reverse; a class in no spec |
-| `tests/spec_conformance_test.py` | wrong role, parent, order or count; a key, state, part or event the control does not show in the browser |
+| `tests/spec_conformance_test.py` | wrong role, parent, order or count; an attribute or event value of the wrong type; a key, state, part or event the control does not show in the browser |
+| `tests/spec_proof_test.py` | a check that proves nothing. It breaks one key, option or method at a time, and some check must then fail |
 
 ## To generate from the spec (not built)
 
@@ -162,6 +198,6 @@ written by hand in a page is reported, with its builder call as the fix.
 
 ## Limits
 
-- Option meanings and `doc` texts are checked by people only. Defaults are checked when they are written in the
+- `doc` texts, variants and tokens are checked for existence, not for looks. Defaults are checked when they are written in the
   function's signature.
 - Screen readers, touch, IME and skins are not covered; the tests in `testedBy` cover some of that.

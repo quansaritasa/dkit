@@ -1,12 +1,15 @@
 {
+  "format": 1,
   "control": "filter",
+  "api": "kit.filter",
+  "level": "core",
   "source": "builder",
   "about": "Filter panel: a row of toggle pills per group. Chosen ones are repeated as removable chips in the footer.",
   "functions": [
-    {"name": "filter", "ts": "export function filter(opts?: { groups?: FilterGroup[]; value?: Record<string, string[]>; onChange?: (value: Record<string, string[]>) => void; onDone?: (value: Record<string, string[]>) => void; className?: string }): HTMLDivElement & { value: Record<string, string[]> };", "doc": "builds the panel; .value is { id: [values] }"}
+    {"name": "filter", "ts": "export function filter(opts?: { groups?: FilterGroup[]; value?: Record<string, string[]>; onChange?: (value: Record<string, string[]>) => void; onDone?: (value: Record<string, string[]>) => void; className?: string }): HTMLDivElement & { value: Record<string, string[]> };", "args": [{"name": "opts", "type": {"object": {"groups": {"type": {"list": {"ref": "FilterGroup"}}, "optional": true}, "value": {"type": {"map": {"list": "string"}}, "optional": true}, "onChange": {"type": {"function": {"args": [{"name": "value", "type": {"map": {"list": "string"}}}], "returns": "none"}}, "optional": true}, "onDone": {"type": {"function": {"args": [{"name": "value", "type": {"map": {"list": "string"}}}], "returns": "none"}}, "optional": true}, "className": {"type": "string", "optional": true}}}, "optional": true}], "returns": {"all": ["element", {"object": {"value": {"type": {"map": {"list": "string"}}}}}]}, "doc": "builds the panel; .value is { id: [values] }"}
   ],
   "types": [
-    "export interface FilterGroup {\n  id: string;\n  label: string;\n  options: (string | { label: string; value: string; color?: string })[];\n  collapse?: number;\n}"
+    {"name": "FilterGroup", "ts": "export interface FilterGroup {\n  id: string;\n  label: string;\n  options: (string | { label: string; value: string; color?: string })[];\n  collapse?: number;\n}", "type": {"object": {"id": {"type": "string"}, "label": {"type": "string"}, "options": {"type": {"list": {"union": ["string", {"object": {"label": {"type": "string"}, "value": {"type": "string"}, "color": {"type": "string", "optional": true}}}]}}}, "collapse": {"type": "number", "optional": true}}}}
   ],
   "uses": ["btn", "chip", "dot"],
   "anatomy": [
@@ -23,14 +26,14 @@
     {"part": "k-chip", "in": "k-filter-chips", "many": true, "from": "chip"}
   ],
   "props": {
-    "groups": {"default": [], "doc": "rows of options; collapse = pills shown before \"+N more\""},
-    "value": {"default": {}, "doc": "chosen values by group id"},
-    "onChange": {"doc": "called with the new value"},
-    "onDone": {"doc": "called with the value when Done is pressed"},
-    "className": {"default": "", "doc": "extra classes"}
+    "groups": {"type": {"list": {"ref": "FilterGroup"}}, "default": [], "doc": "rows of options; collapse = pills shown before \"+N more\""},
+    "value": {"type": {"map": {"list": "string"}}, "default": {}, "doc": "chosen values by group id"},
+    "onChange": {"type": {"function": {"args": [{"name": "value", "type": {"map": {"list": "string"}}}], "returns": "none"}}, "doc": "called with the new value"},
+    "onDone": {"type": {"function": {"args": [{"name": "value", "type": {"map": {"list": "string"}}}], "returns": "none"}}, "doc": "called with the value when Done is pressed"},
+    "className": {"type": "string", "default": "", "doc": "extra classes"}
   },
   "states": {
-    "k-filter-pill": {"aria-pressed": "true: chosen"}
+    "k-filter-pill": {"aria-pressed": {"type": "boolean", "doc": "chosen"}}
   },
   "events": {
     "change": {"on": "k-filter", "detail": null, "bubbles": true, "doc": "read .value"},
@@ -43,7 +46,8 @@
     {"title": "a pill adds a chip", "steps": [["click", ".k-filter-pill"]], "expect": {".k-filter-chips .k-chip": 1, ".k-filter-pill@aria-pressed": "true"}, "fires": {"event": "change"}},
     {"title": "Done", "steps": [["click", ".k-filter-foot .k-btn-primary"]], "fires": {"event": "done"}},
     {"title": "more shows the rest", "steps": [["click", ".k-filter-more"]], "expect": {".k-filter-pill": 3}},
-    {"title": "Clear all is a flat button that empties the choice", "steps": [["click", ".k-filter-pill"], ["click", ".k-filter-foot .k-btn-flat"]], "expect": {".k-filter-chips .k-chip": 0, ".k-filter-pill@aria-pressed": "false"}}
+    {"title": "Clear all is a flat button that empties the choice", "steps": [["click", ".k-filter-pill"], ["click", ".k-filter-foot .k-btn-flat"]], "expect": {".k-filter-chips .k-chip": 0, ".k-filter-pill@aria-pressed": "false"}},
+    {"title": "options", "js": "kit.filter({ groups: [{ id: \"s\", label: \"State\", options: [\"open\", \"done\"] }], value: { s: [\"open\"] }, className: \"mine\", onChange: (v) => { box.dataset.changed = JSON.stringify(v); }, onDone: (v) => { box.dataset.done = JSON.stringify(v); } })", "steps": [["click", "[data-fv=\"done\"]"], ["click", ".k-filter-foot .k-btn-primary"]], "expect": {"#box@data-changed": "{\"s\":[\"open\",\"done\"]}", "#box@data-done": "{\"s\":[\"open\",\"done\"]}", ".k-filter.mine": 1}}
   ],
   "testedBy": ["tests/filter_test.py"]
 }

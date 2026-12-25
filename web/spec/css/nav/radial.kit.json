@@ -1,5 +1,7 @@
 {
+  "format": 1,
   "control": "radial",
+  "level": "core",
   "source": "html",
   "about": "Progress as a ring with its value inside. Set --k-value and aria-valuenow together.",
   "anatomy": [
@@ -7,9 +9,9 @@
   ],
   "intents": "k-radial",
   "tokens": {
-    "--k-value": "0 to 100",
-    "--k-size": "diameter",
-    "--k-thick": "ring thickness"
+    "--k-value": {"doc": "0 to 100"},
+    "--k-size": {"doc": "diameter"},
+    "--k-thick": {"doc": "ring thickness"}
   },
   "examples": [
     {"title": "Basic", "html": "<div class=\"k-radial k-radial-success\" style=\"--k-value:60\" role=\"progressbar\" aria-valuenow=\"60\" aria-label=\"Quota\">60%</div>"}

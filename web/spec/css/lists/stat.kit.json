@@ -1,5 +1,7 @@
 {
+  "format": 1,
   "control": "stat",
+  "level": "core",
   "source": "html",
   "about": "A number with its name and change; usually on a k-card.",
   "uses": ["card"],

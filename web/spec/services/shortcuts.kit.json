@@ -1,12 +1,15 @@
 {
+  "format": 1,
   "control": "shortcuts",
+  "api": "kit.shortcuts",
+  "level": "core",
   "source": "builder",
   "about": "Keyboard shortcut registry, and a help sheet that lists them by group. \"mod\" is Cmd on macOS and Ctrl elsewhere; \"g t\" is a chord.",
   "functions": [
-    {"name": "shortcuts", "ts": "export const shortcuts: {\n  register(spec: ShortcutSpec): () => void;\n  help(): Promise<unknown>;\n};", "doc": "register(spec) returns an unregister function; help() opens the sheet"}
+    {"name": "shortcuts", "ts": "export const shortcuts: {\n  register(spec: ShortcutSpec): () => void;\n  help(): Promise<unknown>;\n};", "type": {"object": {"register": {"type": {"function": {"args": [{"name": "spec", "type": {"ref": "ShortcutSpec"}}], "returns": {"function": {"args": [], "returns": "none"}}}}}, "help": {"type": {"function": {"args": [], "returns": {"promise": "any"}}}}}}, "doc": "register(spec) returns an unregister function; help() opens the sheet"}
   ],
   "types": [
-    "export interface ShortcutSpec {\n  keys: string;\n  label?: string;\n  group?: string;\n  run: (e: KeyboardEvent) => void;\n  when?: (e?: KeyboardEvent) => boolean;\n  allowInInput?: boolean;\n}"
+    {"name": "ShortcutSpec", "ts": "export interface ShortcutSpec {\n  keys: string;\n  label?: string;\n  group?: string;\n  run: (e: KeyboardEvent) => void;\n  when?: (e?: KeyboardEvent) => boolean;\n  allowInInput?: boolean;\n}", "type": {"object": {"keys": {"type": "string"}, "label": {"type": "string", "optional": true}, "group": {"type": "string", "optional": true}, "run": {"type": {"function": {"args": [{"name": "e", "type": "event"}], "returns": "none"}}}, "when": {"type": {"function": {"args": [{"name": "e", "type": "event", "optional": true}], "returns": "boolean"}}, "optional": true}, "allowInInput": {"type": "boolean", "optional": true}}}}
   ],
   "uses": ["dialog", "win", "btn", "kbd"],
   "anatomy": [
@@ -19,12 +22,16 @@
     {"part": "k-kbd", "in": "k-shortcuts-keys", "many": true, "from": "kbd"}
   ],
   "props": {
-    "keys": {"doc": "\"mod+k\", \"?\" or a chord \"g t\""},
-    "label": {"default": "", "doc": "text in the help sheet; left out of it when empty"},
-    "group": {"default": "General", "doc": "heading in the help sheet"},
-    "run": {"doc": "called with the key event"},
-    "when": {"doc": "return false to skip"},
-    "allowInInput": {"default": false, "doc": "also while typing in a field"}
+    "keys": {"type": "string", "required": true, "doc": "\"mod+k\", \"?\" or a chord \"g t\""},
+    "label": {"type": "string", "default": "", "doc": "text in the help sheet; left out of it when empty"},
+    "group": {"type": "string", "default": "General", "doc": "heading in the help sheet"},
+    "run": {"type": {"function": {"args": [{"name": "e", "type": "event"}], "returns": "none"}}, "required": true, "doc": "called with the key event"},
+    "when": {"type": {"function": {"args": [{"name": "e", "type": "event", "optional": true}], "returns": "boolean"}}, "doc": "return false to skip"},
+    "allowInInput": {"type": "boolean", "default": false, "doc": "also while typing in a field"}
+  },
+  "methods": {
+    "register": {"args": [{"name": "spec", "type": {"ref": "ShortcutSpec"}}], "returns": {"function": {"args": [], "returns": "none"}}, "doc": "add a shortcut; returns a function that removes it"},
+    "help": {"args": [], "returns": {"promise": "any"}, "doc": "open the help sheet"}
   },
   "keys": {
     "document": {"?": "open the help sheet"}
@@ -35,7 +42,10 @@
   ],
   "checks": [
     {"title": "? opens the sheet", "example": 1, "steps": [["press", null, "?"]], "expect": {".k-shortcuts": 1}},
-    {"title": "a registered key runs", "example": 1, "steps": [["press", null, "ControlOrMeta+j"]], "expect": {"#box@data-ran": "yes"}}
+    {"title": "a registered key runs", "example": 1, "steps": [["press", null, "ControlOrMeta+j"]], "expect": {"#box@data-ran": "yes"}},
+    {"title": "label and group in the sheet", "js": "(kit.shortcuts.register({ keys: \"mod+j\", label: \"Jump\", group: \"Mine\", run() { box.dataset.ran = (+box.dataset.ran || 0) + 1; } }), kit.shortcuts.help())", "steps": [["wait", ".k-shortcuts-group:text-is(\"Mine\")"], ["wait", ".k-shortcuts-row:has-text(\"Jump\")"]], "expect": {".k-shortcuts": 1}},
+    {"title": "when: false skips it", "js": "(kit.shortcuts.register({ keys: \"mod+j\", label: \"Jump\", group: \"Mine\", when: () => false, run() { box.dataset.ran = (+box.dataset.ran || 0) + 1; } }), null)", "steps": [["press", null, "ControlOrMeta+j"]], "expect": {"#box@data-ran": null}},
+    {"title": "allowInInput works while typing", "js": "(kit.shortcuts.register({ keys: \"mod+j\", label: \"Jump\", group: \"Mine\", allowInInput: true, run() { box.dataset.ran = (+box.dataset.ran || 0) + 1; } }), kit.el(\"input\"))", "steps": [["press", "input", "ControlOrMeta+j"]], "expect": {"#box@data-ran": "1"}}
   ],
   "testedBy": ["tests/shortcuts_test.py"]
 }

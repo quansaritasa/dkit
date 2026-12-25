@@ -1,11 +1,14 @@
 {
+  "format": 1,
   "control": "dropzone",
+  "api": "kit.dropzone",
+  "level": "core",
   "source": "builder",
   "about": "Lets a composer take files by drag, paste or picker, and shows them as thumbnails. Files that break accept, max or maxBytes are refused with a toast.",
   "functions": [
-    {"name": "dropzone", "ts": "export function dropzone(target: Element, opts?: { accept?: string; max?: number; maxBytes?: number; onChange?: (files: File[]) => void }): { files(): File[]; open(): void; clear(): void; destroy(): void };", "doc": "returns { files, open, clear, destroy }"}
+    {"name": "dropzone", "ts": "export function dropzone(target: Element, opts?: { accept?: string; max?: number; maxBytes?: number; onChange?: (files: File[]) => void }): { files(): File[]; open(): void; clear(): void; destroy(): void };", "args": [{"name": "target", "type": "element"}, {"name": "opts", "type": {"object": {"accept": {"type": "string", "optional": true}, "max": {"type": "number", "optional": true}, "maxBytes": {"type": "number", "optional": true}, "onChange": {"type": {"function": {"args": [{"name": "files", "type": {"list": "file"}}], "returns": "none"}}, "optional": true}}}, "optional": true}], "returns": {"object": {"files": {"type": {"function": {"args": [], "returns": {"list": "file"}}}}, "open": {"type": {"function": {"args": [], "returns": "none"}}}, "clear": {"type": {"function": {"args": [], "returns": "none"}}}, "destroy": {"type": {"function": {"args": [], "returns": "none"}}}}}, "doc": "returns { files, open, clear, destroy }"}
   ],
-  "uses": ["btn"],
+  "uses": ["btn", "toast"],
   "anatomy": [
     {"part": "k-dropzone", "required": true, "doc": "the strip, added to the target"},
     {"part": "k-dropzone-thumb", "in": "k-dropzone", "many": true},
@@ -16,19 +19,29 @@
     "k-dropzone-over": "on the target while files are dragged over it"
   },
   "props": {
-    "accept": {"default": "", "doc": "as on a file input: \"image/*,.pdf\""},
-    "max": {"doc": "most files"},
-    "maxBytes": {"doc": "largest file"},
-    "onChange": {"doc": "called with the files"}
+    "accept": {"type": "string", "default": "", "doc": "as on a file input: \"image/*,.pdf\""},
+    "max": {"type": "number", "doc": "most files"},
+    "maxBytes": {"type": "number", "doc": "largest file"},
+    "onChange": {"type": {"function": {"args": [{"name": "files", "type": {"list": "file"}}], "returns": "none"}}, "doc": "called with the files"}
+  },
+  "methods": {
+    "files": {"args": [], "returns": {"list": "file"}, "doc": "the files as they stand"},
+    "open": {"args": [], "returns": "none", "doc": "open the file picker"},
+    "clear": {"args": [], "returns": "none", "doc": "remove all files"},
+    "destroy": {"args": [], "returns": "none", "doc": "remove it and its listeners"}
   },
   "tokens": {
-    "--k-thumb": "thumbnail size"
+    "--k-thumb": {"doc": "thumbnail size"}
   },
   "examples": [
     {"title": "With a file", "js": "(() => { const d = kit.dropzone(box); const t = new DataTransfer(); t.items.add(new File([\"x\"], \"a.txt\")); box.dispatchEvent(new DragEvent(\"drop\", { dataTransfer: t })); })()"}
   ],
   "checks": [
-    {"title": "remove takes the file away", "steps": [["click", ".k-dropzone-remove"]], "expect": {".k-dropzone-thumb": 0, ".k-dropzone[hidden]": 1}}
+    {"title": "remove takes the file away", "steps": [["click", ".k-dropzone-remove"]], "expect": {".k-dropzone-thumb": 0, ".k-dropzone[hidden]": 1}},
+    {"title": "accept, max and maxBytes refuse files", "js": "(() => { const drop = (...names) => { const t = new DataTransfer(); names.forEach((n) => t.items.add(new File([n.repeat(4)], n))); box.dispatchEvent(new DragEvent(\"drop\", { dataTransfer: t })); }; kit.dropzone(box, { accept: \".txt\", max: 2, maxBytes: 30, onChange: (f) => { box.dataset.names = f.map((x) => x.name).join(); } }); drop(\"a.png\", \"much-too-long.txt\", \"a.txt\", \"b.txt\", \"c.txt\"); })()", "expect": {"#box@data-names": "a.txt,b.txt", ".k-dropzone-thumb": 2}},
+    {"title": "files, clear", "js": "(() => { const drop = (...names) => { const t = new DataTransfer(); names.forEach((n) => t.items.add(new File([n.repeat(4)], n))); box.dispatchEvent(new DragEvent(\"drop\", { dataTransfer: t })); }; const d = kit.dropzone(box); drop(\"a.txt\"); box.dataset.n = d.files().length; d.clear(); })()", "expect": {"#box@data-n": "1", ".k-dropzone-thumb": 0}},
+    {"title": "destroy", "js": "(() => { const drop = (...names) => { const t = new DataTransfer(); names.forEach((n) => t.items.add(new File([n.repeat(4)], n))); box.dispatchEvent(new DragEvent(\"drop\", { dataTransfer: t })); }; kit.dropzone(box).destroy(); })()", "expect": {".k-dropzone": 0}},
+    {"title": "open shows the file picker", "js": "(() => { const drop = (...names) => { const t = new DataTransfer(); names.forEach((n) => t.items.add(new File([n.repeat(4)], n))); box.dispatchEvent(new DragEvent(\"drop\", { dataTransfer: t })); }; const d = kit.dropzone(box); box.querySelector(\"input[type=file]\").onclick = (e) => { e.preventDefault(); box.dataset.asked = \"yes\"; }; d.open(); })()", "expect": {"#box@data-asked": "yes"}}
   ],
   "testedBy": ["tests/dropzone_test.py"]
 }

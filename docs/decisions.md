@@ -5,6 +5,8 @@ dkit follows its own `north-star.md` (from 2026-12-25), **Deciding alone** rules
 
 | Date | Decision | Reason | Rule |
 |---|---|---|---|
+| 2026-12-25 | Contract types are plain JSON made from `kit.d.ts` by `speclib.py fmt`; attributes have types and values; kit-only parts and tokens are `internal`; `level` splits `core` from `app`; the format has a version and a JSON Schema | An audit found that only a TypeScript reader could use the specs and that internals looked public. Ports, lint and docs need neither problem. Deriving the types keeps one source | 3, 4 |
+| 2026-12-25 | `spec_proof_test.py` breaks each key, option and method and expects a check to fail | 40 of 134 keys and most options could break with every check still green | 3, 4 |
 | 2026-12-25 | Drop `k-btn-ghost` and use `k-btn-flat`; remove `k-shortcuts-empty` | Ghost was undocumented, unstyled and used by no sibling app; flat is the documented style with that meaning. The empty message could not appear, because `?` is always registered | 3, 4 |
 | 2026-12-25 | The contract format settled on: `ts` copied from `kit.d.ts` and checked word for word, `checks` in each spec for the browser test, `intents` for the six colours, `gaps` for known problems | Specs that repeat types by hand drift; a spec with its own checks is proven, not just written. Codegen can come later | 3, 4 |
 | 2026-12-25 | Control specs live in `web/spec/<layer>/` (`css`, `controls`, `services`, `widgets`), ship in the npm package and Go embed, and are piloted on `combobox` and `tabs` | A flat folder of ~80 specs breaks the 15-file rule; outside apps and lint need the specs; the two pilots cover JS-built and HTML-written controls | owner |

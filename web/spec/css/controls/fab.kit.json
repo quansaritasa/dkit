@@ -1,5 +1,7 @@
 {
+  "format": 1,
   "control": "fab",
+  "level": "core",
   "source": "html",
   "about": "Floating action button: a k-btn fixed to the bottom right corner. Icon only, so it needs aria-label.",
   "uses": ["btn"],

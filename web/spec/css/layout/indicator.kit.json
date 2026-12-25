@@ -1,5 +1,7 @@
 {
+  "format": 1,
   "control": "indicator",
+  "level": "core",
   "source": "html",
   "about": "Pins a badge or dot to the top right corner of its child.",
   "uses": ["badge", "btn"],

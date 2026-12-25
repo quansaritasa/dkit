@@ -1,12 +1,14 @@
 {
+  "format": 1,
   "control": "fold",
+  "level": "core",
   "source": "html",
   "about": "A clickable row with a caret for a section the app opens and closes. For plain content use accordion.",
   "anatomy": [
     {"part": "k-fold", "required": true}
   ],
   "attrs": {
-    "k-fold": {"aria-expanded": "the app sets it, with k-caret-closed on the caret while closed"}
+    "k-fold": {"aria-expanded": {"type": "boolean", "doc": "the app sets it, with k-caret-closed on the caret while closed"}}
   },
   "examples": [
     {"title": "Basic", "html": "<button type=\"button\" class=\"k-fold\" aria-expanded=\"false\"><span class=\"k-icon k-caret k-caret-closed\"></span>Files</button>"}

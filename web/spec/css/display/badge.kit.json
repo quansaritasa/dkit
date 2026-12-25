@@ -1,5 +1,7 @@
 {
+  "format": 1,
   "control": "badge",
+  "level": "core",
   "source": "html",
   "about": "A count or short label.",
   "anatomy": [

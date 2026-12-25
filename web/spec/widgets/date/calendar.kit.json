@@ -1,13 +1,16 @@
 {
+  "format": 1,
   "control": "calendar",
+  "api": "kit.calendar",
+  "level": "core",
   "source": "builder",
   "about": "Month grid; the title opens months, then years. Values are ISO days such as 2026-12-25. With range, the first click sets the start and the second the end.",
   "functions": [
-    {"name": "calendar", "ts": "export function calendar(opts?: CalendarOptions): HTMLDivElement & { value: string | [string, string | null] | null };", "doc": "builds it; .value is a day, [from, to] or null"}
+    {"name": "calendar", "ts": "export function calendar(opts?: CalendarOptions): HTMLDivElement & { value: string | [string, string | null] | null };", "args": [{"name": "opts", "type": {"ref": "CalendarOptions"}, "optional": true}], "returns": {"all": ["element", {"object": {"value": {"type": {"union": ["string", {"tuple": ["string", {"union": ["string", "null"]}]}, "null"]}}}}]}, "doc": "builds it; .value is a day, [from, to] or null"}
   ],
   "types": [
-    "export type DateDisabledRule = string | [string | null, string | null] | ((iso: string) => boolean);",
-    "export interface CalendarOptions {\n  value?: string | [string, string] | null;\n  range?: boolean;\n  min?: string;\n  max?: string;\n  disabled?: DateDisabledRule | DateDisabledRule[];\n  firstDay?: number;\n  locale?: string;\n  className?: string;\n  onChange?: (value: string | [string, string | null] | null) => void;\n}"
+    {"name": "DateDisabledRule", "ts": "export type DateDisabledRule = string | [string | null, string | null] | ((iso: string) => boolean);", "type": {"union": ["string", {"tuple": [{"union": ["string", "null"]}, {"union": ["string", "null"]}]}, {"function": {"args": [{"name": "iso", "type": "string"}], "returns": "boolean"}}]}},
+    {"name": "CalendarOptions", "ts": "export interface CalendarOptions {\n  value?: string | [string, string] | null;\n  range?: boolean;\n  min?: string;\n  max?: string;\n  disabled?: DateDisabledRule | DateDisabledRule[];\n  firstDay?: number;\n  locale?: string;\n  className?: string;\n  onChange?: (value: string | [string, string | null] | null) => void;\n}", "type": {"object": {"value": {"type": {"union": ["string", {"tuple": ["string", "string"]}, "null"]}, "optional": true}, "range": {"type": "boolean", "optional": true}, "min": {"type": "string", "optional": true}, "max": {"type": "string", "optional": true}, "disabled": {"type": {"union": [{"ref": "DateDisabledRule"}, {"list": {"ref": "DateDisabledRule"}}]}, "optional": true}, "firstDay": {"type": "number", "optional": true}, "locale": {"type": "string", "optional": true}, "className": {"type": "string", "optional": true}, "onChange": {"type": {"function": {"args": [{"name": "value", "type": {"union": ["string", {"tuple": ["string", {"union": ["string", "null"]}]}, "null"]}}], "returns": "none"}}, "optional": true}}}}
   ],
   "uses": ["btn"],
   "anatomy": [
@@ -23,19 +26,19 @@
     {"part": "k-calendar-day", "role": "gridcell", "in": "k-calendar-row", "many": true}
   ],
   "props": {
-    "value": {"default": null, "doc": "ISO day, or [from, to] with range"},
-    "range": {"default": false, "doc": "pick two days"},
-    "min": {"default": "", "doc": "first ISO day allowed"},
-    "max": {"default": "", "doc": "last ISO day allowed"},
-    "disabled": {"default": [], "doc": "ISO day, [from, to], a function, or a list of those"},
-    "firstDay": {"default": 1, "doc": "0 Sunday, 1 Monday"},
-    "locale": {"doc": "language tag for names"},
-    "className": {"default": "", "doc": "extra classes"},
-    "onChange": {"doc": "called with the new value"}
+    "value": {"type": {"union": ["string", {"tuple": ["string", "string"]}, "null"]}, "default": null, "doc": "ISO day, or [from, to] with range"},
+    "range": {"type": "boolean", "default": false, "doc": "pick two days"},
+    "min": {"type": "string", "default": "", "doc": "first ISO day allowed"},
+    "max": {"type": "string", "default": "", "doc": "last ISO day allowed"},
+    "disabled": {"type": {"union": [{"ref": "DateDisabledRule"}, {"list": {"ref": "DateDisabledRule"}}]}, "default": [], "doc": "ISO day, [from, to], a function, or a list of those"},
+    "firstDay": {"type": "number", "default": 1, "doc": "0 Sunday, 1 Monday"},
+    "locale": {"type": "string", "doc": "language tag for names"},
+    "className": {"type": "string", "default": "", "doc": "extra classes"},
+    "onChange": {"type": {"function": {"args": [{"name": "value", "type": {"union": ["string", {"tuple": ["string", {"union": ["string", "null"]}]}, "null"]}}], "returns": "none"}}, "doc": "called with the new value"}
   },
   "states": {
-    "k-calendar-day": {"aria-selected": "true: chosen", "aria-current": "date: today", "aria-disabled": "true: cannot be picked", "data-in": "inside the range", "data-out": "belongs to the next or previous month"},
-    "k-calendar-title": {":disabled": "the years view: no level above"}
+    "k-calendar-day": {"aria-selected": {"type": "boolean", "doc": "chosen"}, "aria-current": {"type": "enum", "values": ["date"], "doc": "today"}, "aria-disabled": {"type": "boolean", "doc": "cannot be picked"}, "data-in": {"type": "flag", "doc": "inside the range"}, "data-out": {"type": "flag", "doc": "belongs to the next or previous month"}},
+    "k-calendar-title": {":disabled": {"doc": "the years view: no level above"}}
   },
   "events": {
     "change": {"on": "k-calendar", "detail": null, "bubbles": true, "doc": "read .value; with range, after the second pick"}
@@ -45,8 +48,8 @@
     "k-calendar-cells": {"ArrowLeft": "cell before", "ArrowRight": "cell after", "ArrowUp": "row up", "ArrowDown": "row down", "PageUp": "year (or 12 years) before", "PageDown": "year (or 12 years) after"}
   },
   "tokens": {
-    "--k-cal-cell": "day size",
-    "--k-calendar-title-fs": "title text size"
+    "--k-cal-cell": {"doc": "day size"},
+    "--k-calendar-title-fs": {"doc": "title text size"}
   },
   "examples": [
     {"title": "One day", "js": "kit.calendar({ value: \"2026-12-10\", disabled: \"2026-12-24\" })"},
@@ -57,6 +60,10 @@
     {"title": "End, Home, then Space picks Monday", "steps": [["press", ".k-calendar-day[tabindex=\"0\"]", "End"], ["press", null, "Home"], ["press", null, "Space"]], "expect": {".k-calendar@.value": "2026-12-07"}},
     {"title": "PageDown, PageUp", "steps": [["press", ".k-calendar-day[tabindex=\"0\"]", "PageDown"], ["press", null, "PageUp"]], "expect": {".k-calendar-day:focus@data-date": "2026-12-10"}},
     {"title": "months view keys", "steps": [["click", ".k-calendar-title"], ["press", null, "ArrowLeft"], ["press", null, "ArrowRight"], ["press", null, "ArrowUp"], ["press", null, "ArrowDown"], ["press", null, "PageUp"], ["press", null, "PageDown"]], "expect": {".k-calendar-title@.textContent": "2026"}},
-    {"title": "two title clicks reach the years", "steps": [["click", ".k-calendar-title"], ["click", ".k-calendar-title"]], "expect": {".k-calendar-title:disabled": 1}}
+    {"title": "two title clicks reach the years", "steps": [["click", ".k-calendar-title"], ["click", ".k-calendar-title"]], "expect": {".k-calendar-title:disabled": 1}},
+    {"title": "End is Sunday", "steps": [["press", ".k-calendar-day[tabindex=\"0\"]", "End"]], "expect": {".k-calendar-day:focus@data-date": "2026-12-13"}},
+    {"title": "limits, first day, language and class", "js": "kit.calendar({ value: \"2026-12-10\", min: \"2026-12-05\", max: \"2026-12-20\", firstDay: 0, locale: \"de\", className: \"mine\" })", "expect": {"[data-date=\"2026-12-04\"][aria-disabled=\"true\"]": 1, "[data-date=\"2026-12-21\"][aria-disabled=\"true\"]": 1, ".k-calendar.mine .k-calendar-wd@.textContent": "So"}},
+    {"title": "disabled days cannot be picked", "steps": [["eval", "[data-date=\"2026-12-24\"]", "n.click()"]], "expect": {".k-calendar@.value": "2026-12-10", "[data-date=\"2026-12-24\"][aria-disabled=\"true\"]": 1}},
+    {"title": "onChange gets both ends of a range", "js": "kit.calendar({ value: \"2026-12-10\", range: true, onChange: (v) => { box.dataset.v = JSON.stringify(v); } })", "steps": [["click", "[data-date=\"2026-12-14\"]"], ["click", "[data-date=\"2026-12-12\"]"]], "expect": {"#box@data-v": "[\"2026-12-10\",\"2026-12-14\"]"}}
   ]
 }

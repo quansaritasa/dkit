@@ -1,5 +1,7 @@
 {
+  "format": 1,
   "control": "steps",
+  "level": "core",
   "source": "html",
   "about": "Numbered stages joined by a line.",
   "anatomy": [
@@ -12,7 +14,7 @@
     "k-step-error": "failed"
   },
   "tokens": {
-    "--k-step-link": "length of the joining line"
+    "--k-step-link": {"doc": "length of the joining line"}
   },
   "examples": [
     {"title": "Basic", "html": "<ol class=\"k-steps\"><li class=\"k-step k-step-done\">spec</li><li class=\"k-step k-step-current\" aria-current=\"step\">build</li><li class=\"k-step\">ship</li></ol>"}

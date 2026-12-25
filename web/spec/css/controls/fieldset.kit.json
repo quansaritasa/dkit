@@ -1,5 +1,7 @@
 {
+  "format": 1,
   "control": "fieldset",
+  "level": "core",
   "source": "html",
   "about": "A framed group of fields with a legend.",
   "uses": ["input"],

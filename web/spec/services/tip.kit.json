@@ -1,5 +1,7 @@
 {
+  "format": 1,
   "control": "tip",
+  "level": "core",
   "source": "html",
   "about": "Tooltip: put data-tip on any element. It shows on hover and keyboard focus, and is added to aria-describedby. An icon-only button still needs aria-label.",
   "uses": ["btn"],
@@ -8,10 +10,10 @@
     {"part": "k-tip", "role": "tooltip", "when": "hover or focus", "portal": true}
   ],
   "attrs": {
-    "[data-tip]": {"data-tip": "the text", "data-tip-pos": "top (default), bottom, left or right; flips when there is no room"}
+    "[data-tip]": {"data-tip": {"type": "string", "doc": "the text"}, "data-tip-pos": {"type": "enum", "values": ["top", "bottom", "left", "right"], "doc": "where it goes, top by default; flips when there is no room"}}
   },
   "states": {
-    "[data-tip]": {"aria-describedby": "id of the open tooltip"}
+    "[data-tip]": {"aria-describedby": {"type": "id", "doc": "the open tooltip"}}
   },
   "keys": {
     "[data-tip]": {"Escape": "hide"}

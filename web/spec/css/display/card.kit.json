@@ -1,5 +1,7 @@
 {
+  "format": 1,
   "control": "card",
+  "level": "core",
   "source": "html",
   "about": "A framed surface. Head, body and foot are optional; k-pad on the card replaces them for simple content.",
   "uses": ["btn"],

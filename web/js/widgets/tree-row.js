@@ -23,7 +23,7 @@ export function treeRow(m, { active, selected, expanded }, opts) {
   const { n } = m, branch = isBranch(n);
   const row = el("div", { className: "k-tree-item" + (active ? " k-tree-active" : ""), attrs: {
     role: "treeitem", id: m.dom, "aria-level": m.level, "aria-setsize": m.size, "aria-posinset": m.pos,
-    "aria-selected": String(selected), "aria-expanded": branch ? String(expanded) : null, "aria-busy": m.busy || null } });
+    "aria-selected": String(selected), "aria-expanded": branch ? String(expanded) : null, "aria-busy": m.busy ? "true" : null } });
   row.dataset.i = m.i; row.dataset.id = n.id;
   row.style.setProperty("--lvl", m.level - 1);
   row.style.setProperty("--k-tree-i", m.i);

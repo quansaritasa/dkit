@@ -1,10 +1,13 @@
 {
+  "format": 1,
   "control": "remote",
+  "api": "kit.remoteconnect",
+  "level": "app",
   "source": "builder",
   "about": "Dialog that opens the app on a phone: a QR code, the address, Copy and New token. Needs kit.BindRemote in the backend.",
   "functions": [
-    {"name": "remoteconnect", "ts": "export function remoteconnect(opts?: { title?: string }): Promise<void>;", "doc": "resolves when it closes"},
-    {"name": "qrSvg", "ts": "export function qrSvg(text: string): string;", "doc": "QR code of a text as an SVG string"}
+    {"name": "remoteconnect", "ts": "export function remoteconnect(opts?: { title?: string }): Promise<void>;", "args": [{"name": "opts", "type": {"object": {"title": {"type": "string", "optional": true}}}, "optional": true}], "returns": {"promise": "none"}, "doc": "resolves when it closes"},
+    {"name": "qrSvg", "ts": "export function qrSvg(text: string): string;", "args": [{"name": "text", "type": "string"}], "returns": "string", "doc": "QR code of a text as an SVG string"}
   ],
   "uses": ["dialog", "input", "btn", "alert"],
   "anatomy": [
@@ -14,21 +17,22 @@
     {"part": "k-remote-url", "with": ["k-input"], "in": "k-remote-body", "order": 2, "required": true}
   ],
   "props": {
-    "title": {"default": "Open on your phone", "doc": "heading"}
+    "title": {"type": "string", "default": "Open on your phone", "doc": "heading"}
   },
   "keys": {
     "k-remote": {"Escape": "close"}
   },
   "tokens": {
-    "--k-remote-w": "width",
-    "--k-remote-qr": "QR code size"
+    "--k-remote-w": {"doc": "width"},
+    "--k-remote-qr": {"doc": "QR code size"}
   },
   "examples": [
     {"title": "Basic", "js": "(kit.setTransport({ name: \"spec\", call: async () => ({ url: \"http://192.0.2.1/\", note: \"Same network only\", canRotate: true }) }), kit.remoteconnect())"}
   ],
   "checks": [
     {"title": "shows the code and address", "steps": [["wait", ".k-remote-qr svg"]], "expect": {".k-remote-url@.value": "http://192.0.2.1/"}},
-    {"title": "Escape closes", "steps": [["wait", ".k-remote-qr svg"], ["press", ".k-remote-url", "Escape"]], "expect": {".k-remote": 0}}
+    {"title": "Escape closes", "steps": [["wait", ".k-remote-qr svg"], ["press", ".k-remote-url", "Escape"]], "expect": {".k-remote": 0}},
+    {"title": "title", "js": "(kit.setTransport({ name: \"spec\", call: async () => ({ url: \"\" }) }), kit.remoteconnect({ title: \"On your phone\" }))", "expect": {".k-remote .k-h3@.textContent": "On your phone"}}
   ],
   "testedBy": ["tests/remoteconnect_test.py"]
 }

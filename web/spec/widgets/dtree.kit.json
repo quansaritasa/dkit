@@ -1,13 +1,16 @@
 {
+  "format": 1,
   "control": "dtree",
+  "api": "kit.decisiontree",
+  "level": "core",
   "source": "builder",
   "about": "Editable if-this-then-that tree. Read it with .value(); blank rows are kept.",
   "functions": [
-    {"name": "decisiontree", "ts": "export function decisiontree(nodes?: DecisionNode[], opts?: { whenLabel?: string; thenLabel?: string; fields?: DecisionField[]; maxDepth?: number; onChange?: (nodes: DecisionNode[]) => void }): HTMLDivElement & { value(): DecisionNode[]; setNodes(nodes: DecisionNode[]): void };", "doc": "builds the tree"}
+    {"name": "decisiontree", "ts": "export function decisiontree(nodes?: DecisionNode[], opts?: { whenLabel?: string; thenLabel?: string; fields?: DecisionField[]; maxDepth?: number; onChange?: (nodes: DecisionNode[]) => void }): HTMLDivElement & { value(): DecisionNode[]; setNodes(nodes: DecisionNode[]): void };", "args": [{"name": "nodes", "type": {"list": {"ref": "DecisionNode"}}, "optional": true}, {"name": "opts", "type": {"object": {"whenLabel": {"type": "string", "optional": true}, "thenLabel": {"type": "string", "optional": true}, "fields": {"type": {"list": {"ref": "DecisionField"}}, "optional": true}, "maxDepth": {"type": "number", "optional": true}, "onChange": {"type": {"function": {"args": [{"name": "nodes", "type": {"list": {"ref": "DecisionNode"}}}], "returns": "none"}}, "optional": true}}}, "optional": true}], "returns": {"all": ["element", {"object": {"value": {"type": {"function": {"args": [], "returns": {"list": {"ref": "DecisionNode"}}}}}, "setNodes": {"type": {"function": {"args": [{"name": "nodes", "type": {"list": {"ref": "DecisionNode"}}}], "returns": "none"}}}}}]}, "doc": "builds the tree"}
   ],
   "types": [
-    "export interface DecisionNode {\n  label?: string;\n  text?: string;\n  children?: DecisionNode[];\n  [key: string]: unknown;\n}",
-    "export interface DecisionField { key: string; label: string; hint?: string; grow?: number }"
+    {"name": "DecisionNode", "ts": "export interface DecisionNode {\n  label?: string;\n  text?: string;\n  children?: DecisionNode[];\n  [key: string]: unknown;\n}", "type": {"object": {"label": {"type": "string", "optional": true}, "text": {"type": "string", "optional": true}, "children": {"type": {"list": {"ref": "DecisionNode"}}, "optional": true}}, "others": "any"}},
+    {"name": "DecisionField", "ts": "export interface DecisionField { key: string; label: string; hint?: string; grow?: number }", "type": {"object": {"key": {"type": "string"}, "label": {"type": "string"}, "hint": {"type": "string", "optional": true}, "grow": {"type": "number", "optional": true}}}}
   ],
   "uses": ["btn", "input"],
   "anatomy": [
@@ -29,21 +32,21 @@
     "k-dtree-row-cap": "row with captions, when fields is set"
   },
   "props": {
-    "whenLabel": {"default": "When", "doc": "placeholder of the condition"},
-    "thenLabel": {"default": "Then", "doc": "placeholder of the action"},
-    "fields": {"doc": "replaces the two inputs: [{ key, label, hint, grow }]"},
-    "maxDepth": {"default": 5, "doc": "most levels"},
-    "onChange": {"doc": "called with value() after each edit"}
+    "whenLabel": {"type": "string", "default": "When", "doc": "placeholder of the condition"},
+    "thenLabel": {"type": "string", "default": "Then", "doc": "placeholder of the action"},
+    "fields": {"type": {"list": {"ref": "DecisionField"}}, "doc": "replaces the two inputs: [{ key, label, hint, grow }]"},
+    "maxDepth": {"type": "number", "default": 5, "doc": "most levels"},
+    "onChange": {"type": {"function": {"args": [{"name": "nodes", "type": {"list": {"ref": "DecisionNode"}}}], "returns": "none"}}, "doc": "called with value() after each edit"}
   },
   "methods": {
-    "value": "the nodes as they stand",
-    "setNodes": "replace all nodes; does not fire change"
+    "value": {"args": [], "returns": {"list": {"ref": "DecisionNode"}}, "doc": "the nodes as they stand"},
+    "setNodes": {"args": [{"name": "nodes", "type": {"list": {"ref": "DecisionNode"}}}], "returns": "none", "doc": "replace all nodes; does not fire change"}
   },
   "states": {
-    "k-dtree-toggle": {"aria-expanded": "branches shown", "data-leaf": "no branches: hidden"}
+    "k-dtree-toggle": {"aria-expanded": {"type": "boolean", "doc": "branches shown"}, "data-leaf": {"type": "flag", "doc": "no branches: hidden"}}
   },
   "events": {
-    "change": {"on": "k-dtree", "detail": "DecisionNode[]", "bubbles": true}
+    "change": {"on": "k-dtree", "detail": {"list": {"ref": "DecisionNode"}}, "bubbles": true, "doc": "the nodes after the edit"}
   },
   "examples": [
     {"title": "Basic", "js": "kit.decisiontree([{ label: \"Build fails\", text: \"Open the log\", children: [{ label: \"Flaky\", text: \"Fix it\" }] }])"},
@@ -51,7 +54,10 @@
   ],
   "checks": [
     {"title": "Add branch", "steps": [["click", ".k-dtree-add"]], "expect": {".k-dtree > .k-dtree-list > .k-dtree-node": 2}, "fires": {"event": "change"}},
-    {"title": "the toggle hides branches", "steps": [["click", ".k-dtree-toggle"]], "expect": {".k-dtree-toggle@aria-expanded": "false", ".k-dtree-kids[hidden]": 1}}
+    {"title": "the toggle hides branches", "steps": [["click", ".k-dtree-toggle"]], "expect": {".k-dtree-toggle@aria-expanded": "false", ".k-dtree-kids[hidden]": 1}},
+    {"title": "names, depth and onChange", "js": "kit.decisiontree([{ label: \"a\", children: [] }], { whenLabel: \"If\", thenLabel: \"Do\", maxDepth: 1, onChange: (n) => { box.dataset.n = n[0].label; } })", "steps": [["fill", ".k-dtree-when", "b"]], "expect": {".k-dtree-when@placeholder": "If", ".k-dtree-then@placeholder": "Do", "[aria-label=\"Add branch below\"][hidden]": 1, "#box@data-n": "b"}},
+    {"title": "fields replace the two inputs", "example": 1, "expect": {".k-dtree-cap@.textContent": "Owner"}},
+    {"title": "setNodes, then value", "js": "((t) => { t.setNodes([{ label: \"x\" }]); box.dataset.v = t.value()[0].label; return t; })(kit.decisiontree())", "expect": {"#box@data-v": "x", ".k-dtree-when@.value": "x"}}
   ],
   "testedBy": ["tests/dtree_test.py"]
 }

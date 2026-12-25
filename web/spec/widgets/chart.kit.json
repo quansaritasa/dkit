@@ -1,12 +1,15 @@
 {
+  "format": 1,
   "control": "chart",
+  "api": "kit.chart",
+  "level": "core",
   "source": "builder",
   "about": "SVG chart: line, area, bar, stacked, hbar, donut, pie or scatter. Legend for two or more series, tooltip on hover, and a table view of the same numbers.",
   "functions": [
-    {"name": "chart", "ts": "export function chart(target: string | Element, spec: ChartSpec): { el: Element; update(next: Partial<ChartSpec>): void; destroy(): void };", "doc": "draws into the target; returns { el, update, destroy }"}
+    {"name": "chart", "ts": "export function chart(target: string | Element, spec: ChartSpec): { el: Element; update(next: Partial<ChartSpec>): void; destroy(): void };", "args": [{"name": "target", "type": {"union": ["string", "element"]}}, {"name": "spec", "type": {"ref": "ChartSpec"}}], "returns": {"object": {"el": {"type": "element"}, "update": {"type": {"function": {"args": [{"name": "next", "type": {"partial": {"ref": "ChartSpec"}}}], "returns": "none"}}}, "destroy": {"type": {"function": {"args": [], "returns": "none"}}}}}, "doc": "draws into the target; returns { el, update, destroy }"}
   ],
   "types": [
-    "export interface ChartSpec {\n  type?: \"line\" | \"area\" | \"bar\" | \"stacked\" | \"hbar\" | \"donut\" | \"pie\" | \"scatter\";\n  labels?: string[];\n  series?: Record<string, unknown>[];\n  height?: number;\n  format?: (v: unknown) => string;\n  axisFormat?: (v: number) => string;\n  yMin?: number | \"auto\";\n  yMax?: number;\n  xMin?: number;\n  xLabel?: string;\n  yLabel?: string;\n  table?: boolean;\n  legend?: boolean;\n  title?: string;\n  center?: false | { value: string; label?: string };\n}"
+    {"name": "ChartSpec", "ts": "export interface ChartSpec {\n  type?: \"line\" | \"area\" | \"bar\" | \"stacked\" | \"hbar\" | \"donut\" | \"pie\" | \"scatter\";\n  labels?: string[];\n  series?: Record<string, unknown>[];\n  height?: number;\n  format?: (v: unknown) => string;\n  axisFormat?: (v: number) => string;\n  yMin?: number | \"auto\";\n  yMax?: number;\n  xMin?: number;\n  xLabel?: string;\n  yLabel?: string;\n  table?: boolean;\n  legend?: boolean;\n  title?: string;\n  center?: false | { value: string; label?: string };\n}", "type": {"object": {"type": {"type": {"enum": ["line", "area", "bar", "stacked", "hbar", "donut", "pie", "scatter"]}, "optional": true}, "labels": {"type": {"list": "string"}, "optional": true}, "series": {"type": {"list": {"map": "any"}}, "optional": true}, "height": {"type": "number", "optional": true}, "format": {"type": {"function": {"args": [{"name": "v", "type": "any"}], "returns": "string"}}, "optional": true}, "axisFormat": {"type": {"function": {"args": [{"name": "v", "type": "number"}], "returns": "string"}}, "optional": true}, "yMin": {"type": {"union": ["number", {"enum": ["auto"]}]}, "optional": true}, "yMax": {"type": "number", "optional": true}, "xMin": {"type": "number", "optional": true}, "xLabel": {"type": "string", "optional": true}, "yLabel": {"type": "string", "optional": true}, "table": {"type": "boolean", "optional": true}, "legend": {"type": "boolean", "optional": true}, "title": {"type": "string", "optional": true}, "center": {"type": {"union": [{"enum": [false]}, {"object": {"value": {"type": "string"}, "label": {"type": "string", "optional": true}}}]}, "optional": true}}}}
   ],
   "uses": ["table"],
   "anatomy": [
@@ -33,29 +36,33 @@
     {"part": "k-chart-table", "in": "k-chart", "order": 2, "required": true}
   ],
   "props": {
-    "type": {"default": "line", "doc": "kind of chart"},
-    "labels": {"doc": "names along the axis"},
-    "series": {"doc": "{ name, data } or { name, value } for donut and pie"},
-    "height": {"default": 240, "doc": "px"},
-    "format": {"doc": "value as text"},
-    "axisFormat": {"doc": "axis value as text"},
-    "yMin": {"doc": "number, or \"auto\""},
-    "yMax": {"doc": "number"},
-    "xMin": {"doc": "number, scatter"},
-    "xLabel": {"doc": "x name"},
-    "yLabel": {"doc": "y name"},
-    "table": {"default": true, "doc": "the table view"},
-    "legend": {"doc": "on for two or more series"},
-    "title": {"doc": "accessible name"},
-    "center": {"doc": "donut middle: { value, label }, or false"}
+    "type": {"type": {"enum": ["line", "area", "bar", "stacked", "hbar", "donut", "pie", "scatter"]}, "default": "line", "doc": "kind of chart"},
+    "labels": {"type": {"list": "string"}, "doc": "names along the axis"},
+    "series": {"type": {"list": {"map": "any"}}, "doc": "{ name, data } or { name, value } for donut and pie"},
+    "height": {"type": "number", "default": 240, "doc": "px"},
+    "format": {"type": {"function": {"args": [{"name": "v", "type": "any"}], "returns": "string"}}, "doc": "value as text"},
+    "axisFormat": {"type": {"function": {"args": [{"name": "v", "type": "number"}], "returns": "string"}}, "doc": "axis value as text"},
+    "yMin": {"type": {"union": ["number", {"enum": ["auto"]}]}, "doc": "number, or \"auto\""},
+    "yMax": {"type": "number", "doc": "number"},
+    "xMin": {"type": "number", "doc": "number, scatter"},
+    "xLabel": {"type": "string", "doc": "x name"},
+    "yLabel": {"type": "string", "doc": "y name"},
+    "table": {"type": "boolean", "default": true, "doc": "the table view"},
+    "legend": {"type": "boolean", "doc": "on for two or more series"},
+    "title": {"type": "string", "doc": "accessible name"},
+    "center": {"type": {"union": [{"enum": [false]}, {"object": {"value": {"type": "string"}, "label": {"type": "string", "optional": true}}}]}, "doc": "donut middle: { value, label }, or false"}
+  },
+  "methods": {
+    "update": {"args": [{"name": "next", "type": {"partial": {"ref": "ChartSpec"}}}], "returns": "none", "doc": "change some options and redraw"},
+    "destroy": {"args": [], "returns": "none", "doc": "remove it and stop watching size"}
   },
   "states": {
-    "k-chart-legend-item": {"aria-pressed": "false: series hidden"},
-    "k-chart-tip": {"data-show": "visible"},
-    "k-chart": {"data-static": "redrawn after a resize, no animation"}
+    "k-chart-legend-item": {"aria-pressed": {"type": "boolean", "doc": "false: series hidden"}},
+    "k-chart-tip": {"data-show": {"type": "flag", "doc": "visible"}},
+    "k-chart": {"data-static": {"type": "flag", "doc": "redrawn after a resize, no animation"}}
   },
   "tokens": {
-    "--k-len": "line length for the draw-in, set by JS"
+    "--k-len": {"internal": true, "doc": "line length for the draw-in, set by JS"}
   },
   "examples": [
     {"title": "Area", "js": "kit.chart(box, { type: \"area\", labels: [\"Jan\", \"Feb\"], series: [{ name: \"A\", data: [1, 3] }, { name: \"B\", data: [2, 1] }] })"},
@@ -67,6 +74,13 @@
   "checks": [
     {"title": "hover shows the tooltip", "steps": [["hover", ".k-chart-hit"]], "expect": {".k-chart-tip[data-show] .k-chart-tip-row": 2}},
     {"title": "the legend hides a series", "steps": [["click", ".k-chart-legend-item"]], "expect": {".k-chart-legend-item@aria-pressed": "false", ".k-chart-line": 1}},
-    {"title": "a resize redraws without animation", "example": 1, "steps": [["wait", ".k-chart-bar"], ["resize", "#box", "30rem"]], "expect": {".k-chart[data-static]": 1}}
+    {"title": "a resize redraws without animation", "example": 1, "steps": [["wait", ".k-chart-bar"], ["resize", "#box", "30rem"]], "expect": {".k-chart[data-static]": 1}},
+    {"title": "height, title, number formats and names", "js": "kit.chart(box, { type: \"line\", labels: [\"Jan\", \"Feb\"], series: [{ name: \"A\", data: [1, 3] }], height: 300, title: \"Runs\", format: (v) => v + \" runs\", axisFormat: (v) => v + \"x\", xLabel: \"Month\", legend: true, yMin: 0, yMax: 50 })", "steps": [["wait", ".k-chart-axis text:text-is(\"50x\")"]], "expect": {"svg[aria-label=\"Runs\"]@height": "300", ".k-chart-table td:nth-child(2)@.textContent": "1 runs", ".k-chart-table th@.textContent": "Month", ".k-chart-legend:not([hidden]) .k-chart-legend-item": 1}},
+    {"title": "no table", "js": "kit.chart(box, { type: \"line\", labels: [\"Jan\", \"Feb\"], series: [{ name: \"A\", data: [1, 3] }], table: false })", "expect": {".k-chart-table[hidden]": 1}},
+    {"title": "yMin sets the bottom of the axis", "js": "kit.chart(box, { type: \"line\", labels: [\"Jan\", \"Feb\"], series: [{ name: \"A\", data: [1, 3] }], yMin: -40, yMax: 40 })", "expect": {".k-chart-axis text@.textContent": "-40"}},
+    {"title": "scatter: xMin and yLabel", "js": "kit.chart(box, { type: \"scatter\", series: [{ name: \"A\", data: [{ x: 10, y: 2 }, { x: 20, y: 4 }] }], xMin: -80, yLabel: \"Score\" })", "steps": [["wait", ".k-chart-axis text:text-is(\"-80\")"]], "expect": {".k-chart-table th:nth-child(3)@.textContent": "Score"}},
+    {"title": "donut middle", "js": "kit.chart(box, { type: \"donut\", series: [{ name: \"Done\", value: 6 }], center: { value: \"6 of 7\", label: \"Done\" } })", "expect": {".k-chart-center@.textContent": "6 of 7"}},
+    {"title": "update redraws", "js": "kit.chart(box, { type: \"line\", labels: [\"Jan\"], series: [{ name: \"A\", data: [1] }] }).update({ title: \"Later\" })", "expect": {"svg[aria-label=\"Later\"]": 1}},
+    {"title": "destroy empties it", "js": "(kit.chart(box, { type: \"line\", labels: [\"Jan\"], series: [{ name: \"A\", data: [1] }] }).destroy(), null)", "expect": {"#box svg": 0}}
   ]
 }

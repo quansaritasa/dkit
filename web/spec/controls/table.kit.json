@@ -1,12 +1,15 @@
 {
+  "format": 1,
   "control": "table",
+  "api": "kit.table",
+  "level": "core",
   "source": "both",
   "about": "Data table. th[aria-sort] sorts on click, also in plain HTML: descending, ascending, off. For thousands of rows use vtable.",
   "functions": [
-    {"name": "table", "ts": "export function table<R extends object = Record<string, unknown>>(columns: TableColumn<R>[], rows: R[], opts?: { variants?: string; sortable?: boolean; onRow?: (row: R, tr: HTMLTableRowElement) => void }): HTMLDivElement;", "doc": "columns, rows, options; returns the k-table-wrap"}
+    {"name": "table", "ts": "export function table<R extends object = Record<string, unknown>>(columns: TableColumn<R>[], rows: R[], opts?: { variants?: string; sortable?: boolean; onRow?: (row: R, tr: HTMLTableRowElement) => void }): HTMLDivElement;", "args": [{"name": "columns", "type": {"list": {"ref": "TableColumn"}}}, {"name": "rows", "type": {"list": {"param": "R"}}}, {"name": "opts", "type": {"object": {"variants": {"type": "string", "optional": true}, "sortable": {"type": "boolean", "optional": true}, "onRow": {"type": {"function": {"args": [{"name": "row", "type": {"param": "R"}}, {"name": "tr", "type": "element"}], "returns": "none"}}, "optional": true}}}, "optional": true}], "returns": "element", "doc": "columns, rows, options; returns the k-table-wrap"}
   ],
   "types": [
-    "export interface TableColumn<R = Record<string, unknown>> {\n  key: string;\n  label: string;\n  num?: boolean;\n  format?: (value: unknown, row: R) => string | Node;\n}"
+    {"name": "TableColumn", "ts": "export interface TableColumn<R = Record<string, unknown>> {\n  key: string;\n  label: string;\n  num?: boolean;\n  format?: (value: unknown, row: R) => string | Node;\n}", "type": {"object": {"key": {"type": "string"}, "label": {"type": "string"}, "num": {"type": "boolean", "optional": true}, "format": {"type": {"function": {"args": [{"name": "value", "type": "any"}, {"name": "row", "type": {"param": "R"}}], "returns": {"union": ["string", "node"]}}}, "optional": true}}}}
   ],
   "anatomy": [
     {"part": "k-table-wrap", "doc": "frame and scroller"},
@@ -21,20 +24,20 @@
     "k-table-sticky": "the header stays while rows scroll"
   },
   "props": {
-    "variants": {"default": "hover", "doc": "modifier words: striped hover compact sticky"},
-    "sortable": {"default": false, "doc": "headers sort"},
-    "onRow": {"doc": "called with the row and its tr on click or Enter"}
+    "variants": {"type": "string", "default": "hover", "doc": "modifier words: striped hover compact sticky"},
+    "sortable": {"type": "boolean", "default": false, "doc": "headers sort"},
+    "onRow": {"type": {"function": {"args": [{"name": "row", "type": {"param": "R"}}, {"name": "tr", "type": "element"}], "returns": "none"}}, "doc": "called with the row and its tr on click or Enter"}
   },
   "states": {
-    "th": {"aria-sort": "none, ascending or descending"},
-    "tr": {"aria-selected": "true: tinted row, set by the app"}
+    "th": {"aria-sort": {"type": "enum", "values": ["none", "ascending", "descending"], "doc": "how the column is sorted"}},
+    "tr": {"aria-selected": {"type": "boolean", "doc": "tinted row, set by the app"}}
   },
   "keys": {
     "th": {"Enter": "sort", "Space": "sort"}
   },
   "tokens": {
-    "--k-table-h": "largest height with k-table-sticky",
-    "--k-thead-bg": "header background"
+    "--k-table-h": {"doc": "largest height with k-table-sticky"},
+    "--k-thead-bg": {"doc": "header background"}
   },
   "examples": [
     {"title": "Built", "js": "kit.table([{ key: \"n\", label: \"Name\" }, { key: \"r\", label: \"Runs\", num: true }], [{ n: \"Ada\", r: 2 }, { n: \"Bob\", r: 7 }], { sortable: true })"},
@@ -42,6 +45,7 @@
   ],
   "checks": [
     {"title": "Enter sorts descending", "steps": [["press", "th:nth-child(2)", "Enter"]], "expect": {"th:nth-child(2)@aria-sort": "descending", "tbody tr:first-child td@.textContent": "Bob"}},
-    {"title": "Space twice sorts ascending", "steps": [["press", "th", "Space"], ["press", "th", "Space"]], "expect": {"th@aria-sort": "ascending", "tbody tr:first-child td@.textContent": "Ada"}}
+    {"title": "Space twice sorts ascending", "steps": [["press", "th", "Space"], ["press", "th", "Space"]], "expect": {"th@aria-sort": "ascending", "tbody tr:first-child td@.textContent": "Ada"}},
+    {"title": "look words and onRow", "js": "kit.table([{ key: \"n\", label: \"Name\" }], [{ n: \"Ada\" }], { variants: \"striped compact\", onRow: (r) => { box.dataset.row = r.n; } })", "steps": [["click", "tbody tr"]], "expect": {".k-table-striped.k-table-compact": 1, "#box@data-row": "Ada"}}
   ]
 }

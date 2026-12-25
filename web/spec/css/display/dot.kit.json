@@ -1,5 +1,7 @@
 {
+  "format": 1,
   "control": "dot",
+  "level": "core",
   "source": "html",
   "about": "A small status dot. Pair it with text: colour alone does not carry the meaning.",
   "anatomy": [
