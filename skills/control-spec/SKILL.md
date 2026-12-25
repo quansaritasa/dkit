@@ -11,10 +11,10 @@ The format is in `control-spec.md`. Good models: `controls/tabs` (html), `contro
 ## Steps
 Python is `.local/venv/Scripts/python.exe` on Windows (`python3` elsewhere, with Playwright). Run from the repo root.
 
-1. **Draft the facts:** `python tests/speclib.py draft <control>` lists its classes, tokens, CSS attributes, JS files, tests and types. Then read those JS and CSS files in full. Never write a spec from memory or from `docs/reference.md`.
+1. **Draft the facts:** `python tests/lib/speclib.py draft <control>` lists its classes, tokens, CSS attributes, JS files, tests and types. Then read those JS and CSS files in full. Never write a spec from memory or from `docs/reference.md`.
 2. **Pick the folder** from the Control list in `control-spec.md`. A new control also gets a row there; 15 specs per folder at most.
 3. **Write the file** with the rules below. Leave out empty fields.
-4. **Format and check:** `python tests/speclib.py fmt <control>` (it also fills in types, args, options and methods from `kit.d.ts`), then `python tests/speclib.py check`. Always check without a name before finishing: only the full check sees a class claimed twice or by nobody.
+4. **Format and check:** `python tests/lib/speclib.py fmt <control>` (it also fills in types, args, options and methods from `kit.d.ts`), then `python tests/lib/speclib.py check`. Always check without a name before finishing: only the full check sees a class claimed twice or by nobody.
 5. **Prove it:** `cd tests && python -m unittest spec_conformance_test.Conformance.test_<control> spec_proof_test.Proof.test_<control>`. The second breaks each key, option and method in turn and names those no check notices.
 6. **When they disagree, find out which is wrong.** A spec mistake: fix the spec. A control bug: fix the control when small and safe, with a behaviour test; else add a line to `gaps` and tell the owner. Never weaken a check just to pass.
 7. **Finish:** run the whole `spec_conformance_test` (about 30 s), since other specs use this one, and `spec_proof_test` in parallel parts (`SPEC_PART=1/8` to `8/8`). Then update this skill, see the last section.

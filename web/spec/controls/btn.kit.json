@@ -61,5 +61,5 @@
     {"title": "Enter activates", "steps": [["press", ".k-btn", "Enter"]], "fires": {"event": "click"}},
     {"title": "Space toggles", "example": 2, "steps": [["press", ".k-btn", "Space"]], "expect": {".k-btn@aria-pressed": "true"}, "fires": {"event": "change", "detail": true}}
   ],
-  "testedBy": ["tests/btn_border_test.py", "tests/btn_edge_test.py", "tests/btn_icon_test.py", "tests/btn_square_test.py"]
+  "testedBy": ["tests/controls/btn_border_test.py", "tests/controls/btn_edge_test.py", "tests/controls/btn_icon_test.py", "tests/controls/btn_square_test.py"]
 }

@@ -2,7 +2,7 @@
 
 Run: cd tests && python3 -m unittest skin_soft_test   (needs playwright and Go)
 """
-from ui_test import Server
+from server import Server
 
 SHADOW = "el => getComputedStyle(el).boxShadow"
 

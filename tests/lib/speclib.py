@@ -1,8 +1,8 @@
 """Control specs (web/spec/**/*.kit.json): loading, static checks and a draft from the code. Format: control-spec.md.
 
-  python tests/speclib.py check [control...]   static checks (no browser); no name = all, plus kit-wide coverage
-  python tests/speclib.py fmt [control...]     refill what comes from kit.d.ts (types, args, required) and rewrite the one layout
-  python tests/speclib.py draft <control>      facts from the CSS, JS and kit.d.ts to write a spec from
+  python tests/lib/speclib.py check [control...]   static checks (no browser); no name = all, plus kit-wide coverage
+  python tests/lib/speclib.py fmt [control...]     refill what comes from kit.d.ts (types, args, required) and rewrite the one layout
+  python tests/lib/speclib.py draft <control>      facts from the CSS, JS and kit.d.ts to write a spec from
 The browser half is spec_conformance_test.py and spec_proof_test.py. The shape is web/spec/control.schema.json.
 """
 import json
@@ -12,7 +12,7 @@ from pathlib import Path
 
 import spectypes
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[2]
 WEB, SPEC = ROOT / "web", ROOT / "web" / "spec"
 SCHEMA = json.loads((SPEC / "control.schema.json").read_text(encoding="utf-8"))
 FIELDS = list(SCHEMA["properties"])
@@ -379,7 +379,7 @@ def draft(name):
     for p in [*(WEB / "js").rglob("*.js"), *(WEB / "reply").glob("*.js")]:
         if re.search(rf"\bk-{re.escape(name)}\b", p.read_text(encoding="utf-8")):
             print("js:", p.relative_to(ROOT).as_posix())
-    for t in sorted((ROOT / "tests").glob("*_test.py")):
+    for t in sorted((ROOT / "tests").rglob("*_test.py")):
         if re.search(rf"\bk-{re.escape(name)}\b|kit\.{re.escape(name)}\b", t.read_text(encoding="utf-8")):
             print("test:", t.relative_to(ROOT).as_posix())
     for n, v in dts.items():

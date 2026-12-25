@@ -30,4 +30,4 @@ Controls and panels never get an absolute `max-width` (no `rem`/`px` cap). Users
 
 ## Design principles
 
-Before any UI or behaviour change, read `docs/ui-principles.md` (look: tokens, single-line text centring with `line-height: normal`, states, layout) and `docs/behavior-principles.md` (markup-first, ARIA state, keyboard, overlays, async, tests). A new single-line control with a fixed height goes in the `line-height: normal` list in `web/css/base.css` and in `tests/font_center_test.py`.
+Before any UI or behaviour change, read `docs/ui-principles.md` (look: tokens, single-line text centring with `line-height: normal`, states, layout) and `docs/behavior-principles.md` (markup-first, ARIA state, keyboard, overlays, async, tests). A new single-line control with a fixed height goes in the `line-height: normal` list in `web/css/base.css` and in `tests/base/font_center_test.py`.

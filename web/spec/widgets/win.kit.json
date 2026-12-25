@@ -58,5 +58,5 @@
     {"title": "toggleMax", "js": "kit.win({ title: \"Notes\" }).toggleMax()", "expect": {".k-win[data-max]": 1}},
     {"title": "close", "js": "kit.win({ title: \"Notes\" }).close()", "expect": {".k-win": 0}}
   ],
-  "testedBy": ["tests/winesc_test.py", "tests/winhead_test.py", "tests/layers_test.py"]
+  "testedBy": ["tests/widgets/winesc_test.py", "tests/base/winhead_test.py", "tests/base/layers_test.py"]
 }

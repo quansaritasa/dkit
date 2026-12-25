@@ -8,7 +8,7 @@ import io
 from PIL import Image
 
 from skincss import skins
-from ui_test import Server
+from server import Server
 
 TEXT_X = """e => { const t = [...e.querySelectorAll('*')].concat(e).flatMap(n => [...n.childNodes]).find(n => n.nodeType === 3 && n.textContent.trim());
   const r = document.createRange(); r.selectNodeContents(t); const a = r.getBoundingClientRect(), b = e.getBoundingClientRect();

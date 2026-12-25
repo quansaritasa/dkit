@@ -60,5 +60,5 @@
     {"title": "typing fires change once", "js": "(() => { const t = kit.decisiontree([{ label: \"a\" }]); let n = 0; t.addEventListener(\"change\", () => { box.dataset.n = ++n; }); return t; })()", "steps": [["fill", ".k-dtree-when", "b"], ["press", ".k-dtree-when", "Tab"]], "expect": {"#box@data-n": "1"}},
     {"title": "value can be set, without an event", "js": "kit.decisiontree()", "steps": [["eval", ".k-dtree", "n.value = [{ label: \"y\" }]"]], "expect": {".k-dtree-when@.value": "y"}}
   ],
-  "testedBy": ["tests/dtree_test.py"]
+  "testedBy": ["tests/widgets/dtree_test.py"]
 }

@@ -5,7 +5,7 @@ it while the overlay is open. Esc closes the overlay first, the drawer only on t
 Run: cd tests && python3 -m unittest md_overlay_test   (needs playwright and Go)
 """
 from skincss import skins
-from ui_test import Server
+from server import Server
 
 OPEN = """async (skin) => {
   document.documentElement.dataset.skin = skin;

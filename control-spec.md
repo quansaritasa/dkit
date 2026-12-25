@@ -162,9 +162,9 @@ build and specify them in `skills/control-spec/SKILL.md`, and `speclib.py check`
 
 | Check | Catches |
 |---|---|
-| `python tests/speclib.py check` | a class, token, option, default or styled state that is in the code but not in the spec, or the reverse; a class in no spec; a value control without `change` and `onChange`; fixed English in a core control |
-| `tests/spec_conformance_test.py` | wrong role, parent, order or count; an attribute or event value of the wrong type; a key, state, part or event the control does not show in the browser |
-| `tests/spec_proof_test.py` | a check that proves nothing. It breaks one key, option or method at a time, and some check must then fail |
+| `python tests/lib/speclib.py check` | a class, token, option, default or styled state that is in the code but not in the spec, or the reverse; a class in no spec; a value control without `change` and `onChange`; fixed English in a core control |
+| `tests/spec/spec_conformance_test.py` | wrong role, parent, order or count; an attribute or event value of the wrong type; a key, state, part or event the control does not show in the browser |
+| `tests/spec/spec_proof_test.py` | a check that proves nothing. It breaks one key, option or method at a time, and some check must then fail |
 
 ## To generate from the spec (not built)
 

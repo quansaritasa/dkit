@@ -22,5 +22,5 @@
     {"title": "End and Home", "steps": [["press", ".k-btn", "End"], ["press", null, "Home"]], "expect": {".k-btn:first-child:focus": 1}},
     {"title": "End", "steps": [["press", ".k-btn", "End"]], "expect": {".k-toolbar-end:focus": 1}}
   ],
-  "testedBy": ["tests/toolbar_test.py"]
+  "testedBy": ["tests/controls/toolbar_test.py"]
 }

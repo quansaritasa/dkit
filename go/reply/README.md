@@ -6,7 +6,7 @@ One feature, two folders. Moving it to its own repo means copying both, plus the
 |---|---|---|
 | Go: prompt text, styles, JSON Lines parser | `go/reply/` (this folder) | Go standard library only |
 | Page: `kit.reply` renderer and its CSS | `web/reply/` | dkit, only through `web/reply/deps.js` |
-| Browser test | `tests/reply_test.py` | the dkit test harness (`tests/kitpage.py`) |
+| Browser test | `tests/widgets/reply_test.py` | the dkit test harness (`tests/lib/kitpage.py`) |
 
 Two tests fail if either part gains a dependency outside that list: `go/reply/boundary_test.go` for Go and `web/reply_boundary_test.go` for the page.
 
@@ -23,7 +23,7 @@ reply.SetOverrides(map) / reply.SetComm(id) // user-edited prompt parts and voic
 
 ## To move it out
 
-1. Copy `go/reply/` and `web/reply/` into the new repo. Copy `tests/reply_test.py` with a harness that serves the page files.
+1. Copy `go/reply/` and `web/reply/` into the new repo. Copy `tests/widgets/reply_test.py` with a harness that serves the page files.
 2. In `web/reply/deps.js`, point the three imports at `/kit/kit.js`, or at copies of `el`, `markdown` and `copyBtn`.
 3. In dkit, remove `reply` from `web/web.go`'s embed list, the `reply/reply.css` import in `web/kit.css`, the `reply/reply.js` export in `web/kit.js`, `ReplyBlock` and `reply` in `web/kit.d.ts`, the section in `docs/reference.md`, and `web/reply_boundary_test.go`.
 4. In each app, change the import from `github.com/quansaritasa/dkit/go/reply` to the new module path.

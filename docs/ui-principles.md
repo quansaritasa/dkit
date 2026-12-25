@@ -10,7 +10,7 @@ Rules for any visual change in dkit (`web/css/*`, `templates/*/web/*.css`). Unit
 ## 2. Single-line text is centred
 Anything with a fixed height or `min-height` and one line of text (buttons, tabs, menu rows, heads, table headers, summaries, shortcut rows) must have `line-height: normal`.
 - An explicit `line-height` such as the body's `1.5` leaves a fractional half-leading that Blink floors, so labels sit up to 1px high. On Windows, where the font falls back to Segoe UI, the offset is larger.
-- Add the class to the `:is(...)` list in `web/css/base.css` (the "Single-line boxed controls" block) and to `tests/font_center_test.py`. Do not set `line-height` on the control itself.
+- Add the class to the `:is(...)` list in `web/css/base.css` (the "Single-line boxed controls" block) and to `tests/base/font_center_test.py`. Do not set `line-height` on the control itself.
 - The kit ships Inter (`css/fonts`, line gap 0). Never change `--k-font` to a font without matching metrics overrides.
 - Multi-line or wrapping text (paragraphs, descriptions, chat bubbles) keeps a real line-height. For a taller row change the height token or padding, never the line-height.
 

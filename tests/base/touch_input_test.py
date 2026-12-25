@@ -6,7 +6,7 @@ import re
 import unittest
 from pathlib import Path
 
-BASE = (Path(__file__).resolve().parent.parent / "web" / "css" / "base.css").read_text(encoding="utf-8")
+BASE = (Path(__file__).resolve().parents[2] / "web" / "css" / "base.css").read_text(encoding="utf-8")
 BLOCK = re.search(r"@media \(pointer: coarse\)\s*\{(.*?)\n\}", BASE, re.S)
 
 

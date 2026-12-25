@@ -34,5 +34,5 @@
     {"title": "Escape closes", "steps": [["wait", ".k-remote-qr svg"], ["press", ".k-remote-url", "Escape"]], "expect": {".k-remote": 0}},
     {"title": "title", "js": "(kit.setTransport({ name: \"spec\", call: async () => ({ url: \"\" }) }), kit.remoteconnect({ title: \"On your phone\" }))", "expect": {".k-remote .k-h3@.textContent": "On your phone"}}
   ],
-  "testedBy": ["tests/remoteconnect_test.py"]
+  "testedBy": ["tests/widgets/dialogs/remoteconnect_test.py"]
 }

@@ -39,5 +39,5 @@
     {"title": "danger is an alert", "example": 1, "expect": {".k-toast@role": "alert"}},
     {"title": "config sets the corner", "js": "(kit.toast.config({ position: \"top-left\" }), kit.toast(\"Hi\", \"info\", 0))", "expect": {".k-toasts@data-pos": "top-left"}}
   ],
-  "testedBy": ["tests/toast_layer_test.py"]
+  "testedBy": ["tests/services/toast_layer_test.py"]
 }

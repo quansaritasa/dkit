@@ -64,5 +64,5 @@
     {"title": "typing waits for say", "js": "((b) => { setTimeout(() => b.say(\"Done\"), 50); return b; })(kit.bubble({ typing: true, text: \"Not yet\" }))", "steps": [["wait", ".k-bubble-typing"]], "expect": {".k-bubble@.textContent": "Done"}},
     {"title": "cancel keeps the dots", "js": "((b) => { b.cancel(); return b; })(kit.bubble({ typing: 1, text: \"Done\" }))", "steps": [["resize", "#box", "30rem"]], "expect": {".k-bubble-typing": 1}}
   ],
-  "testedBy": ["tests/bubble_test.py"]
+  "testedBy": ["tests/controls/bubble_test.py"]
 }

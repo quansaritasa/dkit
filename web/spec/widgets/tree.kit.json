@@ -96,5 +96,5 @@
     {"title": "destroy stops following the size", "js": "kit.tree(Array.from({ length: 60 }, (_, i) => ({ id: \"n\" + i, label: \"Node \" + i })), {})", "steps": [["wait", ".k-tree-item"], ["eval", ".k-tree", "n.destroy(); n.style.setProperty(\"--k-tree-h\", \"90rem\"); n.style.maxHeight = \"none\"; n.style.height = \"90rem\""], ["resize", ".k-tree", "30rem"]], "expect": {"[data-id=\"n45\"]": 0}},
     {"title": "value can be set, and cleared", "js": "kit.tree([{ id: \"a\", label: \"A\" }, { id: \"b\", label: \"B\" }], { selected: \"a\" })", "steps": [["wait", ".k-tree-item"], ["eval", ".k-tree", "n.value = \"b\"; document.querySelector(\"#box\").dataset.v = n.value; n.value = null"]], "expect": {"#box@data-v": "b", ".k-tree@.value": null, ".k-tree-item[aria-selected=\"true\"]": 0}}
   ],
-  "testedBy": ["tests/tree_test.py", "tests/tree_glyph_test.py"]
+  "testedBy": ["tests/widgets/tree_test.py", "tests/widgets/tree_glyph_test.py"]
 }

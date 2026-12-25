@@ -57,5 +57,5 @@
     {"title": "title, body, buttons, size and focus", "js": "kit.dialog({ title: \"Name it\", body: kit.el(\"input\"), size: \"lg\", focusInput: true, buttons: [{ label: \"Keep\", value: 7 }] }).then((v) => { box.dataset.v = v; })", "steps": [["wait", ".k-dialog-lg .k-dialog-body input:focus"], ["wait", ".k-win-title:text-is(\"Name it\")"], ["click", ".k-dialog-foot .k-btn:has-text(\"Keep\")"]], "expect": {"#box@data-v": "7"}},
     {"title": "movable can be dragged", "js": "kit.dialog({ title: \"A\", movable: true })", "expect": {".k-dialog-win": 1}}
   ],
-  "testedBy": ["tests/dialogtext_test.py", "tests/dialogwin_test.py", "tests/backdrop_test.py", "tests/winhead_test.py"]
+  "testedBy": ["tests/services/dialogtext_test.py", "tests/services/dialogwin_test.py", "tests/kit/backdrop_test.py", "tests/base/winhead_test.py"]
 }

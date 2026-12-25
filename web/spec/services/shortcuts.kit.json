@@ -47,5 +47,5 @@
     {"title": "when: false skips it", "js": "(kit.shortcuts.register({ keys: \"mod+j\", label: \"Jump\", group: \"Mine\", when: () => false, run() { box.dataset.ran = (+box.dataset.ran || 0) + 1; } }), null)", "steps": [["press", null, "ControlOrMeta+j"]], "expect": {"#box@data-ran": null}},
     {"title": "allowInInput works while typing", "js": "(kit.shortcuts.register({ keys: \"mod+j\", label: \"Jump\", group: \"Mine\", allowInInput: true, run() { box.dataset.ran = (+box.dataset.ran || 0) + 1; } }), kit.el(\"input\"))", "steps": [["press", "input", "ControlOrMeta+j"]], "expect": {"#box@data-ran": "1"}}
   ],
-  "testedBy": ["tests/shortcuts_test.py"]
+  "testedBy": ["tests/services/shortcuts_test.py"]
 }

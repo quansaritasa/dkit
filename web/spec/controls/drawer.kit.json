@@ -68,5 +68,5 @@
     {"title": "setSide", "js": "kit.drawer({ side: \"left\" }).setSide(\"right\")", "steps": [["wait", ".k-drawer[open]"]], "expect": {".k-drawer-right": 1}},
     {"title": "close", "js": "kit.drawer().close()", "expect": {".k-drawer": 0}}
   ],
-  "testedBy": ["tests/drawer_test.py"]
+  "testedBy": ["tests/controls/drawer_test.py"]
 }

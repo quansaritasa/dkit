@@ -6,7 +6,7 @@ import re
 import unittest
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent / "web" / "css"
+ROOT = Path(__file__).resolve().parents[2] / "web" / "css"
 TOKENS = (ROOT / "tokens.css").read_text(encoding="utf-8")
 BASE = (ROOT / "base.css").read_text(encoding="utf-8")
 BLOCK = re.search(r'html\[data-os="mac"\]\s*\{(.*?)\}', BASE, re.S)

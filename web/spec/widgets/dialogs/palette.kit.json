@@ -51,5 +51,5 @@
     {"title": "ArrowUp goes round to the last", "js": "kit.palette({ recent: false, items: [{ id: \"a\", label: \"Alpha\" }, { id: \"b\", label: \"Beta\" }, { id: \"c\", label: \"Gamma\" }] })", "steps": [["press", null, "ArrowUp"]], "expect": {".k-menu-item[data-active] .k-palette-label@.textContent": "Gamma"}},
     {"title": "placeholder names the box; recent: false ignores the last choices", "js": "(kit.store.set(\"kit-palette-recent\", [\"c\"]), kit.palette({ recent: false, placeholder: \"Do what?\", items: [{ id: \"a\", label: \"Alpha\" }, { id: \"b\", label: \"Beta\" }, { id: \"c\", label: \"Gamma\" }] }))", "expect": {".k-palette-input@placeholder": "Do what?", ".k-menu-item[data-active] .k-palette-label@.textContent": "Alpha"}}
   ],
-  "testedBy": ["tests/palette_test.py"]
+  "testedBy": ["tests/widgets/dialogs/palette_test.py"]
 }

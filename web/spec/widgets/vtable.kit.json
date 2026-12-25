@@ -104,5 +104,5 @@
     {"title": "sort names the column", "js": "kit.vtable([{ key: \"a\", label: \"a\" }, { key: \"b\", label: \"b\" }], [{ a: 1, b: 2 }, { a: 3, b: 4 }], { select: \"multi\", sortable: true })", "steps": [["wait", ".k-vtable-row"], ["press", ".k-vtable-th[aria-sort] >> nth=1", "Enter"]], "fires": {"event": "sort", "detail": {"column": 1, "direction": "descending"}}},
     {"title": "value can be set", "js": "kit.vtable([{ key: \"a\", label: \"a\" }, { key: \"b\", label: \"b\" }], [{ a: 1, b: 2 }, { a: 3, b: 4 }], { select: \"multi\", sortable: true })", "steps": [["wait", ".k-vtable-row"], ["eval", ".k-vtable", "n.value = [n.rows[1]]"]], "expect": {".k-vtable-row:nth-child(2)@aria-selected": "true", ".k-vtable-row[aria-selected=\"true\"]": 1}}
   ],
-  "testedBy": ["tests/vtable_test.py", "tests/vtable_grid_test.py"]
+  "testedBy": ["tests/widgets/vtable_test.py", "tests/widgets/vtable_grid_test.py"]
 }

@@ -72,7 +72,7 @@ flowchart TB
 | Path | Package | Needs | What |
 |---|---|---|---|
 | `web/` | npm `@quansaritasa/dkit`; Go `github.com/quansaritasa/dkit/web` | nothing | The UI kit: `kit.css` + `css/*`, `kit.js` + `js/*` |
-| `web/js/` | — | — | Layers, imports point down only (`tests/layers_test.py`): `base/` (transport, dom, format, store) ← `services/` (toast, dialog, theme, shortcuts) ← `controls/` (menu, picker, table…) ← `widgets/` (calendar, vtable, tree, chart…). `kit.js` is the only public entry |
+| `web/js/` | — | — | Layers, imports point down only (`tests/base/layers_test.py`): `base/` (transport, dom, format, store) ← `services/` (toast, dialog, theme, shortcuts) ← `controls/` (menu, picker, table…) ← `widgets/` (calendar, vtable, tree, chart…). `kit.js` is the only public entry |
 | `web/md/` | Go `…/dkit/web/md`; npm `@quansaritasa/dkit/md/*` | — | Optional markdown pack (md-editor + marked + highlight.js + DOMPurify, ~650 KB) |
 | `web/qr/` | Go `…/dkit/web` (embedded); npm `@quansaritasa/dkit/qr/*` | — | Vendored qrcode-generator 2.0.4 (MIT, ~50 KB) used by `kit.remoteconnect`; fix upstream, never edit here |
 | `web/color/` | Go `…/dkit/web/color`; npm `@quansaritasa/dkit/color/*` | — | Optional color-picker pack (~73 KB) |
@@ -368,7 +368,7 @@ Set `data-skin="geo"` on `<html>` or any container to re-skin every control: out
 
 `geo` sets these tokens (defaults live in `css/tokens.css`): `--k-corner`, `--k-cut`, `--k-clip`, `--k-surface-style`, `--k-ctl-bg`, `--k-bw`, `--k-bw-strong`, `--k-border`, `--k-border-strong`, `--k-glow`, `--k-focus-w`, `--k-focus-color`, `--k-ease-ctl`, `--k-fx-speed`, `--k-hud-c`, `--k-hud-cut`.
 
-Add a skin: one file `css/skin-<name>.css`, tokens first in a bare `[data-skin="<name>"]` block (custom properties only), then rules whose every selector starts with `[data-skin="<name>"]`; import it after `hud.css` in `kit.css` under `layer(dkit.skin)`. `tests/skins_test.py` guards every skin with no edits; add the `<option>` to the gallery skin switch so `gallery_skin_test` renders it.
+Add a skin: one file `css/skin-<name>.css`, tokens first in a bare `[data-skin="<name>"]` block (custom properties only), then rules whose every selector starts with `[data-skin="<name>"]`; import it after `hud.css` in `kit.css` under `layer(dkit.skin)`. `tests/skins/skins_test.py` guards every skin with no edits; add the `<option>` to the gallery skin switch so `gallery_skin_test` renders it.
 
 User overrides on top of any skin: `kit.custom.set({ accent: "#e11d48", panel: "#fff7ed", bw: 2, depth: 3 })`. Keys: `text`, `bg`, `panel`, `head`, `accent`, `line` (CSS colours), `bw`, `depth` (px; depth = the panel shadow's largest y offset), `radius`, `scale` (multipliers; 1 = classic). It writes `--k-u-<key>` on `<html>` and lists the keys in `data-k-custom`; `css/custom.css` (layer `dkit.custom`, imported last) maps them onto the kit tokens and each skin's own accent, so they win over every skin. Saved in `localStorage` key `kit-custom` and applied on load; `custom.reset()` clears it, and `custom.css()` returns the same overrides as static CSS to ship instead.
 

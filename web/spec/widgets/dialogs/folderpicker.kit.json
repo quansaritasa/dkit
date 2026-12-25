@@ -46,5 +46,5 @@
     {"title": "title and exclude", "js": "(kit.setTransport({ name: \"spec\", call: async (m, a) => (m === \"folderpicker/scan\" ? { repos: [{ name: \"dkit\", path: \"/p/dkit\" }, { name: \"site\", path: \"/p/site\" }].filter((r) => !a.exclude.includes(r.path)) } : { path: \"/p\", parent: \"\", git: false, drives: [], dirs: [] }) }), kit.folderpicker({ title: \"Add an app\", exclude: [\"/p/dkit\"] }))", "steps": [["wait", ".k-item"]], "expect": {".k-folderpicker .k-h3@.textContent": "Add an app", ".k-item": 1}},
     {"title": "git: false takes any folder", "js": "(kit.setTransport({ name: \"spec\", call: async (m, a) => (m === \"folderpicker/scan\" ? { repos: [{ name: \"dkit\", path: \"/p/dkit\" }, { name: \"site\", path: \"/p/site\" }].filter((r) => !a.exclude.includes(r.path)) } : { path: \"/p\", parent: \"\", git: false, drives: [], dirs: [] }) }), kit.folderpicker({ git: false }))", "steps": [["wait", ".k-item"], ["click", ".k-btn:has-text(\"Browse folders\")"], ["wait", ".k-tree-item"]], "expect": {".k-folderpicker .k-btn-primary:enabled": 1}}
   ],
-  "testedBy": ["tests/pickpath_test.py", "tests/popup_tools_test.py"]
+  "testedBy": ["tests/widgets/dialogs/pickpath_test.py", "tests/services/popup_tools_test.py"]
 }

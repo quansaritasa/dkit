@@ -7,7 +7,7 @@ by design goes in UNSHADOWED with its reason.
 
 Run: cd tests && python3 -m unittest depth_all_test   (needs playwright and Go)
 """
-from ui_test import Server
+from server import Server
 
 SKINS = ("classic", "geo", "soft", "dense", "ink", "wire")
 

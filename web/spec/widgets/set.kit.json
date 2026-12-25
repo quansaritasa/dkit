@@ -72,5 +72,5 @@
     {"title": "show opens a section, toggleMax fills the screen", "js": "((w) => { w.show(\"b\"); w.toggleMax(); })(kit.settings({ sections: [{ id: \"a\", label: \"A\" }, { id: \"b\", label: \"B\" }] }))", "expect": {".k-win-pane .k-h2@.textContent": "B", ".k-win[data-max]": 1}},
     {"title": "close", "js": "kit.settings({ sections: [{ id: \"a\", label: \"A\" }, { id: \"b\", label: \"B\" }] }).close()", "expect": {".k-win": 0}}
   ],
-  "testedBy": ["tests/settingssearch_test.py"]
+  "testedBy": ["tests/widgets/dialogs/settingssearch_test.py"]
 }

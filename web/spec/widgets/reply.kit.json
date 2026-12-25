@@ -62,5 +62,5 @@
     {"title": "Space on a point answers", "steps": [["press", ".k-reply-chart-point", "Space"]], "expect": {"#box@data-choice": "a"}},
     {"title": "key keeps two replies apart", "js": "box.append(kit.reply([{ t: \"md\", text: \"Hi\" }], { key: \"a\" }), kit.reply([{ t: \"md\", text: \"Hi\" }], { key: \"b\" }))", "expect": {".k-reply-md": 2}}
   ],
-  "testedBy": ["tests/reply_test.py"]
+  "testedBy": ["tests/widgets/reply_test.py"]
 }

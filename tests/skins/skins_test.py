@@ -8,7 +8,7 @@ import unittest
 
 from kitpage import WEB
 from skincss import CSS, blocks, scope, skins, split_top, strip
-from skin_tokens_test import DEFAULTS
+from skins.skin_tokens_test import DEFAULTS
 
 MUST_SET = ("--k-corner", "--k-cut", "--k-clip", "--k-surface-style", "--k-ctl-bg", "--k-bw", "--k-border",
             "--k-glow", "--k-focus-color", "--k-ease-ctl")

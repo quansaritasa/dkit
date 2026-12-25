@@ -5,8 +5,8 @@ Run: cd tests && python3 -m unittest gallery_skin_test   (needs playwright and G
 import unittest
 
 from skincss import skins, token
-from skin_tokens_test import DEFAULTS
-from ui_test import Server
+from skins.skin_tokens_test import DEFAULTS
+from server import Server
 
 CONTROLS = ["btn", "input", "select", "textarea", "check", "radio", "switch", "seg", "tabs", "card", "badge", "vtable-th",
             "tree-label", "alert", "progress", "label", "navbar", "breadcrumbs", "avatar"]

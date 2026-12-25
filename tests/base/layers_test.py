@@ -3,7 +3,7 @@ import re
 import unittest
 from pathlib import Path
 
-JS = Path(__file__).resolve().parent.parent / "web" / "js"
+JS = Path(__file__).resolve().parents[2] / "web" / "js"
 ORDER = ["base", "services", "controls", "widgets"]
 IMPORT = re.compile(r'^import\s[^;]*?from\s+"(\.[^"]+)"', re.M)
 

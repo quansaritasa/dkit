@@ -45,5 +45,5 @@
     {"title": "ArrowLeft by 1rem", "html": "<div class=\"k-split\" style=\"--k-side: 15rem\"><aside>Side</aside><main>Main <button type=\"button\" data-k-split-toggle>Fold</button></main><div class=\"k-split-grip\" role=\"separator\" aria-orientation=\"vertical\" aria-label=\"Resize\" tabindex=\"0\"></div></div>", "steps": [["press", ".k-split-grip", "ArrowLeft"]], "expect": {".k-split-grip@aria-valuenow": "14"}},
     {"title": "End is the largest side", "html": "<div class=\"k-split\" data-max=\"18\" style=\"--k-side: 15rem\"><aside>Side</aside><main>Main <button type=\"button\" data-k-split-toggle>Fold</button></main><div class=\"k-split-grip\" role=\"separator\" aria-orientation=\"vertical\" aria-label=\"Resize\" tabindex=\"0\"></div></div>", "steps": [["press", ".k-split-grip", "End"]], "expect": {".k-split-grip@aria-valuenow": "18"}}
   ],
-  "testedBy": ["tests/split_test.py"]
+  "testedBy": ["tests/widgets/split_test.py"]
 }

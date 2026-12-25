@@ -51,5 +51,5 @@
     {"title": "change carries the value", "js": "kit.filter({ groups: [{ id: \"s\", label: \"State\", options: [\"open\", \"done\"] }] })", "steps": [["click", "[data-fv=\"open\"]"]], "fires": {"event": "change", "detail": {"s": ["open"]}}},
     {"title": "Done carries the value", "js": "kit.filter({ groups: [{ id: \"s\", label: \"State\", options: [\"open\", \"done\"] }], value: { s: [\"open\"] } })", "steps": [["click", ".k-filter-foot .k-btn-primary"]], "fires": {"event": "done", "detail": {"s": ["open"]}}}
   ],
-  "testedBy": ["tests/filter_test.py"]
+  "testedBy": ["tests/controls/filter_test.py"]
 }

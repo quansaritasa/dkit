@@ -4,7 +4,7 @@ Run: cd tests && python3 -m unittest gallery_chat_test   (needs playwright and G
 """
 import unittest
 
-from ui_test import Server
+from server import Server
 
 
 class GalleryChat(Server):

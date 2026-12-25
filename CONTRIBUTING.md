@@ -9,7 +9,7 @@ Before changing UI styles or component behavior, read:
 
 ## Architecture Invariants (Enforced by Tests)
 
-- `web/js/` layers are strictly unidirectional: `base ← services ← controls ← widgets` (`tests/layers_test.py`).
+- `web/js/` layers are strictly unidirectional: `base ← services ← controls ← widgets` (`tests/base/layers_test.py`).
 - Every JS file in `web/js/` and every CSS file in `web/css/` stays at or under 200 lines.
 - Do not edit vendored bundles (`web/md/`, `web/inspector/`, `web/color/`, `web/qr/`); fix upstream and re-sync via `Makefile`.
 

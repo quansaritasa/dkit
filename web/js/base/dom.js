@@ -72,7 +72,7 @@ const ICONS = {
 };
 export const iconNames = Object.keys(ICONS);
 // Blank space left of each glyph's ink (half the stroke counted), in viewBox units of 20; measured from the rendered
-// paths (tests/icon_lead_test.py checks it). A button pulls a leading icon left by it (controls.css, --k-icon-lead).
+// paths (tests/controls/icon_lead_test.py checks it). A button pulls a leading icon left by it (controls.css, --k-icon-lead).
 const LEAD = Object.fromEntries(("plus:3.1 minus:3.1 edit:3.1 copy:3.1 check:3.1 x:4.1 play:5.1 pause:6.1 stop:4.1 trash:3.1 " +
   "caret:4.1 chevronRight:7.1 chevronLeft:6.1 up:4.1 down:4.1 sun:1.1 moon:2.6 search:3.1 settings:1 more:3.3 menu:2.1 " +
   "refresh:3.1 undo:2.1 download:3.1 upload:3.1 folder:2.1 file:5.1 user:3.1 bell:3.6 info:2.1 warn:1.1 star:1.6 heart:3.1 " +

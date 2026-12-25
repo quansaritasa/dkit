@@ -5,7 +5,7 @@ The reply head, table and log used the lighter --k-shadow-xs while cards and tas
 
 Run: cd tests && python3 -m unittest panel_shadow_test   (needs playwright and Go)
 """
-from ui_test import Server
+from server import Server
 
 SKINS = ("classic", "geo", "soft", "dense", "ink", "wire")
 OUTER = r"""sel => [...document.querySelectorAll(sel)].map(e => getComputedStyle(e).boxShadow.split(/,(?![^(]*\))/)

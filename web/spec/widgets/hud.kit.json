@@ -34,5 +34,5 @@
   "checks": [
     {"title": "destroy removes the edge", "js": "(box.innerHTML = '<div class=\"k-hud-panel\"><svg class=\"k-hud-frame\"></svg></div>', kit.hudFrame(box.firstChild).destroy())", "expect": {".k-hud-edge": 0}}
   ],
-  "testedBy": ["tests/hud_test.py"]
+  "testedBy": ["tests/widgets/hud_test.py"]
 }

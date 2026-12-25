@@ -46,5 +46,5 @@
     {"title": "destroy", "js": "(() => { const drop = (...names) => { const t = new DataTransfer(); names.forEach((n) => t.items.add(new File([n.repeat(4)], n))); box.dispatchEvent(new DragEvent(\"drop\", { dataTransfer: t })); }; kit.dropzone(box).destroy(); })()", "expect": {".k-dropzone": 0}},
     {"title": "open shows the file picker", "js": "(() => { const drop = (...names) => { const t = new DataTransfer(); names.forEach((n) => t.items.add(new File([n.repeat(4)], n))); box.dispatchEvent(new DragEvent(\"drop\", { dataTransfer: t })); }; const d = kit.dropzone(box); box.querySelector(\"input[type=file]\").onclick = (e) => { e.preventDefault(); box.dataset.asked = \"yes\"; }; d.open(); })()", "expect": {"#box@data-asked": "yes"}}
   ],
-  "testedBy": ["tests/dropzone_test.py"]
+  "testedBy": ["tests/widgets/dropzone_test.py"]
 }

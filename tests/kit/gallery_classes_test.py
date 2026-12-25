@@ -3,7 +3,7 @@ import re
 import unittest
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[2]
 GALLERY = ROOT / "templates/wails/web"
 INTENT = re.compile(r"-(success|warn|danger|info|primary)$")  # styled by [class*="-intent"] selectors
 

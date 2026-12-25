@@ -64,5 +64,5 @@
     {"title": "show switches the mode", "js": "((c) => setTimeout(() => c.show({ mode: \"do\" }), 100))(kit.chatbox(box, { backend: { modes: async () => [{ id: \"ask\", label: \"Ask\" }, { id: \"do\", label: \"Do\" }], open: async (mode, args) => { box.dataset.open = JSON.stringify([mode, args]); return { thread: \"t\", rows: [] }; }, send: async () => {}, stop: async () => {}, approve: async () => {}, reset: async () => {}, setPrompt: async () => [], subscribe: () => () => { box.dataset.off = \"yes\"; } } }))", "steps": [["wait", ".k-chat-input:enabled"]], "expect": {"#box@data-open": "[\"do\",{}]"}},
     {"title": "destroy stops listening and empties the node", "js": "kit.chatbox(box, { backend: { modes: async () => [{ id: \"ask\", label: \"Ask\" }, { id: \"do\", label: \"Do\" }], open: async (mode, args) => { box.dataset.open = JSON.stringify([mode, args]); return { thread: \"t\", rows: [] }; }, send: async () => {}, stop: async () => {}, approve: async () => {}, reset: async () => {}, setPrompt: async () => [], subscribe: () => () => { box.dataset.off = \"yes\"; } } }).destroy()", "expect": {"#box@data-off": "yes", ".k-chat": 0}}
   ],
-  "testedBy": ["tests/chatbox_test.py"]
+  "testedBy": ["tests/widgets/chatbox_test.py"]
 }

@@ -2,7 +2,7 @@
 
 Run: cd tests && python3 -m unittest side_pad_test   (needs playwright and Go)
 """
-from ui_test import Server
+from server import Server
 
 SKINS = ("classic", "soft", "dense", "ink", "geo")
 # Controls with a text label; icon-only shapes (square, circle, fab) have 0 padding by design and are left out.

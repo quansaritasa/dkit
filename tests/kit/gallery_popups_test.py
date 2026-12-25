@@ -4,7 +4,7 @@ Run: cd tests && python3 -m unittest gallery_popups_test   (needs playwright and
 """
 import unittest
 
-from ui_test import Server
+from server import Server
 
 # button id -> what must show up
 POPUPS = {
