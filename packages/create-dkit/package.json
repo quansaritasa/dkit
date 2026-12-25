@@ -1,0 +1,22 @@
+{
+  "name": "create-dkit",
+  "version": "0.1.0",
+  "description": "Start a dkit desktop app: npm create dkit@latest my-app",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/quansaritasa/dkit.git",
+    "directory": "packages/create-dkit"
+  },
+  "homepage": "https://quansaritasa.github.io/dkit/",
+  "bugs": "https://github.com/quansaritasa/dkit/issues",
+  "keywords": ["dkit", "create", "scaffold", "wails", "electron", "vite", "react", "desktop"],
+  "type": "module",
+  "bin": { "create-dkit": "index.js" },
+  "files": ["index.js", "templates", "README.md"],
+  "scripts": {
+    "prepack": "node pack.js"
+  },
+  "engines": { "node": ">=18.17" },
+  "publishConfig": { "access": "public" }
+}

@@ -2,6 +2,8 @@
    Imported unlayered in kit.css so it wins over unlayered web/md/themes/*.css by specificity (.md-view.md-editor > .md-editor). */
 .md-view.md-editor { max-width: none; width: 100%; margin: 0; padding: var(--k-s-4) var(--k-s-5); min-height: 0; border: 0; box-shadow: none; background: transparent; border-radius: 0 }
 .k-chat-bot .md-view.md-editor { padding: 0 }
+/* In a chat (a bot bubble, a kit.reply) the markdown takes the body size around it, not the md theme's 1rem, so prose, plans and bubbles read at one size. */
+:is(.k-chat-bot, .k-reply) .md-view.md-editor { font-size: inherit }
 /* An .md-view that is also a .k-bubble (a chat reply) keeps the bubble's frame: border, corners and the skin's shadow come back from the kit and skin layers. */
 .md-view.md-editor.k-bubble { border: revert-layer; border-radius: revert-layer; box-shadow: revert-layer }
 /* Under a skin, the rendered markdown's panels (code, tables, example and block cards, diagrams) take the skin's shape like a .k-card:

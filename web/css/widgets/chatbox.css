@@ -8,10 +8,11 @@
 .k-chat-bot > .md-view { white-space: normal }
 .k-chat-tool { display: flex; gap: var(--k-s-2); align-items: baseline }
 .k-chat-tool > span { min-width: 0 }
+.k-chat-log > .k-alert { font-size: inherit } /* an error line reads at the chat's body size, like the bubbles around it */
 .k-chat-failed > strong { color: var(--k-danger-text) }
 .k-chat-approval { display: flex; flex-direction: column; gap: var(--k-s-2); padding: var(--k-s-3) }
 /* The whole command is readable before it is allowed: it wraps and scrolls, never truncates. */
-.k-chat-cmd { margin: 0; max-height: 12rem; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; font-size: var(--k-fs-sm) }
+.k-chat-cmd { margin: 0; max-height: 12rem; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; font-size: var(--k-fs-md) } /* code is one step under the body text, as in a kit.reply code block */
 .k-chat-composer { align-items: flex-end }
 .k-chat-input { flex: 1; min-width: 0; min-height: 3rem; max-height: 12rem; resize: vertical }
 .k-chat-prompt { width: 100% }

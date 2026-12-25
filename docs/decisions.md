@@ -5,6 +5,15 @@ dkit follows its own `north-star.md` (from 2026-12-25), **Deciding alone** rules
 
 | Date | Decision | Reason | Rule |
 |---|---|---|---|
+| 2026-12-25 | Nav names stay: `shell` frames the page, `sidebar` is the docked side panel, `sidenav` the link list inside it, `navbar` the top bar, `drawer` the overlay panel; card is the default style and `-flush` the page-edge style for both `sidebar` and `navbar` | Every name is public and used by sibling apps; renaming breaks them for no gain, and the set already follows `k-<control>-<part|variant>` | 1, Ask-the-owner list |
+| 2026-12-25 | A right-hand docked panel is a `sidebar` variant, `k-sidebar-end`, not a new control | It is the same thing mirrored: rail, grip, flush, toggle, groups. One control means one spec and one set of rules to learn, as `drawer` does with its side modifiers | 2, 3 |
+| 2026-12-25 | The side word is `-end` (logical), not `-right` | `k-sidebar` is already built on logical properties, so the default sidebar flips in RTL; `-right` would be wrong there, and RTL is a goal. `-end` already names a variant in `k-vtable-pin-end` and `k-bubble-tip-end`. `drawer` keeps `-left`/`-right` (public names) | 1, Goal 4 |
+| 2026-12-25 | Sidebar drag, arrow keys and rail tips follow the side the page sits on, read from `direction` and `k-sidebar-end` | One rule covers end sidebars and RTL; before, an RTL sidebar dragged the wrong way | 2, 3 |
+| 2026-12-25 | The rail keeps each row's padding and icon spot, fades words with `opacity`, and animates `gap`/`padding`; labels stay in the a11y tree | Re-centring rows and clipping labels on frame one made the fold jump; the fade keeps screen-reader names | 2, 3 |
+| 2026-12-25 | `create-dkit` bundles the templates at `npm pack` time (`pack.js`), not by downloading the repo at run time | Works offline, no tar dependency, and the test checks the exact files users get | 3 |
+| 2026-12-25 | Packed templates pin the latest `v*` and `go/kitwails/v*` git tags, not the versions in the in-repo `go.mod` | The in-repo pins (v0.8.0) predate APIs the template uses; a scaffolded Wails app failed to build against them | 2 |
+| 2026-12-25 | npm packages stay unpublished until the owner says so | Publishing a public name is irreversible | Ask-the-owner list |
+| 2026-12-25 | Hero GIF pairs each skin with a different theme | Skins alone on one light theme looked near-identical at README size | 2 |
 | 2026-12-25 | `north-star.md` holds only the guiding star, goals, success and how to decide; hard decisions, code and folder rules and definition of done move to `AGENTS.md` | A north star is read before every decision, so it must stay short; rules and file lists belong with the other project rules | owner |
 | 2026-12-25 | Test helpers reach `tests/lib` through a one-line `__init__.py` per test folder, not a `-t` flag | `python3 -m unittest discover -s tests` keeps working unchanged for Makefile, CI and docs | 4 |
 | 2026-12-25 | `controls/float.js` stays flat while the rest of the layer gains feature folders | `dview` imports it by path; moving it breaks a sibling repo | Ask-the-owner list (breaks a host) |

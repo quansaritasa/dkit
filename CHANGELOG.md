@@ -7,6 +7,7 @@ All notable changes to `dkit` are documented in this file.
 - kitwails native shims (file clipboard, image clipboard, Trash, PDF export, print #12
 
 ### Added
+- `k-sidebar-end`: a sidebar docked on the far side of the page (right in LTR), with the same rail, grip, flush style and toggle. Drag, arrow keys and rail tips follow its side, in RTL too. The gallery shell demo shows one. Guarded by `tests/widgets/sidebar_end_test.py`.
 - App shell parts: nav groups that open and close (`k-sidenav-group` on a `details`, `k-sidenav-sub`), `k-sidenav-caption`, `k-sidebar-brand` and `k-sidebar-account` rows (`k-sidebar-mark`, `k-sidebar-text`), `k-sidebar-flush`, `k-navbar-flush` and the full-height `k-shell-page`. `[data-k-sidebar-toggle]` with `aria-controls` works from anywhere, such as a top bar. On the icon rail a click on a group opens the sidebar and that group, and rows keep their name for screen readers. New icons `sidebar upDown pin flask database clipboard sliders`. The gallery has a full-page demo, `gallery-app.html`. Guarded by `tests/sidebar_nav_test.py`.
 - Tab designs `k-tabs-cards`, `k-tabs-folder` and `k-tabs-soft`, and a border highlight for the current tab that goes on any design: `k-tabs-edge` (top), `k-tabs-edge-left`, `k-tabs-ring`. `--k-tab-c` sets its colour, `--k-tab-edge` its thickness. Guarded by `tests/tabs_design_test.py`.
 - `use-dkit` skill and `skills/use-dkit/dkit.py` (`inject`, `colours`, `spec`, `controls`, `check`, `serve`): put dkit into an existing app's own pages. `inject` adds the kit classes, links the kit and writes `dkit-app.css`, which gives kit controls the kit's look and leaves the app's CSS alone; `check` tests the page against the contracts and shows before, light and dark in one image. `examples/sprint-board` is a screen rebuilt from a screenshot. Guarded by `tests/use_dkit_test.py`.
@@ -51,6 +52,7 @@ All notable changes to `dkit` are documented in this file.
 
 ### Fixed
 - `kit.tree` marks a loading row `aria-busy="true"`; it was an empty value, which reads as false, so the row was neither dimmed nor announced. `kit.chart` `destroy()` also takes `k-chart` off the target.
+- `k-sidebar` folds smoothly to the icon rail: rows keep their place and the words fade, instead of rows re-centring and labels vanishing on the first frame.
 - `.k-btn-square` and `.k-btn-circle` no longer shrink in a crowded flex row (the gallery's theme toggle was squeezed to ~15px wide). The gallery navbar puts the Skin and Theme pickers side by side, each with a visible label. Guarded by `tests/btn_square_test.py`.
 - `.k-table-compact` (and so `kit.reply` tables) uses a `--k-head-h-compact` header (1.875rem, 30px; `dense` keeps `--k-h-sm`) instead of the full `--k-head-h` bar, so the header is no longer much taller than its rows; `dense` and `ink` keep the header text centred in it. Guarded by `tests/table_head_center_test.py`.
 - Table headers centre their text vertically in every skin: `.k-table th` trims its text box to cap height and baseline (`text-box`), and `ink` balances its thick double rule. Guarded by `tests/table_head_center_test.py`.

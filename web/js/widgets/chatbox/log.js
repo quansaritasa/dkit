@@ -79,7 +79,7 @@ export function chatLog(node, { onApprove, onLink, empty }) {
     if (m.role === "user") push(el("div", { className: "k-bubble k-bubble-me k-chat-user", textContent: m.text }));
     else if (m.role === "bot") { delta(m.text); endReply(); }
     else if (m.role === "tool") {
-      const line = el("div", { className: "k-chat-tool k-small k-muted" }, el("strong", { textContent: m.name }), el("span", { className: "k-truncate", textContent: m.text, title: m.text }));
+      const line = el("div", { className: "k-chat-tool k-muted" }, el("strong", { textContent: m.name }), el("span", { className: "k-truncate", textContent: m.text, title: m.text }));
       if (m.id) tools.set(m.id, line);
       push(line);
     } else if (m.role === "approval") approval(m);

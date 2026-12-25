@@ -31,11 +31,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # create-dkit pins the latest release tags
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
       - name: Electron host tests
         run: node --test hosts/electron/test/*.test.cjs
+      - name: create-dkit scaffolder tests
+        run: node --test packages/create-dkit/test/*.test.mjs
       - name: Verify SSR import safety
         run: node -e "import('./web/kit.js').then(k => { if (!k.el) process.exit(1); })"
       - name: Build Vite + React template

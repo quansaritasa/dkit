@@ -3,6 +3,9 @@
 // sidebar(root, collapsed?) -> collapsed state. Omit `collapsed` to toggle. Any [data-k-sidebar-toggle] click toggles the .k-sidebar its
 // aria-controls names, so the button can sit in a top bar; without aria-controls, the .k-sidebar it is in.
 // Groups are <details class="k-sidenav-group">: on the icon rail a click on one opens the sidebar and that group.
+// .k-sidebar-end docks it on the far side (right in LTR); drag, arrows and rail tips follow the side the content is on.
+// true when the page content is to the right of the sidebar: a start sidebar in LTR, an end one in RTL
+const facesRight = (root) => (getComputedStyle(root).direction === "rtl") === root.classList.contains("k-sidebar-end");
 const target = (t) => (t.hasAttribute("aria-controls") ? document.getElementById(t.getAttribute("aria-controls")) : t.closest(".k-sidebar"));
 
 export function sidebar(root, collapsed = !root.hasAttribute("data-collapsed")) {
@@ -11,7 +14,7 @@ export function sidebar(root, collapsed = !root.hasAttribute("data-collapsed")) 
   root.querySelectorAll(".k-sidenav-item, .k-sidebar-account").forEach((a) => {
     const label = a.querySelector(".k-sidenav-label, .k-sidebar-text > :first-child");
     if (!label) return;
-    if (collapsed) { a.dataset.tip = label.textContent; a.dataset.tipPos = "right"; } else { delete a.dataset.tip; delete a.dataset.tipPos; }
+    if (collapsed) { a.dataset.tip = label.textContent; a.dataset.tipPos = facesRight(root) ? "right" : "left"; } else { delete a.dataset.tip; delete a.dataset.tipPos; }
   });
   return collapsed;
 }
@@ -36,7 +39,7 @@ if (typeof document !== "undefined") {
     const grip = e.target instanceof Element ? e.target.closest(".k-sidebar-grip") : null;
     const root = grip && grip.closest(".k-sidebar");
     if (!root || e.button) return;
-    const left = root.getBoundingClientRect().left, r = remPx();
+    const box = root.getBoundingClientRect(), r = remPx(), right = facesRight(root);
     let raw = 0, moved = false;
     grip.setPointerCapture(e.pointerId);
     root.toggleAttribute("data-resizing", true);
@@ -45,7 +48,7 @@ if (typeof document !== "undefined") {
       root.removeAttribute("data-resizing");
       if (commit && moved && raw < MIN * 0.7) sidebar(root, true);
     };
-    grip.onpointermove = (m) => { moved = true; raw = (m.clientX - left) / r; setW(root, raw); };
+    grip.onpointermove = (m) => { moved = true; raw = (right ? m.clientX - box.left : box.right - m.clientX) / r; setW(root, raw); };
     grip.onpointerup = () => end(true);
     grip.onpointercancel = grip.onlostpointercapture = () => end(false);
   });
@@ -59,7 +62,7 @@ if (typeof document !== "undefined") {
     const root = e.target instanceof Element ? e.target.closest(".k-sidebar-grip")?.closest(".k-sidebar") : null;
     if (!root) return;
     if (e.key === "Enter") return sidebar(root);
-    const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+    const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key] * (facesRight(root) ? 1 : -1);
     if (!d) return;
     e.preventDefault();
     setW(root, root.getBoundingClientRect().width / remPx() + d);

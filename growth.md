@@ -28,9 +28,10 @@ Measure the size and RAM numbers on a real demo app before publishing them.
 ## Quick wins (one day)
 
 - [x] Repo description and topics: `electron`, `wails`, `tauri`, `ui-kit`, `desktop`, `go`, `css`
-- [ ] README hero GIF: one app switching through 5 skins in 5 seconds
+- [x] README hero GIF: one app switching through 5 skins in 5 seconds (`scripts/hero_gif.py`)
 - [x] Badges: Go reference, CI, license (npm badge once `@quansaritasa/dkit` is published)
-- [ ] `npm create dkit@latest` scaffolder: under a minute from discovery to running app
+- [ ] `npm create dkit@latest` scaffolder: under a minute from discovery to running app. Built in
+  `packages/create-dkit/`; waits for `create-dkit`, `@quansaritasa/dkit` and `@quansaritasa/dkit-electron` on npm
 - [x] One-line CDN `<link>` / `<script>` in the README (jsDelivr from GitHub tags; npm CDN once published)
 
 ## The demo that makes it trend
@@ -52,7 +53,7 @@ Measure the size and RAM numbers on a real demo app before publishing them.
 
 | Channel | How |
 |---|---|
-| Packages | npm (done) · Go module (done) · crates.io for the Tauri host |
+| Packages | npm (packages ready, not published) · Go module (done) · crates.io for the Tauri host |
 | Awesome lists | awesome-wails, awesome-tauri, awesome-electron, awesome-go |
 | Agents | package `skills/` as a Claude Code plugin and a Codex `AGENTS.md`, so "port my app to dkit" works from any agent |
 

@@ -4,7 +4,7 @@
   "api": "kit.sidebar",
   "level": "core",
   "source": "html",
-  "about": "Collapsible left navigation. A [data-k-sidebar-toggle] inside it, or anywhere with aria-controls set to its id, flips it to an icon rail; the optional grip resizes it.",
+  "about": "Collapsible side navigation, docked at the start (left) or, with k-sidebar-end, at the end (right). A [data-k-sidebar-toggle] inside it, or anywhere with aria-controls set to its id, flips it to an icon rail; the optional grip resizes it.",
   "functions": [
     {"name": "sidebar", "ts": "export function sidebar(root: Element, collapsed?: boolean): boolean;", "args": [{"name": "root", "type": "element"}, {"name": "collapsed", "type": "boolean", "optional": true}], "returns": "boolean", "doc": "collapse, expand, or toggle when the second argument is left out"}
   ],
@@ -21,14 +21,15 @@
     {"part": "k-sidebar-text", "in": ["k-sidebar-brand", "k-sidebar-account"], "doc": "strong for the name, small for the line under it"}
   ],
   "variants": {
-    "k-sidebar-flush": "part of the page instead of a card: no frame, one line on the inner edge"
+    "k-sidebar-flush": "part of the page instead of a card: no frame, one line on the inner edge",
+    "k-sidebar-end": "docked on the far side of the content (right in LTR, left in RTL); grip, line and rail tips move to its inner edge"
   },
   "states": {
     "k-sidebar": {"data-collapsed": {"type": "flag", "doc": "icon rail"}, "data-resizing": {"type": "flag", "doc": "the grip is being dragged"}},
     "k-sidebar-account": {"aria-expanded": {"type": "boolean", "doc": "its menu is open"}}
   },
   "keys": {
-    "k-sidebar-grip": {"ArrowLeft": "1rem narrower", "ArrowRight": "1rem wider", "Enter": "collapse"}
+    "k-sidebar-grip": {"ArrowLeft": "1rem narrower (wider on k-sidebar-end)", "ArrowRight": "1rem wider (narrower on k-sidebar-end)", "Enter": "collapse"}
   },
   "tokens": {
     "--k-sidebar-w": {"doc": "open width"},
@@ -45,6 +46,7 @@
     {"title": "drag resizes", "steps": [["drag", ".k-sidebar-grip", 40, 0]], "expect": {".k-sidebar[style*=\"--k-sidebar-w\"]": 1}},
     {"title": "ArrowRight by 1rem", "html": "<aside class=\"k-sidebar\" style=\"--k-sidebar-w: 15rem\"><div class=\"k-sidebar-head\"><span class=\"k-sidebar-title\">dkit</span><button type=\"button\" class=\"k-btn\" data-k-sidebar-toggle aria-expanded=\"true\">Menu</button></div><nav class=\"k-sidenav\"><a class=\"k-sidenav-item\" href=\"#a\"><span class=\"k-icon\"></span><span class=\"k-sidenav-label\">Runs</span></a></nav><div class=\"k-sidebar-grip\" role=\"separator\" aria-orientation=\"vertical\" aria-label=\"Resize\" tabindex=\"0\"></div></aside>", "steps": [["press", ".k-sidebar-grip", "ArrowRight"]], "expect": {".k-sidebar[style*=\"--k-sidebar-w: 16rem\"], .k-sidebar[style*=\"--k-sidebar-w:16rem\"]": 1}},
     {"title": "ArrowLeft by 1rem", "html": "<aside class=\"k-sidebar\" style=\"--k-sidebar-w: 15rem\"><div class=\"k-sidebar-head\"><span class=\"k-sidebar-title\">dkit</span><button type=\"button\" class=\"k-btn\" data-k-sidebar-toggle aria-expanded=\"true\">Menu</button></div><nav class=\"k-sidenav\"><a class=\"k-sidenav-item\" href=\"#a\"><span class=\"k-icon\"></span><span class=\"k-sidenav-label\">Runs</span></a></nav><div class=\"k-sidebar-grip\" role=\"separator\" aria-orientation=\"vertical\" aria-label=\"Resize\" tabindex=\"0\"></div></aside>", "steps": [["press", ".k-sidebar-grip", "ArrowLeft"]], "expect": {".k-sidebar[style*=\"--k-sidebar-w: 14rem\"], .k-sidebar[style*=\"--k-sidebar-w:14rem\"]": 1}},
+    {"title": "ArrowLeft widens an end sidebar", "html": "<aside class=\"k-sidebar k-sidebar-end\" style=\"--k-sidebar-w: 15rem\"><nav class=\"k-sidenav\"><a class=\"k-sidenav-item\" href=\"#a\"><span class=\"k-icon\"></span><span class=\"k-sidenav-label\">Runs</span></a></nav><div class=\"k-sidebar-grip\" role=\"separator\" aria-orientation=\"vertical\" aria-label=\"Resize\" tabindex=\"0\"></div></aside>", "steps": [["press", ".k-sidebar-grip", "ArrowLeft"]], "expect": {".k-sidebar[style*=\"--k-sidebar-w: 16rem\"], .k-sidebar[style*=\"--k-sidebar-w:16rem\"]": 1}},
     {"title": "an outside toggle collapses", "example": 1, "steps": [["click", "#out"]], "expect": {"#nav[data-collapsed]": 1, "#out@aria-expanded": "false"}},
     {"title": "a group on the rail opens the sidebar", "example": 1, "steps": [["click", "#out"], ["click", "summary"]], "expect": {"#nav[data-collapsed]": 0, ".k-sidenav-group[open]": 1}}
   ]

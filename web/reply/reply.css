@@ -6,7 +6,10 @@
 .k-reply-md > :last-child { margin-bottom: 0 }
 .k-reply-head { display: flex; flex-direction: column; gap: var(--k-s-1); align-self: stretch; padding: var(--k-s-3) var(--k-s-4); border-radius: var(--k-r-lg); background: var(--k-sunken); box-shadow: inset 0 0 0 1px var(--k-line), var(--k-shadow-sm) } /* panel shadow, like k-card and k-tasks */
 .k-reply-chips { flex-wrap: wrap }
-.k-reply-summary { font-size: var(--k-fs-sm); color: var(--k-accent-text) }
+.k-reply-summary { color: var(--k-accent-text) } /* body size, like the prose and plan below it; the chips above stay the small meta size */
+/* one body size for every block: table cells match the prose (heads stay small caps); code is a step down, as mono reads larger */
+.k-reply .k-table { font-size: inherit }
+.k-reply .k-log { font-size: var(--k-fs-md) }
 .k-reply-code { position: relative; max-width: 100% }
 .k-reply-code > pre { margin: 0 }
 .k-reply-copy { position: absolute; top: var(--k-s-1); right: var(--k-s-1); opacity: 0; background: var(--k-surface) }

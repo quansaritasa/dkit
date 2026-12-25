@@ -81,7 +81,8 @@
 [data-skin="geo"] :is(.k-sidebar-brand, .k-sidebar-account, .k-sidebar-mark) { border-radius: 0; clip-path: var(--k-clip) }
 [data-skin="geo"] .k-sidebar-grip:is(:hover, :focus-visible)::after, [data-skin="geo"] .k-sidebar[data-resizing] .k-sidebar-grip::after { background: var(--k-geo-c); box-shadow: 0 0 .5rem var(--k-geo-c) }
 /* data grid (vtable) and table rows: outline frame, cyan mono caps header, hairline rows, cyan hover/selection */
-[data-skin="geo"] :is(.k-log, .k-reply-head) { border: 0; border-radius: 0; box-shadow: inset 0 0 0 1px var(--k-border), inset 0 0 .5rem color-mix(in srgb, var(--k-geo-c) 30%, transparent) }
+[data-skin="geo"] :is(.k-log, .k-reply-head) { border: 0; border-radius: 0; clip-path: var(--k-clip); box-shadow: inset 0 0 0 1px var(--k-border), inset 0 0 .5rem color-mix(in srgb, var(--k-geo-c) 30%, transparent) }
+[data-skin="geo"] .k-reply-plan .k-task { font-family: inherit; letter-spacing: normal } /* in a reply the plan reads in the body font, like the summary and table beside it: geo's mono steps looked a size larger at the same px */
 [data-skin="geo"] :is(.k-vtable, .k-table-wrap) { border-radius: 0; clip-path: var(--k-clip); border-color: var(--k-border); box-shadow: inset 0 0 .5rem color-mix(in srgb, var(--k-geo-c) 30%, transparent) }
 [data-skin="geo"] .k-vtable { background-color: color-mix(in srgb, var(--k-surface) 90%, transparent) }
 [data-skin="geo"] .k-vtable-th { color: var(--k-geo-c); font-family: var(--k-mono); letter-spacing: .12em; font-weight: 600 }
@@ -95,14 +96,16 @@
 [data-skin="geo"] .k-table td { border-bottom-color: var(--k-line) }
 [data-skin="geo"] .k-table-striped tbody tr:nth-child(even) td { background: color-mix(in srgb, var(--k-geo-c) 5%, transparent) }
 /* chamfer edge: clip-path removes the border on the two cut corners, so each gets a diagonal line (top-left, bottom-right), coloured by --k-edge-c. Frames that do not scroll: absolute. The table wrap scrolls: sticky, so the lines stay on the frame */
-[data-skin="geo"] :is(.k-vtable, .k-table-wrap, .k-stat, .k-filter, .k-fieldset, .k-dropzone-thumb, .k-bubble:not(.k-bubble-typing))::before,
-[data-skin="geo"] :is(.k-vtable, .k-table-wrap, .k-stat, .k-filter, .k-fieldset, .k-dropzone-thumb, .k-bubble:not(.k-bubble-typing))::after {
+[data-skin="geo"] :is(.k-vtable, .k-table-wrap, .k-log, .k-reply-head, .k-stat, .k-filter, .k-fieldset, .k-dropzone-thumb, .k-bubble:not(.k-bubble-typing))::before,
+[data-skin="geo"] :is(.k-vtable, .k-table-wrap, .k-log, .k-reply-head, .k-stat, .k-filter, .k-fieldset, .k-dropzone-thumb, .k-bubble:not(.k-bubble-typing))::after {
   --k-edge: calc(var(--k-cut) - var(--k-bw)); content: ""; display: block; width: var(--k-edge); height: var(--k-edge); pointer-events: none; z-index: 5;
   background: linear-gradient(to top left, transparent calc(50% - .5px), var(--k-edge-c, var(--k-border)) calc(50% - .5px) calc(50% + .5px), transparent calc(50% + .5px));
 }
-[data-skin="geo"] :is(.k-vtable, .k-stat, .k-filter, .k-fieldset, .k-dropzone-thumb, .k-bubble) { position: relative }
-[data-skin="geo"] :is(.k-vtable, .k-stat, .k-filter, .k-fieldset, .k-dropzone-thumb, .k-bubble)::before { position: absolute; top: 0; left: 0 }
-[data-skin="geo"] :is(.k-vtable, .k-stat, .k-filter, .k-fieldset, .k-dropzone-thumb, .k-bubble:not(.k-bubble-typing))::after { position: absolute; bottom: 0; right: 0 }
+[data-skin="geo"] :is(.k-vtable, .k-reply-head, .k-log, .k-stat, .k-filter, .k-fieldset, .k-dropzone-thumb, .k-bubble) { position: relative }
+[data-skin="geo"] :is(.k-vtable, .k-reply-head, .k-log, .k-stat, .k-filter, .k-fieldset, .k-dropzone-thumb, .k-bubble)::before { position: absolute; top: 0; left: 0 }
+[data-skin="geo"] :is(.k-vtable, .k-reply-head, .k-log, .k-stat, .k-filter, .k-fieldset, .k-dropzone-thumb, .k-bubble:not(.k-bubble-typing))::after { position: absolute; bottom: 0; right: 0 }
+[data-skin="geo"] :is(.k-log, .k-reply-head)::before { top: var(--k-bw); left: var(--k-bw) } /* framed by an inset ring, not a border: step in by its width, as a bordered frame does */
+[data-skin="geo"] :is(.k-log, .k-reply-head)::after { bottom: var(--k-bw); right: var(--k-bw) }
 [data-skin="geo"] .k-bubble::before { display: block; background-color: transparent; border: 0; border-radius: 0; transform: none }
 [data-skin="geo"] .k-bubble { --k-edge-c: var(--k-bubble-line) }
 [data-skin="geo"] .k-table-wrap::before { position: sticky; top: 0; left: 0; margin-bottom: calc(var(--k-edge) * -1) }

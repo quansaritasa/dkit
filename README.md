@@ -6,6 +6,8 @@
 
 **Live demo: <https://quansaritasa.github.io/dkit/>**
 
+![One page switching through the classic, geo, soft, dense, ink and wire skins](docs/media/hero.gif)
+
 A desktop UI kit in plain CSS and JavaScript: themes, controls, effects and SVG charts, with no framework and no build step. One page runs unchanged on **Wails (Go)**, **Electron**, **Tauri (Rust)** and a plain browser dev server.
 
 ## Demo
@@ -44,6 +46,10 @@ Without `data-skin` nothing changes. The gallery has a classic/geo switch in its
 
 ## Quick start
 
+```sh
+npm create dkit@latest my-app     # once create-dkit is on npm; until then copy a template below
+```
+
 | Runtime | Start from | Run |
 |---|---|---|
 | Wails / Go | `templates/wails/` | `go run ./cmd/web` (browser) or `cd desktop && go run .` |
@@ -72,7 +78,7 @@ No install, straight from a CDN (any page, no host):
 </script>
 ```
 
-Packages:
+Packages (the npm ones are not published yet):
 
 | Package | Name |
 |---|---|
@@ -85,6 +91,7 @@ Packages:
 
 | Path | What |
 |---|---|
+| `packages/create-dkit/` | `npm create dkit` scaffolder |
 | `web/` | The kit: `kit.css`, `kit.js`, layered `css/` and `js/` |
 | `web/md/`, `web/inspector/`, `web/color/`, `web/qr/` | Vendored packs. Fix upstream, never edit here |
 | `go/kit/`, `go/kitwails/` | Go router, dev server, and Wails v3 window |

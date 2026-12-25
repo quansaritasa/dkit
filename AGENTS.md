@@ -59,7 +59,7 @@ Structure is grouped, never flat: a reader finds code by meaning, from the folde
 
 | Rule | Detail |
 |---|---|
-| Layer, then feature | Top level by layer (`web/css`, `web/js/base`, `web/js/controls`, `web/js/services`, `web/js/widgets`, `web/spec/<layer>`, `go/<package>`, `hosts/<host>`, `templates/<host>`). Inside a layer, by feature. |
+| Layer, then feature | Top level by layer (`web/css`, `web/js/base`, `web/js/controls`, `web/js/services`, `web/js/widgets`, `web/spec/<layer>`, `go/<package>`, `hosts/<host>`, `templates/<host>`, `packages/<name>`). Inside a layer, by feature. |
 | **15 files max** per folder | At most 15 source files, control specs included, directly in one folder. Go `_test.go` files sit next to their code and do not count. Past 15, group by feature into subfolders. |
 | Feature folder at 3 files | A feature with 3+ files (code, CSS, parts) gets its own folder named after it, as `widgets/chart/`, `widgets/vtable/` do. 1–2 files stay as flat files in the layer. |
 | One name per feature | A feature keeps one name across layers: `widgets/tree/`, `css/tree.css` (or `css/tree/`), `tests/widgets/tree_test.py`, `web/spec/widgets/tree.kit.json`. |

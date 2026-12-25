@@ -29,6 +29,7 @@ test:
 	go test -race ./...
 	cd go/kitwails && go test -race ./...
 	node --test hosts/electron/test/*.test.cjs
+	node --test packages/create-dkit/test/*.test.mjs
 	cd hosts/tauri && cargo test
 	python3 -m unittest discover -s tests -p "*_test.py"
 
