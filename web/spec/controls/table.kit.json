@@ -32,6 +32,9 @@
     "th": {"aria-sort": {"type": "enum", "values": ["none", "ascending", "descending"], "doc": "how the column is sorted"}},
     "tr": {"aria-selected": {"type": "boolean", "doc": "tinted row, set by the app"}}
   },
+  "events": {
+    "sort": {"on": "k-table", "detail": {"object": {"column": {"type": "number"}, "direction": {"type": {"enum": ["ascending", "descending", "none"]}}}}, "bubbles": true, "doc": "a header was activated: the index of its column, and how it now sorts"}
+  },
   "keys": {
     "th": {"Enter": "sort", "Space": "sort"}
   },
@@ -44,7 +47,7 @@
     {"title": "HTML", "html": "<div class=\"k-table-wrap\"><table class=\"k-table k-table-striped\"><thead><tr><th>Name</th></tr></thead><tbody><tr aria-selected=\"true\"><td>Ada</td></tr></tbody></table></div>"}
   ],
   "checks": [
-    {"title": "Enter sorts descending", "steps": [["press", "th:nth-child(2)", "Enter"]], "expect": {"th:nth-child(2)@aria-sort": "descending", "tbody tr:first-child td@.textContent": "Bob"}},
+    {"title": "Enter sorts descending", "steps": [["press", "th:nth-child(2)", "Enter"]], "expect": {"th:nth-child(2)@aria-sort": "descending", "tbody tr:first-child td@.textContent": "Bob"}, "fires": {"event": "sort", "detail": {"column": 1, "direction": "descending"}}},
     {"title": "Space twice sorts ascending", "steps": [["press", "th", "Space"], ["press", "th", "Space"]], "expect": {"th@aria-sort": "ascending", "tbody tr:first-child td@.textContent": "Ada"}},
     {"title": "look words and onRow", "js": "kit.table([{ key: \"n\", label: \"Name\" }], [{ n: \"Ada\" }], { variants: \"striped compact\", onRow: (r) => { box.dataset.row = r.n; } })", "steps": [["click", "tbody tr"]], "expect": {".k-table-striped.k-table-compact": 1, "#box@data-row": "Ada"}}
   ]

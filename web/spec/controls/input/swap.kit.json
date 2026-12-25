@@ -14,12 +14,12 @@
     "k-swap": {"aria-pressed": {"type": "boolean", "doc": "shows k-swap-on"}}
   },
   "events": {
-    "change": {"on": "k-swap", "detail": null, "bubbles": true, "doc": "read aria-pressed"}
+    "change": {"on": "k-swap", "detail": "boolean", "bubbles": true, "doc": "whether it is on, as in aria-pressed"}
   },
   "examples": [
     {"title": "Basic", "html": "<button type=\"button\" class=\"k-swap k-btn k-btn-square\" aria-label=\"Play or pause\" aria-pressed=\"false\"><span class=\"k-swap-off\">▶</span><span class=\"k-swap-on\">⏸</span></button>"}
   ],
   "checks": [
-    {"title": "a click swaps", "steps": [["click", ".k-swap"]], "expect": {".k-swap@aria-pressed": "true"}, "fires": {"event": "change"}}
+    {"title": "a click swaps", "steps": [["click", ".k-swap"]], "expect": {".k-swap@aria-pressed": "true"}, "fires": {"event": "change", "detail": true}}
   ]
 }

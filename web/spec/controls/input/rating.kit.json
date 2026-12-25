@@ -28,7 +28,7 @@
     "k-rating-star": {":checked": {"doc": "the chosen star"}, ":disabled": {"doc": "cannot be changed"}}
   },
   "events": {
-    "change": {"on": "k-rating-star", "native": true, "detail": null, "bubbles": true, "doc": "read .value on the k-rating"}
+    "change": {"on": "k-rating", "detail": "number", "bubbles": true, "doc": "the new value; also in .value"}
   },
   "keys": {
     "k-rating-star": {"ArrowRight": "one more", "ArrowLeft": "one less"}
@@ -41,7 +41,7 @@
     {"title": "Basic", "js": "kit.rating({ value: 3 })"}
   ],
   "checks": [
-    {"title": "ArrowRight adds one", "steps": [["press", ".k-rating-star:checked", "ArrowRight"]], "expect": {".k-rating@.value": 4}, "fires": {"event": "change"}},
+    {"title": "ArrowRight adds one", "steps": [["press", ".k-rating-star:checked", "ArrowRight"]], "expect": {".k-rating@.value": 4}, "fires": {"event": "change", "detail": 4}},
     {"title": "ArrowLeft takes one", "steps": [["press", ".k-rating-star:checked", "ArrowLeft"]], "expect": {".k-rating@.value": 2}},
     {"title": "stars can be disabled", "steps": [["eval", ".k-rating-star", "n.disabled = true"]], "expect": {".k-rating-star:disabled": 1}},
     {"title": "name, max, size, label and onChange", "js": "kit.rating({ name: \"stars\", max: 3, size: \"lg\", label: \"Score\", onChange: (v) => { box.dataset.n = JSON.stringify(v); } })", "steps": [["click", ".k-rating-star:nth-child(2)"]], "expect": {".k-rating-lg[aria-label=\"Score\"] [name=\"stars\"]": 3, "#box@data-n": "2"}}

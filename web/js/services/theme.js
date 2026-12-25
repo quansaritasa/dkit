@@ -1,5 +1,6 @@
 // theme.js — theme list, get/set/next, switch button; applies the saved or system theme on load.
 import { btn, icon } from "../base/dom.js";
+import { t } from "../base/text.js";
 
 const THEME_KEY = "kit-theme";
 
@@ -32,7 +33,7 @@ export const theme = {
   },
   next() { const list = themeList(); theme.set(list[(list.indexOf(theme.get()) + 1) % list.length]); },
   button(props) {
-    const b = btn("square flat", null, null, { ariaLabel: "Switch theme", title: "Switch theme", ...props });
+    const b = btn("square flat", null, null, { ariaLabel: t("switchTheme"), title: t("switchTheme"), ...props });
     paintThemeBtn(b);
     b.onclick = theme.next;
     themeBtns.add(new WeakRef(b));

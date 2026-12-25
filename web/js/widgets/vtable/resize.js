@@ -1,5 +1,6 @@
 // vtable-resize.js — drag (or Left/Right on the focused grip) to resize a column. Widths are stored in rem, so they scale with zoom.
 import { el } from "../../base/dom.js";
+import { t } from "../../base/text.js";
 
 const MIN = 3; // rem
 const STEP = 1; // rem per arrow key
@@ -8,7 +9,7 @@ export function resizable(ctx) {
   const remPx = () => parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
   ctx.head.querySelectorAll(".k-vtable-th").forEach((th, i) => {
     if (ctx.cols[i].fixed) return;
-    const grip = el("span", { className: "k-vtable-grip", attrs: { role: "separator", "aria-orientation": "vertical", "aria-label": "Resize column", tabindex: "0" } });
+    const grip = el("span", { className: "k-vtable-grip", attrs: { role: "separator", "aria-orientation": "vertical", "aria-label": t("resizeColumn"), tabindex: "0" } });
     const set = (rem) => ctx.setWidth(i, Math.max(MIN, rem));
     grip.addEventListener("pointerdown", (e) => {
       e.preventDefault();

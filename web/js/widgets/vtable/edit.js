@@ -21,6 +21,7 @@ export function editable(ctx) {
       if (e.key === "Enter") end(true, true);
       else if (e.key === "Escape") end(false, true);
     });
+    input.addEventListener("change", (e) => e.stopPropagation());
     input.addEventListener("blur", () => end(true, false));
   }
 

@@ -40,6 +40,11 @@ export function caret(open?: boolean): HTMLSpanElement;
 export function busy<T>(button: HTMLElement, promise: Promise<T>): Promise<T>;
 export function copyBtn(label: string, getText: string | (() => string), props?: ElProps): HTMLButtonElement;
 
+// ---------- Words ----------
+export type TextKey = "ok" | "cancel" | "close" | "done" | "open" | "previous" | "next" | "remove" | "maximize" | "restore" | "copied" | "copyFailed" | "switchTheme" | "search" | "searchName" | "noMatch" | "select" | "clearAll" | "more" | "pages" | "rating" | "stars" | "pickDate" | "pickRange" | "today" | "shortcuts" | "showShortcuts" | "general" | "thenKey" | "command" | "openPalette" | "recent" | "typing" | "resizeDrawer" | "settings" | "searchSettings" | "resizeColumn" | "selectRow" | "selectAllRows" | "table" | "series" | "value" | "total" | "chart" | "trend" | "noTrend" | "when" | "then" | "toggleBranches" | "addBelow" | "addBranch" | "removeBranch" | "fileType" | "fileSize" | "fileCount" | "fileCountOne";
+/** Reword or translate what the controls show and read out; call it before building them. Returns every word. */
+export function text(words?: Partial<Record<TextKey, string>>): Record<TextKey, string>;
+
 // ---------- Format & Store ----------
 export function fmtDur(sec: number): string;
 export function fmtNum(n: number, opts?: Intl.NumberFormatOptions): string;
@@ -136,7 +141,7 @@ export function contextMenu<T = unknown, E extends HTMLElement = HTMLElement>(ta
 
 export function popover(anchor: Element, content: Child, opts?: { align?: "start" | "end"; onClose?: () => void; focusInput?: boolean; label?: string }): () => void;
 
-export type PickerOption<T = string> = T | { label: string; value: T };
+export type PickerOption<T = string> = T | { label: string; value: T; disabled?: boolean };
 export interface PickerOptions<T = string> {
   options?: PickerOption<T>[];
   value?: T | null;
@@ -144,10 +149,11 @@ export interface PickerOptions<T = string> {
   placeholder?: string;
   label?: string;
   className?: string;
+  disabled?: boolean;
   onChange?: (value: T | null) => void;
 }
-export function combobox<T = string>(opts?: PickerOptions<T>): HTMLDivElement & { value: T | null };
-export function combochip<T = string>(opts?: Omit<PickerOptions<T>, "value" | "onChange"> & { value?: T[]; onChange?: (value: T[]) => void }): HTMLDivElement & { value: T[] };
+export function combobox<T = string>(opts?: PickerOptions<T>): HTMLDivElement & { value: T | null; disabled: boolean };
+export function combochip<T = string>(opts?: Omit<PickerOptions<T>, "value" | "onChange"> & { value?: T[]; onChange?: (value: T[]) => void }): HTMLDivElement & { value: T[]; disabled: boolean };
 
 export interface FilterGroup {
   id: string;
@@ -171,7 +177,7 @@ export interface TableColumn<R = Record<string, unknown>> {
   format?: (value: unknown, row: R) => string | Node;
 }
 export function table<R extends object = Record<string, unknown>>(columns: TableColumn<R>[], rows: R[], opts?: { variants?: string; sortable?: boolean; onRow?: (row: R, tr: HTMLTableRowElement) => void }): HTMLDivElement;
-export function pagination(opts?: { pages?: number; page?: number; onChange?: (page: number) => void }): HTMLElement;
+export function pagination(opts?: { pages?: number; page?: number; onChange?: (page: number) => void }): HTMLElement & { value: number };
 export function rating(opts?: { name?: string; max?: number; value?: number; size?: "" | "sm" | "lg"; label?: string; onChange?: (value: number) => void }): HTMLDivElement & { value: number };
 export function avatar(opts?: { name?: string; src?: string; size?: "" | "sm" | "lg" | "xl"; presence?: "" | "online" | "busy" | "away" | "offline"; square?: boolean }): HTMLSpanElement;
 export function bubble(opts?: { text?: string; me?: boolean; tip?: "" | "top" | "bottom" | "left" | "right"; at?: string | number; end?: boolean; typing?: boolean | number; delay?: number }): HTMLDivElement & { say(text: string): void; cancel(): void };
@@ -202,8 +208,8 @@ export interface CalendarOptions {
   onChange?: (value: string | [string, string | null] | null) => void;
 }
 export function calendar(opts?: CalendarOptions): HTMLDivElement & { value: string | [string, string | null] | null };
-export function datepicker(opts?: Omit<CalendarOptions, "range" | "value" | "onChange"> & { value?: string | null; placeholder?: string; label?: string; onChange?: (value: string | null) => void }): HTMLDivElement & { value: string | null };
-export function daterange(opts?: Omit<CalendarOptions, "range" | "value" | "onChange"> & { value?: [string, string] | null; placeholder?: string; label?: string; onChange?: (value: [string, string] | null) => void }): HTMLDivElement & { value: [string, string] | null };
+export function datepicker(opts?: Omit<CalendarOptions, "range" | "value" | "disabled" | "onChange"> & { disabled?: boolean | DateDisabledRule | DateDisabledRule[]; value?: string | null; placeholder?: string; label?: string; onChange?: (value: string | null) => void }): HTMLDivElement & { value: string | null; disabled: boolean };
+export function daterange(opts?: Omit<CalendarOptions, "range" | "value" | "disabled" | "onChange"> & { disabled?: boolean | DateDisabledRule | DateDisabledRule[]; value?: [string, string] | null; placeholder?: string; label?: string; onChange?: (value: [string, string] | null) => void }): HTMLDivElement & { value: [string, string] | null; disabled: boolean };
 
 export interface WinHandle {
   el: HTMLDivElement;
@@ -238,6 +244,7 @@ export interface VTableColumn<R = Record<string, unknown>> {
 }
 export interface VTableElement<R = Record<string, unknown>> extends HTMLDivElement {
   rows: R[];
+  value?: R[];
   setRows(rows: R[]): void;
   scrollToIndex(i: number): void;
   columnWidths(): number[];
@@ -261,6 +268,7 @@ export interface TreeNode {
   lazy?: boolean;
 }
 export interface TreeElement extends HTMLDivElement {
+  value: string | null;
   setNodes(nodes: TreeNode[]): void;
   select(id: string, reveal?: boolean): void;
   expand(id: string): Promise<void> | false;
@@ -283,7 +291,7 @@ export interface DecisionNode {
   [key: string]: unknown;
 }
 export interface DecisionField { key: string; label: string; hint?: string; grow?: number }
-export function decisiontree(nodes?: DecisionNode[], opts?: { whenLabel?: string; thenLabel?: string; fields?: DecisionField[]; maxDepth?: number; onChange?: (nodes: DecisionNode[]) => void }): HTMLDivElement & { value(): DecisionNode[]; setNodes(nodes: DecisionNode[]): void };
+export function decisiontree(nodes?: DecisionNode[], opts?: { whenLabel?: string; thenLabel?: string; fields?: DecisionField[]; maxDepth?: number; onChange?: (nodes: DecisionNode[]) => void }): HTMLDivElement & { value: DecisionNode[]; setNodes(nodes: DecisionNode[]): void };
 
 export function folderpicker(opts?: { title?: string; exclude?: string[]; git?: boolean }): Promise<string | null>;
 export function pickFolder(opts?: { title?: string; path?: string }): Promise<string | null>;

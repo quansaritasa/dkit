@@ -1,14 +1,15 @@
 // rating.js — star rating.
-import { el, mods } from "../base/dom.js";
+import { el, fire, mods } from "../base/dom.js";
+import { t } from "../base/text.js";
 
 // ---------- Rating ----------
-// rating({ name, max: 5, value, size: "sm" | "lg", onChange }) -> <div class="k-rating"> with .value
+// rating({ name, max: 5, value, size: "sm" | "lg", onChange }) -> <div class="k-rating"> with .value; fires "change" with it in detail
 let ratingUid = 0;
-export function rating({ name = "k-rating-" + (++ratingUid), max = 5, value = 0, size = "", label = "Rating", onChange } = {}) {
+export function rating({ name = "k-rating-" + (++ratingUid), max = 5, value = 0, size = "", label = t("rating"), onChange } = {}) {
   const box = el("div", { className: mods("k-rating", size), role: "radiogroup", ariaLabel: label });
   for (let i = 1; i <= max; i++) {
-    const r = el("input", { type: "radio", name, className: "k-rating-star", value: String(i), ariaLabel: i + " of " + max, checked: i === value });
-    r.onchange = () => onChange && onChange(i);
+    const r = el("input", { type: "radio", name, className: "k-rating-star", value: String(i), ariaLabel: t("stars", { n: i, max }), checked: i === value });
+    r.onchange = (e) => { e.stopPropagation(); fire(box, "change", i); onChange && onChange(i); }; // one event, from the control, not the star
     box.append(r);
   }
   Object.defineProperty(box, "value", {

@@ -1,5 +1,6 @@
 // bubble.js — chat bubble with a movable tip, typing dots and a grow-in effect (styles in css/lists.css).
 import { el, mods } from "../base/dom.js";
+import { t } from "../base/text.js";
 
 // bubble({ text, me, tip: "top" | "bottom" | "left" | "right", at: "30%" | "2rem", end, typing, delay })
 //   at: center of the tip along its edge (default: nearest the corner); "center" = 50%; a number is rem; end: count at from the bottom/right.
@@ -30,7 +31,7 @@ export function bubble({ text = "", me = false, tip = "", at = "", end = false, 
   else {
     b.classList.add("k-bubble-typing");
     b.setAttribute("aria-busy", "true");
-    b.append(...[0, 1, 2].map(() => el("i", { attrs: { "aria-hidden": "true" } })), el("span", { className: "k-sr-only", textContent: "Typing" }));
+    b.append(...[0, 1, 2].map(() => el("i", { attrs: { "aria-hidden": "true" } })), el("span", { className: "k-sr-only", textContent: t("typing") }));
     if (typeof typing === "number") timer = setTimeout(() => b.say(text), delay + typing);
   }
   return b;

@@ -34,7 +34,7 @@
     "k-btn": {"aria-pressed": {"type": "boolean", "doc": "toggled on"}, "aria-current": {"type": "enum", "values": ["page"], "doc": "the open page, as in pagination"}, "aria-busy": {"type": "boolean", "doc": "spinner, no clicks"}, ":disabled": {"doc": "off"}, "aria-disabled": {"type": "boolean", "doc": "off, for links"}}
   },
   "events": {
-    "change": {"on": "k-btn", "detail": null, "bubbles": true, "doc": "k-btn-toggle only; read aria-pressed"},
+    "change": {"on": "k-btn", "detail": "boolean", "bubbles": true, "doc": "k-btn-toggle only: whether it is on, as in aria-pressed"},
     "click": {"on": "k-btn", "native": true, "detail": null, "bubbles": true, "doc": "activated"}
   },
   "keys": {
@@ -59,7 +59,7 @@
   ],
   "checks": [
     {"title": "Enter activates", "steps": [["press", ".k-btn", "Enter"]], "fires": {"event": "click"}},
-    {"title": "Space toggles", "example": 2, "steps": [["press", ".k-btn", "Space"]], "expect": {".k-btn@aria-pressed": "true"}, "fires": {"event": "change"}}
+    {"title": "Space toggles", "example": 2, "steps": [["press", ".k-btn", "Space"]], "expect": {".k-btn@aria-pressed": "true"}, "fires": {"event": "change", "detail": true}}
   ],
   "testedBy": ["tests/btn_border_test.py", "tests/btn_edge_test.py", "tests/btn_icon_test.py", "tests/btn_square_test.py"]
 }

@@ -9,7 +9,9 @@ Rules for how dkit controls act (`web/js/*`, `go/kit`). The look is in `docs/ui-
 
 ## 2. State lives in the DOM
 - Use native and ARIA state: `[aria-pressed]`, `[aria-selected]`, `[aria-checked]`, `[aria-expanded]`, `[aria-busy]`, `[aria-invalid]`, `[aria-current]`, `[open]`, `:disabled`. CSS and tests read those, not private flags.
-- Controls fire the native event (`change`, `input`, `click`) so plain listeners work. Builders also accept `onChange`.
+- One rule for a control that holds a value: `.value` reads it and sets it without an event; `change` bubbles from the control's root with the value in `detail`; a builder's `onChange` gets the same value. Use `fire()` from `web/js/base/dom.js`. One user action fires one `change`: stop the native event of inner inputs. Plain native controls (input, select, check) keep their native events.
+- A control that is not a native input takes `disabled` and has `.disabled`, held in `aria-disabled` (`offSwitch()` in `dom.js`).
+- No fixed English in a core control: every word it shows or reads out is in `web/js/base/text.js`, so `kit.text` can replace it. `tests/speclib.py check` enforces this and the `change` rule.
 - A control owns its listeners: every `on`, popup and observer has a stop/destroy that really stops delivery.
 
 ## 3. Keyboard and focus

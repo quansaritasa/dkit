@@ -7,6 +7,9 @@ All notable changes to `dkit` are documented in this file.
 - kitwails native shims (file clipboard, image clipboard, Trash, PDF export, print #12
 
 ### Added
+- `kit.text({ … })` replaces or translates the words the core controls show and read out. Guarded by `tests/text_test.py`.
+- `disabled` option and `.disabled` property on `kit.combobox`, `kit.combochip`, `kit.datepicker` and `kit.daterange`; single picker options can be `disabled` too.
+- `kit.tree`, `kit.vtable` (with `select`) and `kit.dropzone` fire `change`; `kit.table` and `kit.vtable` fire `sort` `{ column, direction }`. `kit.tree`, `kit.vtable` and `kit.pagination` have `.value`.
 - Control contracts: `web/spec/<layer>/<control>.kit.json` for all 79 controls, with parts, options, states, events, keys, tokens and examples. They ship in the npm package (`@quansaritasa/dkit/spec/*`) and the Go embed. `tests/speclib.py` checks them against the CSS, JS and `kit.d.ts`; `tests/spec_conformance_test.py` runs each one in a browser, and `tests/spec_proof_test.py` breaks every key, option and method to show a check notices. Types are plain JSON, `web/spec/control.schema.json` is the schema, and `internal` marks what may change. The `control-spec` skill writes and updates them.
 - kitwails `Options.AppTitleBar`: the page draws the title bar, so an app can put its own row, such as tabs, there. macOS hides the strip (`MacTitleBarHidden`) and keeps the traffic lights over the page's top-left corner (about 78x28px); Windows and Linux go frameless. New routes `window/chrome` (`{ titleBar: "native" | "mac" | "frameless", maximised }`), `window/minimise`, `window/maximise` (toggle) and `window/close`, and a `window-state` event (`{ maximised }`) on maximise and restore. The page marks drag areas with `--wails-draggable: drag`. Guarded by `go/kitwails/window_test.go`.
 - `kit.pickFolder({ title, path })` and `kit.pickFile({ title, path })` (`web/js/widgets/pickpath.js`): one call for "choose a folder / a file". On Wails they show the OS dialog through `folderpicker/pick` / `filepicker/pick`; in a browser or a host without the route they fall back to `kit.folderpicker` and a typed path. Resolve to the path, or `null` when cancelled. Guarded by `tests/pickpath_test.py`.
@@ -27,6 +30,9 @@ All notable changes to `dkit` are documented in this file.
 - Skins `soft`, `dense`, `ink` and `wire` (`web/css/skin-<name>.css` and `skin-<name>-ctl.css`), listed in the gallery skin switch. Each one sets `--k-thead-bg`, so table headers keep a tinted band. `dense` changes size only through the type, spacing and height tokens.
 
 ### Changed
+- **Breaking:** `kit.decisiontree` reads its nodes with `.value`, not `.value()`.
+- **Breaking:** `change` of `kit.rating` fires on the `.k-rating`, not on the star, and inner inputs of `kit.decisiontree` and `kit.vtable` no longer leak their native `change`.
+- `change` carries the value in `detail` on every control that holds one: `combobox`, `combochip`, `filter` (also `done`), `calendar`, `datepicker`, `daterange`, `rating`, `.k-btn-toggle` and `.k-swap` (was empty). Setting `.value` stays silent.
 - `web/md`: md-editor synced to e42521b: Mermaid flowchart labels fit their boxes, edge label pills are no longer too tall, and the themes are updated. The pack now ships `mermaid.css`, `mermaid-modern.css` and `mermaid-charts.css`, which `base.css` imports; the last sync left them out, so pages got a 404. Guarded by `web/md/md_test.go`.
 - The Clear all button of `kit.filter` and the gallery's sidebar button are now `k-btn-flat`. They used `k-btn-ghost`, a name with no style of its own, so they looked like default buttons; the name is gone from the kit.
 - `kit.d.ts`: `kit.tree` has `reveal`, `icons: "emoji"` and `select(id, reveal)`, and the file glyph helpers (`fileGlyph`, `kindGlyph`, `folderGlyph`, `fileGlyphKind`, `FILE_GLYPHS`, `hasFiles`) are typed.

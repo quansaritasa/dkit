@@ -36,8 +36,8 @@
     "k-filter-pill": {"aria-pressed": {"type": "boolean", "doc": "chosen"}}
   },
   "events": {
-    "change": {"on": "k-filter", "detail": null, "bubbles": true, "doc": "read .value"},
-    "done": {"on": "k-filter", "detail": null, "bubbles": true, "doc": "Done was pressed"}
+    "change": {"on": "k-filter", "detail": {"map": {"list": "string"}}, "bubbles": true, "doc": "the new value; also in .value"},
+    "done": {"on": "k-filter", "detail": {"map": {"list": "string"}}, "bubbles": true, "doc": "Done was pressed; the value"}
   },
   "examples": [
     {"title": "Basic", "js": "kit.filter({ groups: [{ id: \"s\", label: \"State\", collapse: 2, options: [{ label: \"Open\", value: \"open\", color: \"green\" }, \"done\", \"late\"] }] })"}
@@ -47,7 +47,9 @@
     {"title": "Done", "steps": [["click", ".k-filter-foot .k-btn-primary"]], "fires": {"event": "done"}},
     {"title": "more shows the rest", "steps": [["click", ".k-filter-more"]], "expect": {".k-filter-pill": 3}},
     {"title": "Clear all is a flat button that empties the choice", "steps": [["click", ".k-filter-pill"], ["click", ".k-filter-foot .k-btn-flat"]], "expect": {".k-filter-chips .k-chip": 0, ".k-filter-pill@aria-pressed": "false"}},
-    {"title": "options", "js": "kit.filter({ groups: [{ id: \"s\", label: \"State\", options: [\"open\", \"done\"] }], value: { s: [\"open\"] }, className: \"mine\", onChange: (v) => { box.dataset.changed = JSON.stringify(v); }, onDone: (v) => { box.dataset.done = JSON.stringify(v); } })", "steps": [["click", "[data-fv=\"done\"]"], ["click", ".k-filter-foot .k-btn-primary"]], "expect": {"#box@data-changed": "{\"s\":[\"open\",\"done\"]}", "#box@data-done": "{\"s\":[\"open\",\"done\"]}", ".k-filter.mine": 1}}
+    {"title": "options", "js": "kit.filter({ groups: [{ id: \"s\", label: \"State\", options: [\"open\", \"done\"] }], value: { s: [\"open\"] }, className: \"mine\", onChange: (v) => { box.dataset.changed = JSON.stringify(v); }, onDone: (v) => { box.dataset.done = JSON.stringify(v); } })", "steps": [["click", "[data-fv=\"done\"]"], ["click", ".k-filter-foot .k-btn-primary"]], "expect": {"#box@data-changed": "{\"s\":[\"open\",\"done\"]}", "#box@data-done": "{\"s\":[\"open\",\"done\"]}", ".k-filter.mine": 1}},
+    {"title": "change carries the value", "js": "kit.filter({ groups: [{ id: \"s\", label: \"State\", options: [\"open\", \"done\"] }] })", "steps": [["click", "[data-fv=\"open\"]"]], "fires": {"event": "change", "detail": {"s": ["open"]}}},
+    {"title": "Done carries the value", "js": "kit.filter({ groups: [{ id: \"s\", label: \"State\", options: [\"open\", \"done\"] }], value: { s: [\"open\"] } })", "steps": [["click", ".k-filter-foot .k-btn-primary"]], "fires": {"event": "done", "detail": {"s": ["open"]}}}
   ],
   "testedBy": ["tests/filter_test.py"]
 }

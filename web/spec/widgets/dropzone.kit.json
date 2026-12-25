@@ -30,6 +30,9 @@
     "clear": {"args": [], "returns": "none", "doc": "remove all files"},
     "destroy": {"args": [], "returns": "none", "doc": "remove it and its listeners"}
   },
+  "events": {
+    "change": {"on": "k-dropzone", "detail": {"list": "file"}, "bubbles": true, "doc": "the files as they stand"}
+  },
   "tokens": {
     "--k-thumb": {"doc": "thumbnail size"}
   },
@@ -37,7 +40,7 @@
     {"title": "With a file", "js": "(() => { const d = kit.dropzone(box); const t = new DataTransfer(); t.items.add(new File([\"x\"], \"a.txt\")); box.dispatchEvent(new DragEvent(\"drop\", { dataTransfer: t })); })()"}
   ],
   "checks": [
-    {"title": "remove takes the file away", "steps": [["click", ".k-dropzone-remove"]], "expect": {".k-dropzone-thumb": 0, ".k-dropzone[hidden]": 1}},
+    {"title": "remove takes the file away", "steps": [["click", ".k-dropzone-remove"]], "expect": {".k-dropzone-thumb": 0, ".k-dropzone[hidden]": 1}, "fires": {"event": "change", "detail": []}},
     {"title": "accept, max and maxBytes refuse files", "js": "(() => { const drop = (...names) => { const t = new DataTransfer(); names.forEach((n) => t.items.add(new File([n.repeat(4)], n))); box.dispatchEvent(new DragEvent(\"drop\", { dataTransfer: t })); }; kit.dropzone(box, { accept: \".txt\", max: 2, maxBytes: 30, onChange: (f) => { box.dataset.names = f.map((x) => x.name).join(); } }); drop(\"a.png\", \"much-too-long.txt\", \"a.txt\", \"b.txt\", \"c.txt\"); })()", "expect": {"#box@data-names": "a.txt,b.txt", ".k-dropzone-thumb": 2}},
     {"title": "files, clear", "js": "(() => { const drop = (...names) => { const t = new DataTransfer(); names.forEach((n) => t.items.add(new File([n.repeat(4)], n))); box.dispatchEvent(new DragEvent(\"drop\", { dataTransfer: t })); }; const d = kit.dropzone(box); drop(\"a.txt\"); box.dataset.n = d.files().length; d.clear(); })()", "expect": {"#box@data-n": "1", ".k-dropzone-thumb": 0}},
     {"title": "destroy", "js": "(() => { const drop = (...names) => { const t = new DataTransfer(); names.forEach((n) => t.items.add(new File([n.repeat(4)], n))); box.dispatchEvent(new DragEvent(\"drop\", { dataTransfer: t })); }; kit.dropzone(box).destroy(); })()", "expect": {".k-dropzone": 0}},

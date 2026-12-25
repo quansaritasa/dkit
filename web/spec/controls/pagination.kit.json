@@ -6,7 +6,7 @@
   "source": "builder",
   "about": "Page buttons: first, last, the current page and its neighbours.",
   "functions": [
-    {"name": "pagination", "ts": "export function pagination(opts?: { pages?: number; page?: number; onChange?: (page: number) => void }): HTMLElement;", "args": [{"name": "opts", "type": {"object": {"pages": {"type": "number", "optional": true}, "page": {"type": "number", "optional": true}, "onChange": {"type": {"function": {"args": [{"name": "page", "type": "number"}], "returns": "none"}}, "optional": true}}}, "optional": true}], "returns": "element", "doc": "builds the row"}
+    {"name": "pagination", "ts": "export function pagination(opts?: { pages?: number; page?: number; onChange?: (page: number) => void }): HTMLElement & { value: number };", "args": [{"name": "opts", "type": {"object": {"pages": {"type": "number", "optional": true}, "page": {"type": "number", "optional": true}, "onChange": {"type": {"function": {"args": [{"name": "page", "type": "number"}], "returns": "none"}}, "optional": true}}}, "optional": true}], "returns": {"all": ["element", {"object": {"value": {"type": "number"}}}]}, "doc": "builds the row"}
   ],
   "uses": ["btn"],
   "anatomy": [
@@ -25,6 +25,7 @@
   ],
   "checks": [
     {"title": "Next goes to page 6", "steps": [["click", "[aria-label=\"Next\"]"]], "expect": {"[aria-current=\"page\"]@.textContent": "6"}, "fires": {"event": "change", "detail": 6}},
-    {"title": "onChange gets the page", "js": "kit.pagination({ pages: 3, onChange: (v) => { box.dataset.page = JSON.stringify(v); } })", "steps": [["click", "[aria-label=\"Next\"]"]], "expect": {"#box@data-page": "2"}}
+    {"title": "onChange gets the page", "js": "kit.pagination({ pages: 3, onChange: (v) => { box.dataset.page = JSON.stringify(v); } })", "steps": [["click", "[aria-label=\"Next\"]"]], "expect": {"#box@data-page": "2"}},
+    {"title": "value can be set, and stays in range", "js": "kit.pagination({ pages: 3 })", "steps": [["eval", ".k-pagination", "n.value = 9"]], "expect": {".k-pagination@.value": 3, "[aria-current=\"page\"]@.textContent": "3"}}
   ]
 }

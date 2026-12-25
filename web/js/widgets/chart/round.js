@@ -1,6 +1,7 @@
 // round.js — donut and pie plots.
 import { arc, color, svg } from "./shared.js";
 import { hoverTip } from "./tooltip.js";
+import { t } from "../../base/text.js";
 
 // ---- donut / pie ----
 export function drawRound(ctx, root, W, H, series, s, fmt) {
@@ -19,7 +20,7 @@ export function drawRound(ctx, root, W, H, series, s, fmt) {
     a = b;
   });
   if (r0 && s.center !== false) {
-    const c = s.center || { value: fmt(sum), label: "Total" };
+    const c = s.center || { value: fmt(sum), label: t("total") };
     root.append(svg("text", { class: "k-chart-center", x: cx, y: cy + (c.label ? 2 : 8), "text-anchor": "middle" }, document.createTextNode(String(c.value))));
     if (c.label) root.append(svg("text", { class: "k-chart-center-sub", x: cx, y: cy + 20, "text-anchor": "middle" }, document.createTextNode(c.label)));
   }

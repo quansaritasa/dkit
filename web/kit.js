@@ -4,6 +4,7 @@
 // os:       os ("mac" | "win" | "linux" | "other"); also sets <html data-os>, which scales the root font on macOS
 // core:     el, mods, icon, btn, iconBtn, caret, copyBtn, busy, dialog, confirm, theme, markdown, store, fmtDur, fmtNum, statusClass, statusPill
 // custom:   custom.set({ accent, bg, panel, text, head, line, bw, depth, radius, scale }), custom.get(), custom.reset(), custom.css() (overrides on top of any skin; css/custom.css)
+// text:     text({ search: "Tìm…", … }) (the words the controls show and read out; js/base/text.js lists them)
 // toast:    toast, toast.config({ position, ms })
 // controls: menu, dropdown, contextMenu, popover, combobox, combochip, filter, drawer, table, pagination, rating, avatar, bubble, bounce (opt-in press spring) (+ delegated ripple/toggle/swap/segmented/tabs/sort/range)
 // calendar: calendar (month grid, optional range), datepicker, daterange (select-style trigger + popover calendar); all take min / max / disabled; ISO "YYYY-MM-DD" values
@@ -13,7 +14,7 @@
 // split:    split(root, collapsed?), splitRestore(root) (.k-split two panes: optional .k-split-grip drag/fold, data-side="end", data-rail, [data-k-split-toggle], data-k-split-key saves width + fold)
 // tree:     tree (nav menu / folder view, keyboard, lazy children; icons: "emoji" for Qview-style file glyphs)
 // fileglyph: fileGlyph(name), kindGlyph(kind), folderGlyph(empty), fileGlyphKind(name), FILE_GLYPHS, hasFiles(node)
-// decisiontree: decisiontree(nodes, { whenLabel, thenLabel, maxDepth, onChange }) (editable if-this-then-that tree; .value(), .setNodes())
+// decisiontree: decisiontree(nodes, { whenLabel, thenLabel, maxDepth, onChange }) (editable if-this-then-that tree; .value, .setNodes())
 // charts:   chart, sparkline
 // shortcuts: shortcuts.register({ keys: "mod+k", label, group, run, when, allowInInput }) -> unregister, shortcuts.help() (bound to ?)
 // palette:  palette({ items: [{ id, label, group, hint, icon, run }] | () => items, placeholder, recent }) (command palette, mod+k reopens the last one)
@@ -26,6 +27,7 @@
 export * from "./js/base/os.js";
 export * from "./js/base/transport.js";
 export { el, mods, icon, iconNames, btn, iconBtn, caret, busy } from "./js/base/dom.js";
+export { text } from "./js/base/text.js";
 export * from "./js/base/format.js";
 export * from "./js/base/store.js";
 export * from "./js/services/theme.js";

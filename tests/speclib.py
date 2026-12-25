@@ -23,6 +23,9 @@ INTENTS = ("primary", "success", "warn", "danger", "info", "neutral")
 # Variables every control shares: intent colours, a skin's or user's own, layout gaps.
 COMMON = re.compile(r"--k-(c(-.+)?|u-.+|geo-.+|ink-.+|gap|pad-x)$")
 
+# Files of controls for one kind of app (level app): their words are not in kit.text.
+APP_FILES = {"chatbox", "folderpicker.js", "remoteconnect.js", "pickpath.js"}
+
 # Classes that are not controls: layout and text helpers, effects, icons, the optional markdown pack's box.
 HELPERS = re.compile(r"k-(fx-.+|gap-\d|cols-(\d|auto)|pad(-.+)?|h[123]|screen|stack|row|wrap|grow|fill|none|scroll|between|end|center|top|grid|"
                      r"shell|label|link|mono|muted|faint|strong|small|truncate|clamp-2|sr-only|num|tabular|enter|doc|icon(-glyph)?|"
@@ -30,7 +33,7 @@ HELPERS = re.compile(r"k-(fx-.+|gap-\d|cols-(\d|auto)|pad(-.+)?|h[123]|screen|st
 # kit.d.ts exports that are not controls.
 NOT_CONTROLS = set("""OS os Intent INTENTS Transport setTransport electronTransport tauriTransport wailsTransport httpTransport
 transportName call on Child ElProps el mods iconNames icon caret fmtDur fmtNum store theme CustomValues customKeys custom
-frontmatterBlock markdown BounceOptions bounce inspector""".split())
+text TextKey frontmatterBlock markdown BounceOptions bounce inspector""".split())
 
 
 def load():
@@ -272,6 +275,12 @@ def check(name, path, s, specs, rules, shared, dts):
             say(f"event {ev}: on {e.get('on')} is not in anatomy")
         if e.get("native") and e["detail"] is not None:
             say(f"event {ev}: a native event has no detail")
+    for opt in ("onChange", "onSelect"):  # one rule: a builder's callback has a change event that carries the same value
+        if opt not in s.get("props", {}) or (opt == "onSelect" and name == "tree"):  # tree's callback also gets the row; its event carries the id
+            continue
+        want = s["props"][opt]["type"]["function"]["args"][0]["type"]
+        if (e := s.get("events", {}).get("change", {})).get("native") or e.get("detail") != want:
+            say(f"{opt} needs a change event with detail {json.dumps(want)}")
     for t in sorted(own_tokens(s, rules, shared) - set(s.get("tokens", {}))):
         say(f"token {t} is read by its CSS but not listed")
     for t, v in s.get("tokens", {}).items():
@@ -313,6 +322,14 @@ def check(name, path, s, specs, rules, shared, dts):
     return bad
 
 
+def fixed_words():
+    """English written into a core control instead of js/base/text.js, where an app could not replace it."""
+    pat = re.compile(r'(?:ariaLabel|"aria-label"|textContent|placeholder|title|label)(?::| =) "([A-Z][^"]*)"|(?:toast|tipAt)\([`"]([A-Z][^`"]*)|\? "([A-Z][a-z][^"]*)" : "')
+    return [f"{p.name}: {''.join(m.groups(''))!r} is fixed English: put it in js/base/text.js" for p in sorted((WEB / "js").rglob("*.js"))
+            if not {p.name, p.parent.name} & APP_FILES for line in p.read_text(encoding="utf-8").splitlines() if not line.lstrip().startswith("//")
+            for m in pat.finditer(re.sub(r"\s//\s.*", "", line))]
+
+
 def check_all(only=()):
     specs, rules, shared, dts = load(), css_rules(), shared_tokens(), exports()
     bad = []
@@ -321,6 +338,7 @@ def check_all(only=()):
             bad += check(name, path, s, specs, rules, shared, dts)
     if only:
         return bad + [f"{n}: no spec file" for n in only if n not in specs]
+    bad += fixed_words()
     owners = {}
     for name, (_, s) in specs.items():
         for c in own(s):

@@ -5,6 +5,8 @@ dkit follows its own `north-star.md` (from 2026-12-25), **Deciding alone** rules
 
 | Date | Decision | Reason | Rule |
 |---|---|---|---|
+| 2026-12-25 | One rule for controls that hold a value: `.value`, a `change` event with the value in `detail`, and `onChange`; `decisiontree.value()` becomes `.value`, and `change` of a rating comes from the control | The audit found the same idea done four ways, so nothing generic could be written against the kit. `setNodes`, `selected()` and `onSelect` stay | 3, 4 |
+| 2026-12-25 | Words live in one table, changed with `kit.text`, not an option per word | An app translates once, not at every call; an option such as `placeholder` still wins. The app-level controls (chat, folder picker, remote) keep their English for now | 3, 4 |
 | 2026-12-25 | Contract types are plain JSON made from `kit.d.ts` by `speclib.py fmt`; attributes have types and values; kit-only parts and tokens are `internal`; `level` splits `core` from `app`; the format has a version and a JSON Schema | An audit found that only a TypeScript reader could use the specs and that internals looked public. Ports, lint and docs need neither problem. Deriving the types keeps one source | 3, 4 |
 | 2026-12-25 | `spec_proof_test.py` breaks each key, option and method and expects a check to fail | 40 of 134 keys and most options could break with every check still green | 3, 4 |
 | 2026-12-25 | Drop `k-btn-ghost` and use `k-btn-flat`; remove `k-shortcuts-empty` | Ghost was undocumented, unstyled and used by no sibling app; flat is the documented style with that meaning. The empty message could not appear, because `?` is always registered | 3, 4 |

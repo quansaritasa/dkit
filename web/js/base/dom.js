@@ -92,6 +92,18 @@ export function caret(open) {
   return icon("caret", "k-caret" + (open ? "" : " k-caret-closed"));
 }
 
+// fire(node, type, detail): the one way a control reports: a bubbling event that carries the value.
+export const fire = (node, type, detail) => node.dispatchEvent(new CustomEvent(type, { bubbles: true, detail }));
+
+// offSwitch(node, on): node.disabled for a control that is not a native input; aria-disabled holds the state.
+export function offSwitch(node, on) {
+  Object.defineProperty(node, "disabled", {
+    get: () => node.getAttribute("aria-disabled") === "true",
+    set: (v) => (v ? node.setAttribute("aria-disabled", "true") : node.removeAttribute("aria-disabled")),
+  });
+  node.disabled = on;
+}
+
 // focusInput(root): focuses the first text field inside root; returns whether one was found.
 export function focusInput(root) {
   const f = root.querySelector('textarea:not(:disabled), input:not(:disabled):not([type="hidden"]):not([type="checkbox"]):not([type="radio"]):not([type="button"]):not([type="submit"]):not([type="range"]):not([type="file"]):not([type="color"])');

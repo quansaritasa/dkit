@@ -41,7 +41,7 @@
     "k-calendar-title": {":disabled": {"doc": "the years view: no level above"}}
   },
   "events": {
-    "change": {"on": "k-calendar", "detail": null, "bubbles": true, "doc": "read .value; with range, after the second pick"}
+    "change": {"on": "k-calendar", "detail": {"union": ["string", {"tuple": ["string", {"union": ["string", "null"]}]}, "null"]}, "bubbles": true, "doc": "the new value; also in .value. With range, after the second pick"}
   },
   "keys": {
     "k-calendar-days": {"ArrowLeft": "day before", "ArrowRight": "day after", "ArrowUp": "week before", "ArrowDown": "week after", "PageUp": "month before", "PageDown": "month after", "Home": "start of the week", "End": "end of the week", "Enter": "pick", "Space": "pick"},
@@ -56,7 +56,7 @@
     {"title": "Range", "js": "kit.calendar({ range: true, value: [\"2026-12-07\", \"2026-12-11\"] })"}
   ],
   "checks": [
-    {"title": "arrows, then Enter picks", "steps": [["press", ".k-calendar-day[tabindex=\"0\"]", "ArrowRight"], ["press", null, "ArrowDown"], ["press", null, "ArrowLeft"], ["press", null, "ArrowUp"], ["press", null, "ArrowRight"], ["press", null, "Enter"]], "expect": {".k-calendar@.value": "2026-12-11"}, "fires": {"event": "change"}},
+    {"title": "arrows, then Enter picks", "steps": [["press", ".k-calendar-day[tabindex=\"0\"]", "ArrowRight"], ["press", null, "ArrowDown"], ["press", null, "ArrowLeft"], ["press", null, "ArrowUp"], ["press", null, "ArrowRight"], ["press", null, "Enter"]], "expect": {".k-calendar@.value": "2026-12-11"}, "fires": {"event": "change", "detail": "2026-12-11"}},
     {"title": "End, Home, then Space picks Monday", "steps": [["press", ".k-calendar-day[tabindex=\"0\"]", "End"], ["press", null, "Home"], ["press", null, "Space"]], "expect": {".k-calendar@.value": "2026-12-07"}},
     {"title": "PageDown, PageUp", "steps": [["press", ".k-calendar-day[tabindex=\"0\"]", "PageDown"], ["press", null, "PageUp"]], "expect": {".k-calendar-day:focus@data-date": "2026-12-10"}},
     {"title": "months view keys", "steps": [["click", ".k-calendar-title"], ["press", null, "ArrowLeft"], ["press", null, "ArrowRight"], ["press", null, "ArrowUp"], ["press", null, "ArrowDown"], ["press", null, "PageUp"], ["press", null, "PageDown"]], "expect": {".k-calendar-title@.textContent": "2026"}},

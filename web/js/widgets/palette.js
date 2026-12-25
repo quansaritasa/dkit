@@ -4,6 +4,7 @@
 import { closeOutside, el, icon } from "../base/dom.js";
 import { store } from "../base/store.js";
 import { register } from "../services/shortcuts.js";
+import { t } from "../base/text.js";
 
 const KEY = "kit-palette-recent";
 let open = false, last = null;
@@ -38,7 +39,7 @@ function filter(items, q, recent) {
   if (!q) {
     if (!recent.length) return items.map((item) => ({ item }));
     const ids = recent.map((id) => items.find((x) => x.id === id)).filter(Boolean);
-    return [...ids.map((item) => ({ item, group: "Recent" })), ...items.filter((x) => !ids.includes(x)).map((item) => ({ item }))];
+    return [...ids.map((item) => ({ item, group: t("recent") })), ...items.filter((x) => !ids.includes(x)).map((item) => ({ item }))];
   }
   const out = [];
   for (const item of items) {
@@ -48,7 +49,7 @@ function filter(items, q, recent) {
   return out.sort((x, y) => x.score - y.score);
 }
 
-export function palette({ items = [], placeholder = "Type a command…", recent = true } = {}) {
+export function palette({ items = [], placeholder = t("command"), recent = true } = {}) {
   if (open) return Promise.resolve(null);
   open = true;
   return new Promise((resolve) => {
@@ -86,7 +87,7 @@ export function palette({ items = [], placeholder = "Type a command…", recent 
     const render = () => {
       rows = filter(all, input.value, recent ? store.get(KEY, []) : []);
       list.replaceChildren();
-      if (!rows.length) list.append(el("div", { className: "k-menu-empty", textContent: "No matches" }));
+      if (!rows.length) list.append(el("div", { className: "k-menu-empty", textContent: t("noMatch") }));
       let g;
       rows.forEach((r, i) => {
         const grp = r.group || r.item.group || "";
@@ -123,4 +124,4 @@ export function palette({ items = [], placeholder = "Type a command…", recent 
   });
 }
 
-register({ keys: "mod+k", label: "Open command palette", group: "General", allowInInput: true, when: () => !!last && !open, run: () => palette(last) });
+register({ keys: "mod+k", label: () => t("openPalette"), group: "General", allowInInput: true, when: () => !!last && !open, run: () => palette(last) });

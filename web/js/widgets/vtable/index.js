@@ -1,8 +1,8 @@
 // vtable.js — virtualized data grid: only the visible rows are in the DOM, so 100k+ rows stay fast.
 // Every size is rem (--k-vtable-row, column widths), so browser zoom and root font size scale it with no JS.
 // JS measures the rendered row height in px only for the scroll -> row index maths, and re-measures on any resize.
-// Features live in vtable-select.js, vtable-resize.js and vtable-edit.js; they plug into the ctx object below.
-import { el } from "../../base/dom.js";
+// Features live in select.js, resize.js and edit.js. With select, .value is the chosen rows and "change" fires with them; "sort" fires on a header click.
+import { el, fire } from "../../base/dom.js";
 import { editable } from "./edit.js";
 import { resizable } from "./resize.js";
 import { selectable } from "./select.js";
@@ -128,6 +128,7 @@ export function vtable(columns, rows, opts = {}) {
     setRows(root.rows);
     anchor = 0;
     body.scrollTop = 0;
+    fire(root, "sort", { column: node.dataset.col - cols.length + columns.length, direction: node.getAttribute("aria-sort") });
   }
 
   function setActive(r, c) {
@@ -153,7 +154,7 @@ export function vtable(columns, rows, opts = {}) {
     body.scrollTop = idx * ctx.rowH;
   };
   root.columnWidths = () => widths.map(remOf);
-  if (sel) Object.assign(root, sel.api);
+  if (sel) Object.defineProperty(Object.assign(root, sel.api), "value", { get: sel.api.selected, set: sel.set });
 
   body.addEventListener("scroll", () => {
     if (frame) return;

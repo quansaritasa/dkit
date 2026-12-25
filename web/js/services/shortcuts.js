@@ -3,6 +3,7 @@
 // help() opens a k-dialog.k-shortcuts listing registered shortcuts by group; bound to "?" by default.
 import { el } from "../base/dom.js";
 import { dialog } from "./dialog.js";
+import { t } from "../base/text.js";
 
 const isMac = typeof navigator !== "undefined" && /mac|iphone|ipad/i.test(navigator.platform || navigator.userAgent);
 const ALIAS = { esc: "escape", space: " ", up: "arrowup", down: "arrowdown", left: "arrowleft", right: "arrowright", plus: "+" };
@@ -62,7 +63,7 @@ export function register({ keys, label = "", group = "General", run, when, allow
 function chip(keys) {
   const out = el("span", { className: "k-shortcuts-keys" });
   keys.trim().split(/\s+/).forEach((step, i) => {
-    if (i) out.append(el("span", { className: "k-shortcuts-then", textContent: "then" }));
+    if (i) out.append(el("span", { className: "k-shortcuts-then", textContent: t("thenKey") }));
     for (const p of step.split(/\+(?=.)/)) {
       const k = p.toLowerCase();
       const t = k === "mod" ? (isMac ? "⌘" : "Ctrl") : k === "shift" && isMac ? "⇧" : k === "alt" && isMac ? "⌥" : p.length === 1 ? p.toUpperCase() : p[0].toUpperCase() + p.slice(1);
@@ -79,15 +80,16 @@ export function help() {
   for (const x of entries) if (x.label && ok(x)) (groups.get(x.group) || groups.set(x.group, []).get(x.group)).push(x);
   const body = el("div", { className: "k-shortcuts-body" });
   for (const [g, list] of groups) {
-    body.append(el("div", { className: "k-shortcuts-group", textContent: g }));
-    for (const x of list) body.append(el("div", { className: "k-shortcuts-row" }, el("span", { textContent: x.label }), chip(x.keys)));
+    body.append(el("div", { className: "k-shortcuts-group", textContent: g === "General" ? t("general") : g }));
+    for (const x of list) body.append(el("div", { className: "k-shortcuts-row" }, el("span", { textContent: typeof x.label === "function" ? x.label() : x.label }), chip(x.keys)));
   }
   helpOpen = true;
-  const p = dialog({ title: "Keyboard shortcuts", body, buttons: [{ label: "Close", value: true }] });
+  const p = dialog({ title: t("shortcuts"), body, buttons: [{ label: t("close"), value: true }] });
   const d = document.querySelector("dialog.k-dialog:last-of-type");
   if (d) d.classList.add("k-shortcuts");
   return p.finally(() => { helpOpen = false; });
 }
 
+// The kit gives its own labels as functions, so they follow kit.text.
 export const shortcuts = { register, help };
-register({ keys: "?", label: "Show keyboard shortcuts", group: "General", run: help });
+register({ keys: "?", label: () => t("showShortcuts"), group: "General", run: help });

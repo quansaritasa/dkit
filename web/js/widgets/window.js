@@ -3,6 +3,7 @@ import { closeOutside, el, focusInput } from "../base/dom.js";
 import { winHead } from "../base/winhead.js";
 import { avatar } from "../controls/avatar.js";
 import { settingsSearch } from "./settingssearch.js";
+import { t } from "../base/text.js";
 
 const KEEP = 64; // px of the window that must stay on screen
 const FOCUSABLE = 'a[href], button:not(:disabled), input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex]:not([tabindex="-1"])';
@@ -84,7 +85,7 @@ export function settingsGroup(title, ...rows) {
 // settings({ title, sections: [{ id, label, group, title, desc, render }], user: { name, email, src, section }, active, onUser, ...winOpts })
 // render() -> Node | string. user.section opens that section; otherwise onUser(event) runs. Returns win's handle plus show(id).
 // A search box on top (Mod+F) searches every section's rows; clicking a tab while searching scrolls to that section's hits.
-export function settings({ title = "Settings", sections = [], user, active, onUser, ...rest } = {}) {
+export function settings({ title = t("settings"), sections = [], user, active, onUser, ...rest } = {}) {
   const items = new Map(), pane = el("div", { className: "k-win-pane" });
   const list = el("div", { className: "k-win-nav-list k-sidenav" });
   let group;

@@ -1,6 +1,7 @@
 // menu.js — menu / dropdown / context menu: keyboard list, search, submenus.
 import { el, icon, mods } from "../base/dom.js";
 import { closeOn, place } from "./float.js";
+import { t } from "../base/text.js";
 
 // ---------- Menu ----------
 // menu(anchor | {x, y}, items, opts) -> Promise<value | null>
@@ -32,7 +33,7 @@ export function menu(anchor, items, opts = {}) {
       closeSub = () => { subFor = null; closeSub = () => {}; sub && sub.isConnected && sub.dispatchEvent(new Event("k-sub-close")); };
     };
     let query = "";
-    const search = opts.search ? el("input", { className: "k-input k-input-sm k-menu-search", type: "search", placeholder: "Search…", ariaLabel: "Search" }) : null;
+    const search = opts.search ? el("input", { className: "k-input k-input-sm k-menu-search", type: "search", placeholder: t("search"), ariaLabel: t("searchName") }) : null;
     const list = opts.listbox ? el("div", { id: "k-mi-" + ++itemUid, tabIndex: -1, attrs: { role: "listbox", "aria-multiselectable": opts.listbox === "multi" ? "true" : null } }) : el("div");
     const mark = opts.listbox ? "aria-selected" : "aria-checked";
     const owner = opts.listbox ? search || list : box; // the focused element names the active row
@@ -55,7 +56,7 @@ export function menu(anchor, items, opts = {}) {
         if (it.sub) b.setAttribute("aria-haspopup", "menu");
         return b;
       }).filter(Boolean));
-      if (!list.querySelector(".k-menu-item")) list.append(el("div", { className: "k-menu-empty", textContent: "No match" }));
+      if (!list.querySelector(".k-menu-item")) list.append(el("div", { className: "k-menu-empty", textContent: t("noMatch") }));
     };
     const itemsEls = () => [...list.querySelectorAll(".k-menu-item:not([aria-disabled='true'])")];
     const activate = (b) => {
