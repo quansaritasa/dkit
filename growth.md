@@ -27,11 +27,11 @@ Measure the size and RAM numbers on a real demo app before publishing them.
 
 ## Quick wins (one day)
 
-- [ ] Repo description and topics: `electron`, `wails`, `tauri`, `ui-kit`, `desktop`, `go`, `css`
+- [x] Repo description and topics: `electron`, `wails`, `tauri`, `ui-kit`, `desktop`, `go`, `css`
 - [ ] README hero GIF: one app switching through 5 skins in 5 seconds
-- [ ] Badges: npm, Go reference, CI, license
+- [x] Badges: Go reference, CI, license (npm badge once `@quansaritasa/dkit` is published)
 - [ ] `npm create dkit@latest` scaffolder: under a minute from discovery to running app
-- [ ] One-line CDN `<link>` / `<script>` in the README (jsDelivr and unpkg serve the npm package)
+- [x] One-line CDN `<link>` / `<script>` in the README (jsDelivr from GitHub tags; npm CDN once published)
 
 ## The demo that makes it trend
 

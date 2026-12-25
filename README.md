@@ -1,5 +1,9 @@
 # dkit
 
+[![CI](https://github.com/quansaritasa/dkit/actions/workflows/ci.yml/badge.svg)](https://github.com/quansaritasa/dkit/actions/workflows/ci.yml)
+[![Go Reference](https://pkg.go.dev/badge/github.com/quansaritasa/dkit.svg)](https://pkg.go.dev/github.com/quansaritasa/dkit)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 **Live demo: <https://quansaritasa.github.io/dkit/>**
 
 A desktop UI kit in plain CSS and JavaScript: themes, controls, effects and SVG charts, with no framework and no build step. One page runs unchanged on **Wails (Go)**, **Electron**, **Tauri (Rust)** and a plain browser dev server.
@@ -58,6 +62,16 @@ Use it from a page:
 </script>
 ```
 
+No install, straight from a CDN (any page, no host):
+
+```html
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/quansaritasa/dkit@v0.9.1/web/kit.css">
+<script type="module">
+  import * as kit from "https://cdn.jsdelivr.net/gh/quansaritasa/dkit@v0.9.1/web/kit.js";
+  kit.toast("Hello from dkit");
+</script>
+```
+
 Packages:
 
 | Package | Name |
@@ -77,7 +91,8 @@ Packages:
 | `go/filelist/` | File browser sort, group and Types filter (pure Go) |
 | `hosts/electron/`, `hosts/tauri/` | Electron and Tauri hosts |
 | `templates/` | Starters for Wails, Electron, Tauri and Vite + React |
-| `bench/`, `tests/` | Cross-runtime benchmarks and Chromium tests |
+| `bench/` | Cross-runtime benchmarks |
+| `tests/` | Chromium and static tests, grouped like `web/js`: `lib/`, `base/`, `controls/`, `services/`, `widgets/`, `skins/`, `spec/`, `kit/` |
 
 ## Documentation
 
