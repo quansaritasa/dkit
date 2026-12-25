@@ -176,3 +176,4 @@ const rnd = (n, s) => Array.from({ length: n }, (_, i) => ({ x: +(i * 1.7 + Math
 kit.chart("#c-scatter", { type: "scatter", series: [{ name: "Team A", data: rnd(18, 1.3) }, { name: "Team B", data: rnd(18, 2.1).map((p) => ({ x: p.x + 2, y: p.y * 0.8 })) }], xLabel: "Hours", yLabel: "Tasks" });
 $("sections").append(hudDemo());
 await import("./gallery-data.js"); // appended last, after the sections above
+await import("./gallery-toc.js"); // the left nav lists every section, so it runs once they are all in

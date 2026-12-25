@@ -17,7 +17,7 @@ class SkinSoft(Server):
         try:
             page.goto(self.url.replace("/#", f"/gallery.html?skin={skin}#"))
             page.wait_for_selector("#demo-dtree")
-            return [page.eval_on_selector(s, SHADOW) for s in (".k-card", ".k-tasks", "button.k-btn.k-btn-flat:not(#theme-toggle)")]
+            return [page.eval_on_selector(s, SHADOW) for s in (".k-card", ".k-tasks", "main button.k-btn.k-btn-flat:not(.k-navbar *)")]
         finally:
             page.close()
 

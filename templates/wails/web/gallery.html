@@ -13,6 +13,14 @@
 <style>
   .g-wrap { max-width: 76rem; margin: 0 auto; padding: var(--k-s-5) var(--k-s-5) var(--k-s-6) }
   .g-nav { position: sticky; top: var(--k-s-3); z-index: 50 }
+  /* left nav: a flush sidebar pinned to the viewport; one item per section, filled by gallery-toc.js */
+  body { margin: 0 }
+  .g-shell { align-items: flex-start }
+  .g-shell > .k-sidebar { position: sticky; top: 0; height: 100dvh; box-sizing: border-box }
+  .g-shell > .g-layout { flex: 1; min-width: 0 }
+  .g-sec { scroll-margin-top: calc(var(--k-head-h) + var(--k-s-3) * 2 + var(--k-s-5)) } /* clears the sticky navbar (top + height) with a gap */
+  html { scroll-behavior: smooth }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } }
   .g-pick { display: inline-flex; align-items: center; gap: var(--k-s-2); flex: none }
   .g-sec { padding: var(--k-s-5) }
   .g-sec > h2 { margin: 0 0 var(--k-s-4); padding-bottom: var(--k-s-3); border-bottom: 1px solid var(--k-line) }
@@ -20,7 +28,6 @@
   .g-name b { font-size: var(--k-fs-sm); font-weight: 600; color: var(--k-ink) }
   .g-name code { font: var(--k-fs-xs) var(--k-mono); color: var(--k-faint) }
   .g-chart { min-height: 16.25rem }
-  .g-brand-mark { display: inline-grid; place-items: center; width: 1.625rem; height: 1.625rem; border-radius: var(--k-r-sm); background: var(--k-accent); color: var(--k-on-accent); font-size: var(--k-fs-xs); font-weight: 700; box-shadow: var(--k-shadow-xs), var(--k-inset-hi) }
   /* two columns: the gallery, then the Customize panel (kit.custom) on the right */
   .g-layout { display: grid; grid-template-columns: minmax(0, 1fr) clamp(15rem, 22%, 22rem); align-items: start }
   .g-layout > .g-wrap { width: 100%; box-sizing: border-box }
@@ -41,11 +48,16 @@
 </style>
 </head>
 <body>
+<div class="k-shell g-shell">
+<aside class="k-sidebar k-sidebar-flush" id="gallery-nav">
+  <a class="k-sidebar-brand" href="#"><span class="k-sidebar-mark" aria-hidden="true">dk</span><span class="k-sidebar-text"><strong>dkit Gallery</strong><small>Every control</small></span></a>
+  <nav class="k-sidenav" id="toc" aria-label="Sections"><div class="k-sidenav-caption">Sections</div></nav>
+  <div class="k-sidebar-grip" role="separator" aria-orientation="vertical" aria-label="Resize the sidebar" tabindex="0"></div>
+</aside>
 <div class="g-layout">
 <main class="g-wrap k-stack k-gap-4">
   <nav class="k-navbar g-nav">
-    <span class="k-navbar-brand"><span class="g-brand-mark" aria-hidden="true">dk</span>dkit Gallery</span>
-    <span class="k-divider k-divider-vertical" aria-hidden="true"></span>
+    <button type="button" class="k-btn k-btn-flat k-btn-square" id="toc-toggle" data-k-sidebar-toggle aria-controls="gallery-nav" aria-expanded="true" aria-label="Toggle sidebar"><span data-icon="sidebar"></span></button>
     <ul class="k-breadcrumbs"><li><a href="/">Home</a></li><li><a href="#">Kit</a></li><li aria-current="page">Gallery</li></ul>
     <span class="k-navbar-end" id="nav-end">
       <label class="g-pick"><span class="k-label">Skin</span><select id="skin-select" class="k-select k-select-sm"><option value="">classic</option><option value="geo">geo</option><option value="soft">soft</option><option value="dense">dense</option><option value="ink">ink</option><option value="wire">wire</option></select></label>
@@ -54,6 +66,7 @@
   <div id="sections" class="k-stack k-gap-4"></div>
 </main>
 <div id="custom-col" class="g-custom-col"></div>
+</div>
 </div>
 <template id="hud-demo">
   <h2 class="k-h2">HUD (k-hud-*)</h2>

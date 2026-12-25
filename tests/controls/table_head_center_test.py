@@ -18,8 +18,9 @@ TEXT_X = """e => { const t = [...e.querySelectorAll('*')].concat(e).flatMap(n =>
 # lands, and that moves with every gallery change above it. Shots a quarter CSS px apart average the snap out.
 SHIFTS = (0, .25, .5, .75)
 # The vtable head sits in its own scroller layer, snapped on its own, so even the average still moves by up to
-# 1 CSS px with the page's width and height; its cells get that much slack (device px, at 2x).
-SLACK = {".k-table th >> nth=1": 1, ".k-vtable-th >> nth=1": 2, "#demo-reply th >> nth=1": 1}
+# 1 CSS px with the page's width and height; its cells get that much slack (device px, at 2x). The gallery's first
+# .k-table is k-table-sticky, so its head is in a scroller too (dense reads +0.62 or -0.38 px as the viewport changes).
+SLACK = {".k-table th >> nth=1": 2, ".k-vtable-th >> nth=1": 2, "#demo-reply th >> nth=1": 1}
 CELLS = (".k-table th >> nth=1", ".k-vtable-th >> nth=1", "#demo-reply th >> nth=1")  # not the first cell: a rounded frame curves into the corner one; the reply one is a k-table-compact
 
 

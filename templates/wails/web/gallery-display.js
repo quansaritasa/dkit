@@ -13,6 +13,9 @@ export function displaySection({ section, row, html, INTENTS }) {
     { name: "Alan Turing", role: "Research", runs: 17, cost: 4.25, status: "running" },
     { name: "Grace Hopper", role: "Lead", runs: 63, cost: 21.0, status: "blocked" },
     { name: "Linus T.", role: "Kernel", runs: 8, cost: 1.75, status: "failed" },
+    // More rows so the table scrolls under its sticky header; runs stay inside 9-62 so the sort test's ends hold.
+    ...["Barbara Liskov", "Ken Thompson", "Margaret Hamilton", "Dennis Ritchie", "Frances Allen", "Edsger Dijkstra", "Radia Perlman", "Donald Knuth", "Hedy Lamarr", "John Backus"]
+      .map((name, i) => ({ name, role: ["Engineer", "Research", "Lead", "Kernel"][i % 4], runs: 11 + i * 5, cost: 2 + i * 1.5, status: ["done", "running", "done", "blocked", "failed"][i % 5] })),
   ];
   const tbl = kit.table([
     { key: "name", label: "Name", format: (v) => el("span", { className: "k-row" }, kit.avatar({ name: v, size: "sm" }), v) },
@@ -20,8 +23,9 @@ export function displaySection({ section, row, html, INTENTS }) {
     { key: "runs", label: "Runs", num: true },
     { key: "cost", label: "Cost", num: true, format: (v) => "$" + v.toFixed(2) },
     { key: "status", label: "Status", format: (v) => kit.statusPill(v) },
-  ], users, { variants: "hover striped", sortable: true });
+  ], users, { variants: "hover striped sticky", sortable: true });
   tbl.id = "demo-table";
+  tbl.style.setProperty("--k-table-h", "22rem"); // taller than the 4 rows it used to show, short enough to scroll
 
   return section("Display",
     row("Badge|k-badge", ...INTENTS.map((i) => el("span", { className: "k-badge k-badge-" + i, textContent: i === "primary" ? "12" : i })), el("span", { className: "k-badge k-badge-soft k-badge-success", textContent: "soft" }), el("span", { className: "k-badge k-badge-outline k-badge-danger", textContent: "outline" })),
@@ -54,7 +58,7 @@ export function displaySection({ section, row, html, INTENTS }) {
     row("Pagination|kit.pagination", kit.pagination({ pages: 12, page: 5, onChange: (p) => kit.toast("Page " + p) })),
     row("Alert banner|k-alert-<intent>", el("div", { className: "k-stack", style: "flex:1" }, ...["info", "success", "warn", "danger"].map((i) => el("div", { className: "k-alert k-alert-" + i }, icon(i === "success" ? "check" : i === "info" ? "info" : "warn"), "This is a " + i + " alert.")))),
     el("div", { className: "k-grid k-cols-2", style: "margin-top:10px" },
-      el("div", { className: "k-stack" }, el("span", { className: "k-label", textContent: "Table (kit.table: sortable, striped, hover)" }), tbl),
+      el("div", { className: "k-stack" }, el("span", { className: "k-label", textContent: "Table (kit.table: sortable, striped, hover, sticky)" }), tbl),
       el("div", { className: "k-stack" },
         el("span", { className: "k-label", textContent: "Accordion (k-accordion)" }),
         html('<details class="k-accordion" open><summary>What is the kit?</summary><div>Go routes + themed web controls for desktop apps.</div></details><details class="k-accordion"><summary>Does it need Node?</summary><div>No. Plain files embedded in the Go binary.</div></details>'),

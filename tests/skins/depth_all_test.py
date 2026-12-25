@@ -11,10 +11,11 @@ from server import Server
 
 SKINS = ("classic", "geo", "soft", "dense", "ink", "wire")
 
-# flat by design: fill-only or unframed buttons, small inline marks, selection states inside a control, the HUD (own SVG edge)
+# flat by design: fill-only or unframed buttons, small inline marks, selection states inside a control, the HUD (own SVG edge),
+# a flush sidebar (part of the page, not a card on it; custom.css leaves it out of depth)
 UNSHADOWED = ", ".join((
     ":disabled", "[aria-disabled='true']",
-    ".k-card-flat", ".k-set-card",
+    ".k-card-flat", ".k-set-card", ".k-sidebar-flush",
     ".k-btn-flat", ".k-btn-link", ".k-btn-soft", ".k-input-flat",
     ".k-spinner", ".k-chip", ".k-status", ".k-badge", ".k-num", ".k-dot", ".k-avatar", ".k-meter-h",
     ".k-calendar-day", ".k-sidenav-item", ".k-tab", ".k-seg-item", ".k-tree-item", ".k-menu-item",
