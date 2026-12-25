@@ -1,10 +1,11 @@
 # Decisions
 
 One line per non-trivial decision: date, decision, reason, the rule that settled it. Newest on top.
-dkit has no north star of its own; it follows `../dcoder/north-star.md` (its main host, which names dkit), **Deciding alone** rules 1-5.
+dkit follows its own `north-star.md` (from 2026-12-25), **Deciding alone** rules 1-5. Earlier lines cite `../dcoder/north-star.md`.
 
 | Date | Decision | Reason | Rule |
 |---|---|---|---|
+| 2026-12-25 | dkit gets its own `north-star.md`: goals are any app onto dkit (`port-app.md`), any host and backend language, one spec per control (`control-spec.md`), worldwide use (`growth.md`) | The new goals are dkit's, not dcoder's; dcoder's dkit rules (200 lines, build in dkit first, tests) carry over | owner |
 | 2026-12-22 | Keep the skin name `wire`; do not rename it to `flat` | dcoder saves `"wire"` in its settings and validates it (`settings/themes.go`), so a rename breaks saved settings and a sibling repo; `.k-card-flat` already exists, so "flat" would clash; the skin's trait is hairline frames, not just no shadow | 3, 4 |
 | 2026-12-22 | `.k-log` takes `border: var(--k-bw) solid var(--k-border)` like `k-table-wrap`; geo sets `border: 0` on it | Its only edge was `--k-shadow-sm`, 2% ring in classic and transparent in wire; reusing the table's border keeps every skin's own border token (soft stays borderless, ink keeps its pen). Geo already frames it with an inset shadow, so a real border would double it | 3, 4 |
 | 2026-12-22 | Leave the `k-log` border fix uncommitted with the earlier panel-shadow and button-edge work | The fix shares lines in `display.css` and `panel_shadow_test.py` with that uncommitted work, which this task did not create; it cannot be split by line, so the owner commits them together | 5 |
