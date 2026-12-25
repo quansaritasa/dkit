@@ -55,6 +55,35 @@ moves its backend to another language without the UI breaking.
 - Validate input at trust boundaries (dev server token and origin checks, paths from the page).
 - No unrequested abstractions. Reuse before writing. Delete before adding.
 
+## Folder and file rules
+
+Structure is grouped, never flat: a reader finds code by meaning, from the folder name down.
+
+| Rule | Detail |
+|---|---|
+| Layer, then feature | Top level by layer (`web/css`, `web/js/base`, `web/js/controls`, `web/js/services`, `web/js/widgets`, `go/<package>`, `hosts/<host>`, `templates/<host>`). Inside a layer, by feature. |
+| **15 files max** per folder | At most 15 source files directly in one folder. Go `_test.go` files sit next to their code and do not count. Past 15, group by feature into subfolders. |
+| Feature folder at 3 files | A feature with 3+ files (code, CSS, parts) gets its own folder named after it, as `widgets/chart/`, `widgets/vtable/` do. 1–2 files stay as flat files in the layer. |
+| One name per feature | A feature keeps one name across layers: `widgets/tree.js`, `css/tree.css` (or `css/tree/`), `tests/widgets/tree_test.py`, `web/spec/tree.kit.json`. |
+| Skins in one folder each | `web/css/skins/<name>/` holds `tokens.css`, `ctl.css` and any extra parts of that skin. A new skin never adds files to `web/css` itself. |
+| Tests mirror source | `tests/<layer>/<feature>_test.py` mirrors `web/js/<layer>/`; skin tests go in `tests/skins/`; shared helpers (`kitpage.py`, `skincss.py`) in `tests/lib/`. Go tests stay next to their code. |
+| Go packages by concern | Split a package that passes 15 source files into sub-packages by concern (as `go/filelist` is). Platform files keep the `_darwin` / `_windows` / `_other` suffix inside the package that owns the feature. |
+| Lowercase, plural collections | Folder names are lowercase; a folder of many alike things is plural (`controls`, `skins`, `widgets`); a feature folder is singular (`chart`, `vtable`). |
+| README per area | Each layer folder has a `README.md`: one line on what belongs there and one line per subfolder. |
+| Root stays small | The repo root holds only top-level docs (`README`, `AGENTS`, `north-star`, `port-app`, `control-spec`, `growth`, `CHANGELOG`…) and build files. No code at the root. |
+| Moves keep paths working | Files hosts load directly (`web/kit.css`, `web/kit.js`, `kit.d.ts`, packages, Go import paths) never move. Internal files move freely, with every import and doc reference updated in the same commit. |
+
+Folders over the limit today (2026-12-25), to migrate in their own tasks, one area per commit:
+
+| Folder | Source files | Plan |
+|---|---|---|
+| `tests/` | 59 | `tests/{lib,controls,widgets,services,skins,layout}/` |
+| `web/css/` | 31 | `skins/<name>/`, then feature folders for multi-file features |
+| `go/kitwails/` | 24 | sub-packages by concern (window, native dialogs, file ops, pdf) |
+| `web/js/widgets/` | 17 | feature folders (`tree/`, `picker/`…) |
+| `web/js/controls/` | 16 | feature folders (`menu/`, `table/`…) |
+| `templates/wails/web/` | 16 | match the `web/` layout |
+
 ## Deciding alone
 
 Work through these in order. Stop at the first that answers.
