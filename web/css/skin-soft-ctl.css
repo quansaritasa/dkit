@@ -18,7 +18,11 @@
 [data-skin="soft"] .k-seg-item { border-radius: var(--k-r-pill) }
 [data-skin="soft"] .k-tabs:not(.k-tabs-pills, .k-tabs-boxed) { border-bottom-color: var(--k-line) }
 [data-skin="soft"] .k-tab { border-radius: var(--k-r-pill) var(--k-r-pill) var(--k-r-sm) var(--k-r-sm) }
-[data-skin="soft"] .k-tab::after { height: .1875rem; left: var(--k-s-3); right: var(--k-s-3) }
+[data-skin="soft"] .k-tabs-pills .k-tab { border-radius: var(--k-r-pill) }
+[data-skin="soft"] .k-tabs:is(.k-tabs-cards, .k-tabs-soft) .k-tab { border-radius: var(--k-r) }
+[data-skin="soft"] .k-tabs-folder { --k-border: var(--k-line) }
+[data-skin="soft"] .k-tabs-folder .k-tab { border-radius: var(--k-r) var(--k-r) 0 0 }
+[data-skin="soft"] .k-tabs:not(.k-tabs-edge, .k-tabs-edge-left, .k-tabs-ring) .k-tab::after { height: .1875rem; left: var(--k-s-3); right: var(--k-s-3) }
 [data-skin="soft"] .k-tabs-boxed { border-radius: var(--k-r-pill); border-color: transparent }
 [data-skin="soft"] .k-tabs-boxed .k-tab { border-radius: var(--k-r-pill) }
 /* table: a tinted rounded header band, hairline rows */

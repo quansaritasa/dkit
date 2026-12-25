@@ -1,6 +1,6 @@
 /* nav.css — tabs, steps, breadcrumbs, pagination, progress, radial, spinner, dots, tooltip. All sizes follow the units rule in AGENTS.md. */
 
-/* ---------- Tabs: k-tabs [k-tabs-pills | k-tabs-boxed] > k-tab[aria-selected] ---------- */
+/* ---------- Tabs: k-tabs [k-tabs-pills | -boxed | -cards | -folder | -soft] [k-tabs-edge | -edge-left | -ring] > k-tab[aria-selected] ---------- */
 .k-tabs { display: flex; gap: var(--k-s-0); border-bottom: var(--k-bw) solid var(--k-border); flex: none; max-width: 100%; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none }
 .k-tabs::-webkit-scrollbar { display: none }
 .k-tab { flex: none; white-space: nowrap; position: relative; border: 0; border-radius: var(--k-r-sm) var(--k-r-sm) 0 0; background: none; padding: var(--k-s-2) var(--k-s-3); font-size: var(--k-fs-md); font-weight: 550; color: var(--k-muted); cursor: pointer; transition: color var(--k-fx-speed) var(--k-ease-ctl), background var(--k-fx-speed) var(--k-ease-ctl) }
@@ -15,6 +15,30 @@
 .k-tabs-boxed { border: var(--k-bw) solid var(--k-border); border-radius: var(--k-r); padding: var(--k-s-0); background: var(--k-sunken); box-shadow: var(--k-shadow-inset); width: fit-content; max-width: 100% }
 .k-tabs-boxed .k-tab { border-radius: var(--k-r-sm) } .k-tabs-boxed .k-tab::after { display: none }
 .k-tabs-boxed .k-tab[aria-selected="true"] { background: var(--k-raised); color: var(--k-ink); box-shadow: var(--k-shadow-sm) }
+/* cards: separate framed tabs. folder: the current tab opens into the panel under it (--k-tab-bg = that panel's fill). soft: tinted fill */
+.k-tabs-cards { border: 0; gap: var(--k-s-1); padding: var(--k-s-0) }
+.k-tabs:is(.k-tabs-cards, .k-tabs-folder) .k-tab { border: var(--k-bw) solid var(--k-border) }
+.k-tabs-cards .k-tab, .k-tabs-soft .k-tab { border-radius: var(--k-r) }
+.k-tabs-cards .k-tab { background: var(--k-surface) }
+.k-tabs-cards .k-tab:hover { background: var(--k-soft) }
+.k-tabs-cards .k-tab[aria-selected="true"] { background: var(--k-sunken); box-shadow: var(--k-shadow-sm) }
+.k-tabs-folder { border: 0; box-shadow: inset 0 calc(-1 * var(--k-bw)) var(--k-border) }
+.k-tabs.k-tabs-folder .k-tab { border-color: transparent; border-bottom: 0; border-radius: var(--k-r) var(--k-r) 0 0 }
+.k-tabs.k-tabs-folder .k-tab[aria-selected="true"] { border-color: var(--k-border); background: var(--k-tab-bg, var(--k-surface)) }
+.k-tabs-soft { border: 0; gap: var(--k-s-1) }
+.k-tabs-soft .k-tab[aria-selected="true"] { background: var(--k-accent-soft) }
+.k-tabs:is(.k-tabs-cards, .k-tabs-folder, .k-tabs-soft) .k-tab::after { display: none }
+/* Border highlight on the current tab, over any design: edge (top), edge-left, ring (all sides). Colour --k-tab-c, thickness --k-tab-edge.
+   It is a border on ::after with the tab's own radius, so the line tapers round the corners and never moves the label. */
+.k-tabs:is(.k-tabs-edge, .k-tabs-edge-left, .k-tabs-ring) .k-tab::after { display: block; inset: 0; height: auto; border: 0 solid var(--k-tab-c, var(--k-accent)); border-radius: inherit; background: none; transform: none; opacity: 0; pointer-events: none; transition: opacity var(--k-fx-speed) var(--k-ease-ctl) }
+.k-tabs:is(.k-tabs-edge, .k-tabs-edge-left, .k-tabs-ring):is(.k-tabs-cards, .k-tabs-folder) .k-tab::after { inset: calc(-1 * var(--k-bw)) }
+.k-tabs.k-tabs-folder:is(.k-tabs-edge, .k-tabs-edge-left, .k-tabs-ring) .k-tab::after { bottom: 0 }
+.k-tabs:is(.k-tabs-edge, .k-tabs-edge-left, .k-tabs-ring) .k-tab[aria-selected="true"]::after { opacity: 1 }
+.k-tabs.k-tabs-edge .k-tab::after { border-top-width: var(--k-tab-edge, .1875rem) }
+.k-tabs.k-tabs-edge-left .k-tab::after { border-left-width: var(--k-tab-edge, .1875rem) }
+.k-tabs.k-tabs-ring .k-tab::after { border-width: var(--k-bw-strong) }
+.k-tabs.k-tabs-folder.k-tabs-ring .k-tab::after { border-bottom-width: 0 }
+.k-tabs-pills:is(.k-tabs-edge, .k-tabs-edge-left, .k-tabs-ring) .k-tab[aria-selected="true"] { background: var(--k-accent-soft); color: var(--k-accent-text); box-shadow: none } /* accent on accent would not show */
 
 /* ---------- Steps: k-steps > k-step [k-step-done | k-step-current | k-step-error]; numbered markers joined by a line ---------- */
 .k-steps { display: flex; align-items: center; flex-wrap: wrap; gap: var(--k-s-2); list-style: none; margin: 0; padding: 0; counter-reset: k-step }

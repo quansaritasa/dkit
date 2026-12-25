@@ -10,7 +10,13 @@
   ],
   "variants": {
     "k-tabs-pills": "filled pills",
-    "k-tabs-boxed": "inside a sunken box"
+    "k-tabs-boxed": "inside a sunken box",
+    "k-tabs-cards": "separate framed cards, like file tabs",
+    "k-tabs-folder": "the current tab opens into the panel below; --k-tab-bg is that panel's fill",
+    "k-tabs-soft": "accent-tinted fill",
+    "k-tabs-edge": "highlight: accent line on the current tab's top border; add to any design",
+    "k-tabs-edge-left": "highlight: accent line on its left border",
+    "k-tabs-ring": "highlight: accent border all round"
   },
   "attrs": {
     "k-tabs": {"data-manual": {"type": "flag", "doc": "the app switches tabs itself"}},
@@ -24,6 +30,11 @@
   },
   "keys": {
     "k-tab": {"ArrowRight": "next tab", "ArrowLeft": "previous tab", "Home": "first tab", "End": "last tab"}
+  },
+  "tokens": {
+    "--k-tab-c": {"doc": "colour of the border highlight"},
+    "--k-tab-edge": {"doc": "thickness of the edge highlight"},
+    "--k-tab-bg": {"doc": "fill of the current folder tab; match the panel below"}
   },
   "examples": [
     {"title": "With panels", "html": "<div class=\"k-tabs\" role=\"tablist\"><button type=\"button\" class=\"k-tab\" role=\"tab\" aria-selected=\"true\" aria-controls=\"p1\" data-value=\"one\">Overview</button><button type=\"button\" class=\"k-tab\" role=\"tab\" aria-selected=\"false\" aria-controls=\"p2\" tabindex=\"-1\">Activity</button><button type=\"button\" class=\"k-tab\" role=\"tab\" aria-selected=\"false\" aria-disabled=\"true\" tabindex=\"-1\">Later</button></div><div id=\"p1\" role=\"tabpanel\">One</div><div id=\"p2\" role=\"tabpanel\" hidden>Two</div>"}

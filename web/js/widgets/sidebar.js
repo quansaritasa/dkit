@@ -1,11 +1,15 @@
 // sidebar.js — collapsible left nav. Markup: .k-sidebar > [data-k-sidebar-toggle] + .k-sidenav > .k-sidenav-item > .k-icon + .k-sidenav-label
 // Optional resize: add <div class="k-sidebar-grip" role="separator" aria-orientation="vertical" tabindex="0"> as a child. Drag sets --k-sidebar-w (clamped 10-30rem, dragging far below min collapses); arrows nudge 1rem.
-// sidebar(root, collapsed?) -> collapsed state. Omit `collapsed` to toggle. Any [data-k-sidebar-toggle] click toggles its .k-sidebar.
+// sidebar(root, collapsed?) -> collapsed state. Omit `collapsed` to toggle. Any [data-k-sidebar-toggle] click toggles the .k-sidebar its
+// aria-controls names, so the button can sit in a top bar; without aria-controls, the .k-sidebar it is in.
+// Groups are <details class="k-sidenav-group">: on the icon rail a click on one opens the sidebar and that group.
+const target = (t) => (t.hasAttribute("aria-controls") ? document.getElementById(t.getAttribute("aria-controls")) : t.closest(".k-sidebar"));
+
 export function sidebar(root, collapsed = !root.hasAttribute("data-collapsed")) {
   root.toggleAttribute("data-collapsed", collapsed);
-  root.querySelectorAll("[data-k-sidebar-toggle]").forEach((b) => b.setAttribute("aria-expanded", String(!collapsed)));
-  root.querySelectorAll(".k-sidenav-item").forEach((a) => {
-    const label = a.querySelector(".k-sidenav-label");
+  document.querySelectorAll("[data-k-sidebar-toggle]").forEach((b) => { if (target(b) === root) b.setAttribute("aria-expanded", String(!collapsed)); });
+  root.querySelectorAll(".k-sidenav-item, .k-sidebar-account").forEach((a) => {
+    const label = a.querySelector(".k-sidenav-label, .k-sidebar-text > :first-child");
     if (!label) return;
     if (collapsed) { a.dataset.tip = label.textContent; a.dataset.tipPos = "right"; } else { delete a.dataset.tip; delete a.dataset.tipPos; }
   });
@@ -19,8 +23,13 @@ const setW = (root, rem) => root.style.setProperty("--k-sidebar-w", Math.min(MAX
 if (typeof document !== "undefined") {
   document.addEventListener("click", (e) => {
     const t = e.target instanceof Element ? e.target.closest("[data-k-sidebar-toggle]") : null;
-    const root = t && t.closest(".k-sidebar");
-    if (root) sidebar(root);
+    const root = t && target(t);
+    if (root) return sidebar(root);
+    const group = e.target instanceof Element ? e.target.closest(".k-sidebar[data-collapsed] .k-sidenav-group > summary")?.parentElement : null;
+    if (!group) return;
+    e.preventDefault(); // its own toggle would close an open group
+    group.open = true;
+    sidebar(group.closest(".k-sidebar"), false);
   });
 
   document.addEventListener("pointerdown", (e) => {

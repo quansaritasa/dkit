@@ -62,6 +62,13 @@ const ICONS = {
   maximize: '<rect x="4" y="4" width="12" height="12" rx="1.5"/>',
   restore: '<rect x="4" y="7" width="9" height="9" rx="1.5"/><path d="M7 7V5.5A1.5 1.5 0 0 1 8.5 4h6A1.5 1.5 0 0 1 16 5.5v6a1.5 1.5 0 0 1-1.5 1.5H13"/>',
   logout: '<path d="M8 4H4v12h4M12 6l4 4-4 4M16 10H8"/>',
+  sidebar: '<rect x="3" y="3.5" width="14" height="13" rx="2"/><path d="M8 3.5v13"/>',
+  upDown: '<path d="M6.5 7.5L10 4l3.5 3.5M6.5 12.5L10 16l3.5-3.5"/>',
+  pin: '<path d="M10 17.5s-5.5-4.6-5.5-9a5.5 5.5 0 0 1 11 0c0 4.4-5.5 9-5.5 9z"/><circle cx="10" cy="8.5" r="2"/>',
+  flask: '<path d="M7.5 3h5M8.5 3v5L4 15.5a1 1 0 0 0 .9 1.5h10.2a1 1 0 0 0 .9-1.5L11.5 8V3M6.3 12h7.4"/>',
+  database: '<ellipse cx="10" cy="5" rx="6" ry="2.2"/><path d="M4 5v10c0 1.2 2.7 2.2 6 2.2s6-1 6-2.2V5M4 10c0 1.2 2.7 2.2 6 2.2s6-1 6-2.2"/>',
+  clipboard: '<path d="M7.5 4H5.5a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h9a1 1 0 0 0 1-1V5a1 1 0 0 0-1-1h-2"/><rect x="7.5" y="2.5" width="5" height="3" rx="1"/><path d="M7.5 11.5l2 2 3.5-4"/>',
+  sliders: '<path d="M3 5.5h8M15 5.5h2M3 14.5h2M9 14.5h8"/><circle cx="13" cy="5.5" r="2"/><circle cx="7" cy="14.5" r="2"/>',
 };
 export const iconNames = Object.keys(ICONS);
 // Blank space left of each glyph's ink (half the stroke counted), in viewBox units of 20; measured from the rendered
@@ -69,7 +76,8 @@ export const iconNames = Object.keys(ICONS);
 const LEAD = Object.fromEntries(("plus:3.1 minus:3.1 edit:3.1 copy:3.1 check:3.1 x:4.1 play:5.1 pause:6.1 stop:4.1 trash:3.1 " +
   "caret:4.1 chevronRight:7.1 chevronLeft:6.1 up:4.1 down:4.1 sun:1.1 moon:2.6 search:3.1 settings:1 more:3.3 menu:2.1 " +
   "refresh:3.1 undo:2.1 download:3.1 upload:3.1 folder:2.1 file:5.1 user:3.1 bell:3.6 info:2.1 warn:1.1 star:1.6 heart:3.1 " +
-  "link:0.3 external:3.1 calendar:2.1 today:2.1 clock:2.1 filter:2.1 chart:3.1 home:2.1 maximize:3.1 restore:3.1 logout:3.1")
+  "link:0.3 external:3.1 calendar:2.1 today:2.1 clock:2.1 filter:2.1 chart:3.1 home:2.1 maximize:3.1 restore:3.1 logout:3.1 " +
+  "sidebar:2.1 upDown:5.6 pin:3.6 flask:2.98 database:3.1 clipboard:3.6 sliders:2.1")
   .split(" ").map((p) => { const [k, v] = p.split(":"); return [k, +v]; }));
 export function icon(name, cls) {
   const s = el("span", { className: "k-icon" + (cls ? " " + cls : "") });

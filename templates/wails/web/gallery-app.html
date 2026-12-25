@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Full-page app</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/kit/kit.css">
+<style>
+  body { margin: 0 }
+  .a-main { flex: 1; min-width: 0; display: flex; flex-direction: column }
+  .a-page { flex: 1; min-height: 0; overflow: auto; padding: var(--k-s-5) }
+  .a-page h1, .a-page p { margin: 0 }
+  .a-table { flex: 1; min-height: 20rem; display: flex; flex-direction: column }
+  .a-table > .k-table-wrap { min-height: 0; --k-table-h: 100% }
+  .a-table td { white-space: nowrap }
+  .a-table small { display: block; color: var(--k-muted) }
+  .a-actions { justify-content: flex-end }
+  .a-tech { width: 13rem }
+</style>
+</head>
+<body>
+<div class="k-shell k-shell-page">
+  <aside class="k-sidebar k-sidebar-flush" id="app-nav">
+    <a class="k-sidebar-brand" href="gallery.html"><span class="k-sidebar-mark" aria-hidden="true">FD</span><span class="k-sidebar-text"><strong>Field desk</strong><small>dkit demo</small></span></a>
+    <nav class="k-sidenav" aria-label="Modules">
+      <div class="k-sidenav-caption">Modules</div>
+      <details class="k-sidenav-group" open>
+        <summary class="k-sidenav-item"><span data-icon="pin"></span><span class="k-sidenav-label">Field work</span></summary>
+        <div class="k-sidenav-sub">
+          <a class="k-sidenav-item" href="#"><span class="k-sidenav-label">New visit</span></a>
+          <a class="k-sidenav-item" href="#"><span class="k-sidenav-label">Visit schedule</span></a>
+          <a class="k-sidenav-item" href="#"><span class="k-sidenav-label">Visit lookup</span></a>
+          <a class="k-sidenav-item" href="#" aria-current="page"><span class="k-sidenav-label">Visit sign-off</span></a>
+          <a class="k-sidenav-item" href="#"><span class="k-sidenav-label">Technical review</span></a>
+        </div>
+      </details>
+      <details class="k-sidenav-group" open>
+        <summary class="k-sidenav-item"><span data-icon="flask"></span><span class="k-sidenav-label">Lab work</span></summary>
+        <div class="k-sidenav-sub">
+          <a class="k-sidenav-item" href="#"><span class="k-sidenav-label">Pending samples</span></a>
+          <a class="k-sidenav-item" href="#"><span class="k-sidenav-label">Receive samples</span></a>
+          <a class="k-sidenav-item" href="#"><span class="k-sidenav-label">Test schedule</span></a>
+          <a class="k-sidenav-item" href="#"><span class="k-sidenav-label">Test lookup</span></a>
+        </div>
+      </details>
+      <details class="k-sidenav-group">
+        <summary class="k-sidenav-item"><span data-icon="database"></span><span class="k-sidenav-label">Storage</span></summary>
+        <div class="k-sidenav-sub">
+          <a class="k-sidenav-item" href="#"><span class="k-sidenav-label">Pending items</span></a>
+          <a class="k-sidenav-item" href="#"><span class="k-sidenav-label">Receive items</span></a>
+          <a class="k-sidenav-item" href="#"><span class="k-sidenav-label">Item lookup</span></a>
+        </div>
+      </details>
+      <details class="k-sidenav-group">
+        <summary class="k-sidenav-item"><span data-icon="clipboard"></span><span class="k-sidenav-label">Contracts</span></summary>
+        <div class="k-sidenav-sub">
+          <a class="k-sidenav-item" href="#"><span class="k-sidenav-label">Open contracts</span></a>
+          <a class="k-sidenav-item" href="#"><span class="k-sidenav-label">Contract lookup</span></a>
+        </div>
+      </details>
+      <details class="k-sidenav-group">
+        <summary class="k-sidenav-item"><span data-icon="chart"></span><span class="k-sidenav-label">Reports</span></summary>
+        <div class="k-sidenav-sub">
+          <a class="k-sidenav-item" href="#"><span class="k-sidenav-label">Monthly report</span></a>
+          <a class="k-sidenav-item" href="#"><span class="k-sidenav-label">Report status</span></a>
+        </div>
+      </details>
+      <details class="k-sidenav-group">
+        <summary class="k-sidenav-item"><span data-icon="sliders"></span><span class="k-sidenav-label">Admin settings</span></summary>
+        <div class="k-sidenav-sub">
+          <a class="k-sidenav-item" href="#"><span class="k-sidenav-label">Users</span></a>
+          <a class="k-sidenav-item" href="#"><span class="k-sidenav-label">Regions</span></a>
+        </div>
+      </details>
+    </nav>
+    <button type="button" class="k-sidebar-account" id="account"><span id="account-avatar"></span><span class="k-sidebar-text"><strong>Ada Lovelace</strong><small>Admin, North</small></span><span data-icon="upDown"></span></button>
+    <div class="k-sidebar-grip" role="separator" aria-orientation="vertical" aria-label="Resize the sidebar" tabindex="0"></div>
+  </aside>
+  <div class="a-main">
+    <nav class="k-navbar k-navbar-flush" aria-label="Page">
+      <button type="button" class="k-btn k-btn-flat k-btn-square" id="nav-toggle" data-k-sidebar-toggle aria-controls="app-nav" aria-expanded="true" aria-label="Toggle sidebar"><span data-icon="sidebar"></span></button>
+      <ul class="k-breadcrumbs"><li><a href="#">Field work</a></li><li aria-current="page">Visit sign-off</li></ul>
+      <span class="k-navbar-end k-muted k-small">Region: all</span>
+    </nav>
+    <main class="a-page k-stack k-gap-4">
+      <div class="k-row k-between k-wrap">
+        <div class="k-stack k-gap-1"><h1 class="k-h1">Visit sign-off</h1><p class="k-muted">Finished visits whose paperwork is still open</p></div>
+        <button type="button" class="k-btn" id="refresh"><span data-icon="refresh"></span>Refresh</button>
+      </div>
+      <div class="k-alert k-alert-info"><span data-icon="info"></span><span>Upload the scanned paperwork here. A visit that is ready can then be signed off.</span></div>
+      <div class="k-row k-gap-3 k-wrap">
+        <div class="k-seg" id="status" role="group" aria-label="Status"></div>
+        <select class="k-select a-tech" id="tech" aria-label="Technician"></select>
+        <label class="k-choice"><input type="checkbox" class="k-check" id="recent" checked> Last 6 months only</label>
+      </div>
+      <div class="a-table" id="visits"></div>
+    </main>
+  </div>
+</div>
+<script type="module" src="/gallery-skin.js"></script>
+<script type="module" src="/gallery-app.js"></script>
+<script type="module" src="/dev-reload.js"></script>
+</body>
+</html>

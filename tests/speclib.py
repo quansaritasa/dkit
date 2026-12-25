@@ -28,7 +28,7 @@ APP_FILES = {"chatbox", "folderpicker.js", "remoteconnect.js", "pickpath.js"}
 
 # Classes that are not controls: layout and text helpers, effects, icons, the optional markdown pack's box.
 HELPERS = re.compile(r"k-(fx-.+|gap-\d|cols-(\d|auto)|pad(-.+)?|h[123]|screen|stack|row|wrap|grow|fill|none|scroll|between|end|center|top|grid|"
-                     r"shell|label|link|mono|muted|faint|strong|small|truncate|clamp-2|sr-only|num|tabular|enter|doc|icon(-glyph)?|"
+                     r"shell(-page)?|label|link|mono|muted|faint|strong|small|truncate|clamp-2|sr-only|num|tabular|enter|doc|icon(-glyph)?|"
                      r"caret(-closed)?|ripple(-clip)?)$")
 # kit.d.ts exports that are not controls.
 NOT_CONTROLS = set("""OS os Intent INTENTS Transport setTransport electronTransport tauriTransport wailsTransport httpTransport

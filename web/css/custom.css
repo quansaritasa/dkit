@@ -36,7 +36,7 @@
 /* Skins hard-code some shadows (none on dense/wire panels, fixed popup shadows); depth puts the token shadow back on every
    panel, popup and framed button so the slider reaches them all. --k-glow keeps geo's glow (transparent elsewhere).
    Geo's chamfered surfaces clip any outer shadow, so there depth grows their inner glow and adds the inset shadow. */
-[data-k-custom~="depth"]:not([data-skin="geo"]) :is(.k-card, .k-stat, .k-navbar, .k-sidebar, .k-list, .k-accordion, .k-tasks, .k-bubble, .k-table-wrap, .k-vtable, .k-log):not(.k-card-flat, .k-set-card, :is(.k-card-hover, .k-fx-lift, .k-fx-glow):hover),
+[data-k-custom~="depth"]:not([data-skin="geo"]) :is(.k-card, .k-stat, .k-navbar, .k-sidebar, .k-list, .k-accordion, .k-tasks, .k-bubble, .k-table-wrap, .k-vtable, .k-log):not(.k-card-flat, .k-set-card, .k-navbar-flush, .k-sidebar-flush, :is(.k-card-hover, .k-fx-lift, .k-fx-glow):hover),
 [data-k-custom~="depth"][data-skin="geo"] .k-card:not(.k-card-flat, .k-set-card, .k-stat, .k-filter, :has(.k-chart), :is(.k-card-hover, .k-fx-lift, .k-fx-glow):hover) { box-shadow: var(--k-glow), var(--k-shadow-sm) }
 [data-k-custom~="depth"]:not([data-skin="geo"]) .k-reply-head { box-shadow: inset 0 0 0 1px var(--k-line), var(--k-shadow-sm) }
 [data-k-custom~="depth"][data-skin="soft"] .k-reply-head { box-shadow: var(--k-shadow-sm) }
@@ -50,7 +50,7 @@
 [data-k-custom~="depth"][data-skin="ink"] .k-btn:not(.k-btn-flat, .k-btn-link, :active) { --k-btn-shadow: calc(var(--k-u-depth) / 4) calc(var(--k-u-depth) / 4) 0 var(--k-ink-pen) }
 /* geo: chamfered (clip-path) pieces lose any outer shadow, so depth grows their inner glow (--k-u-gg) and adds the inset shadow */
 [data-k-custom~="depth"][data-skin="geo"] { --k-u-gg: calc(.5rem + var(--k-u-depth)) }
-[data-k-custom~="depth"][data-skin="geo"] :is(.k-list, .k-accordion, .k-tasks, .k-navbar, .k-sidebar, .k-bubble, .k-table-wrap, .k-vtable, .k-menu, .k-popover, .k-dialog, .k-win, .k-toast,
+[data-k-custom~="depth"][data-skin="geo"] :is(.k-list, .k-accordion, .k-tasks, .k-navbar:not(.k-navbar-flush), .k-sidebar:not(.k-sidebar-flush), .k-bubble, .k-table-wrap, .k-vtable, .k-menu, .k-popover, .k-dialog, .k-win, .k-toast,
   .k-drawer-panel, .k-chart-tip, .k-card:has(.k-chart), .k-stat, .k-filter, .k-fieldset, .k-file:not(:hover, .k-file-over), .k-dropzone-thumb, .k-item:not([aria-current="true"])) {
   box-shadow: inset 0 0 var(--k-u-gg) color-mix(in srgb, var(--k-geo-c) 30%, transparent), var(--k-shadow-inset) }
 [data-k-custom~="depth"][data-skin="geo"] :is(.k-log, .k-reply-head) { box-shadow: inset 0 0 0 1px var(--k-border), inset 0 0 var(--k-u-gg) color-mix(in srgb, var(--k-geo-c) 30%, transparent), var(--k-shadow-inset) }

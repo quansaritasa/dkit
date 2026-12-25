@@ -4,36 +4,48 @@
   "api": "kit.sidebar",
   "level": "core",
   "source": "html",
-  "about": "Collapsible left navigation. Any [data-k-sidebar-toggle] inside flips it to an icon rail; the optional grip resizes it.",
+  "about": "Collapsible left navigation. A [data-k-sidebar-toggle] inside it, or anywhere with aria-controls set to its id, flips it to an icon rail; the optional grip resizes it.",
   "functions": [
     {"name": "sidebar", "ts": "export function sidebar(root: Element, collapsed?: boolean): boolean;", "args": [{"name": "root", "type": "element"}, {"name": "collapsed", "type": "boolean", "optional": true}], "returns": "boolean", "doc": "collapse, expand, or toggle when the second argument is left out"}
   ],
   "uses": ["sidenav", "btn"],
   "anatomy": [
     {"part": "k-sidebar", "required": true},
+    {"part": "k-sidebar-brand", "in": "k-sidebar", "doc": "logo and name row at the top; a link or a div"},
     {"part": "k-sidebar-head", "in": "k-sidebar", "order": 1},
     {"part": "k-sidebar-title", "in": "k-sidebar-head"},
     {"part": "k-sidenav", "in": "k-sidebar", "order": 2, "from": "sidenav"},
-    {"part": "k-sidebar-grip", "role": "separator", "in": "k-sidebar", "order": 3, "doc": "needs tabindex=0"}
+    {"part": "k-sidebar-grip", "role": "separator", "in": "k-sidebar", "order": 3, "doc": "needs tabindex=0"},
+    {"part": "k-sidebar-account", "in": "k-sidebar", "doc": "row pinned to the bottom, usually a button with a menu"},
+    {"part": "k-sidebar-mark", "in": "k-sidebar-brand", "doc": "square logo"},
+    {"part": "k-sidebar-text", "in": ["k-sidebar-brand", "k-sidebar-account"], "doc": "strong for the name, small for the line under it"}
   ],
+  "variants": {
+    "k-sidebar-flush": "part of the page instead of a card: no frame, one line on the inner edge"
+  },
   "states": {
-    "k-sidebar": {"data-collapsed": {"type": "flag", "doc": "icon rail"}, "data-resizing": {"type": "flag", "doc": "the grip is being dragged"}}
+    "k-sidebar": {"data-collapsed": {"type": "flag", "doc": "icon rail"}, "data-resizing": {"type": "flag", "doc": "the grip is being dragged"}},
+    "k-sidebar-account": {"aria-expanded": {"type": "boolean", "doc": "its menu is open"}}
   },
   "keys": {
     "k-sidebar-grip": {"ArrowLeft": "1rem narrower", "ArrowRight": "1rem wider", "Enter": "collapse"}
   },
   "tokens": {
     "--k-sidebar-w": {"doc": "open width"},
-    "--k-sidebar-rail": {"doc": "collapsed width"}
+    "--k-sidebar-rail": {"doc": "collapsed width"},
+    "--k-sidebar-bg": {"doc": "fill of k-sidebar-flush"}
   },
   "examples": [
-    {"title": "Basic", "html": "<aside class=\"k-sidebar\"><div class=\"k-sidebar-head\"><span class=\"k-sidebar-title\">dkit</span><button type=\"button\" class=\"k-btn\" data-k-sidebar-toggle aria-expanded=\"true\">Menu</button></div><nav class=\"k-sidenav\"><a class=\"k-sidenav-item\" href=\"#a\"><span class=\"k-icon\"></span><span class=\"k-sidenav-label\">Runs</span></a></nav><div class=\"k-sidebar-grip\" role=\"separator\" aria-orientation=\"vertical\" aria-label=\"Resize\" tabindex=\"0\"></div></aside>"}
+    {"title": "Basic", "html": "<aside class=\"k-sidebar\"><div class=\"k-sidebar-head\"><span class=\"k-sidebar-title\">dkit</span><button type=\"button\" class=\"k-btn\" data-k-sidebar-toggle aria-expanded=\"true\">Menu</button></div><nav class=\"k-sidenav\"><a class=\"k-sidenav-item\" href=\"#a\"><span class=\"k-icon\"></span><span class=\"k-sidenav-label\">Runs</span></a></nav><div class=\"k-sidebar-grip\" role=\"separator\" aria-orientation=\"vertical\" aria-label=\"Resize\" tabindex=\"0\"></div></aside>"},
+    {"title": "Flush, with groups and an outside toggle", "html": "<button type=\"button\" class=\"k-btn\" id=\"out\" data-k-sidebar-toggle aria-controls=\"nav\" aria-expanded=\"true\">Menu</button><aside class=\"k-sidebar k-sidebar-flush\" id=\"nav\"><a class=\"k-sidebar-brand\" href=\"#\"><span class=\"k-sidebar-mark\">FD</span><span class=\"k-sidebar-text\"><strong>Field desk</strong><small>Demo</small></span></a><nav class=\"k-sidenav\"><details class=\"k-sidenav-group\"><summary class=\"k-sidenav-item\"><span class=\"k-icon\"></span><span class=\"k-sidenav-label\">Lab</span></summary><div class=\"k-sidenav-sub\"><a class=\"k-sidenav-item\" href=\"#a\"><span class=\"k-sidenav-label\">Samples</span></a></div></details></nav><button type=\"button\" class=\"k-sidebar-account\" aria-expanded=\"false\"><span class=\"k-sidebar-text\"><strong>Ada</strong><small>Admin</small></span></button></aside>"}
   ],
   "checks": [
     {"title": "the toggle collapses", "steps": [["click", "[data-k-sidebar-toggle]"]], "expect": {".k-sidebar[data-collapsed]": 1, "[data-k-sidebar-toggle]@aria-expanded": "false"}},
     {"title": "Enter collapses", "steps": [["press", ".k-sidebar-grip", "Enter"]], "expect": {".k-sidebar[data-collapsed]": 1}},
     {"title": "drag resizes", "steps": [["drag", ".k-sidebar-grip", 40, 0]], "expect": {".k-sidebar[style*=\"--k-sidebar-w\"]": 1}},
     {"title": "ArrowRight by 1rem", "html": "<aside class=\"k-sidebar\" style=\"--k-sidebar-w: 15rem\"><div class=\"k-sidebar-head\"><span class=\"k-sidebar-title\">dkit</span><button type=\"button\" class=\"k-btn\" data-k-sidebar-toggle aria-expanded=\"true\">Menu</button></div><nav class=\"k-sidenav\"><a class=\"k-sidenav-item\" href=\"#a\"><span class=\"k-icon\"></span><span class=\"k-sidenav-label\">Runs</span></a></nav><div class=\"k-sidebar-grip\" role=\"separator\" aria-orientation=\"vertical\" aria-label=\"Resize\" tabindex=\"0\"></div></aside>", "steps": [["press", ".k-sidebar-grip", "ArrowRight"]], "expect": {".k-sidebar[style*=\"--k-sidebar-w: 16rem\"], .k-sidebar[style*=\"--k-sidebar-w:16rem\"]": 1}},
-    {"title": "ArrowLeft by 1rem", "html": "<aside class=\"k-sidebar\" style=\"--k-sidebar-w: 15rem\"><div class=\"k-sidebar-head\"><span class=\"k-sidebar-title\">dkit</span><button type=\"button\" class=\"k-btn\" data-k-sidebar-toggle aria-expanded=\"true\">Menu</button></div><nav class=\"k-sidenav\"><a class=\"k-sidenav-item\" href=\"#a\"><span class=\"k-icon\"></span><span class=\"k-sidenav-label\">Runs</span></a></nav><div class=\"k-sidebar-grip\" role=\"separator\" aria-orientation=\"vertical\" aria-label=\"Resize\" tabindex=\"0\"></div></aside>", "steps": [["press", ".k-sidebar-grip", "ArrowLeft"]], "expect": {".k-sidebar[style*=\"--k-sidebar-w: 14rem\"], .k-sidebar[style*=\"--k-sidebar-w:14rem\"]": 1}}
+    {"title": "ArrowLeft by 1rem", "html": "<aside class=\"k-sidebar\" style=\"--k-sidebar-w: 15rem\"><div class=\"k-sidebar-head\"><span class=\"k-sidebar-title\">dkit</span><button type=\"button\" class=\"k-btn\" data-k-sidebar-toggle aria-expanded=\"true\">Menu</button></div><nav class=\"k-sidenav\"><a class=\"k-sidenav-item\" href=\"#a\"><span class=\"k-icon\"></span><span class=\"k-sidenav-label\">Runs</span></a></nav><div class=\"k-sidebar-grip\" role=\"separator\" aria-orientation=\"vertical\" aria-label=\"Resize\" tabindex=\"0\"></div></aside>", "steps": [["press", ".k-sidebar-grip", "ArrowLeft"]], "expect": {".k-sidebar[style*=\"--k-sidebar-w: 14rem\"], .k-sidebar[style*=\"--k-sidebar-w:14rem\"]": 1}},
+    {"title": "an outside toggle collapses", "example": 1, "steps": [["click", "#out"]], "expect": {"#nav[data-collapsed]": 1, "#out@aria-expanded": "false"}},
+    {"title": "a group on the rail opens the sidebar", "example": 1, "steps": [["click", "#out"], ["click", "summary"]], "expect": {"#nav[data-collapsed]": 0, ".k-sidenav-group[open]": 1}}
   ]
 }

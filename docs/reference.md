@@ -181,7 +181,7 @@ kit.el("div", { className: "k-card", attrs: { "data-x": 1 } }, child, …);
 kit.btn("primary sm round", "play", "Run");            // modifiers are prefixed for you: k-btn-primary k-btn-sm k-btn-round
 kit.iconBtn("flat", "trash", "Delete");                // square icon button + aria-label + tooltip
 kit.mods("k-badge", "soft success");                   // "k-badge k-badge-soft k-badge-success"
-kit.icon("search"); kit.iconNames;                      // ~45 stroke icons
+kit.icon("search"); kit.iconNames;                      // ~50 stroke icons
 <span class="k-icon k-icon-glyph">📕</span>                // fixed-width, centred box for an emoji or text icon: a column of mixed glyphs (🆆 ⌨ 📝) lines up and names start at one x. kit.tree uses it
 btn.querySelector("[data-icon]").prepend(kit.icon("caret")); // markup-first button: <button class="k-btn"><span>Label</span><span data-icon></span></button>; the slot is centred for you, fill it yourself
 kit.copyBtn("Copy ID", text); kit.busy(button, promise);
@@ -199,7 +199,7 @@ kit.shortcuts.help();                                  // k-dialog.k-shortcuts l
 await kit.palette({ items: [{ id, label, group, hint, icon, run }] | () => items, placeholder, recent: true }); // command palette: k-dialog.k-palette, fuzzy match on label and group, arrows/Enter/Esc, recent ids kept in kit.store; resolves the chosen item or null; mod+k reopens the last palette
 const dz = kit.dropzone(target, { accept: "image/*", max: 8, maxBytes: 10e6, onChange(files) {} }); // attach files to a composer: drag-drop onto target (k-dropzone-over), paste, dz.open() picker; thumbnail strip .k-dropzone (-thumb, -remove); dz.files() -> File[], dz.clear(), dz.destroy(); rejects wrong type/size with kit.toast
 kit.split(root, collapsed?); kit.splitRestore(root);  // .k-split > side + main: side is --k-side wide (data-side="end" = on the right). Optional .k-split-grip child (role=separator, tabindex=0): drag resizes (data-min 10rem / data-max; main keeps --k-split-main 10rem), drag below 70% of min or dblclick / Enter folds, ←/→ nudge 1rem, Home/End = min/max. [data-collapsed] = folded to --k-side-rail (0, side hidden; data-rail = 3.5rem rail stays shown). [data-k-split-toggle] (value = split id when outside it) folds. data-k-split-key="name" saves width + fold in localStorage, restored on load or by splitRestore. Fires bubbling "k-split" { width, collapsed }
-kit.sidebar(root, collapsed?);  // collapsible left nav: .k-sidebar + [data-k-sidebar-toggle]; [data-collapsed] = icon rail; optional .k-sidebar-grip child = drag to resize, dblclick to toggle. Top bar: .k-navbar
+kit.sidebar(root, collapsed?);  // collapsible left nav: .k-sidebar + [data-k-sidebar-toggle] (inside it, or anywhere with aria-controls="<sidebar id>"); groups: details.k-sidenav-group > summary.k-sidenav-item + .k-sidenav-sub; .k-sidenav-caption; .k-sidebar-brand / .k-sidebar-account > .k-sidebar-mark or avatar + .k-sidebar-text > strong + small; whole page: .k-shell.k-shell-page > .k-sidebar-flush + column with .k-navbar-flush (see gallery-app.html); [data-collapsed] = icon rail; optional .k-sidebar-grip child = drag to resize, dblclick to toggle. Top bar: .k-navbar
 kit.settings({ sections: [{ id, label, group, render, destroy }], user: { name, email, section } }); // kit.win({ title, body }), kit.settingsGroup(title, ...rows), kit.settingsRow(title, desc, control)
 
 // Builders. One rule for every control that holds a value: .value reads it and sets it silently, "change" bubbles from the control with the value in e.detail, and onChange gets the same value.
@@ -248,7 +248,7 @@ Some behaviour needs no JS call at all. kit.js handles it by event delegation: t
 | Control | `k-<control>` | `k-btn`, `k-input`, `k-select`, `k-check`, `k-radio`, `k-switch`, `k-range`, `k-menu`, `k-table`, `k-chart` |
 | JS builder | `kit.<control>()` builds `k-<control>` | `kit.table()` → `k-table`, `kit.vtable()` → `k-vtable`, `kit.tree()` → `k-tree`, `kit.combobox()` → `k-combobox`, `kit.combochip()` → `k-combochip`. Parts and CSS variables keep the full name: `k-vtable-row`, `--k-vtable-h`. Menus are the exception: `dropdown`, `contextMenu` and `menu` all render `k-menu`. |
 | Intent | `k-<control>-<intent>` | `primary success warn danger info neutral`: `k-btn-danger`, `k-badge-success`, `k-alert-warn`, `k-switch-success` |
-| Style | `k-<control>-<style>` | buttons: `outline soft flat link`; badges: `soft outline`; tabs: `pills boxed`; inputs: `flat` |
+| Style | `k-<control>-<style>` | buttons: `outline soft flat link`; badges: `soft outline`; tabs: `pills boxed cards folder soft`, plus a border highlight on any of them: `edge edge-left ring` (colour `--k-tab-c`, thickness `--k-tab-edge`), e.g. `k-tabs k-tabs-cards k-tabs-edge`; inputs: `flat` |
 | Size | `k-<control>-<size>` | `xs sm lg xl`: `k-btn-sm`, `k-input-lg`, `k-switch-sm`, `k-avatar-xl` |
 | Shape | `k-btn-<shape>` | `round` (pill), `circle` (round icon), `square` (square icon), `block` (full width) |
 | Effect | `k-fx-<effect>` | `lift press ripple glow pulse shine bounce spin shake slow none` |
