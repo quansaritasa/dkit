@@ -1,10 +1,11 @@
 # Decisions
 
 One line per non-trivial decision: date, decision, reason, the rule that settled it. Newest on top.
-dkit follows its own `north-star.md` (from 2026-12-25), **Deciding alone** rules 1-5. Earlier lines cite `../dcoder/north-star.md`.
+dkit follows its own `north-star.md` (from 2026-12-25), **Deciding alone** rules 1-4. Lines before the trim below use its old 1-5 numbering (old 3-5 = new 2-4); earlier still cite `../dcoder/north-star.md`.
 
 | Date | Decision | Reason | Rule |
 |---|---|---|---|
+| 2026-12-25 | `north-star.md` holds only the guiding star, goals, success and how to decide; hard decisions, code and folder rules and definition of done move to `AGENTS.md` | A north star is read before every decision, so it must stay short; rules and file lists belong with the other project rules | owner |
 | 2026-12-25 | Test helpers reach `tests/lib` through a one-line `__init__.py` per test folder, not a `-t` flag | `python3 -m unittest discover -s tests` keeps working unchanged for Makefile, CI and docs | 4 |
 | 2026-12-25 | `controls/float.js` stays flat while the rest of the layer gains feature folders | `dview` imports it by path; moving it breaks a sibling repo | Ask-the-owner list (breaks a host) |
 | 2026-12-25 | Feature folders open with `index.js` (`menu/`, `tree/`), collections keep file names (`dialogs/`, `date/`) | Matches the existing `chart/`, `vtable/` and `chatbox/` folders | 2 |

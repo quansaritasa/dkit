@@ -34,7 +34,7 @@ Specs are grouped by the layer that holds the control's code:
 | `web/spec/services/` | code in `web/js/services/` | `dialog`, `toast` |
 | `web/spec/widgets/` | code in `web/js/widgets/`, plus the `web/reply` pack | `tree`, `vtable` |
 
-The 15-file limit in `north-star.md` counts spec files too, and three layers pass it, so they have
+The 15-file limit in `AGENTS.md` counts spec files too, and three layers pass it, so they have
 subfolders. `css/` is grouped by the control's CSS file (`web/spec/css/display/badge.kit.json`), `controls/`
 moves controls that hold a value into `input/`, and `widgets/` has `date/` and `dialogs/`. The full
 split is in **Control list** below.
