@@ -1,5 +1,5 @@
-/* skin-wire.css — [data-skin="wire"]: hairlines only. Transparent controls, thin quiet frames, no elevation, light type,
-   outline buttons and badges; the theme accent marks only what is active. Tokens only; rules live in skin-wire-ctl.css. */
+/* skins/wire/tokens.css — [data-skin="wire"]: hairlines only. Transparent controls, thin quiet frames, no elevation, light type,
+   outline buttons and badges; the theme accent marks only what is active. Tokens only; rules live in skins/wire/ctl.css. */
 [data-skin="wire"] {
   --k-wire-c: light-dark(var(--k-accent), var(--k-accent-text)); /* accent: the theme's, lighter text tone on dark themes */
   --k-corner: round; --k-cut: .25rem; --k-clip: none;

@@ -1,4 +1,4 @@
-/* skin-wire-ctl.css — [data-skin="wire"] rules: transparent surfaces, outline buttons and badges, light type. Imported after skin-wire.css. */
+/* skins/wire/ctl.css — [data-skin="wire"] rules: transparent surfaces, outline buttons and badges, light type. Imported after skins/wire/tokens.css. */
 /* surfaces: the frame is the only thing drawn */
 [data-skin="wire"] :is(.k-card, .k-stat, .k-accordion, .k-list, .k-tasks) { background: transparent }
 [data-skin="wire"] :is(.k-card-title, .k-h1, .k-h2, .k-h3) { font-weight: 400 }

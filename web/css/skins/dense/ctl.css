@@ -1,5 +1,5 @@
-/* skin-dense-ctl.css — [data-skin="dense"] rules: flat surfaces, spreadsheet table, square-ish chips. Imported after skin-dense.css.
-   No rule sets a height, padding or width: density comes from the tokens in skin-dense.css. */
+/* skins/dense/ctl.css — [data-skin="dense"] rules: flat surfaces, spreadsheet table, square-ish chips. Imported after skins/dense/tokens.css.
+   No rule sets a height, padding or width: density comes from the tokens in skins/dense/tokens.css. */
 [data-skin="dense"]:not(:root) { font-size: var(--k-fs-lg) } /* a dense container inside a classic page */
 /* surfaces: flat, framed by a hairline */
 [data-skin="dense"] :is(.k-card, .k-stat, .k-table-wrap, .k-vtable) { box-shadow: none }

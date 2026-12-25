@@ -1,8 +1,8 @@
-/* skin-ink.css — [data-skin="ink"]: pen on paper. Serif type, warm paper surfaces, ink-dark frames with uneven hand-drawn
-   corners, a hard offset shadow that the pen "presses" flat on click. Tokens only; rules live in skin-ink-ctl.css. */
+/* skins/ink/tokens.css — [data-skin="ink"]: pen on paper. Serif type, warm paper surfaces, ink-dark frames with uneven hand-drawn
+   corners, a hard offset shadow that the pen "presses" flat on click. Tokens only; rules live in skins/ink/ctl.css. */
 [data-skin="ink"] {
   --k-ink-c: light-dark(#1f3c88, #a9bcff); /* fountain-pen blue */
-  --k-ink-paper: light-dark(#f7f0df, #1f1c17); /* paper tint, mixed into surfaces by skin-ink-ctl.css */
+  --k-ink-paper: light-dark(#f7f0df, #1f1c17); /* paper tint, mixed into surfaces by skins/ink/ctl.css */
   --k-ink-pen: color-mix(in srgb, var(--k-ink) 82%, transparent); /* frame and shadow colour */
   --k-ink-wob: 16rem 1rem 14rem 1rem / 1rem 14rem 1rem 16rem; /* uneven corners: oversized radii scale down unevenly, a hand-drawn box */
   --k-ink-wob-lg: 1.5rem .375rem 1.25rem .375rem / .375rem 1.25rem .375rem 1.5rem; /* the same, gentler, for large surfaces */

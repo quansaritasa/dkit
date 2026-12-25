@@ -296,25 +296,25 @@ Copy the `[data-theme="dark"]` block in `css/tokens.css` and rename it, change t
 | `css/fx.css` | effect classes, skeleton, ripple, keyframes, reduced motion |
 | `css/controls.css` | button (intents × styles × sizes × shapes, toggle, loading), swap, FAB, segmented, input / textarea / select / input group / icon input, checkbox, radio, switch, range, file, rating, field, fieldset |
 | `css/display.css` | card, doc, log, empty, badge, chip, status, dot, avatar (+group, presence), table, data grid (`k-vtable`), tree (`k-tree`) |
-| `css/dtree.css` | decision tree (`k-dtree`) |
+| `css/widgets/dtree.css` | decision tree (`k-dtree`) |
 | `css/lists.css` | kbd, stat, list, item, timeline, accordion, fold, chat bubble (tip, typing, grow-in), markdown view |
 | `css/nav.css` | tabs (+pills, boxed), steps, breadcrumbs, pagination, progress (+indeterminate), radial, spinner, dots, tooltip (`data-tip`; with `kit.js` it is drawn above popups and scrollers) |
 | `css/toolbar.css` | toolbar: `.k-toolbar[role="toolbar"]` one row that scrolls sideways instead of wrapping, `.k-toolbar-sep` divider, `.k-toolbar-end` pushes the rest right, `.k-toolbar-grow` takes the free space. With `kit.js`, ←/→/Home/End move focus between its controls (not inside text fields or selects) |
 | `css/filter.css` | filter panel (`kit.filter`) |
 | `css/overlay.css` | menu, combobox, combochip, datepicker trigger, popover, dialog, toast, alert |
-| `css/calendar.css` | calendar, datepicker, daterange popover grid |
-| `css/window.css` | `k-win*` floating window, `k-win-head` title row shared by win, dialog and drawer (`web/js/base/winhead.js`), settings search bar/nav/pane/user button, phone one-column rows, `k-set-group/row/line` |
-| `css/chart.css` | chart grid/axes/marks/legend/tooltip/table, sparkline |
+| `css/widgets/calendar.css` | calendar, datepicker, daterange popover grid |
+| `css/widgets/window.css` | `k-win*` floating window, `k-win-head` title row shared by win, dialog and drawer (`web/js/base/winhead.js`), settings search bar/nav/pane/user button, phone one-column rows, `k-set-group/row/line` |
+| `css/widgets/chart.css` | chart grid/axes/marks/legend/tooltip/table, sparkline |
 | `css/color.css` | maps the optional color pack's `--cp-*` colors to kit tokens (unlayered) |
 | `css/md.css` | resets the optional markdown pack's `.md-view.md-editor` box inside `.k-doc` and `.k-chat-bot` (unlayered) |
-| `css/chatbox.css` | `kit.chatbox`: head, message list, approval card, composer (`k-chat*`) |
+| `css/widgets/chatbox.css` | `kit.chatbox`: head, message list, approval card, composer (`k-chat*`) |
 | `reply/reply.css` | `kit.reply`: an agent reply drawn as typed blocks (`k-reply*`); a self-contained pack with `reply/reply.js`, see `go/reply/README.md` |
-| `css/hud.css` | HUD pieces: `k-hud-panel` (+`k-hud-frame`, `k-hud-edge`), `k-hud-tag`, `k-hud-lead`, `k-hud-link` |
-| `css/skin-geo.css`, `css/skin-geo-ctl.css`, `css/skin-geo-more.css` | `[data-skin="geo"]` skin: tokens, then outline surfaces, cyan focus, mono caps labels, glow pulse, and extended control styling (imported last) |
-| `css/skin-soft.css`, `css/skin-soft-ctl.css` | `[data-skin="soft"]`: rounded, filled fields with no frame, pill buttons and tabs, layered shadows, spring easing, tinted table header band |
-| `css/skin-dense.css`, `css/skin-dense-ctl.css` | `[data-skin="dense"]`: compact sizing set only through the type, spacing and height tokens; flat hairline frames, spreadsheet-style table with a tinted header |
-| `css/skin-ink.css`, `css/skin-ink-ctl.css` | `[data-skin="ink"]`: serif type, paper-tinted surfaces, uneven hand-drawn corners, hard offset shadow, small-caps table header on a blue wash |
-| `css/skin-wire.css`, `css/skin-wire-ctl.css` | `[data-skin="wire"]`: hairlines only; transparent controls, outline buttons, badges and marks, light type, faint accent table header |
+| `css/widgets/hud.css` | HUD pieces: `k-hud-panel` (+`k-hud-frame`, `k-hud-edge`), `k-hud-tag`, `k-hud-lead`, `k-hud-link` |
+| `css/skins/geo/tokens.css`, `css/skins/geo/ctl.css`, `css/skins/geo/more.css` | `[data-skin="geo"]` skin: tokens, then outline surfaces, cyan focus, mono caps labels, glow pulse, and extended control styling (imported last) |
+| `css/skins/soft/tokens.css`, `css/skins/soft/ctl.css` | `[data-skin="soft"]`: rounded, filled fields with no frame, pill buttons and tabs, layered shadows, spring easing, tinted table header band |
+| `css/skins/dense/tokens.css`, `css/skins/dense/ctl.css` | `[data-skin="dense"]`: compact sizing set only through the type, spacing and height tokens; flat hairline frames, spreadsheet-style table with a tinted header |
+| `css/skins/ink/tokens.css`, `css/skins/ink/ctl.css` | `[data-skin="ink"]`: serif type, paper-tinted surfaces, uneven hand-drawn corners, hard offset shadow, small-caps table header on a blue wash |
+| `css/skins/wire/tokens.css`, `css/skins/wire/ctl.css` | `[data-skin="wire"]`: hairlines only; transparent controls, outline buttons, badges and marks, light type, faint accent table header |
 
 Not ported from daisyUI because they're web-page parts, not desktop controls: carousel, hero, footer, device mockups, mask, diff, hover gallery, countdown.
 
@@ -368,7 +368,7 @@ Set `data-skin="geo"` on `<html>` or any container to re-skin every control: out
 
 `geo` sets these tokens (defaults live in `css/tokens.css`): `--k-corner`, `--k-cut`, `--k-clip`, `--k-surface-style`, `--k-ctl-bg`, `--k-bw`, `--k-bw-strong`, `--k-border`, `--k-border-strong`, `--k-glow`, `--k-focus-w`, `--k-focus-color`, `--k-ease-ctl`, `--k-fx-speed`, `--k-hud-c`, `--k-hud-cut`.
 
-Add a skin: one file `css/skin-<name>.css`, tokens first in a bare `[data-skin="<name>"]` block (custom properties only), then rules whose every selector starts with `[data-skin="<name>"]`; import it after `hud.css` in `kit.css` under `layer(dkit.skin)`. `tests/skins/skins_test.py` guards every skin with no edits; add the `<option>` to the gallery skin switch so `gallery_skin_test` renders it.
+Add a skin: one folder `css/skins/<name>/`: `tokens.css` holds a bare `[data-skin="<name>"]` block (custom properties only), `ctl.css` (and any extra part) holds rules whose every selector starts with `[data-skin="<name>"]`; import its files after `widgets/hud.css` in `kit.css` under `layer(dkit.skin)`. `tests/skins/skins_test.py` guards every skin with no edits; add the `<option>` to the gallery skin switch so `gallery_skin_test` renders it.
 
 User overrides on top of any skin: `kit.custom.set({ accent: "#e11d48", panel: "#fff7ed", bw: 2, depth: 3 })`. Keys: `text`, `bg`, `panel`, `head`, `accent`, `line` (CSS colours), `bw`, `depth` (px; depth = the panel shadow's largest y offset), `radius`, `scale` (multipliers; 1 = classic). It writes `--k-u-<key>` on `<html>` and lists the keys in `data-k-custom`; `css/custom.css` (layer `dkit.custom`, imported last) maps them onto the kit tokens and each skin's own accent, so they win over every skin. Saved in `localStorage` key `kit-custom` and applied on load; `custom.reset()` clears it, and `custom.css()` returns the same overrides as static CSS to ship instead.
 

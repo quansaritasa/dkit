@@ -1,4 +1,4 @@
-/* skin-geo-more.css — geo skin rules for status, metrics, fields, navigation and the rest. Same scope and tokens as skin-geo-ctl.css. */
+/* skins/geo/more.css — geo skin rules for status, metrics, fields, navigation and the rest. Same scope and tokens as skins/geo/ctl.css. */
 /* plain (no-intent) controls take the geo cyan instead of default --k-accent from controls.css */
 [data-skin="geo"] :is(.k-status, .k-meter, .k-progress, .k-range, .k-radial, .k-timeline-item, .k-spinner):not([class*="-primary"], [class*="-success"], [class*="-warn"], [class*="-danger"], [class*="-info"], [class*="-neutral"]) { --k-c: var(--k-geo-c); --k-c-text: var(--k-geo-c) }
 /* status and metrics: square outline, cyan (or intent) line and glow; --k-c is set by intent classes, else the geo cyan */
@@ -54,7 +54,7 @@
 [data-skin="geo"] .k-tree-item:hover { background: color-mix(in srgb, var(--k-geo-c) 10%, transparent) }
 [data-skin="geo"] .k-tree-item[aria-selected="true"] { background: color-mix(in srgb, var(--k-geo-c) 18%, transparent); color: var(--k-geo-c); box-shadow: inset 0 0 0 1px var(--k-geo-c), inset 0 0 .5rem color-mix(in srgb, var(--k-geo-c) 35%, transparent) }
 [data-skin="geo"] .k-tree:focus-visible .k-tree-active { outline-color: var(--k-focus-color) }
-/* scrollbars: wireframe thumb (1px cyan outline, faint fill) that fills and glows on hover; colours from --k-scroll-thumb* (skin-geo.css).
+/* scrollbars: wireframe thumb (1px cyan outline, faint fill) that fills and glows on hover; colours from --k-scroll-thumb* (skins/geo/tokens.css).
    WebKit and Chromium ignore ::-webkit-scrollbar while scrollbar-width/color are set (base.css sets thin), so geo hands them back to auto;
    :where keeps it at zero specificity so a component's scrollbar-width: none still wins. Firefox keeps base.css's thin bar. */
 @supports selector(::-webkit-scrollbar) { :where([data-skin="geo"], [data-skin="geo"] *) { scrollbar-width: auto; scrollbar-color: auto } }

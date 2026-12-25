@@ -1,4 +1,4 @@
-/* skin-soft-ctl.css — [data-skin="soft"] rules: pill buttons, chips and tabs, floating cards, quiet hairlines. Imported after skin-soft.css. */
+/* skins/soft/ctl.css — [data-skin="soft"] rules: pill buttons, chips and tabs, floating cards, quiet hairlines. Imported after skins/soft/tokens.css. */
 /* surfaces: no frames, depth comes from shadow */
 [data-skin="soft"] :is(.k-card, .k-stat, .k-accordion, .k-list, .k-tasks) { box-shadow: var(--k-shadow-sm) }
 [data-skin="soft"] :is(.k-card-head, .k-card-foot) { border-color: transparent }

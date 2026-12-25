@@ -63,7 +63,7 @@ def shown(spec, check):
 def css_rules():
     """(selector, body) of every kit rule, skins and @keyframes left out."""
     out = []
-    files = [p for p in sorted((WEB / "css").glob("*.css")) if not p.name.startswith("skin-")] + [WEB / "reply" / "reply.css"]
+    files = [p for p in sorted((WEB / "css").rglob("*.css")) if "skins" not in p.parts] + [WEB / "reply" / "reply.css"]
     for p in files:
         text = re.sub(r"/\*.*?\*/", "", p.read_text(encoding="utf-8"), flags=re.S)
         out += [(sel.strip(), body, p.stem) for sel, body in re.findall(r"([^{};]+)\{([^{}]*)\}", text)]
@@ -375,7 +375,7 @@ def draft(name):
     print("classes:", " ".join(mine))
     print("own tokens:", " ".join(sorted(own_tokens(fake, rules, shared))))
     print("attributes in css:", " ".join(sorted({a for sel, _, _ in rules if classes(sel) & set(mine) for a in re.findall(r"\[[a-z][^\]]*\]", sel)})))
-    print("skins:", " ".join(p.stem for p in sorted((WEB / "css").glob("skin-*.css")) if re.search(rf"\.k-{re.escape(name)}\b", p.read_text(encoding="utf-8"))))
+    print("skins:", " ".join(f"{p.parent.name}/{p.stem}" for p in sorted((WEB / "css" / "skins").glob("*/*.css")) if re.search(rf"\.k-{re.escape(name)}\b", p.read_text(encoding="utf-8"))))
     for p in [*(WEB / "js").rglob("*.js"), *(WEB / "reply").glob("*.js")]:
         if re.search(rf"\bk-{re.escape(name)}\b", p.read_text(encoding="utf-8")):
             print("js:", p.relative_to(ROOT).as_posix())

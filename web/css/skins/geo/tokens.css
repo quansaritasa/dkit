@@ -1,5 +1,5 @@
-/* skin-geo.css — [data-skin="geo"]: wireframe hologram skin. Outline surfaces, cyan glow, chamfered corners, mono caps labels.
-   Sets only the 1/2 skin tokens (tokens.css) and reuses --k-hud-*; rules live in skin-geo-ctl.css and skin-geo-more.css. Imported last in kit.css. */
+/* skins/geo/tokens.css — [data-skin="geo"]: wireframe hologram skin. Outline surfaces, cyan glow, chamfered corners, mono caps labels.
+   Sets only the 1/2 skin tokens (tokens.css) and reuses --k-hud-*; rules live in skins/geo/ctl.css and skins/geo/more.css. Imported last in kit.css. */
 [data-skin="geo"] {
   --k-btn-sh: var(--k-shadow-xs); --k-btn-hi: var(--k-inset-hi); /* keeps geo's button shadow and highlight (classic drops them) */
   --k-geo-c: light-dark(#0e7490, #22d3ee); /* cyan accent; follows the inherited color-scheme (dark themes set it) */

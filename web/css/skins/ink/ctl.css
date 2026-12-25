@@ -1,5 +1,5 @@
-/* skin-ink-ctl.css — [data-skin="ink"] rules: paper surfaces, wobbly frames, offset shadows, small-caps headers, wavy tab mark.
-   Imported after skin-ink.css. */
+/* skins/ink/ctl.css — [data-skin="ink"] rules: paper surfaces, wobbly frames, offset shadows, small-caps headers, wavy tab mark.
+   Imported after skins/ink/tokens.css. */
 [data-skin="ink"]:not(:root) { font-family: var(--k-font) } /* an ink container inside a classic page */
 /* surfaces: paper tint over the theme surface, wobbly frame, offset shadow */
 [data-skin="ink"] :is(.k-card, .k-stat, .k-accordion, .k-list, .k-menu, .k-dialog, .k-popover, .k-win, .k-toast, .k-tasks) {

@@ -36,7 +36,7 @@ class SkinTokens(unittest.TestCase):
         self.assertNotIn("1px solid var(--k-line)", css)
 
     def test_file_sizes(self):
-        for f in CSS.glob("*.css"):
+        for f in CSS.rglob("*.css"):
             self.assertLessEqual(len(f.read_text(encoding="utf-8").splitlines()), 200, f.name)
 
 

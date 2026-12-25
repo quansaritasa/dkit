@@ -1,5 +1,5 @@
-/* skin-soft.css — [data-skin="soft"]: rounded, filled, elevated. Borderless fields on a sunken fill, pill buttons and tabs,
-   layered soft shadows, a gentle spring on controls. Follows the theme accent. Tokens only; rules live in skin-soft-ctl.css. */
+/* skins/soft/tokens.css — [data-skin="soft"]: rounded, filled, elevated. Borderless fields on a sunken fill, pill buttons and tabs,
+   layered soft shadows, a gentle spring on controls. Follows the theme accent. Tokens only; rules live in skins/soft/ctl.css. */
 [data-skin="soft"] {
   --k-soft-c: light-dark(var(--k-accent), var(--k-accent-text)); /* accent: the theme's, lighter text tone on dark themes */
   --k-soft-sh: color-mix(in srgb, var(--k-ink) 9%, transparent); /* shadow tint that follows the theme ink */

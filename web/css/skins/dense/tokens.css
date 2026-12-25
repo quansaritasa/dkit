@@ -1,6 +1,6 @@
-/* skin-dense.css — [data-skin="dense"]: flat, compact, data-first. Smaller type, shorter controls, tighter spacing, small radii,
+/* skins/dense/tokens.css — [data-skin="dense"]: flat, compact, data-first. Smaller type, shorter controls, tighter spacing, small radii,
    hairline frames, no elevation, quick transitions. Density is set through the size tokens only: no control rule sets a size.
-   Tokens only; rules live in skin-dense-ctl.css. */
+   Tokens only; rules live in skins/dense/ctl.css. */
 [data-skin="dense"] {
   --k-btn-sh: var(--k-shadow-xs); --k-btn-hi: var(--k-inset-hi); /* keeps dense's solid-button highlight (classic drops it) */
   --k-dense-c: light-dark(var(--k-accent), var(--k-accent-text)); /* accent: the theme's, lighter text tone on dark themes */

@@ -1,6 +1,6 @@
 """Shared helpers for the skin guards: find skins, strip comments, walk CSS blocks. Not a test module.
 
-A skin is every `web/css/skin-<name>*.css` group; `<name>` has no dash, so `skin-geo-ctl.css` belongs to `geo`.
+A skin is every `web/css/skins/<name>/*.css` folder: `tokens.css` first, then `ctl.css` and any extra parts.
 """
 import re
 
@@ -10,11 +10,9 @@ CSS = WEB / "css"
 
 
 def skins():
-    """{name: [files sorted]} for every skin in web/css."""
-    out = {}
-    for f in sorted(CSS.glob("skin-*.css")):
-        out.setdefault(f.stem[len("skin-"):].split("-")[0], []).append(f)
-    return out
+    """{name: [files, tokens.css first]} for every skin folder in web/css/skins."""
+    return {d.name: sorted(d.glob("*.css"), key=lambda f: (f.name != "tokens.css", f.name))
+            for d in sorted((CSS / "skins").iterdir()) if d.is_dir()}
 
 
 def scope(name):

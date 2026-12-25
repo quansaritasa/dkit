@@ -10,7 +10,7 @@ INTENT = re.compile(r"-(success|warn|danger|info|primary)$")  # styled by [class
 
 class GalleryClasses(unittest.TestCase):
     def test_classes_have_rules(self):
-        css = "\n".join(p.read_text(encoding="utf-8") for p in (ROOT / "web/css").glob("*.css"))
+        css = "\n".join(p.read_text(encoding="utf-8") for p in (ROOT / "web/css").rglob("*.css"))
         defined = set(re.findall(r"\.(k-[a-z0-9][a-z0-9-]*)", css))
         used = set()
         for p in [*GALLERY.glob("gallery*.js"), *GALLERY.glob("gallery*.html")]:

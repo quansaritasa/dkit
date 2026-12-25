@@ -82,14 +82,14 @@ State colours: error = `--k-danger` + red shake; waiting = worried brows; succes
 
 ## dkit `[data-skin="geo"]` skin (controls in the dkit repo)
 
-Files (all in `dkit/web/css/`, imported after `hud.css` in `web/kit.css` under `layer(dkit.skin)`, each ≤ 200 lines): `skin-geo.css` tokens only, `skin-geo-ctl.css` surfaces/buttons/menus/tabs/bubbles/tasks, `skin-geo-more.css` status/metrics/fields/nav/tree/scroll/grid/popups/charts. Guard: `cd tests && python3 -m unittest skins_test skin_geo_test skin_tokens_test gallery_skin_test` (`skins_test` = rules every skin shares, `skin_geo_test` = geo-only looks); full suite from the root: `python3 -m unittest discover -s tests -p "*_test.py"`. Docs: `docs/reference.md` → Skins.
+Files (all in `dkit/web/css/skins/geo/`, imported after `widgets/hud.css` in `web/kit.css` under `layer(dkit.skin)`, each ≤ 200 lines): `skins/geo/tokens.css` tokens only, `skins/geo/ctl.css` surfaces/buttons/menus/tabs/bubbles/tasks, `skins/geo/more.css` status/metrics/fields/nav/tree/scroll/grid/popups/charts. Guard: `cd tests && python3 -m unittest skins_test skin_geo_test skin_tokens_test gallery_skin_test` (`skins_test` = rules every skin shares, `skin_geo_test` = geo-only looks); full suite from the root: `python3 -m unittest discover -s tests -p "*_test.py"`. Docs: `docs/reference.md` → Skins.
 
 ### Hard rules
 1. Every selector starts with `[data-skin="geo"]`. The bare `[data-skin="geo"] {}` block holds custom properties only. A new class must exist in the kit (test checks).
 2. Only `1px` and `2px` literal px values. Everything else is `rem`/`em` or a token (`--k-cut` .4375rem, `--k-bw`, `--k-s-*`). No `max-width: <n>`.
 3. Never hard-code colours. Cyan is `--k-geo-c` (follows light/dark); second accent `--k-geo-c2` (check, radio, switch, choice). Tints: `color-mix(in srgb, var(--k-geo-c) N%, transparent)`. Intent colours via `--k-c` / `--k-c-text`, fall back to `--k-geo-c`.
-4. Reduced motion: any new `@keyframes`/animation is already zeroed by the `prefers-reduced-motion` block in `skin-geo-ctl.css`. Keep it that way.
-5. A new file must stay ≤ 200 lines, so add to `-more` or split to a new `skin-geo-*.css` and import it last.
+4. Reduced motion: any new `@keyframes`/animation is already zeroed by the `prefers-reduced-motion` block in `skins/geo/ctl.css`. Keep it that way.
+5. A new file must stay ≤ 200 lines, so add to `more.css` or split to a new `skins/geo/<part>.css` and import it last.
 6. Edit the CSS, then run the guard tests and look at `make gallery` with the geo switch (light and dark theme).
 
 ### Look recipe
@@ -105,7 +105,7 @@ Files (all in `dkit/web/css/`, imported after `hud.css` in `web/kit.css` under `
 ### The chamfer-edge trap
 `clip-path` removes the border on the two cut corners. Any new chamfered frame needs the diagonal line back:
 - `::before` (top-left) and `::after` (bottom-right), `content:""`, size `calc(var(--k-cut) - var(--k-bw))`, `pointer-events:none`, `z-index:5`, gradient line coloured by `--k-edge-c` (default `var(--k-border)`).
-- Frame must be `position: relative` (or `sticky` pair for a scrolling wrap like `.k-table-wrap`). Add the class to the existing `:is(...)` lists in `skin-geo-more.css` instead of copying the block.
+- Frame must be `position: relative` (or `sticky` pair for a scrolling wrap like `.k-table-wrap`). Add the class to the existing `:is(...)` lists in `skins/geo/more.css` instead of copying the block.
 - Elements whose `::before/::after` are already used (bubble, check, radio, switch, task, step, timeline, tree) need a different approach; check first.
 - **Never clip** containers whose dropdown, tooltip or ring must overflow (`.k-select` menus, `.k-tip`, `.k-seg`, `.k-tabs-boxed`).
 - Animated/scaling clipped elements (dialog open) need `will-change: transform` or a border half-draws.
@@ -119,7 +119,7 @@ Files (all in `dkit/web/css/`, imported after `hud.css` in `web/kit.css` under `
 6. Update `docs/reference.md` Skins only if a rule or token changed, and `CHANGELOG.md`.
 
 ### Geo corrections the owner has made before
-- Too rounded is the usual complaint: bubbles, dividers, list items, tree icons, timeline diamonds, tasks, accordion, list, navbar, sidebar, table, dropzone, filter, stat, sparkline, fieldset, file, context menu, radial, chart cards all get square/chamfered frames (grep the lists in `skin-geo-more.css` first).
+- Too rounded is the usual complaint: bubbles, dividers, list items, tree icons, timeline diamonds, tasks, accordion, list, navbar, sidebar, table, dropzone, filter, stat, sparkline, fieldset, file, context menu, radial, chart cards all get square/chamfered frames (grep the lists in `skins/geo/more.css` first).
 - Capitalised mono text widens buttons: keep the `.85` size and `.08em` tracking, so buttons do not grow.
 - Checks, radios, switches and choices use the second accent `--k-geo-c2` (`light-dark(#0273ae, #0284c7)`, a blue), not cyan. Use the token, never the hex.
 - Tab pills: selected fill is a cyan tint with cyan text, so the label stays readable.

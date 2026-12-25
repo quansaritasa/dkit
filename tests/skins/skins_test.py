@@ -1,4 +1,4 @@
-"""Guard for every skin (`web/css/skin-<name>*.css`): scoped selectors, tokens, import order, reduced motion, size.
+"""Guard for every skin (`web/css/skins/<name>/*.css`): scoped selectors, tokens, import order, reduced motion, size.
 A new skin is covered with no test edits. Skin-specific looks live in `skin_<name>_test.py`. Static, no browser.
 
 Run: python3 -m unittest discover -s tests -p "skins_test.py"
@@ -50,7 +50,7 @@ class Skins(unittest.TestCase):
                                 self.assertTrue(decl.strip().startswith("--"), f"{f.name}: {decl.strip()}")
 
     def test_classes_exist_in_kit(self):
-        others = "".join(f.read_text(encoding="utf-8") for f in CSS.glob("*.css") if f not in ALL)
+        others = "".join(f.read_text(encoding="utf-8") for f in CSS.rglob("*.css") if f not in ALL)
         for name, files, _ in self.each():
             with self.subTest(skin=name):
                 for f in files:
@@ -74,13 +74,13 @@ class Skins(unittest.TestCase):
         """Every skin file is imported after hud.css, in layer dkit.skin, each skin's files together."""
         imports = re.findall(r'@import url\("css/([^"]+)"\)\s*(layer\([\w.]+\))?', (WEB / "kit.css").read_text(encoding="utf-8"))
         names = [n for n, _ in imports]
-        tail = imports[names.index("hud.css") + 1:]
+        tail = imports[names.index("widgets/hud.css") + 1:]
         self.assertEqual(tail[-1], ("custom.css", "layer(dkit.custom)"), "user overrides load after every skin")
         tail = tail[:-1]
-        self.assertEqual(sorted(n for n, _ in tail), sorted(f.name for f in ALL))
+        self.assertEqual(sorted(n for n, _ in tail), sorted(f.relative_to(CSS).as_posix() for f in ALL))
         for n, layer in tail:
             self.assertEqual(layer, "layer(dkit.skin)", n)
-        order = [n[len("skin-"):].split("-")[0].removesuffix(".css") for n, _ in tail]
+        order = [n.split("/")[1] for n, _ in tail]
         runs = [k for i, k in enumerate(order) if i == 0 or order[i - 1] != k]
         self.assertEqual(len(runs), len(set(runs)), "a skin's files must be imported together")
 

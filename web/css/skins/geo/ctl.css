@@ -1,4 +1,4 @@
-/* skin-geo-ctl.css — rules of the geo skin; every selector sits under [data-skin="geo"]. Tokens: skin-geo.css. */
+/* skins/geo/ctl.css — rules of the geo skin; every selector sits under [data-skin="geo"]. Tokens: skins/geo/tokens.css. */
 /* outline surfaces: transparent-ish fill, cyan line, glow. Never clip these (dropdowns, tooltips, rings overflow). */
 [data-skin="geo"] :is(.k-card, .k-dialog, .k-win, .k-drawer-panel, .k-popover, .k-menu, .k-table-wrap, .k-tabs-boxed, .k-seg, .k-toast, .k-tip) {
   background: color-mix(in srgb, var(--k-surface) 90%, transparent); border-color: var(--k-border); box-shadow: var(--k-glow);
