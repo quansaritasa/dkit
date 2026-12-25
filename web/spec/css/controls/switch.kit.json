@@ -1,0 +1,35 @@
+{
+  "format": 1,
+  "control": "switch",
+  "level": "core",
+  "source": "html",
+  "about": "On/off switch: a native checkbox with role=\"switch\".",
+  "anatomy": [
+    {"part": "k-switch", "role": "switch", "required": true}
+  ],
+  "intents": "k-switch",
+  "variants": {
+    "k-switch-sm": "small",
+    "k-switch-lg": "large"
+  },
+  "states": {
+    "k-switch": {":checked": {"doc": "on"}, ":disabled": {"doc": "cannot be changed"}}
+  },
+  "events": {
+    "change": {"on": "k-switch", "native": true, "detail": null, "bubbles": true, "doc": "the value changed"}
+  },
+  "keys": {
+    "k-switch": {"Space": "toggle"}
+  },
+  "tokens": {
+    "--k-sw-w": {"doc": "track width"},
+    "--k-sw-h": {"doc": "track height"}
+  },
+  "examples": [
+    {"title": "Basic", "html": "<input type=\"checkbox\" role=\"switch\" class=\"k-switch\" aria-label=\"Notifications\">"},
+    {"title": "On and disabled", "html": "<input type=\"checkbox\" role=\"switch\" class=\"k-switch k-switch-sm k-switch-success\" checked disabled aria-label=\"Sync\">"}
+  ],
+  "checks": [
+    {"title": "Space toggles", "steps": [["press", ".k-switch", "Space"]], "expect": {".k-switch:checked": 1}, "fires": {"event": "change"}}
+  ]
+}

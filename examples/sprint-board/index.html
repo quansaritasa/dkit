@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en" data-skin="sprint">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sprint board, ported to dkit</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../web/kit.css">
+<link rel="stylesheet" href="skin-sprint.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="app">
+  <nav class="k-navbar" aria-label="Projects">
+    <button type="button" class="k-btn"><span data-icon="bell"></span>Inbox</button>
+    <button type="button" class="k-btn"><span data-icon="clock"></span>Work</button>
+    <button type="button" class="k-btn"><span data-icon="check"></span>Assigned</button>
+    <button type="button" class="k-btn">RMA Support &amp; …</button>
+    <button type="button" class="k-btn">Records Flow</button>
+    <button type="button" class="k-btn" aria-current="page">Demo Project</button>
+    <button type="button" class="k-btn k-btn-square" id="projects" aria-label="More projects"><span data-icon="caret"></span></button>
+    <span class="k-navbar-end">
+      <button type="button" class="k-btn k-btn-primary" id="create"><span data-icon="plus"></span>Create</button>
+      <button type="button" class="k-btn k-btn-flat" id="skin"><span data-icon="sun"></span>Skin</button>
+      <span id="theme"></span>
+      <span class="k-indicator">
+        <span class="k-indicator-item k-badge k-badge-danger k-badge-sm">3</span>
+        <button type="button" class="k-btn k-btn-flat k-btn-square" aria-label="Notifications"><span data-icon="bell"></span></button>
+      </span>
+      <span id="me"></span>
+    </span>
+  </nav>
+
+  <div class="bar k-row">
+    <div class="k-tabs" role="tablist" aria-label="Views" data-manual>
+      <button type="button" class="k-tab" role="tab" aria-selected="true">Sprints</button>
+      <button type="button" class="k-tab" role="tab" aria-selected="false" tabindex="-1">Assigned</button>
+      <button type="button" class="k-tab" role="tab" aria-selected="false" tabindex="-1">Flat</button>
+    </div>
+    <button type="button" class="k-btn k-btn-warn k-btn-sm k-end" data-push="all"><span data-icon="upload"></span>Push 9 to Jira</button>
+  </div>
+
+  <div class="k-split k-gap-2" id="panes" data-side="end" data-min="24" data-max="80">
+    <section class="pane" aria-label="Task">
+      <div class="bar sub k-row">
+        <div class="k-tabs" role="tablist" aria-label="Open items" data-manual>
+          <button type="button" class="k-tab" role="tab" aria-selected="false" tabindex="-1">Plan</button>
+          <button type="button" class="k-tab" role="tab" aria-selected="false" tabindex="-1">Backlog</button>
+          <button type="button" class="k-tab" role="tab" aria-selected="true"><span class="k-truncate" id="tab-title"></span></button>
+        </div>
+        <button type="button" class="k-btn k-btn-flat k-btn-square k-btn-sm k-end" id="reload" aria-label="Refresh"><span data-icon="refresh"></span></button>
+        <button type="button" class="k-btn k-btn-flat k-btn-square k-btn-sm" aria-label="Task settings"><span data-icon="settings"></span></button>
+      </div>
+      <div class="task" id="task"></div>
+    </section>
+
+    <section class="pane board" aria-label="Sprints">
+      <div class="bar sub">
+        <div class="k-toolbar" role="toolbar" aria-label="Sprint tools">
+          <button type="button" class="k-btn k-btn-flat k-btn-square k-btn-sm" aria-label="View options"><span data-icon="settings"></span></button>
+          <button type="button" class="k-btn k-btn-flat k-btn-square k-btn-sm" aria-label="Download"><span data-icon="download"></span></button>
+          <button type="button" class="k-btn k-btn-sm"><span data-icon="plus"></span>Sprint</button>
+          <label class="k-input-icon"><span data-icon="search"></span><input type="search" class="k-input k-input-sm" id="search" placeholder="Search task / ID" aria-label="Search tasks"></label>
+          <button type="button" class="k-btn k-btn-sm" id="sort">Sorting<span data-icon="caret"></span></button>
+          <button type="button" class="k-btn k-btn-sm" id="filter"><span data-icon="filter"></span>Filters</button>
+          <button type="button" class="k-btn k-btn-flat k-btn-square k-btn-sm k-toolbar-end" data-k-split-toggle aria-label="Fold the board"><span data-icon="chevronRight"></span></button>
+        </div>
+      </div>
+      <div class="now k-row k-wrap k-gap-2" id="now"><b>Now</b></div>
+      <div class="k-table-wrap">
+        <table class="k-table k-table-compact k-table-hover k-table-sticky">
+          <colgroup><col style="width:2.25rem"><col style="width:2.75rem"><col><col style="width:3.5rem"><col style="width:4.5rem"><col style="width:5rem"><col style="width:7.5rem"><col style="width:3.5rem"><col style="width:4rem"></colgroup>
+          <thead><tr><th><span class="k-sr-only">Select</span></th><th>ID</th><th>Task</th><th class="k-num">Hours</th><th>Priority</th><th>Assignee</th><th>Status</th><th class="k-num">Spent</th><th class="k-num">%</th></tr></thead>
+        </table>
+      </div>
+      <footer class="k-card" id="total"></footer>
+    </section>
+    <div class="k-split-grip" role="separator" aria-orientation="vertical" aria-label="Resize panes" tabindex="0"></div>
+  </div>
+</div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

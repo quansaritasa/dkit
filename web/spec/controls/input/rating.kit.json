@@ -1,0 +1,49 @@
+{
+  "format": 1,
+  "control": "rating",
+  "api": "kit.rating",
+  "level": "core",
+  "source": "builder",
+  "about": "Star rating: a radio group drawn as stars.",
+  "functions": [
+    {"name": "rating", "ts": "export function rating(opts?: { name?: string; max?: number; value?: number; size?: \"\" | \"sm\" | \"lg\"; label?: string; onChange?: (value: number) => void }): HTMLDivElement & { value: number };", "args": [{"name": "opts", "type": {"object": {"name": {"type": "string", "optional": true}, "max": {"type": "number", "optional": true}, "value": {"type": "number", "optional": true}, "size": {"type": {"enum": ["", "sm", "lg"]}, "optional": true}, "label": {"type": "string", "optional": true}, "onChange": {"type": {"function": {"args": [{"name": "value", "type": "number"}], "returns": "none"}}, "optional": true}}}, "optional": true}], "returns": {"all": ["element", {"object": {"value": {"type": "number"}}}]}, "doc": "builds the stars; .value is the number"}
+  ],
+  "anatomy": [
+    {"part": "k-rating", "role": "radiogroup", "required": true},
+    {"part": "k-rating-star", "role": "radio", "in": "k-rating", "required": true, "many": true}
+  ],
+  "variants": {
+    "k-rating-sm": "small",
+    "k-rating-lg": "large"
+  },
+  "props": {
+    "name": {"type": "string", "doc": "radio group name; made up when left out"},
+    "max": {"type": "number", "default": 5, "doc": "number of stars"},
+    "value": {"type": "number", "default": 0, "doc": "chosen stars"},
+    "size": {"type": {"enum": ["", "sm", "lg"]}, "default": "", "doc": "sm or lg"},
+    "label": {"type": "string", "default": "Rating", "doc": "accessible name"},
+    "onChange": {"type": {"function": {"args": [{"name": "value", "type": "number"}], "returns": "none"}}, "doc": "called with the number"}
+  },
+  "states": {
+    "k-rating-star": {":checked": {"doc": "the chosen star"}, ":disabled": {"doc": "cannot be changed"}}
+  },
+  "events": {
+    "change": {"on": "k-rating", "detail": "number", "bubbles": true, "doc": "the new value; also in .value"}
+  },
+  "keys": {
+    "k-rating-star": {"ArrowRight": "one more", "ArrowLeft": "one less"}
+  },
+  "tokens": {
+    "--k-star": {"doc": "star colour"},
+    "--k-star-size": {"doc": "star size"}
+  },
+  "examples": [
+    {"title": "Basic", "js": "kit.rating({ value: 3 })"}
+  ],
+  "checks": [
+    {"title": "ArrowRight adds one", "steps": [["press", ".k-rating-star:checked", "ArrowRight"]], "expect": {".k-rating@.value": 4}, "fires": {"event": "change", "detail": 4}},
+    {"title": "ArrowLeft takes one", "steps": [["press", ".k-rating-star:checked", "ArrowLeft"]], "expect": {".k-rating@.value": 2}},
+    {"title": "stars can be disabled", "steps": [["eval", ".k-rating-star", "n.disabled = true"]], "expect": {".k-rating-star:disabled": 1}},
+    {"title": "name, max, size, label and onChange", "js": "kit.rating({ name: \"stars\", max: 3, size: \"lg\", label: \"Score\", onChange: (v) => { box.dataset.n = JSON.stringify(v); } })", "steps": [["click", ".k-rating-star:nth-child(2)"]], "expect": {".k-rating-lg[aria-label=\"Score\"] [name=\"stars\"]": 3, "#box@data-n": "2"}}
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "format": 1,
+  "control": "popover",
+  "api": "kit.popover",
+  "level": "core",
+  "source": "builder",
+  "about": "A panel with any content, anchored to an element. Only one is open at a time.",
+  "functions": [
+    {"name": "popover", "ts": "export function popover(anchor: Element, content: Child, opts?: { align?: \"start\" | \"end\"; onClose?: () => void; focusInput?: boolean; label?: string }): () => void;", "args": [{"name": "anchor", "type": "element"}, {"name": "content", "type": "content"}, {"name": "opts", "type": {"object": {"align": {"type": {"enum": ["start", "end"]}, "optional": true}, "onClose": {"type": {"function": {"args": [], "returns": "none"}}, "optional": true}, "focusInput": {"type": "boolean", "optional": true}, "label": {"type": "string", "optional": true}}}, "optional": true}], "returns": {"function": {"args": [], "returns": "none"}}, "doc": "opens it; returns close()"}
+  ],
+  "uses": ["btn"],
+  "anatomy": [
+    {"part": "k-popover", "role": "dialog", "required": true}
+  ],
+  "props": {
+    "align": {"type": {"enum": ["start", "end"]}, "default": "start", "doc": "start or end edge of the anchor"},
+    "onClose": {"type": {"function": {"args": [], "returns": "none"}}, "doc": "called after it closes"},
+    "focusInput": {"type": "boolean", "default": false, "doc": "focus the first text field"},
+    "label": {"type": "string", "doc": "accessible name"}
+  },
+  "keys": {
+    "document": {"Escape": "close, focus the anchor"}
+  },
+  "examples": [
+    {"title": "Basic", "js": "(box.append(kit.btn(\"\", null, \"Info\")), kit.popover(box.firstChild, \"Details\", { label: \"Info\" }))"}
+  ],
+  "checks": [
+    {"title": "Escape closes", "steps": [["press", null, "Escape"]], "expect": {".k-popover": 0, "#box .k-btn@aria-expanded": "false"}},
+    {"title": "label, focusInput and onClose", "js": "(box.append(kit.btn(\"\", null, \"Info\")), kit.popover(box.firstChild, kit.el(\"input\"), { label: \"Name\", focusInput: true, onClose: () => { box.dataset.closed = \"yes\"; } }))", "steps": [["wait", ".k-popover[aria-label=\"Name\"] input:focus"], ["press", null, "Escape"]], "expect": {"#box@data-closed": "yes"}},
+    {"title": "align: end lines up the right edges", "js": "(box.append(kit.btn(\"\", null, \"A wide button to hang from\", { style: \"margin-left: 20rem\" })), kit.popover(box.lastChild, \"Hi\", { align: \"end\" }), box.dataset.lined = Math.abs(box.lastChild.getBoundingClientRect().right - document.querySelector(\".k-popover\").getBoundingClientRect().right) < 5, null)", "expect": {"#box@data-lined": "true"}}
+  ]
+}

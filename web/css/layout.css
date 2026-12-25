@@ -37,6 +37,7 @@
 /* Navbar: top bar with brand, actions */
 .k-navbar { display: flex; align-items: center; gap: var(--k-s-3); min-height: 3.25rem; padding: var(--k-s-2) var(--k-s-4); background: color-mix(in srgb, var(--k-surface) 92%, transparent); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border: var(--k-bw) solid var(--k-border); border-radius: var(--k-r-lg); box-shadow: var(--k-shadow-sm) }
 .k-navbar-brand { display: flex; align-items: center; gap: var(--k-s-2); font-weight: 700; letter-spacing: -.02em; color: var(--k-ink); font-size: var(--k-fs-lg) }
+.k-navbar-flush { border-width: 0 0 var(--k-bw); border-color: var(--k-line); border-radius: 0; box-shadow: none } /* edge to edge: only the bottom line */
 .k-navbar-end { margin-left: auto; display: flex; align-items: center; gap: var(--k-s-2) }
 
 /* Sidebar nav (vertical menu inside an aside) */
@@ -44,6 +45,19 @@
 .k-sidenav-item { display: flex; align-items: center; gap: var(--k-s-3); padding: var(--k-s-2) var(--k-s-3); border-radius: var(--k-r); color: var(--k-muted); text-decoration: none; cursor: pointer; border: 0; background: none; text-align: left; font-weight: 550; transition: background var(--k-fx-speed) var(--k-ease-ctl), color var(--k-fx-speed) var(--k-ease-ctl) }
 .k-sidenav-item:hover { background: var(--k-soft); color: var(--k-ink) }
 .k-sidenav-item[aria-current="page"], .k-sidenav-item[aria-selected="true"] { background: var(--k-accent-soft); color: var(--k-accent-text) }
+
+/* Groups: <details class="k-sidenav-group" open><summary class="k-sidenav-item">icon + label</summary><div class="k-sidenav-sub">items</div></details>.
+   The guide line runs under the middle of the group's icon (half of its 1.18rem box), and sub labels line up with the group's label */
+.k-sidenav-item, .k-sidenav-group, .k-sidenav-caption { flex: none }
+.k-sidenav-group > summary { list-style: none; user-select: none }
+.k-sidenav-group > summary::-webkit-details-marker { display: none }
+.k-sidenav-group > summary::after { content: ""; flex: none; box-sizing: border-box; margin-inline: auto var(--k-s-0); width: .5em; height: .5em; border: solid var(--k-faint); border-width: 0 2px 2px 0; transform: rotate(-45deg); transition: transform var(--k-med) var(--k-ease) }
+.k-sidenav-group[open] > summary::after { transform: translateY(-25%) rotate(45deg) }
+.k-sidenav-group:not([open]):has([aria-current="page"]) > summary { color: var(--k-accent-text) } /* closed over the open page */
+.k-sidenav-sub { display: flex; flex-direction: column; gap: var(--k-s-0); margin-block: var(--k-s-0) var(--k-s-1); margin-inline-start: calc(var(--k-s-3) + .59rem); padding-inline-start: calc(.59rem - var(--k-bw)); border-inline-start: var(--k-bw) solid var(--k-line) }
+.k-sidenav-sub > .k-sidenav-item { padding-block: var(--k-s-1); font-size: var(--k-fs-md); font-weight: 500 }
+.k-sidenav-label { min-width: 0; overflow: hidden; text-overflow: ellipsis }
+.k-sidenav-caption { margin-top: var(--k-s-1); padding: var(--k-s-1) var(--k-s-3); font-size: var(--k-fs-sm); font-weight: 550; color: var(--k-muted); white-space: nowrap }
 
 /* Sidebar: collapsible left nav. [data-collapsed] shrinks it to an icon rail; kit.sidebar() / [data-k-sidebar-toggle] flips it */
 .k-shell { display: flex; gap: var(--k-gap, var(--k-s-2)); min-height: 0; min-width: 0 }
@@ -61,8 +75,25 @@
 .k-sidenav-item > .k-icon { font-size: 1.125rem }
 .k-sidebar[data-collapsed] .k-sidenav { overflow-x: hidden }
 .k-sidebar[data-collapsed] .k-sidenav-item { justify-content: center; aspect-ratio: 1; padding: 0 }
-.k-sidebar[data-collapsed] .k-sidenav-label, .k-sidebar[data-collapsed] .k-sidebar-title { display: none }
+.k-sidebar[data-collapsed] :is(.k-sidebar-title, .k-sidenav-caption, .k-sidenav-sub, .k-sidebar-brand > .k-icon, .k-sidebar-account > .k-icon) { display: none }
+.k-sidebar[data-collapsed] .k-sidenav-group > summary::after { display: none }
+.k-sidebar[data-collapsed] :is(.k-sidenav-label, .k-sidebar-text) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) } /* off the rail, still the row's name for a screen reader */
+.k-sidebar[data-collapsed] .k-sidenav-group:has([aria-current="page"]) > summary { background: var(--k-accent-soft); color: var(--k-accent-text) }
 .k-sidebar[data-collapsed] .k-sidebar-head { justify-content: center }
+/* Brand (top) and account (bottom) rows: a k-sidebar-mark or avatar, k-sidebar-text > strong + small, then an optional icon */
+.k-sidebar-brand, .k-sidebar-account { flex: none; display: flex; align-items: center; gap: var(--k-s-2); box-sizing: border-box; width: 100%; min-height: var(--k-head-h); padding: var(--k-s-1) var(--k-s-2); border: 0; border-radius: var(--k-r); background: none; color: var(--k-ink); text-align: start; text-decoration: none }
+.k-sidebar-account { margin-top: auto }
+:is(a, button):is(.k-sidebar-brand, .k-sidebar-account) { cursor: pointer; transition: background var(--k-fx-speed) var(--k-ease-ctl) }
+:is(a, button):is(.k-sidebar-brand, .k-sidebar-account):hover, .k-sidebar-account[aria-expanded="true"] { background: var(--k-soft) }
+.k-sidebar-mark { flex: none; display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: var(--k-r); background: var(--k-accent); color: var(--k-on-accent); font-size: var(--k-fs-sm); font-weight: 700 }
+.k-sidebar-text { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.3; font-size: var(--k-fs-md) }
+.k-sidebar-text > * { overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.k-sidebar-text > small { font-size: var(--k-fs-sm); color: var(--k-muted) }
+.k-sidebar[data-collapsed] :is(.k-sidebar-brand, .k-sidebar-account) { justify-content: center; padding-inline: 0 }
+/* Flush: part of the page, not a card on it. Full height, one line between it and the page. Fill: --k-sidebar-bg */
+.k-sidebar-flush { border-width: 0; border-inline-end: var(--k-bw) solid var(--k-line); border-radius: 0; box-shadow: none; background: var(--k-sidebar-bg, var(--k-bg)) }
+/* Full-page shell: a flush sidebar beside a column of k-navbar-flush and the scrolling page */
+.k-shell-page { gap: 0; height: 100dvh; background: var(--k-surface) }
 
 /* Drawer: off-canvas panel (kit.drawer() or toggle [open]) */
 .k-drawer { position: fixed; inset: 0; z-index: 900; pointer-events: none }

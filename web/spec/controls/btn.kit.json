@@ -1,0 +1,65 @@
+{
+  "format": 1,
+  "control": "btn",
+  "api": "kit.btn",
+  "level": "core",
+  "source": "both",
+  "about": "Button: [intent] [style] [size] [shape]. An intent with no style is solid. k-btn-toggle flips aria-pressed by itself.",
+  "functions": [
+    {"name": "btn", "ts": "export function btn(variants?: string, iconName?: string | null, label?: string | null, props?: ElProps): HTMLButtonElement;", "args": [{"name": "variants", "type": "string", "optional": true}, {"name": "iconName", "type": {"union": ["string", "null"]}, "optional": true}, {"name": "label", "type": {"union": ["string", "null"]}, "optional": true}, {"name": "props", "type": {"map": "any"}, "optional": true}], "returns": "element", "doc": "btn(\"primary sm\", \"plus\", \"Add\", props): modifiers, icon name, label, DOM properties"},
+    {"name": "iconBtn", "ts": "export function iconBtn(variants: string | undefined, iconName: string, label: string, props?: ElProps): HTMLButtonElement;", "args": [{"name": "variants", "type": {"union": ["string", "none"]}}, {"name": "iconName", "type": "string"}, {"name": "label", "type": "string"}, {"name": "props", "type": {"map": "any"}, "optional": true}], "returns": "element", "doc": "square icon-only button; label becomes aria-label and the tooltip"},
+    {"name": "busy", "ts": "export function busy<T>(button: HTMLElement, promise: Promise<T>): Promise<T>;", "args": [{"name": "button", "type": "element"}, {"name": "promise", "type": {"promise": {"param": "T"}}}], "returns": {"promise": {"param": "T"}}, "doc": "shows loading and blocks clicks until the promise settles"},
+    {"name": "copyBtn", "ts": "export function copyBtn(label: string, getText: string | (() => string), props?: ElProps): HTMLButtonElement;", "args": [{"name": "label", "type": "string"}, {"name": "getText", "type": {"union": ["string", {"function": {"args": [], "returns": "string"}}]}}, {"name": "props", "type": {"map": "any"}, "optional": true}], "returns": "element", "doc": "copies text and shows that it did"}
+  ],
+  "anatomy": [
+    {"part": "k-btn", "role": ["button", "link"], "required": true}
+  ],
+  "intents": "k-btn",
+  "variants": {
+    "k-btn-xs": "extra small",
+    "k-btn-sm": "small",
+    "k-btn-lg": "large",
+    "k-btn-xl": "extra large",
+    "k-btn-outline": "frame only",
+    "k-btn-soft": "tinted",
+    "k-btn-flat": "no frame until hover",
+    "k-btn-link": "looks like a link",
+    "k-btn-round": "pill",
+    "k-btn-circle": "round, icon only",
+    "k-btn-square": "square, icon only",
+    "k-btn-block": "full width",
+    "k-btn-toggle": "a click flips aria-pressed and fires change"
+  },
+  "states": {
+    "k-btn": {"aria-pressed": {"type": "boolean", "doc": "toggled on"}, "aria-current": {"type": "enum", "values": ["page"], "doc": "the open page, as in pagination"}, "aria-busy": {"type": "boolean", "doc": "spinner, no clicks"}, ":disabled": {"doc": "off"}, "aria-disabled": {"type": "boolean", "doc": "off, for links"}}
+  },
+  "events": {
+    "change": {"on": "k-btn", "detail": "boolean", "bubbles": true, "doc": "k-btn-toggle only: whether it is on, as in aria-pressed"},
+    "click": {"on": "k-btn", "native": true, "detail": null, "bubbles": true, "doc": "activated"}
+  },
+  "keys": {
+    "k-btn": {"Enter": "activate", "Space": "activate"}
+  },
+  "tokens": {
+    "--k-btn-h": {"doc": "height"},
+    "--k-btn-px": {"doc": "side padding"},
+    "--k-btn-fs": {"doc": "text size"},
+    "--k-btn-radius": {"doc": "corner radius"},
+    "--k-btn-shadow": {"doc": "shadow at rest"},
+    "--k-busy-color": {"doc": "spinner colour"},
+    "--k-icon-lead": {"internal": true, "doc": "blank space left of the icon, set by kit.icon"},
+    "--k-rest-line": {"doc": "frame colour at rest"},
+    "--k-ring-line": {"doc": "frame colour when focused"}
+  },
+  "examples": [
+    {"title": "HTML", "html": "<button type=\"button\" class=\"k-btn k-btn-primary\">Save</button>"},
+    {"title": "Built", "js": "kit.iconBtn(\"flat sm\", \"trash\", \"Delete\")"},
+    {"title": "Toggle", "html": "<button type=\"button\" class=\"k-btn k-btn-toggle\" aria-pressed=\"false\">Star</button>"},
+    {"title": "Off and loading", "html": "<button type=\"button\" class=\"k-btn\" disabled>Off</button><a class=\"k-btn\" aria-disabled=\"true\">Off link</a><button type=\"button\" class=\"k-btn\" aria-busy=\"true\">Saving</button><button type=\"button\" class=\"k-btn\" aria-current=\"page\">2</button>"}
+  ],
+  "checks": [
+    {"title": "Enter activates", "steps": [["press", ".k-btn", "Enter"]], "fires": {"event": "click"}},
+    {"title": "Space toggles", "example": 2, "steps": [["press", ".k-btn", "Space"]], "expect": {".k-btn@aria-pressed": "true"}, "fires": {"event": "change", "detail": true}}
+  ],
+  "testedBy": ["tests/btn_border_test.py", "tests/btn_edge_test.py", "tests/btn_icon_test.py", "tests/btn_square_test.py"]
+}

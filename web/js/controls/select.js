@@ -8,7 +8,7 @@ const coarse = () => typeof matchMedia === "function" && matchMedia("(pointer: c
 async function open(select) {
   if (closeIfOpenOn(select, true)) return;
   const items = [...select.options].map((o) => ({ label: o.textContent, value: o.value, disabled: o.disabled, checked: o.selected }));
-  const v = await menu(select, items, { minWidth: select.getBoundingClientRect().width });
+  const v = await menu(select, items, { listbox: true, minWidth: select.getBoundingClientRect().width });
   if (v == null || v === select.value) return;
   select.value = v;
   select.dispatchEvent(new Event("input", { bubbles: true }));

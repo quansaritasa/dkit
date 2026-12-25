@@ -1,0 +1,58 @@
+/* ===================== md-editor — modern charts =====================
+   The modern look of css/mermaid-modern.css carried to the other chart types:
+   small rounded corners, the same soft shadow on anything that reads as a
+   card, and round line ends. Colours come from the swatches (paint/charts.js
+   and mermaid-swatches.js scaleVars), so this sheet only shapes. Like
+   mermaid-modern.css it never changes a size mermaid measured. */
+
+/* ---------- cards: rounded and lifted ---------- */
+.md-editor .mermaid svg[aria-roledescription="journey"] rect:is(.task, .journey-section),
+.md-editor .mermaid svg[aria-roledescription="c4"] g.c4-shape rect.label-container {
+  rx: var(--mermaid-node-radius, 10px);
+  ry: var(--mermaid-node-radius, 10px);
+}
+.md-editor .mermaid svg:is([aria-roledescription="block"], [aria-roledescription="requirement"], [aria-roledescription="kanban"]) g.node > :is(rect, path, g.label-container),
+.md-editor .mermaid svg[aria-roledescription="journey"] rect:is(.task, .journey-section),
+.md-editor .mermaid svg[aria-roledescription="c4"] g.c4-shape > :is(rect, g.label-container),
+.md-editor .mermaid svg[aria-roledescription="architecture"] g.architecture-service svg > g > rect:first-child,
+.md-editor .mermaid svg[aria-roledescription="timeline"] path.node-bkg {
+  filter: var(--mermaid-node-shadow, drop-shadow(0 1px 1.5px rgb(15 23 42 / 0.10)) drop-shadow(0 4px 10px rgb(15 23 42 / 0.07)));
+}
+.md-editor .mermaid svg[aria-roledescription="kanban"] g.cluster > rect {
+  rx: var(--mermaid-cluster-radius, 14px);
+  ry: var(--mermaid-cluster-radius, 14px);
+}
+.md-editor .mermaid svg:is([aria-roledescription="block"], [aria-roledescription="requirement"]) g.node rect,
+.md-editor .mermaid svg[aria-roledescription="kanban"] g.node rect.label-container,
+.md-editor .mermaid svg[aria-roledescription="architecture"] g.architecture-service svg > g > rect:first-child {
+  rx: var(--mermaid-chart-radius, 8px);
+  ry: var(--mermaid-chart-radius, 8px);
+}
+.md-editor .mermaid svg[aria-roledescription="architecture"] rect.node-bkg {
+  rx: var(--mermaid-cluster-radius, 14px);
+  ry: var(--mermaid-cluster-radius, 14px);
+}
+
+/* ---------- blocks and bars: a small radius ---------- */
+.md-editor .mermaid svg[aria-roledescription="packet"] rect.packetBlock,
+.md-editor .mermaid svg[aria-roledescription="treemap"] rect:is(.treemapLeaf, .treemapSection, .treemapSectionHeader),
+.md-editor .mermaid svg[aria-roledescription="xychart"] g[class^="bar-plot"] rect,
+.md-editor .mermaid svg[aria-roledescription="gitGraph"] rect:is(.commit-label-bkg, .tag-label-bkg),
+.md-editor .mermaid svg[aria-roledescription="quadrantChart"] g.quadrant rect {
+  rx: var(--mermaid-bar-radius, 4px);
+  ry: var(--mermaid-bar-radius, 4px);
+}
+.md-editor .mermaid svg[aria-roledescription="gitGraph"] rect.branchLabelBkg,
+.md-editor .mermaid svg[aria-roledescription="sankey"] g.node rect {
+  rx: var(--mermaid-chart-radius, 6px);
+  ry: var(--mermaid-chart-radius, 6px);
+}
+
+/* ---------- lines: round ends and joins ---------- */
+.md-editor .mermaid svg:is([aria-roledescription="xychart"], [aria-roledescription="radar"], [aria-roledescription="gitGraph"], [aria-roledescription="timeline"]) :is(path, line) {
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.md-editor .mermaid svg[aria-roledescription="xychart"] g[class^="line-plot"] path {
+  stroke-width: 2.5px;
+}

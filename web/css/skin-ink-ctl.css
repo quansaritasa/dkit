@@ -21,9 +21,11 @@
 [data-skin="ink"] .k-seg { border-radius: var(--k-ink-wob); border-color: var(--k-ink-pen); background: transparent }
 [data-skin="ink"] .k-seg-item:is([aria-pressed="true"], [aria-checked="true"]) { background: color-mix(in srgb, var(--k-ink-c) 14%, transparent); box-shadow: none; color: var(--k-ink) }
 [data-skin="ink"] .k-tabs { border-bottom-color: var(--k-ink-pen) }
-[data-skin="ink"] .k-tab::after { display: none }
+[data-skin="ink"] .k-tabs:not(.k-tabs-edge, .k-tabs-edge-left, .k-tabs-ring) .k-tab::after { display: none }
 [data-skin="ink"] .k-tab[aria-selected="true"] { color: var(--k-ink-c); text-decoration: underline wavy var(--k-ink-c); text-underline-offset: .3125rem; text-decoration-thickness: 1px }
-[data-skin="ink"] .k-tabs-pills .k-tab[aria-selected="true"] { background: var(--k-ink-c); color: var(--k-surface); text-decoration: none; border-radius: var(--k-ink-wob); box-shadow: none }
+[data-skin="ink"] .k-tabs { --k-tab-c: var(--k-ink-c) }
+[data-skin="ink"] .k-tabs:is(.k-tabs-cards, .k-tabs-folder, .k-tabs-soft, .k-tabs-edge, .k-tabs-edge-left, .k-tabs-ring) .k-tab[aria-selected="true"] { text-decoration: none }
+[data-skin="ink"] .k-tabs-pills:not(.k-tabs-edge, .k-tabs-edge-left, .k-tabs-ring) .k-tab[aria-selected="true"] { background: var(--k-ink-c); color: var(--k-surface); text-decoration: none; border-radius: var(--k-ink-wob); box-shadow: none }
 /* table: small-caps header on a blue wash, double rule under it, dashed rows */
 [data-skin="ink"] .k-table-wrap, [data-skin="ink"] .k-vtable { border-radius: var(--k-ink-wob-lg); border-color: var(--k-ink-pen) }
 /* log and reply head: pen frame and offset shadow, like the other panels */

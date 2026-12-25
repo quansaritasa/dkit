@@ -1,7 +1,9 @@
 // fileglyph.js — colour emoji for a folder/file browser row, one per file kind (the set Qview's tree uses).
 // kit.tree draws them with icons: "emoji"; a page can also put them in its own rows or group headers.
-const plat = typeof navigator === "undefined" ? "" : navigator.userAgentData?.platform || navigator.platform || "";
-const win = /win/i.test(plat);
+import { os } from "../base/os.js";
+
+// data-os wins over the platform: an app can force it (see os.js).
+const win = ((typeof document !== "undefined" && document.documentElement.dataset.os) || os) === "win";
 
 // FILE_GLYPHS: kind -> emoji. Kinds: txt md code csv docx pdf epub image video audio zip other.
 export const FILE_GLYPHS = Object.freeze({

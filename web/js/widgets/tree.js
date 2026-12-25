@@ -1,7 +1,7 @@
 // tree.js — virtualized tree for a navigation menu or a folder/file browser: only the visible rows are in the DOM, so 100k+ nodes stay fast.
 // ARIA tree (focus stays on the tree, aria-activedescendant names the row), arrow-key navigation, lazy children.
 // Row height is rem (--k-tree-row); JS measures it in px only for the scroll -> row index maths, and re-measures on any resize.
-import { el } from "../base/dom.js";
+import { el, fire } from "../base/dom.js";
 import { isBranch, treeRow } from "./tree-row.js";
 
 let uid = 0;
@@ -127,10 +127,12 @@ export function tree(nodes, opts = {}) {
   }
 
   function activate(m) {
+    const was = sel;
     select(m.n.id);
     act = m.n.id;
     if (isBranch(m.n) && opts.toggleOnClick !== false) toggle(m);
     else render(true);
+    if (sel !== was) fire(root, "change", sel);
     if (opts.onSelect) opts.onSelect(m.n, sizer.querySelector("#" + m.dom));
   }
 
@@ -182,6 +184,7 @@ export function tree(nodes, opts = {}) {
   ro.observe(probe);
 
   root.setNodes = setNodes;
+  Object.defineProperty(root, "value", { get: () => sel, set: (id) => { if (meta.has(id)) select(id); else { sel = null; render(true); } } }); // silent, and leaves the focus alone
   const shown = (m) => { while (m && flat[m.i] !== m) m = m.parent; return m; }; // m, or its nearest visible ancestor
   root.select = (id, show) => { const m = shown(select(id, show)); if (m) { go(m); root.focus({ preventScroll: true }); } };
   root.expand = (id) => meta.has(id) && setOpen(meta.get(id), true);

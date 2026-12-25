@@ -1,0 +1,27 @@
+{
+  "format": 1,
+  "control": "textarea",
+  "level": "core",
+  "source": "html",
+  "about": "Multi-line text input; the user can drag it taller.",
+  "anatomy": [
+    {"part": "k-textarea", "role": "textbox", "required": true}
+  ],
+  "states": {
+    "k-textarea": {"aria-invalid": {"type": "boolean", "doc": "red frame"}, ":disabled": {"doc": "cannot be edited"}}
+  },
+  "events": {
+    "input": {"on": "k-textarea", "native": true, "detail": null, "bubbles": true, "doc": "each edit"}
+  },
+  "tokens": {
+    "--k-input-h": {"doc": "overridden by min-height; set height instead"},
+    "--k-input-radius": {"doc": "corner radius"}
+  },
+  "examples": [
+    {"title": "Basic", "html": "<textarea class=\"k-textarea\" aria-label=\"Notes\"></textarea>"},
+    {"title": "Invalid and disabled", "html": "<textarea class=\"k-textarea\" aria-invalid=\"true\" aria-label=\"Notes\"></textarea><textarea class=\"k-textarea\" disabled aria-label=\"Log\"></textarea>"}
+  ],
+  "checks": [
+    {"title": "typing fires input", "steps": [["fill", ".k-textarea", "Hi"]], "expect": {".k-textarea@.value": "Hi"}, "fires": {"event": "input"}}
+  ]
+}

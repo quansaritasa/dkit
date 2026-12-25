@@ -1,0 +1,15 @@
+{
+  "format": 1,
+  "control": "fieldset",
+  "level": "core",
+  "source": "html",
+  "about": "A framed group of fields with a legend.",
+  "uses": ["input"],
+  "anatomy": [
+    {"part": "k-fieldset", "role": "group", "required": true},
+    {"part": "legend", "in": "k-fieldset", "required": true}
+  ],
+  "examples": [
+    {"title": "Basic", "html": "<fieldset class=\"k-fieldset\"><legend>Name</legend><input class=\"k-input\" aria-label=\"First name\"></fieldset>"}
+  ]
+}

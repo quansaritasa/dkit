@@ -1,0 +1,68 @@
+{
+  "format": 1,
+  "control": "bubble",
+  "api": "kit.bubble",
+  "level": "core",
+  "source": "both",
+  "about": "Chat bubble with an optional tip, typing dots and a grow-in effect.",
+  "functions": [
+    {"name": "bubble", "ts": "export function bubble(opts?: { text?: string; me?: boolean; tip?: \"\" | \"top\" | \"bottom\" | \"left\" | \"right\"; at?: string | number; end?: boolean; typing?: boolean | number; delay?: number }): HTMLDivElement & { say(text: string): void; cancel(): void };", "args": [{"name": "opts", "type": {"object": {"text": {"type": "string", "optional": true}, "me": {"type": "boolean", "optional": true}, "tip": {"type": {"enum": ["", "top", "bottom", "left", "right"]}, "optional": true}, "at": {"type": {"union": ["string", "number"]}, "optional": true}, "end": {"type": "boolean", "optional": true}, "typing": {"type": {"union": ["boolean", "number"]}, "optional": true}, "delay": {"type": "number", "optional": true}}}, "optional": true}], "returns": {"all": ["element", {"object": {"say": {"type": {"function": {"args": [{"name": "text", "type": "string"}], "returns": "none"}}}, "cancel": {"type": {"function": {"args": [], "returns": "none"}}}}}]}, "doc": "builds the bubble"}
+  ],
+  "anatomy": [
+    {"part": "k-bubble", "required": true},
+    {"part": "i", "in": "k-bubble", "many": true, "when": "typing", "doc": "three dots"},
+    {"part": "k-bubble-meta", "doc": "line under a bubble: name, time"}
+  ],
+  "variants": {
+    "k-bubble-me": "my side",
+    "k-bubble-in": "grows in",
+    "k-bubble-typing": "shows the dots",
+    "k-bubble-tip-top": "tip on the top edge",
+    "k-bubble-tip-bottom": "tip on the bottom edge",
+    "k-bubble-tip-left": "tip on the left edge",
+    "k-bubble-tip-right": "tip on the right edge",
+    "k-bubble-tip-center": "tip in the middle of its edge",
+    "k-bubble-tip-end": "tip measured from the far end"
+  },
+  "props": {
+    "text": {"type": "string", "default": "", "doc": "the message"},
+    "me": {"type": "boolean", "default": false, "doc": "my side: right, accent colour"},
+    "tip": {"type": {"enum": ["", "top", "bottom", "left", "right"]}, "default": "", "doc": "edge the tip sits on: top, bottom, left or right"},
+    "at": {"type": {"union": ["string", "number"]}, "default": "", "doc": "where on that edge: \"30%\", \"2rem\", \"center\" or a number of rem"},
+    "end": {"type": "boolean", "default": false, "doc": "measure at from the bottom or right"},
+    "typing": {"type": {"union": ["boolean", "number"]}, "default": false, "doc": "true: dots until say(); a number: dots for that many ms"},
+    "delay": {"type": "number", "default": 0, "doc": "ms before it appears"}
+  },
+  "methods": {
+    "say": {"args": [{"name": "text", "type": "string"}], "returns": "none", "doc": "swap the dots or old text for new text"},
+    "cancel": {"args": [], "returns": "none", "doc": "stop a pending typing timer"}
+  },
+  "states": {
+    "k-bubble": {"aria-busy": {"type": "boolean", "doc": "while typing"}}
+  },
+  "tokens": {
+    "--k-bubble-fs": {"doc": "text size"},
+    "--k-bubble-r": {"doc": "corner radius"},
+    "--k-bubble-tip": {"doc": "tip size"},
+    "--k-bubble-at": {"doc": "tip position on its edge"},
+    "--k-bubble-delay": {"doc": "wait before it grows in"},
+    "--k-bubble-line": {"doc": "frame colour"},
+    "--k-bubble-pos": {"internal": true, "doc": "computed tip position"},
+    "--k-bubble-edge": {"internal": true, "doc": "computed closest spot to a corner"},
+    "--k-bubble-spot": {"internal": true, "doc": "computed, clamped tip position"},
+    "--k-bubble-from": {"internal": true, "doc": "computed grow-in origin"},
+    "--k-bubble-turn": {"internal": true, "doc": "computed tip rotation"}
+  },
+  "examples": [
+    {"title": "Built", "js": "kit.bubble({ text: \"Shipping now\", me: true, tip: \"right\" })"},
+    {"title": "Typing", "js": "kit.bubble({ typing: 60, text: \"Done\", tip: \"left\" })"},
+    {"title": "HTML", "html": "<div class=\"k-bubble\">Ready?</div><div class=\"k-bubble-meta\">Ada, 09:12</div>"}
+  ],
+  "checks": [
+    {"title": "dots give way to the text", "example": 1, "expect": {".k-bubble@.textContent": "Done", ".k-bubble-typing": 0}},
+    {"title": "my side, tip and its place", "js": "kit.bubble({ text: \"Hi\", me: true, tip: \"right\", at: \"1rem\", end: true, delay: 40 })", "expect": {".k-bubble-me.k-bubble-tip-right.k-bubble-tip-end[style*=\"--k-bubble-at: 1rem\"][style*=\"--k-bubble-delay: 40ms\"]@.textContent": "Hi"}},
+    {"title": "typing waits for say", "js": "((b) => { setTimeout(() => b.say(\"Done\"), 50); return b; })(kit.bubble({ typing: true, text: \"Not yet\" }))", "steps": [["wait", ".k-bubble-typing"]], "expect": {".k-bubble@.textContent": "Done"}},
+    {"title": "cancel keeps the dots", "js": "((b) => { b.cancel(); return b; })(kit.bubble({ typing: 1, text: \"Done\" }))", "steps": [["resize", "#box", "30rem"]], "expect": {".k-bubble-typing": 1}}
+  ],
+  "testedBy": ["tests/bubble_test.py"]
+}

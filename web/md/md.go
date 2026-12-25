@@ -17,7 +17,7 @@ import (
 	"io/fs"
 )
 
-//go:embed md-editor.js md-editor.css base.css marked.min.js highlight.min.js purify.min.js themes LICENSE marked-LICENSE.md highlight-LICENSE dompurify-LICENSE
+//go:embed md-editor.js md-editor.css base.css mermaid.css mermaid-modern.css mermaid-charts.css marked.min.js highlight.min.js purify.min.js themes LICENSE marked-LICENSE.md highlight-LICENSE dompurify-LICENSE
 var files embed.FS
 
 // Files is the pack root (md-editor.js, md-editor.css, base.css, themes/, marked.min.js, highlight.min.js, purify.min.js).

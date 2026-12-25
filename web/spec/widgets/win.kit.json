@@ -1,0 +1,62 @@
+{
+  "format": 1,
+  "control": "win",
+  "api": "kit.win",
+  "level": "core",
+  "source": "builder",
+  "about": "Floating window: drag it by the head, resize it from the corner, maximize or close it. The top one takes Escape.",
+  "functions": [
+    {"name": "win", "ts": "export function win(opts?: { title?: string; body?: Child; modal?: boolean; flush?: boolean; onClose?: () => void; focusInput?: boolean }): WinHandle;", "args": [{"name": "opts", "type": {"object": {"title": {"type": "string", "optional": true}, "body": {"type": "content", "optional": true}, "modal": {"type": "boolean", "optional": true}, "flush": {"type": "boolean", "optional": true}, "onClose": {"type": {"function": {"args": [], "returns": "none"}}, "optional": true}, "focusInput": {"type": "boolean", "optional": true}}}, "optional": true}], "returns": {"ref": "WinHandle"}, "doc": "opens it; returns { el, body, close, toggleMax }"}
+  ],
+  "types": [
+    {"name": "WinHandle", "ts": "export interface WinHandle {\n  el: HTMLDivElement;\n  body: HTMLDivElement;\n  close(): void;\n  toggleMax(): void;\n}", "type": {"object": {"el": {"type": "element"}, "body": {"type": "element"}, "close": {"type": {"function": {"args": [], "returns": "none"}}}, "toggleMax": {"type": {"function": {"args": [], "returns": "none"}}}}}}
+  ],
+  "uses": ["btn"],
+  "anatomy": [
+    {"part": "k-win-layer", "required": true},
+    {"part": "k-win", "role": "dialog", "in": "k-win-layer", "required": true},
+    {"part": "k-win-head", "in": "k-win", "required": true},
+    {"part": "k-win-title", "in": "k-win-head", "required": true},
+    {"part": "k-win-body", "in": "k-win", "required": true}
+  ],
+  "variants": {
+    "k-win-flush": "body without padding",
+    "k-win-head-fixed": "head that does not move its box; used by dialog and drawer"
+  },
+  "props": {
+    "title": {"type": "string", "default": "", "doc": "heading and accessible name"},
+    "body": {"type": "content", "default": "", "doc": "content"},
+    "modal": {"type": "boolean", "default": true, "doc": "dims the page and traps Tab"},
+    "flush": {"type": "boolean", "default": false, "doc": "no padding around the body"},
+    "onClose": {"type": {"function": {"args": [], "returns": "none"}}, "doc": "called after it closes"},
+    "focusInput": {"type": "boolean", "default": false, "doc": "focus the first text field"}
+  },
+  "methods": {
+    "close": {"args": [], "returns": "none", "doc": "close it"},
+    "toggleMax": {"args": [], "returns": "none", "doc": "maximize or restore"}
+  },
+  "states": {
+    "k-win-layer": {"data-modal": {"type": "flag", "doc": "dims the page"}},
+    "k-win": {"data-max": {"type": "flag", "doc": "fills the screen"}}
+  },
+  "keys": {
+    "document": {"Escape": "close", "Tab": "stays inside while modal"}
+  },
+  "tokens": {
+    "--k-win-w": {"doc": "width"},
+    "--k-win-h": {"doc": "height"}
+  },
+  "examples": [
+    {"title": "Basic", "js": "kit.win({ title: \"Notes\", body: \"Text\" })"}
+  ],
+  "checks": [
+    {"title": "Escape closes", "steps": [["press", null, "Escape"]], "expect": {".k-win": 0}},
+    {"title": "Tab goes into the window", "steps": [["press", null, "Tab"]], "expect": {".k-win button:focus": 1}},
+    {"title": "Maximize", "steps": [["click", ".k-win-head button"]], "expect": {".k-win[data-max]": 1}},
+    {"title": "title, body, flush, focus, onClose", "js": "kit.win({ title: \"Notes\", body: kit.el(\"input\"), flush: true, focusInput: true, onClose: () => { box.dataset.closed = \"yes\"; } })", "steps": [["wait", ".k-win[aria-label=\"Notes\"] .k-win-flush input:focus"], ["press", null, "Escape"]], "expect": {"#box@data-closed": "yes"}},
+    {"title": "modal: false leaves the page usable", "js": "kit.win({ title: \"Notes\", modal: false })", "expect": {".k-win[aria-modal]": 0}},
+    {"title": "toggleMax", "js": "kit.win({ title: \"Notes\" }).toggleMax()", "expect": {".k-win[data-max]": 1}},
+    {"title": "close", "js": "kit.win({ title: \"Notes\" }).close()", "expect": {".k-win": 0}}
+  ],
+  "testedBy": ["tests/winesc_test.py", "tests/winhead_test.py", "tests/layers_test.py"]
+}

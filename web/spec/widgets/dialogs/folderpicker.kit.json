@@ -1,0 +1,50 @@
+{
+  "format": 1,
+  "control": "folderpicker",
+  "api": "kit.folderpicker",
+  "level": "app",
+  "source": "builder",
+  "about": "Dialog to choose a git repo from a scanned list, or to browse folders. Needs kit.BindFolderPicker in the backend.",
+  "functions": [
+    {"name": "folderpicker", "ts": "export function folderpicker(opts?: { title?: string; exclude?: string[]; git?: boolean }): Promise<string | null>;", "args": [{"name": "opts", "type": {"object": {"title": {"type": "string", "optional": true}, "exclude": {"type": {"list": "string"}, "optional": true}, "git": {"type": "boolean", "optional": true}}}, "optional": true}], "returns": {"promise": {"union": ["string", "null"]}}, "doc": "resolves to the path, or null"},
+    {"name": "pickFolder", "ts": "export function pickFolder(opts?: { title?: string; path?: string }): Promise<string | null>;", "args": [{"name": "opts", "type": {"object": {"title": {"type": "string", "optional": true}, "path": {"type": "string", "optional": true}}}, "optional": true}], "returns": {"promise": {"union": ["string", "null"]}}, "doc": "the system dialog where the host has one, else folderpicker"},
+    {"name": "pickFile", "ts": "export function pickFile(opts?: { title?: string; path?: string }): Promise<string | null>;", "args": [{"name": "opts", "type": {"object": {"title": {"type": "string", "optional": true}, "path": {"type": "string", "optional": true}}}, "optional": true}], "returns": {"promise": {"union": ["string", "null"]}}, "doc": "the system file dialog, else a typed path"}
+  ],
+  "uses": ["dialog", "list", "item", "input", "tree", "btn", "alert"],
+  "anatomy": [
+    {"part": "k-folderpicker", "with": ["k-dialog"], "role": "dialog", "required": true},
+    {"part": "k-folderpicker-list", "with": ["k-list"], "in": "k-folderpicker", "required": true},
+    {"part": "k-item", "role": "button", "in": "k-folderpicker-list", "many": true, "from": "item"},
+    {"part": "k-folderpicker-where", "in": "k-item", "many": true, "doc": "full path"},
+    {"part": "k-folderpicker-path", "with": ["k-input"], "in": "k-folderpicker", "required": true},
+    {"part": "k-folderpicker-tree", "in": "k-folderpicker", "required": true},
+    {"part": "k-tree", "in": "k-folderpicker-tree", "when": "browsing", "from": "tree"}
+  ],
+  "props": {
+    "title": {"type": "string", "default": "Add a repo", "doc": "heading"},
+    "exclude": {"type": {"list": "string"}, "default": [], "doc": "paths to leave out"},
+    "git": {"type": "boolean", "default": true, "doc": "false: any folder is fine"}
+  },
+  "states": {
+    "k-item": {"aria-current": {"type": "boolean", "doc": "the chosen repo"}}
+  },
+  "keys": {
+    "k-folderpicker": {"Enter": "in the filter: take the only match", "Escape": "cancel"}
+  },
+  "tokens": {
+    "--k-folderpicker-w": {"doc": "width"},
+    "--k-folderpicker-h": {"doc": "height of the list and tree"}
+  },
+  "examples": [
+    {"title": "Basic", "js": "(kit.setTransport({ name: \"spec\", call: async (m) => (m === \"folderpicker/scan\" ? { repos: [{ name: \"dkit\", path: \"/p/dkit\" }, { name: \"site\", path: \"/p/site\" }] } : { path: \"/p\", parent: \"\", git: false, drives: [], dirs: [{ name: \"dkit\", git: true }] }) }), kit.folderpicker())"}
+  ],
+  "checks": [
+    {"title": "choose a repo", "steps": [["click", ".k-item"]], "expect": {".k-item@aria-current": "true", ".k-folderpicker .k-btn-primary:enabled": 1}},
+    {"title": "Enter takes the only match", "steps": [["wait", ".k-item"], ["fill", "[aria-label=\"Filter repos\"]", "site"], ["press", "[aria-label=\"Filter repos\"]", "Enter"]], "expect": {".k-folderpicker": 0}},
+    {"title": "Escape cancels", "steps": [["wait", ".k-item"], ["press", "[aria-label=\"Filter repos\"]", "Escape"]], "expect": {".k-folderpicker": 0}},
+    {"title": "browse shows the tree", "steps": [["wait", ".k-item"], ["click", ".k-btn:has-text(\"Browse folders\")"], ["wait", ".k-tree-item"]], "expect": {".k-folderpicker-tree .k-tree": 1}},
+    {"title": "title and exclude", "js": "(kit.setTransport({ name: \"spec\", call: async (m, a) => (m === \"folderpicker/scan\" ? { repos: [{ name: \"dkit\", path: \"/p/dkit\" }, { name: \"site\", path: \"/p/site\" }].filter((r) => !a.exclude.includes(r.path)) } : { path: \"/p\", parent: \"\", git: false, drives: [], dirs: [] }) }), kit.folderpicker({ title: \"Add an app\", exclude: [\"/p/dkit\"] }))", "steps": [["wait", ".k-item"]], "expect": {".k-folderpicker .k-h3@.textContent": "Add an app", ".k-item": 1}},
+    {"title": "git: false takes any folder", "js": "(kit.setTransport({ name: \"spec\", call: async (m, a) => (m === \"folderpicker/scan\" ? { repos: [{ name: \"dkit\", path: \"/p/dkit\" }, { name: \"site\", path: \"/p/site\" }].filter((r) => !a.exclude.includes(r.path)) } : { path: \"/p\", parent: \"\", git: false, drives: [], dirs: [] }) }), kit.folderpicker({ git: false }))", "steps": [["wait", ".k-item"], ["click", ".k-btn:has-text(\"Browse folders\")"], ["wait", ".k-tree-item"]], "expect": {".k-folderpicker .k-btn-primary:enabled": 1}}
+  ],
+  "testedBy": ["tests/pickpath_test.py", "tests/popup_tools_test.py"]
+}

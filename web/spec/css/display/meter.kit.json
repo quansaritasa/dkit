@@ -1,0 +1,19 @@
+{
+  "format": 1,
+  "control": "meter",
+  "level": "core",
+  "source": "html",
+  "about": "A usage chip: name on the left, value on the right, a bar along the bottom edge. Use a button or a link as the root to make it clickable.",
+  "anatomy": [
+    {"part": "k-meter", "required": true},
+    {"part": "k-meter-h", "in": "k-meter", "order": 1, "required": true, "doc": "name"},
+    {"part": "k-meter-v", "in": "k-meter", "order": 2, "required": true, "doc": "value; b is strong, small is muted"}
+  ],
+  "intents": "k-meter",
+  "tokens": {
+    "--k-pct": {"doc": "bar length, 0% to 100%"}
+  },
+  "examples": [
+    {"title": "Basic", "html": "<span class=\"k-meter k-meter-warn\" style=\"--k-pct:82%\"><span class=\"k-meter-h\">Opus</span><span class=\"k-meter-v\"><b>82%</b><small>resets 5h</small></span></span>"}
+  ]
+}

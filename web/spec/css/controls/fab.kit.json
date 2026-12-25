@@ -1,0 +1,14 @@
+{
+  "format": 1,
+  "control": "fab",
+  "level": "core",
+  "source": "html",
+  "about": "Floating action button: a k-btn fixed to the bottom right corner. Icon only, so it needs aria-label.",
+  "uses": ["btn"],
+  "anatomy": [
+    {"part": "k-fab", "with": ["k-btn"], "role": "button", "required": true}
+  ],
+  "examples": [
+    {"title": "Basic", "html": "<button type=\"button\" class=\"k-btn k-btn-primary k-fab\" aria-label=\"New\">+</button>"}
+  ]
+}

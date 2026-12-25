@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "control": "file",
+  "level": "core",
+  "source": "html",
+  "about": "Native file input with a drop area look.",
+  "anatomy": [
+    {"part": "k-file", "required": true}
+  ],
+  "variants": {
+    "k-file-over": "a file is dragged over it; set by kit.js"
+  },
+  "examples": [
+    {"title": "Basic", "html": "<input type=\"file\" class=\"k-file\" aria-label=\"Report\">"}
+  ]
+}

@@ -6,7 +6,7 @@ import (
 )
 
 func TestEmbeddedFiles(t *testing.T) {
-	for _, name := range []string{"kit.css", "kit.js", "css/tokens.css", "js/base/dom.js", "qr/qrcode.js"} {
+	for _, name := range []string{"kit.css", "kit.js", "css/tokens.css", "js/base/dom.js", "qr/qrcode.js", "spec/controls/tabs.kit.json"} {
 		b, err := fs.ReadFile(Files, name)
 		if err != nil || len(b) == 0 {
 			t.Fatalf("expected embedded file %s: err=%v len=%d", name, err, len(b))

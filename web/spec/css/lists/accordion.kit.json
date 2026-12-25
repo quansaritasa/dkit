@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "control": "accordion",
+  "level": "core",
+  "source": "html",
+  "about": "A native details element: one title row that opens its content.",
+  "anatomy": [
+    {"part": "k-accordion", "required": true},
+    {"part": "summary", "in": "k-accordion", "required": true}
+  ],
+  "states": {
+    "k-accordion": {"open": {"type": "flag", "doc": "content shown"}}
+  },
+  "events": {
+    "toggle": {"on": "k-accordion", "native": true, "detail": null, "bubbles": false, "doc": "opened or closed"}
+  },
+  "keys": {
+    "summary": {"Enter": "open or close", "Space": "open or close"}
+  },
+  "tokens": {
+    "--k-acc-v": {"internal": true, "doc": "chevron offset, set by the CSS"}
+  },
+  "examples": [
+    {"title": "Basic", "html": "<details class=\"k-accordion\"><summary>What is dkit?</summary><div>A desktop UI kit.</div></details>"}
+  ],
+  "checks": [
+    {"title": "Enter opens", "steps": [["press", "summary", "Enter"]], "expect": {".k-accordion[open]": 1}, "fires": {"event": "toggle"}},
+    {"title": "Space opens", "steps": [["press", "summary", "Space"]], "expect": {".k-accordion[open]": 1}}
+  ]
+}

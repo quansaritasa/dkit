@@ -43,6 +43,10 @@
 [data-skin="geo"] .k-tabs-pills .k-tab { border-radius: 0; clip-path: var(--k-clip); color: var(--k-muted) }
 [data-skin="geo"] .k-tabs-pills .k-tab:hover { color: var(--k-ink) }
 [data-skin="geo"] .k-tabs-pills .k-tab[aria-selected="true"] { background: color-mix(in srgb, var(--k-geo-c) 18%, transparent); color: var(--k-geo-c); box-shadow: inset 0 0 0 1px var(--k-geo-c), inset 0 0 .5rem color-mix(in srgb, var(--k-geo-c) 35%, transparent) }
+/* card, folder and soft tabs: square, cyan tint on the current one; the highlight line takes the skin's colour */
+[data-skin="geo"] .k-tabs { --k-tab-c: var(--k-geo-c) }
+[data-skin="geo"] .k-tabs:is(.k-tabs-cards, .k-tabs-folder, .k-tabs-soft) .k-tab { border-radius: 0 }
+[data-skin="geo"] .k-tabs:is(.k-tabs-cards, .k-tabs-soft) .k-tab[aria-selected="true"] { background: color-mix(in srgb, var(--k-geo-c) 18%, transparent) }
 /* tree: square rows; hover is a cyan tint, the selected row a chamfered cyan frame with an inner glow (same as the selected tab pill) */
 [data-skin="geo"] .k-tree-item { border-radius: 0; clip-path: var(--k-clip) }
 /* tree icons: mitred joins and square caps, so folder and file glyphs read as sharp as the chamfered rows */
@@ -67,12 +71,14 @@
 [data-skin="geo"] .k-list-item { border-bottom-color: var(--k-line) }
 [data-skin="geo"] .k-list-hover .k-list-item:hover { background: color-mix(in srgb, var(--k-geo-c) 10%, transparent); color: var(--k-geo-c) }
 /* app shell: navbar and sidebar take the bubble frame; sidenav rows follow the tree (square, cyan hover, chamfered selected frame); brand and sidebar title are mono caps */
-[data-skin="geo"] :is(.k-navbar, .k-sidebar) { border-radius: 0; clip-path: var(--k-clip); border-color: var(--k-line); box-shadow: inset 0 0 .5rem color-mix(in srgb, var(--k-geo-c) 30%, transparent) }
-[data-skin="geo"] :is(.k-navbar-brand, .k-sidebar-title, .k-sidenav-item) { font-family: var(--k-mono); text-transform: uppercase; letter-spacing: .08em }
+[data-skin="geo"] :is(.k-navbar, .k-sidebar):where(:not(.k-navbar-flush, .k-sidebar-flush)) { border-radius: 0; clip-path: var(--k-clip); border-color: var(--k-line); box-shadow: inset 0 0 .5rem color-mix(in srgb, var(--k-geo-c) 30%, transparent) }
+[data-skin="geo"] :is(.k-navbar-brand, .k-sidebar-title, .k-sidenav-item, .k-sidenav-caption) { font-family: var(--k-mono); text-transform: uppercase; letter-spacing: .08em }
 [data-skin="geo"] .k-navbar-brand { color: var(--k-geo-c); text-shadow: 0 0 .5rem color-mix(in srgb, var(--k-geo-c) 55%, transparent) }
 [data-skin="geo"] .k-sidenav-item { border-radius: 0; clip-path: var(--k-clip); font-size: .85em; font-weight: 600 }
 [data-skin="geo"] .k-sidenav-item:hover { background: color-mix(in srgb, var(--k-geo-c) 10%, transparent); color: var(--k-geo-c) }
 [data-skin="geo"] .k-sidenav-item:is([aria-current="page"], [aria-selected="true"]) { background: color-mix(in srgb, var(--k-geo-c) 18%, transparent); color: var(--k-geo-c); box-shadow: inset 0 0 0 1px var(--k-geo-c), inset 0 0 .5rem color-mix(in srgb, var(--k-geo-c) 35%, transparent) }
+[data-skin="geo"] .k-sidenav-group > summary::after { border-color: var(--k-geo-c) }
+[data-skin="geo"] :is(.k-sidebar-brand, .k-sidebar-account, .k-sidebar-mark) { border-radius: 0; clip-path: var(--k-clip) }
 [data-skin="geo"] .k-sidebar-grip:is(:hover, :focus-visible)::after, [data-skin="geo"] .k-sidebar[data-resizing] .k-sidebar-grip::after { background: var(--k-geo-c); box-shadow: 0 0 .5rem var(--k-geo-c) }
 /* data grid (vtable) and table rows: outline frame, cyan mono caps header, hairline rows, cyan hover/selection */
 [data-skin="geo"] :is(.k-log, .k-reply-head) { border: 0; border-radius: 0; box-shadow: inset 0 0 0 1px var(--k-border), inset 0 0 .5rem color-mix(in srgb, var(--k-geo-c) 30%, transparent) }

@@ -1,6 +1,7 @@
 // drawer.js — side panel with focus trap.
 import { closeOutside, el, focusInput } from "../base/dom.js";
 import { winHead } from "../base/winhead.js";
+import { t } from "../base/text.js";
 
 // ---------- Drawer ----------
 // drawer({ title, body, side: "left" | "right" | "top" | "bottom", width, height, resize, onresize, focusInput }) -> { el, close, setSide }
@@ -24,7 +25,7 @@ export function drawer({ title = "", body = "", side = "left", width, height, re
     for (const x of SIDES) root.classList.toggle("k-drawer-" + x, x === side);
     if (grip) grip.setAttribute("aria-orientation", side === "top" || side === "bottom" ? "horizontal" : "vertical");
   };
-  const grip = resize ? el("div", { className: "k-drawer-grip", role: "separator", ariaLabel: "Resize drawer", tabIndex: 0 }) : null;
+  const grip = resize ? el("div", { className: "k-drawer-grip", role: "separator", ariaLabel: t("resizeDrawer"), tabIndex: 0 }) : null;
   if (grip) panel.append(grip);
   setSide(side);
   document.body.append(root);

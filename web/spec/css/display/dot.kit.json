@@ -1,0 +1,17 @@
+{
+  "format": 1,
+  "control": "dot",
+  "level": "core",
+  "source": "html",
+  "about": "A small status dot. Pair it with text: colour alone does not carry the meaning.",
+  "anatomy": [
+    {"part": "k-dot", "required": true}
+  ],
+  "intents": "k-dot",
+  "variants": {
+    "k-dot-live": "green and pulsing"
+  },
+  "examples": [
+    {"title": "Basic", "html": "<span class=\"k-dot k-dot-success\"></span> healthy <span class=\"k-dot k-dot-live\"></span> live"}
+  ]
+}

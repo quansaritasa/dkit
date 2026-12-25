@@ -1,0 +1,14 @@
+{
+  "format": 1,
+  "control": "dots",
+  "level": "core",
+  "source": "html",
+  "about": "Three bouncing dots: waiting for something short. Say what is loading in nearby text.",
+  "anatomy": [
+    {"part": "k-dots", "required": true},
+    {"part": "i", "in": "k-dots", "many": true, "doc": "exactly three"}
+  ],
+  "examples": [
+    {"title": "Basic", "html": "<span class=\"k-dots\" aria-hidden=\"true\"><i></i><i></i><i></i></span>"}
+  ]
+}

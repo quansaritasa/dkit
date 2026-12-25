@@ -1,0 +1,24 @@
+{
+  "format": 1,
+  "control": "field",
+  "level": "core",
+  "source": "html",
+  "about": "A label, a control and a hint or error, stacked. k-choice is the inline form: a checkbox, radio or switch with its text.",
+  "uses": ["input", "check"],
+  "anatomy": [
+    {"part": "k-field", "required": true},
+    {"part": "k-field-label", "in": "k-field", "order": 1},
+    {"part": "k-req", "in": "k-field-label", "doc": "the required mark, a star"},
+    {"part": "k-field-hint", "in": "k-field", "order": 2, "when": "help text is needed"},
+    {"part": "k-field-error", "in": "k-field", "order": 2, "when": "the value is invalid"},
+    {"part": "k-choice", "doc": "inline label around a k-check, k-radio or k-switch"}
+  ],
+  "states": {
+    "k-choice": {":has(:disabled)": {"doc": "its control is off: dimmed"}}
+  },
+  "examples": [
+    {"title": "Field with a hint", "html": "<label class=\"k-field\"><span class=\"k-field-label\">Name <span class=\"k-req\">*</span></span><input class=\"k-input\"><span class=\"k-field-hint\">As on your ID</span></label>"},
+    {"title": "Field with an error", "html": "<label class=\"k-field\"><span class=\"k-field-label\">Email</span><input class=\"k-input\" aria-invalid=\"true\" aria-describedby=\"e1\"><span class=\"k-field-error\" id=\"e1\">Enter a valid email</span></label>"},
+    {"title": "Labelled choice", "html": "<div class=\"k-field\"><span class=\"k-field-label\">Updates</span><label class=\"k-choice\"><input type=\"checkbox\" class=\"k-check\"> Send me news</label><label class=\"k-choice\"><input type=\"checkbox\" class=\"k-check\" disabled> Later</label></div>"}
+  ]
+}

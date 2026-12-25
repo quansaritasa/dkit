@@ -1,0 +1,20 @@
+{
+  "format": 1,
+  "control": "badge",
+  "level": "core",
+  "source": "html",
+  "about": "A count or short label.",
+  "anatomy": [
+    {"part": "k-badge", "required": true}
+  ],
+  "intents": "k-badge",
+  "variants": {
+    "k-badge-sm": "small",
+    "k-badge-lg": "large",
+    "k-badge-soft": "tinted",
+    "k-badge-outline": "frame only"
+  },
+  "examples": [
+    {"title": "Styles", "html": "<span class=\"k-badge k-badge-primary\">12</span><span class=\"k-badge k-badge-soft k-badge-success\">ok</span><span class=\"k-badge k-badge-outline k-badge-danger\">late</span>"}
+  ]
+}

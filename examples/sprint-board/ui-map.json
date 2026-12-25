@@ -1,0 +1,38 @@
+{
+  "source": "Screenshot of a sprint planner, 2000 x 1057, light theme",
+  "widgets": [
+    {"widget": "Top bar", "where": "top", "control": "navbar", "uses": ["k-navbar", "k-navbar-end"]},
+    {"widget": "Project buttons, Create, Push to Jira", "where": "top", "control": "btn", "uses": ["k-btn", "k-btn-primary", "k-btn-warn"], "note": "the open project is aria-current=page; its pink is in the skin"},
+    {"widget": "Count on the bell", "where": "top", "control": "indicator", "uses": ["k-indicator", "k-indicator-item"]},
+    {"widget": "Count, task ID, Draft, percent over 100", "where": "top and board", "control": "badge", "uses": ["k-badge", "k-badge-outline", "k-badge-soft"]},
+    {"widget": "People", "where": "everywhere", "control": "avatar", "uses": ["k-avatar"], "note": "initials; the photos were not copied"},
+    {"widget": "View tabs and item tabs", "where": "below the top bar", "control": "tabs", "uses": ["k-tabs", "k-tab"], "note": "two rows of the same control"},
+    {"widget": "Two panes with a drag handle", "where": "body", "control": "split", "uses": ["k-split", "k-split-grip"]},
+    {"widget": "Epic and task path", "where": "task", "control": "breadcrumbs", "uses": ["k-breadcrumbs"]},
+    {"widget": "Status button, sorting, project list", "where": "task and board", "control": "menu", "uses": ["k-menu"], "note": "kit.dropdown on a button"},
+    {"widget": "Description, field groups, comment body, totals", "where": "task and board", "control": "card", "uses": ["k-card", "k-card-head", "k-card-title", "k-card-body"]},
+    {"widget": "Labelled values", "where": "task", "control": "field", "uses": ["k-field", "k-field-label"]},
+    {"widget": "Assignee", "where": "task", "control": "combobox", "uses": ["k-combobox"], "note": "searchable: a team can be long"},
+    {"widget": "Release, component, priority, sprint", "where": "task", "control": "select", "uses": ["k-select"]},
+    {"widget": "Estimate, spent, left, ratio", "where": "task", "control": "stat", "uses": ["k-stat", "k-stat-label", "k-stat-value"]},
+    {"widget": "Comments, Details", "where": "task", "control": "accordion", "uses": ["k-accordion"]},
+    {"widget": "Board tools", "where": "board", "control": "toolbar", "uses": ["k-toolbar", "k-toolbar-end"]},
+    {"widget": "Search", "where": "board", "control": "input", "uses": ["k-input", "k-input-icon"]},
+    {"widget": "Filters panel", "where": "board", "control": "filter", "uses": ["k-filter"], "note": "in a popover"},
+    {"widget": "Filters popup", "where": "board", "control": "popover", "uses": ["k-popover"]},
+    {"widget": "Now notices, assignee in a row", "where": "board", "control": "chip", "uses": ["k-chip", "k-chip-remove"]},
+    {"widget": "Task list", "where": "board", "control": "table", "uses": ["k-table-wrap", "k-table"], "note": "one tbody per sprint; vtable is for thousands of rows and has no group rows"},
+    {"widget": "Sprint row that opens and closes", "where": "board", "control": "fold", "uses": ["k-fold"]},
+    {"widget": "Sprint progress", "where": "board", "control": "progress", "uses": ["k-progress"]},
+    {"widget": "Round row marks", "where": "board", "control": "check", "uses": ["k-check"], "note": "made round by the skin"},
+    {"widget": "Status in a row", "where": "board", "control": "status", "uses": ["k-status"]},
+    {"widget": "Result of a push", "where": "board", "control": "toast", "uses": ["k-toast"]}
+  ],
+  "missing": [
+    {"widget": "Yellow group row in a table", "instead": "a table row with k-fold; its colour is in the skin"},
+    {"widget": "Photo in a comment", "instead": "a placeholder in app.css"},
+    {"widget": "Comment with a person and time", "instead": "avatar and card, placed by app.css"},
+    {"widget": "Emoji and custom icons", "instead": "the nearest kit icon, or none"},
+    {"widget": "Show more on the description, the add-tab button, the hidden-tasks line, expand and layout icons", "instead": "left out of this example"}
+  ]
+}

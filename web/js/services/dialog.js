@@ -2,13 +2,14 @@
 import { btn, closeOutside, el, focusInput, mods } from "../base/dom.js";
 import { windowize } from "./dialogwin.js";
 import { winHead } from "../base/winhead.js";
+import { t } from "../base/text.js";
 
 let dlgSeq = 0;
 
 // dialog({ title, body: Node|string, buttons: [{ label, value, variants }], size: "sm"|"lg", movable: bool, focusInput: bool })
 // A title (or movable) adds the kit.win head: title, Maximize/Restore, Close (resolves null), a full-width line under it.
 // Nothing is focused on open; focusInput: true focuses the first text field. -> Promise<value | null>
-export function dialog({ title = "", body = "", buttons = [{ label: "OK", value: true, variants: "primary" }], size = "", movable = false, focusInput: focusFirst = false } = {}) {
+export function dialog({ title = "", body = "", buttons = [{ label: t("ok"), value: true, variants: "primary" }], size = "", movable = false, focusInput: focusFirst = false } = {}) {
   return new Promise((resolve) => {
     const prev = document.activeElement;
     const d = el("dialog", { className: mods("k-dialog", size) });
@@ -42,7 +43,7 @@ export function dialog({ title = "", body = "", buttons = [{ label: "OK", value:
   });
 }
 export async function confirm(message, opts = {}) {
-  const { title = "", ok = "OK", cancel = "Cancel", danger = false } = opts;
+  const { title = "", ok = t("ok"), cancel = t("cancel"), danger = false } = opts;
   const v = await dialog({ title, body: message, buttons: [{ label: cancel, value: false }, { label: ok, value: true, variants: danger ? "danger" : "primary" }] });
   return v === true;
 }

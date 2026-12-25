@@ -1,5 +1,5 @@
 // delegated.js — document-level behaviour installed once: ripple, toggle, swap, segmented, tabs, toolbar keys, range fill.
-import { el } from "../base/dom.js";
+import { el, fire } from "../base/dom.js";
 import { centerItem, installSegDrag } from "./segscroll.js";
 import { sortBy } from "./table.js";
 import { toolbarKey } from "./toolbar.js";
@@ -35,7 +35,7 @@ function selectTab(tab, focus) {
     if (id && document.getElementById(id)) document.getElementById(id).hidden = !on;
   });
   if (focus) tab.focus();
-  list.dispatchEvent(new CustomEvent("change", { bubbles: true, detail: tab.dataset.value ?? tab.textContent.trim() }));
+  fire(list, "change", tab.dataset.value ?? tab.textContent.trim());
 }
 
 const installed = new WeakMap();
@@ -50,8 +50,9 @@ export function install(root = typeof document !== "undefined" ? document : null
   root.addEventListener("click", (e) => {
     const toggle = hit(e, ".k-btn-toggle, .k-swap");
     if (toggle && !isOff(toggle)) {
-      toggle.setAttribute("aria-pressed", String(toggle.getAttribute("aria-pressed") !== "true"));
-      toggle.dispatchEvent(new Event("change", { bubbles: true }));
+      const on = toggle.getAttribute("aria-pressed") !== "true";
+      toggle.setAttribute("aria-pressed", String(on));
+      fire(toggle, "change", on);
     }
     const seg = hit(e, ".k-seg-item");
     if (seg && !isOff(seg)) {
@@ -59,7 +60,7 @@ export function install(root = typeof document !== "undefined" ? document : null
       if (group) {
         group.querySelectorAll(".k-seg-item").forEach((x) => x.setAttribute("aria-pressed", String(x === seg)));
         centerItem(seg);
-        group.dispatchEvent(new CustomEvent("change", { bubbles: true, detail: seg.dataset.value ?? seg.textContent.trim() }));
+        fire(group, "change", seg.dataset.value ?? seg.textContent.trim());
       }
     }
     const tab = hit(e, ".k-tabs .k-tab");

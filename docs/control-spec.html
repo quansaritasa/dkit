@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What the control contract does for you</title>
+<link rel="stylesheet" href="../web/kit.css">
+<style>
+  /* Page layout only; every control comes from kit.css. */
+  html, body { height: auto; overflow: visible }
+  main { padding: var(--k-s-6) clamp(1rem, 5vw, 5rem) }
+  p { margin: 0 }
+  .prose { max-width: 70ch }
+  .demo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--k-s-4); align-items: start }
+  #src { width: 100%; min-height: 15rem; font-family: var(--k-mono); white-space: pre-wrap }
+  #lint { margin: 0; padding: 0; list-style: none }
+  td { vertical-align: top; white-space: normal }
+  .charts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--k-s-4) }
+  .chart { position: relative; margin: 0 }
+  .bars { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: var(--k-s-2) var(--k-s-3); align-items: center }
+  .track { display: flex; align-items: center; gap: 2px }
+  .seg { height: 1rem; flex: none; width: calc((100% - 3rem) * var(--share)); background: var(--fill) }
+  .seg:last-of-type { border-radius: 0 var(--k-r-xs) var(--k-r-xs) 0 }
+  .seg:hover { filter: brightness(1.15) }
+  .total { padding-left: var(--k-s-1); font-variant-numeric: tabular-nums }
+  @media (max-width: 48em) { .demo, .charts { grid-template-columns: minmax(0, 1fr) } }
+</style>
+</head>
+<body>
+<main class="k-stack k-gap-6">
+
+  <header class="k-stack k-gap-3">
+    <h1 class="k-h1">What the control contract does for you</h1>
+    <p class="prose">You write plain HTML. The contract is one small file per control that says which parts it has, in what order, and which keys and events it handles. With that written down, a tool can tell you what is wrong with your page before you run it.</p>
+    <p class="prose k-muted">Status: all 79 contracts are written and tested in a browser, and they ship with the kit. Their types are plain JSON, so any language can read them. The page checker below is a small demo; the full one, and generated types and docs, are still to come. Details are in <a class="k-link" href="../control-spec.md">control-spec.md</a>.</p>
+  </header>
+
+  <section class="k-stack k-gap-3">
+    <h2 class="k-h2">Try it: break the tabs</h2>
+    <p class="prose">Edit the HTML, or pick a mistake. The checker knows nothing about tabs except the contract below it.</p>
+    <div class="k-row k-wrap" id="cases">
+      <button type="button" class="k-btn k-btn-primary" data-case="good">Correct HTML</button>
+      <button type="button" class="k-btn" data-case="role">Forget the role</button>
+      <button type="button" class="k-btn" data-case="parent">Tab outside the tab list</button>
+      <button type="button" class="k-btn" data-case="variant">Misspell a style</button>
+    </div>
+    <div class="demo">
+      <div class="k-stack">
+        <label class="k-strong" for="src">Your HTML</label>
+        <textarea id="src" class="k-textarea" spellcheck="false"></textarea>
+      </div>
+      <div class="k-stack k-gap-4">
+        <div class="k-stack">
+          <span class="k-strong">Preview (look only)</span>
+          <div class="k-card k-pad-lg" id="preview" inert></div>
+        </div>
+        <div class="k-stack">
+          <span class="k-strong">Checker</span>
+          <ul class="k-stack" id="lint" aria-live="polite"></ul>
+        </div>
+      </div>
+    </div>
+    <details>
+      <summary>Show the part of the contract it reads</summary>
+      <pre class="k-card k-pad-lg k-mono" id="spec" style="overflow: auto"></pre>
+    </details>
+  </section>
+
+  <section class="k-stack k-gap-3">
+    <h2 class="k-h2">The contracts in numbers</h2>
+    <p class="prose k-muted">Counted from <code>web/spec/</code> on 2026-12-25. Point at a bar for its number, or open the table under a chart.</p>
+    <div class="charts" id="charts"></div>
+  </section>
+
+  <section class="k-stack k-gap-3">
+    <h2 class="k-h2">Every control that holds a value works the same way</h2>
+    <p class="prose">Learn it once and it holds for the combobox, the date picker, the tree and the rest:</p>
+    <ul class="prose">
+      <li><code>.value</code> reads the value. Setting it fires no event.</li>
+      <li><code>change</code> fires once per user action, with the value in <code>detail</code>. <code>onChange</code> gets the same value.</li>
+      <li><code>disabled</code> turns off the combobox, combochip, calendar, date picker and date range.</li>
+      <li><code>kit.text({ … })</code> translates or rewords what the core controls show and read out.</li>
+    </ul>
+    <p class="prose k-muted">Plain inputs, selects and checkboxes keep their native events.</p>
+  </section>
+
+  <section class="k-stack k-gap-3">
+    <h2 class="k-h2">What changes in your work</h2>
+    <div class="k-table-wrap">
+      <table class="k-table">
+        <thead><tr><th>When you…</th><th>Today</th><th>With the contract (<span aria-hidden="true">*</span> = still to come)</th></tr></thead>
+        <tbody>
+          <tr><td class="k-strong">Write a page</td><td>Copy markup from the gallery and look for mistakes by eye</td><td>* Write the HTML, and lint names the missing part or wrong order</td></tr>
+          <tr><td class="k-strong">Look up a control</td><td>Read one long line in the reference, then the source</td><td>Open its contract: parts, options, keys, events and examples in one file</td></tr>
+          <tr><td class="k-strong">Change a control</td><td>Update the code, the types and the reference by hand</td><td>Tests fail and name each fact in the contract that is no longer true. * Types and reference regenerate</td></tr>
+          <tr><td class="k-strong">Make a skin</td><td>Search the CSS for the variables a control uses</td><td>Read its list of tokens</td></tr>
+          <tr><td class="k-strong">Ask an agent for help</td><td>It reads the source and guesses the rules</td><td>It reads one short file with the rules in it</td></tr>
+          <tr><td class="k-strong">Port to another UI</td><td>Work out each control's behaviour from its JavaScript</td><td>Translate a written list of parts, keys and events</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="k-stack k-gap-3">
+    <h2 class="k-h2">It has already found problems</h2>
+    <p class="prose">Writing the combobox contract meant stating what its popup is. The trigger tells screen readers to expect a <code>listbox</code>, but the popup is a <code>menu</code>. No existing file put those two facts side by side. It is fixed now: the popup is a real listbox.</p>
+    <p class="prose">The tests had gaps too: 40 of the 134 keys listed then could stop working with every check still green. Now a test breaks each key, option and method in turn, and some check has to fail.</p>
+  </section>
+
+  <section class="k-stack k-gap-3">
+    <h2 class="k-h2">What it costs, and what it won't do</h2>
+    <ul class="prose">
+      <li>Every change to a control now means updating its contract too. The <code>control-spec</code> skill does that.</li>
+      <li>It checks structure, not taste: a valid page can still be badly laid out.</li>
+      <li>Dragging, virtual scrolling and text input for Asian languages still need their own tests.</li>
+      <li>If you only use a few controls and rarely change them, the gain is small. It pays off as more people, agents and ports depend on the kit.</li>
+    </ul>
+  </section>
+</main>
+
+<script>
+// Same shape as web/spec/controls/tabs.kit.json, cut down to what this checker reads.
+const spec = {
+  control: "tabs",
+  source: "html",
+  anatomy: [
+    { part: "k-tabs", role: "tablist", required: true },
+    { part: "k-tab", in: "k-tabs", role: "tab", required: true, many: true },
+  ],
+  variants: { "k-tabs-pills": "filled pills", "k-tabs-boxed": "inside a sunken box" },
+};
+const good = `<div class="k-tabs" role="tablist">
+  <button class="k-tab" role="tab" aria-selected="true">Overview</button>
+  <button class="k-tab" role="tab" aria-selected="false">Activity</button>
+  <button class="k-tab" role="tab" aria-selected="false">Settings</button>
+</div>`;
+const cases = {
+  good,
+  role: good.replace(' role="tablist"', ""),
+  parent: good.replace(/\n  (<button[^\n]*Settings<\/button>)\n<\/div>/, "\n</div>\n$1"),
+  variant: good.replace('"k-tabs"', '"k-tabs k-tabs-pill"'),
+};
+
+function lint(html) {
+  const doc = new DOMParser().parseFromString(html, "text/html"), out = [];
+  const root = "k-" + spec.control;
+  for (const p of spec.anatomy) {
+    const found = [...doc.querySelectorAll("." + p.part)];
+    if (p.required && !p.in && !found.length) out.push(`No .${p.part} found`);
+    for (const n of found) {
+      const name = `.${p.part}` + (p.many ? ` "${n.textContent.trim()}"` : "");
+      if (p.role && n.getAttribute("role") !== p.role) out.push(`${name} needs role="${p.role}"`);
+      if (p.in && !n.parentElement.closest("." + p.in)) out.push(`${name} must be inside .${p.in}`);
+    }
+    if (p.required && p.in) for (const parent of doc.querySelectorAll("." + p.in))
+      if (!parent.querySelector("." + p.part)) out.push(`.${p.in} needs at least one .${p.part}`);
+  }
+  for (const n of doc.querySelectorAll("." + root)) for (const c of n.classList)
+    if (c.startsWith(root + "-") && !(c in spec.variants)) out.push(`.${c} is not a style of ${spec.control}. Use ${Object.keys(spec.variants).join(" or ")}`);
+  return out;
+}
+
+// Counts from web/spec/. Drawn here, not with kit.chart, because modules do not load when this file is opened from disk.
+const charts = [
+  { title: "You write the markup for 46 of the 79", note: "Controls in each layer, by who writes the HTML", series: ["Your page", "The kit's JavaScript", "Either"],
+    rows: [["CSS only", 36, 0, 1], ["Controls", 7, 8, 4], ["Widgets", 2, 16, 1], ["Services", 1, 3, 0]] },
+  { title: "Parts and options are half of what is promised", note: "Entries in all 79 contracts, without internal ones", series: ["Entries"],
+    rows: [["Parts", 301], ["Options", 183], ["Keys", 151], ["States", 104], ["Styles", 101], ["CSS variables", 77], ["Methods", 33], ["Events", 32]] },
+  { title: "Changing the button touches the most controls", note: "Contracts that name each control as something they are built from, top six", series: ["Contracts"],
+    rows: [["btn", 29], ["input", 8], ["dialog", 5], ["win", 5], ["menu", 4], ["select", 4]] },
+  { title: "Testing effort goes where the behaviour is", note: "Browser checks in each layer, on top of 129 examples that are all opened and inspected", series: ["Checks"],
+    rows: [["Widgets", 145], ["Controls", 96], ["Services", 16], ["CSS only", 12]] },
+];
+
+function node(tag, className, ...kids) {
+  const n = document.createElement(tag);
+  n.className = className;
+  n.append(...kids);
+  return n;
+}
+function draw({ title, note, series, rows }) {
+  const sum = (r) => r.slice(1).reduce((a, b) => a + b, 0), max = Math.max(...rows.map(sum));
+  const tip = node("div", "k-chart-tip"), bars = node("div", "bars");
+  const fill = (n, i) => { n.style.setProperty("--fill", `var(--k-chart-${i + 1})`); return n; };
+  for (const r of rows) {
+    const track = node("div", "track");
+    r.slice(1).forEach((v, i) => {
+      if (!v) return;
+      const s = fill(node("div", "seg"), i);
+      s.style.setProperty("--share", v / max);
+      s.onpointermove = (e) => {
+        const box = fig.getBoundingClientRect();
+        tip.replaceChildren(node("div", "k-chart-tip-title", r[0]), node("div", "k-chart-tip-row", series[i], node("b", "", String(v))));
+        tip.style.left = Math.max(0, Math.min(e.clientX - box.left + 12, box.width - tip.offsetWidth)) + "px";
+        tip.style.top = e.clientY - box.top + 16 + "px";
+        tip.dataset.show = "";
+      };
+      s.onpointerleave = () => delete tip.dataset.show;
+      track.append(s);
+    });
+    track.append(node("span", "total", String(sum(r))));
+    bars.append(node("span", "", r[0]), track);
+  }
+  const legend = node("div", "k-chart-legend", ...series.map((s, i) => {
+    const key = node("span", "k-chart-key");
+    key.style.background = `var(--k-chart-${i + 1})`;
+    return node("span", "k-row k-gap-2", key, s);
+  }));
+  const line = (tag, cells) => node("tr", "", ...cells.map((c) => node(tag, "", String(c))));
+  const table = node("details", "k-chart-table", node("summary", "", "Table"),
+    node("table", "k-table", node("thead", "", line("th", ["", ...series])), node("tbody", "", ...rows.map((r) => line("td", r)))));
+  const fig = node("figure", "chart k-card k-pad-lg k-stack k-gap-3",
+    node("figcaption", "k-stack k-gap-1", node("span", "k-strong", title), node("span", "k-muted", note)), ...(series.length > 1 ? [legend] : []), bars, table, tip);
+  return fig;
+}
+
+const $ = (id) => document.getElementById(id);
+function run() {
+  const errors = lint($("src").value);
+  $("preview").innerHTML = $("src").value;
+  $("lint").replaceChildren(...(errors.length ? errors : ["Matches the contract"]).map((text) => {
+    const li = document.createElement("li");
+    li.className = "k-alert " + (errors.length ? "k-alert-danger" : "k-alert-success");
+    li.textContent = text;
+    return li;
+  }));
+}
+function show(name) {
+  $("src").value = cases[name];
+  document.querySelectorAll("[data-case]").forEach((b) => b.classList.toggle("k-btn-primary", b.dataset.case === name));
+  run();
+}
+$("cases").onclick = (e) => { const b = e.target.closest("[data-case]"); if (b) show(b.dataset.case); };
+$("src").oninput = run;
+$("spec").textContent = JSON.stringify(spec, null, 2);
+document.documentElement.dataset.theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+$("charts").append(...charts.map(draw));
+show("good");
+</script>
+</body>
+</html>

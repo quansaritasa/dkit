@@ -1,0 +1,52 @@
+{
+  "format": 1,
+  "control": "daterange",
+  "api": "kit.daterange",
+  "level": "core",
+  "source": "builder",
+  "about": "Like datepicker, for a start and an end day. It closes after the second pick; the two days are sorted.",
+  "functions": [
+    {"name": "daterange", "ts": "export function daterange(opts?: Omit<CalendarOptions, \"range\" | \"value\" | \"disabled\" | \"onChange\"> & { disabled?: boolean | DateDisabledRule | DateDisabledRule[]; value?: [string, string] | null; placeholder?: string; label?: string; onChange?: (value: [string, string] | null) => void }): HTMLDivElement & { value: [string, string] | null; disabled: boolean };", "args": [{"name": "opts", "type": {"all": [{"omit": {"ref": "CalendarOptions"}, "keys": ["range", "value", "disabled", "onChange"]}, {"object": {"disabled": {"type": {"union": ["boolean", {"ref": "DateDisabledRule"}, {"list": {"ref": "DateDisabledRule"}}]}, "optional": true}, "value": {"type": {"union": [{"tuple": ["string", "string"]}, "null"]}, "optional": true}, "placeholder": {"type": "string", "optional": true}, "label": {"type": "string", "optional": true}, "onChange": {"type": {"function": {"args": [{"name": "value", "type": {"union": [{"tuple": ["string", "string"]}, "null"]}}], "returns": "none"}}, "optional": true}}}]}, "optional": true}], "returns": {"all": ["element", {"object": {"value": {"type": {"union": [{"tuple": ["string", "string"]}, "null"]}}, "disabled": {"type": "boolean"}}}]}, "doc": "builds the trigger; .value is [from, to] or null"}
+  ],
+  "uses": ["datepicker", "select", "popover", "calendar", "btn"],
+  "anatomy": [
+    {"part": "k-daterange", "with": ["k-select", "k-datepicker"], "role": "combobox", "required": true},
+    {"part": "k-datepicker-placeholder", "in": "k-daterange", "when": "value is null", "from": "datepicker"},
+    {"part": "k-popover", "when": "open", "from": "popover", "portal": true},
+    {"part": "k-calendar", "in": "k-popover", "when": "open", "from": "calendar"}
+  ],
+  "props": {
+    "value": {"type": {"union": [{"tuple": ["string", "string"]}, "null"]}, "default": null, "doc": "[from, to]"},
+    "min": {"type": "string", "default": "", "doc": "first ISO day allowed"},
+    "max": {"type": "string", "default": "", "doc": "last ISO day allowed"},
+    "disabled": {"type": {"union": ["boolean", {"ref": "DateDisabledRule"}, {"list": {"ref": "DateDisabledRule"}}]}, "default": [], "doc": "true: the calendar does not open; anything else names days that cannot be picked: ISO day, [from, to], a function, or a list of those"},
+    "firstDay": {"type": "number", "default": 1, "doc": "0 Sunday, 1 Monday"},
+    "locale": {"type": "string", "doc": "language tag for names"},
+    "className": {"type": "string", "default": "", "doc": "extra classes"},
+    "label": {"type": "string", "default": "", "doc": "accessible name"},
+    "onChange": {"type": {"function": {"args": [{"name": "value", "type": {"union": [{"tuple": ["string", "string"]}, "null"]}}], "returns": "none"}}, "doc": "called with the new value"},
+    "placeholder": {"type": "string", "default": "Pick a range…", "doc": "text while empty"}
+  },
+  "states": {
+    "k-daterange": {"aria-expanded": {"type": "boolean", "doc": "while the calendar is open"}, "aria-disabled": {"type": "boolean", "doc": "off; set it with .disabled"}}
+  },
+  "events": {
+    "change": {"on": "k-daterange", "detail": {"union": [{"tuple": ["string", "string"]}, "null"]}, "bubbles": true, "doc": "the new value; also in .value"}
+  },
+  "keys": {
+    "k-daterange": {"Enter": "open", "Space": "open", "ArrowDown": "open"}
+  },
+  "examples": [
+    {"title": "With a value", "js": "kit.daterange({ value: [\"2026-12-07\", \"2026-12-11\"], label: \"Trip\" })"},
+    {"title": "Empty", "js": "kit.daterange({ label: \"Trip\" })"}
+  ],
+  "checks": [
+    {"title": "Enter opens on the chosen day", "steps": [["press", ".k-daterange", "Enter"]], "expect": {".k-calendar-day:focus@data-date": "2026-12-07", ".k-daterange@aria-expanded": "true"}},
+    {"title": "Space opens, Escape closes", "steps": [["press", ".k-daterange", "Space"], ["press", null, "Escape"]], "expect": {".k-popover": 0, ".k-daterange:focus": 1}},
+    {"title": "ArrowDown opens, picking closes", "steps": [["press", ".k-daterange", "ArrowDown"], ["click", "[data-date=\"2026-12-18\"]"], ["click", "[data-date=\"2026-12-15\"]"]], "expect": {".k-daterange@.value": ["2026-12-15", "2026-12-18"], ".k-popover": 0}, "fires": {"event": "change", "detail": ["2026-12-15", "2026-12-18"]}},
+    {"title": "Space opens", "steps": [["press", ".k-daterange", "Space"]], "expect": {".k-calendar": 1}},
+    {"title": "limits and first day", "js": "kit.daterange({ value: [\"2026-12-10\", \"2026-12-11\"], min: \"2026-12-05\", max: \"2026-12-20\", disabled: \"2026-12-16\", firstDay: 0, locale: \"de\", className: \"mine\", label: \"Due\" })", "steps": [["press", ".k-daterange", "Enter"]], "expect": {"[data-date=\"2026-12-04\"][aria-disabled=\"true\"]": 1, "[data-date=\"2026-12-21\"][aria-disabled=\"true\"]": 1, "[data-date=\"2026-12-16\"][aria-disabled=\"true\"]": 1, ".k-calendar-wd@.textContent": "So", ".k-daterange.mine[aria-label=\"Due\"]@.textContent": "10.12.2026 – 11.12.2026"}},
+    {"title": "placeholder and onChange", "js": "kit.daterange({ placeholder: \"When?\", min: \"2026-12-01\", max: \"2026-12-31\", onChange: (v) => { box.dataset.v = JSON.stringify(v); } })", "steps": [["wait", ".k-datepicker-placeholder:text-is(\"When?\")"], ["eval", ".k-daterange", "n.value = [\"2026-12-10\", \"2026-12-11\"]"], ["press", ".k-daterange", "Enter"], ["click", "[data-date=\"2026-12-15\"]"], ["click", "[data-date=\"2026-12-17\"]"]], "expect": {"#box@data-v": "[\"2026-12-15\",\"2026-12-17\"]"}},
+    {"title": "disabled: true turns it off", "js": "kit.daterange({ disabled: true })", "steps": [["press", ".k-daterange", "Enter"]], "expect": {".k-popover": 0, ".k-daterange@aria-disabled": "true"}}
+  ]
+}

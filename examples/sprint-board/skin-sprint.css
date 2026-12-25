@@ -1,0 +1,47 @@
+/* skin-sprint.css: the original app's look as a dkit skin. Colours were sampled from the screenshot; on dark themes the kit's own are used. */
+[data-skin="sprint"] {
+  --k-r-xs: .1875rem; --k-r-sm: .25rem; --k-r: .375rem; --k-r-lg: .5rem;
+  --k-fs-lg: .875rem;
+  --k-btn-hi: 0 0 0 0 transparent;
+  --k-sprint-group: color-mix(in srgb, var(--k-warn) 22%, var(--k-surface)); --k-sprint-name: var(--k-danger-text);
+  --k-sprint-card: var(--k-soft); --k-sprint-tab: #fd8c73; --k-sprint-here: color-mix(in srgb, #f7b2d4 35%, var(--k-surface));
+}
+[data-skin="sprint"][data-theme="light"] {
+  --k-bg: #ebecf0; --k-bg-grad: #ebecf0; --k-surface: #ffffff; --k-soft: #f4f5f7; --k-sunken: #dee0e6;
+  --k-ink: #172b4d; --k-text: #172b4d; --k-muted: #505f79; --k-faint: #5e6c84;
+  --k-line: #cdd2db; --k-line-strong: #97a0af;
+  --k-accent: #0052cc; --k-accent-hover: #0747a6; --k-accent-text: #0747a6; --k-accent-soft: #dee9f8; --k-accent-ring: #0052cc33;
+  --k-success: #059669; --k-success-text: #046c4e; --k-success-line: #059669;
+  --k-warn: #92400e; --k-warn-hover: #78350f; --k-warn-text: #92400e; --k-warn-line: #b45309;
+  --k-info: #046b87; --k-info-text: #046b87; --k-info-soft: #d5ebf0; --k-info-line: #6fa9bf;
+  --k-danger-text: #b91c1c; --k-danger-soft: #fbd799;
+  --k-thead-bg: #deebff;
+  --k-sprint-group: #ffefa8; --k-sprint-name: #b3203a; --k-sprint-card: #e8ebee; --k-sprint-here: #f7b2d4;
+}
+/* Looks no token covers */
+[data-skin="sprint"] .k-card:not(.k-menu) { background: var(--k-sprint-card) }
+[data-skin="sprint"] .k-card-head { border-bottom: 0; background: none }
+[data-skin="sprint"] .k-card-title { color: var(--k-accent-text); font-size: var(--k-fs-lg) }
+[data-skin="sprint"] .k-navbar .k-btn[aria-current="page"] { background: var(--k-sprint-here); color: var(--k-ink) }
+[data-skin="sprint"] .k-tab[aria-selected="true"] { background: var(--k-surface); color: var(--k-ink); box-shadow: inset 0 2px var(--k-sprint-tab), inset 1px 0 var(--k-line), inset -1px 0 var(--k-line) }
+[data-skin="sprint"] .k-tab::after { display: none }
+[data-skin="sprint"] .sub { background: var(--k-sunken) }
+[data-skin="sprint"] .k-card :is(.k-select, .k-combobox) { border-color: transparent; background-color: transparent; box-shadow: none; font-weight: 600; padding-left: 0 }
+[data-skin="sprint"] .k-card :is(.k-select, .k-combobox):hover { border-color: var(--k-line-strong) }
+[data-skin="sprint"] .value { font-weight: 600 }
+[data-skin="sprint"] .facts .k-stat { align-items: center; box-shadow: inset -1px 0 var(--k-line) }
+[data-skin="sprint"] .facts .k-stat:last-child { box-shadow: none }
+[data-skin="sprint"] .facts .k-stat-value { font-size: var(--k-fs-lg) }
+[data-skin="sprint"] .comments { border: 0; box-shadow: none; background: none }
+[data-skin="sprint"] .k-table th { text-transform: none; letter-spacing: 0; font-size: var(--k-fs-md); font-weight: 600; color: var(--k-accent-text) }
+[data-skin="sprint"] .group td { background: var(--k-sprint-group); font-family: var(--k-mono); font-size: var(--k-fs-sm) }
+[data-skin="sprint"] .group .k-fold b { color: var(--k-sprint-name) }
+[data-skin="sprint"] .gap td { background: var(--k-bg) }
+[data-skin="sprint"] .k-table .k-btn-link { color: var(--k-ink) }
+[data-skin="sprint"] .k-table .k-check { border-radius: 50% }
+[data-skin="sprint"] .k-table tr[aria-selected="true"] td:first-child { box-shadow: inset 2px 0 var(--k-accent) }
+[data-skin="sprint"] .k-table .k-badge { border-radius: var(--k-r-sm) }
+[data-skin="sprint"] .k-status::before { display: none }
+[data-skin="sprint"] .now .k-chip { border-radius: var(--k-r-pill) }
+[data-skin="sprint"] .now .k-chip[data-tone="warn"] { color: var(--k-warn-text); background: var(--k-bg); box-shadow: inset 0 0 0 1px var(--k-warn-line) }
+[data-skin="sprint"] .now .k-chip[data-tone="act"] { background: color-mix(in srgb, var(--k-accent) 22%, var(--k-surface)); box-shadow: inset 0 0 0 1px var(--k-accent) }

@@ -1,6 +1,7 @@
 // settingssearch.js — the search box on top of kit.settings. It searches every section's rows, not just the tab names:
 // all sections render into the pane, rows that do not match hide, and the matched words are highlighted.
 import { el, icon } from "../base/dom.js";
+import { t } from "../base/text.js";
 
 const ROWS = ".k-set-row, .k-set-line, .k-set-card > :not(.k-set-row, .k-set-line), .k-set-group > :not(.k-h3, .k-set-card)";
 const HL = "k-set-find";
@@ -13,7 +14,7 @@ const rowText = (r) => [r.querySelector(".k-set-text")?.textContent ?? r.textCon
 // settingsSearch({ sections, pane, list, items, show, current }) -> { bar, input, clear }
 // list: the nav list; items: Map of section id -> nav button. show(id) opens a section; current() is the open section's id.
 export function settingsSearch({ sections, pane, list, items, show, current, onStart }) {
-  const input = el("input", { type: "search", className: "k-input k-input-sm", placeholder: "Search settings", ariaLabel: "Search settings", autocomplete: "off", spellcheck: false });
+  const input = el("input", { type: "search", className: "k-input k-input-sm", placeholder: t("searchSettings"), ariaLabel: t("searchSettings"), autocomplete: "off", spellcheck: false });
   const bar = el("div", { className: "k-win-search" }, el("label", { className: "k-input-icon" }, icon("search"), input));
   let hits = null, words = [], timer, frame, watch;
 
@@ -21,7 +22,7 @@ export function settingsSearch({ sections, pane, list, items, show, current, onS
     if (onStart) onStart();
     const root = el("div", { className: "k-stack k-gap-6" });
     hits = sections.map((s) => {
-      const open = el("button", { type: "button", className: "k-btn k-btn-sm k-btn-flat", textContent: "Open", onclick: () => { clear(); show(s.id); } });
+      const open = el("button", { type: "button", className: "k-btn k-btn-sm k-btn-flat", textContent: t("open"), onclick: () => { clear(); show(s.id); } });
       const head = el("div", { className: "k-set-hit-head" }, el("h2", { className: "k-h2", textContent: s.title || s.label }), open);
       const out = s.render ? s.render() : "";
       const block = el("section", { className: "k-stack k-gap-4 k-set-hit", attrs: { "data-id": s.id } }, head, out);

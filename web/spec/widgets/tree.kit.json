@@ -1,0 +1,100 @@
+{
+  "format": 1,
+  "control": "tree",
+  "api": "kit.tree",
+  "level": "core",
+  "source": "builder",
+  "about": "Tree for navigation or files. Only visible rows are in the page, so 100k nodes stay fast. Focus stays on the tree; aria-activedescendant names the row.",
+  "functions": [
+    {"name": "tree", "ts": "export function tree(nodes: TreeNode[], opts?: { selected?: string | null; expanded?: string[]; load?: (node: TreeNode) => Promise<TreeNode[]>; onSelect?: (node: TreeNode, rowEl: Element | null) => void; onError?: (err: unknown, node: TreeNode) => void; actions?: (node: TreeNode) => Element[]; toggleOnClick?: boolean; icons?: boolean | \"emoji\"; reveal?: boolean; row?: HTMLTemplateElement; overscan?: number; label?: string }): TreeElement;", "args": [{"name": "nodes", "type": {"list": {"ref": "TreeNode"}}}, {"name": "opts", "type": {"object": {"selected": {"type": {"union": ["string", "null"]}, "optional": true}, "expanded": {"type": {"list": "string"}, "optional": true}, "load": {"type": {"function": {"args": [{"name": "node", "type": {"ref": "TreeNode"}}], "returns": {"promise": {"list": {"ref": "TreeNode"}}}}}, "optional": true}, "onSelect": {"type": {"function": {"args": [{"name": "node", "type": {"ref": "TreeNode"}}, {"name": "rowEl", "type": {"union": ["element", "null"]}}], "returns": "none"}}, "optional": true}, "onError": {"type": {"function": {"args": [{"name": "err", "type": "any"}, {"name": "node", "type": {"ref": "TreeNode"}}], "returns": "none"}}, "optional": true}, "actions": {"type": {"function": {"args": [{"name": "node", "type": {"ref": "TreeNode"}}], "returns": {"list": "element"}}}, "optional": true}, "toggleOnClick": {"type": "boolean", "optional": true}, "icons": {"type": {"union": ["boolean", {"enum": ["emoji"]}]}, "optional": true}, "reveal": {"type": "boolean", "optional": true}, "row": {"type": "element", "optional": true}, "overscan": {"type": "number", "optional": true}, "label": {"type": "string", "optional": true}}}, "optional": true}], "returns": {"ref": "TreeElement"}, "doc": "builds the tree"},
+    {"name": "fileGlyph", "ts": "export function fileGlyph(name: string): string;", "args": [{"name": "name", "type": "string"}], "returns": "string", "doc": "emoji for a file name, for rows a page draws itself"},
+    {"name": "kindGlyph", "ts": "export function kindGlyph(kind: string): string;", "args": [{"name": "kind", "type": "string"}], "returns": "string", "doc": "emoji for a kind of file"},
+    {"name": "folderGlyph", "ts": "export function folderGlyph(empty?: boolean): string;", "args": [{"name": "empty", "type": "boolean", "optional": true}], "returns": "string", "doc": "emoji for a folder; true for an empty one"},
+    {"name": "fileGlyphKind", "ts": "export function fileGlyphKind(name: string): FileKind;", "args": [{"name": "name", "type": "string"}], "returns": {"ref": "FileKind"}, "doc": "kind of a file name, such as \"pdf\""},
+    {"name": "FILE_GLYPHS", "ts": "export const FILE_GLYPHS: Readonly<Record<FileKind, string>>;", "type": {"map": "string"}, "doc": "the emoji of each kind"},
+    {"name": "hasFiles", "ts": "export function hasFiles(node: TreeNode): boolean;", "args": [{"name": "node", "type": {"ref": "TreeNode"}}], "returns": "boolean", "doc": "true when a file sits anywhere under the node"}
+  ],
+  "types": [
+    {"name": "TreeNode", "ts": "export interface TreeNode {\n  id: string;\n  label: string;\n  icon?: string;\n  children?: TreeNode[];\n  lazy?: boolean;\n}", "type": {"object": {"id": {"type": "string"}, "label": {"type": "string"}, "icon": {"type": "string", "optional": true}, "children": {"type": {"list": {"ref": "TreeNode"}}, "optional": true}, "lazy": {"type": "boolean", "optional": true}}}},
+    {"name": "TreeElement", "ts": "export interface TreeElement extends HTMLDivElement {\n  value: string | null;\n  setNodes(nodes: TreeNode[]): void;\n  select(id: string, reveal?: boolean): void;\n  expand(id: string): Promise<void> | false;\n  collapse(id: string): Promise<void> | false;\n  destroy(): void;\n}", "type": {"all": ["element", {"object": {"value": {"type": {"union": ["string", "null"]}}, "setNodes": {"type": {"function": {"args": [{"name": "nodes", "type": {"list": {"ref": "TreeNode"}}}], "returns": "none"}}}, "select": {"type": {"function": {"args": [{"name": "id", "type": "string"}, {"name": "reveal", "type": "boolean", "optional": true}], "returns": "none"}}}, "expand": {"type": {"function": {"args": [{"name": "id", "type": "string"}], "returns": {"union": [{"promise": "none"}, {"enum": [false]}]}}}}, "collapse": {"type": {"function": {"args": [{"name": "id", "type": "string"}], "returns": {"union": [{"promise": "none"}, {"enum": [false]}]}}}}, "destroy": {"type": {"function": {"args": [], "returns": "none"}}}}}]}},
+    {"name": "FileKind", "ts": "export type FileKind = \"txt\" | \"md\" | \"code\" | \"csv\" | \"docx\" | \"pdf\" | \"epub\" | \"image\" | \"video\" | \"audio\" | \"zip\" | \"other\";", "type": {"enum": ["txt", "md", "code", "csv", "docx", "pdf", "epub", "image", "video", "audio", "zip", "other"]}}
+  ],
+  "uses": ["btn"],
+  "anatomy": [
+    {"part": "k-tree", "role": "tree", "required": true},
+    {"part": "k-tree-probe", "in": "k-tree", "required": true, "internal": true, "doc": "measures one row"},
+    {"part": "k-tree-sizer", "in": "k-tree", "required": true, "internal": true, "doc": "as tall as all rows together"},
+    {"part": "k-tree-item", "role": "treeitem", "in": "k-tree-sizer", "many": true},
+    {"part": "k-tree-gap", "in": "k-tree-item", "when": "no children"},
+    {"part": "k-tree-label", "in": "k-tree-item"},
+    {"part": "k-tree-actions", "in": "k-tree-item", "when": "actions"}
+  ],
+  "variants": {
+    "k-tree-active": "the keyboard row"
+  },
+  "props": {
+    "selected": {"type": {"union": ["string", "null"]}, "default": null, "doc": "selected node id"},
+    "expanded": {"type": {"list": "string"}, "default": [], "doc": "ids of open nodes"},
+    "load": {"type": {"function": {"args": [{"name": "node", "type": {"ref": "TreeNode"}}], "returns": {"promise": {"list": {"ref": "TreeNode"}}}}}, "doc": "returns the children of a lazy node"},
+    "onSelect": {"type": {"function": {"args": [{"name": "node", "type": {"ref": "TreeNode"}}, {"name": "rowEl", "type": {"union": ["element", "null"]}}], "returns": "none"}}, "doc": "called with the node and its row"},
+    "onError": {"type": {"function": {"args": [{"name": "err", "type": "any"}, {"name": "node", "type": {"ref": "TreeNode"}}], "returns": "none"}}, "doc": "called when load fails"},
+    "actions": {"type": {"function": {"args": [{"name": "node", "type": {"ref": "TreeNode"}}], "returns": {"list": "element"}}}, "doc": "buttons at the right of a row"},
+    "toggleOnClick": {"type": "boolean", "default": true, "doc": "false: a click only selects; use the caret or double-click"},
+    "icons": {"type": {"union": ["boolean", {"enum": ["emoji"]}]}, "default": true, "doc": "false hides them; \"emoji\" draws folder and file-type emoji"},
+    "reveal": {"type": "boolean", "default": true, "doc": "false: selecting a hidden node does not open its parents; the nearest visible one is marked"},
+    "row": {"type": "element", "doc": "template for the inside of a row"},
+    "overscan": {"type": "number", "default": 6, "doc": "extra rows drawn"},
+    "label": {"type": "string", "doc": "accessible name"}
+  },
+  "methods": {
+    "setNodes": {"args": [{"name": "nodes", "type": {"list": {"ref": "TreeNode"}}}], "returns": "none", "doc": "replace all nodes"},
+    "select": {"args": [{"name": "id", "type": "string"}, {"name": "reveal", "type": "boolean", "optional": true}], "returns": "none", "doc": "select and scroll to a node, opening its parents; the second argument overrides reveal for this call"},
+    "expand": {"args": [{"name": "id", "type": "string"}], "returns": {"union": [{"promise": "none"}, {"enum": [false]}]}, "doc": "open a node"},
+    "collapse": {"args": [{"name": "id", "type": "string"}], "returns": {"union": [{"promise": "none"}, {"enum": [false]}]}, "doc": "close a node"},
+    "destroy": {"args": [], "returns": "none", "doc": "stop watching size"}
+  },
+  "states": {
+    "k-tree": {"aria-activedescendant": {"type": "id", "doc": "the keyboard row"}},
+    "k-tree-item": {"aria-selected": {"type": "boolean", "doc": "selected"}, "aria-expanded": {"type": "boolean", "doc": "open or closed, branches only"}, "aria-busy": {"type": "boolean", "doc": "children are loading"}}
+  },
+  "events": {
+    "change": {"on": "k-tree", "detail": "string", "bubbles": true, "doc": "the id of the newly selected node; also in .value. Fires on a click or key, not from select()"}
+  },
+  "keys": {
+    "k-tree": {"ArrowDown": "next row", "ArrowUp": "previous row", "Home": "first row", "End": "last row", "PageDown": "one page down", "PageUp": "one page up", "ArrowRight": "open, then go to the first child", "ArrowLeft": "close, then go to the parent", "Enter": "select, and toggle a branch", "Space": "select, and toggle a branch"}
+  },
+  "tokens": {
+    "--k-tree-h": {"doc": "largest height"},
+    "--k-tree-row": {"doc": "row height"},
+    "--k-tree-n": {"internal": true, "doc": "row count, set by JS"},
+    "--k-tree-i": {"internal": true, "doc": "row index, set by JS"}
+  },
+  "examples": [
+    {"title": "Basic", "js": "kit.tree([{ id: \"a\", label: \"src\", children: [{ id: \"a1\", label: \"main.go\" }] }, { id: \"b\", label: \"README\" }], { label: \"Files\", actions: () => [kit.iconBtn(\"flat xs\", \"more\", \"More\")] })"},
+    {"title": "Lazy", "js": "kit.tree([{ id: \"z\", label: \"Remote\", lazy: true }], { load: () => new Promise(() => {}) })"},
+    {"title": "Emoji icons, parents stay closed", "js": "kit.tree([{ id: \"a\", label: \"src\", children: [{ id: \"a1\", label: \"notes.md\" }] }], { icons: \"emoji\", reveal: false })"}
+  ],
+  "checks": [
+    {"title": "ArrowRight opens, ArrowLeft closes", "steps": [["wait", ".k-tree-item"], ["press", ".k-tree", "ArrowRight"], ["wait", ".k-tree-item >> nth=2"], ["press", null, "ArrowRight"], ["press", null, "ArrowLeft"], ["press", null, "ArrowLeft"]], "expect": {".k-tree-item": 2}},
+    {"title": "End, Home, down, up", "steps": [["wait", ".k-tree-item"], ["press", ".k-tree", "End"], ["press", null, "Home"], ["press", null, "ArrowDown"], ["press", null, "ArrowUp"]], "expect": {".k-tree-active .k-tree-label@.textContent": "src"}},
+    {"title": "PageDown, PageUp", "steps": [["wait", ".k-tree-item"], ["press", ".k-tree", "PageDown"], ["press", null, "PageUp"]], "expect": {".k-tree-active .k-tree-label@.textContent": "src"}},
+    {"title": "Enter opens and selects", "steps": [["wait", ".k-tree-item"], ["press", ".k-tree", "Enter"]], "expect": {".k-tree-item": 3, ".k-tree-item@aria-selected": "true"}, "fires": {"event": "change", "detail": "a"}},
+    {"title": "Space on a lazy node loads", "example": 1, "steps": [["wait", ".k-tree-item"], ["press", ".k-tree", "Space"]], "expect": {".k-tree-item[aria-busy=\"true\"]": 1}},
+    {"title": "select leaves the parent closed", "example": 2, "steps": [["wait", ".k-tree-item"], ["eval", ".k-tree", "n.select(\"a1\")"]], "expect": {".k-tree-item": 1, ".k-tree-item .k-icon-glyph": 1}},
+    {"title": "select with reveal opens the parent", "example": 2, "steps": [["wait", ".k-tree-item"], ["eval", ".k-tree", "n.select(\"a1\", true)"]], "expect": {".k-tree-item[aria-selected=\"true\"] .k-tree-label@.textContent": "notes.md", ".k-tree-item[aria-selected=\"true\"] .k-icon-glyph@.textContent": "📝"}},
+    {"title": "ArrowDown, ArrowUp", "js": "kit.tree(Array.from({ length: 60 }, (_, i) => ({ id: \"n\" + i, label: \"Node \" + i })), {})", "steps": [["wait", ".k-tree-item"], ["press", ".k-tree", "ArrowDown"], ["press", null, "ArrowDown"], ["press", null, "ArrowUp"]], "expect": {".k-tree-active@data-id": "n1"}},
+    {"title": "End", "js": "kit.tree(Array.from({ length: 60 }, (_, i) => ({ id: \"n\" + i, label: \"Node \" + i })), {})", "steps": [["wait", ".k-tree-item"], ["press", ".k-tree", "End"]], "expect": {".k-tree-active@data-id": "n59"}},
+    {"title": "Home", "js": "kit.tree(Array.from({ length: 60 }, (_, i) => ({ id: \"n\" + i, label: \"Node \" + i })), {})", "steps": [["wait", ".k-tree-item"], ["press", ".k-tree", "ArrowDown"], ["press", null, "Home"]], "expect": {".k-tree-active@data-id": "n0"}},
+    {"title": "PageDown leaves the first row", "js": "kit.tree(Array.from({ length: 60 }, (_, i) => ({ id: \"n\" + i, label: \"Node \" + i })), {})", "steps": [["wait", ".k-tree-item"], ["press", ".k-tree", "PageDown"]], "expect": {".k-tree-active": 1, ".k-tree-active[data-id=\"n0\"]": 0}},
+    {"title": "PageUp comes back", "js": "kit.tree(Array.from({ length: 60 }, (_, i) => ({ id: \"n\" + i, label: \"Node \" + i })), {})", "steps": [["wait", ".k-tree-item"], ["press", ".k-tree", "PageDown"], ["press", null, "PageUp"]], "expect": {".k-tree-active@data-id": "n0"}},
+    {"title": "selected, expanded, label, no icons", "js": "kit.tree([{ id: \"a\", label: \"src\", children: [{ id: \"a1\", label: \"main.go\" }] }, { id: \"b\", label: \"README\" }], { selected: \"b\", expanded: [\"a\"], label: \"Files\", icons: false })", "steps": [["wait", ".k-tree-item"]], "expect": {".k-tree[aria-label=\"Files\"] .k-tree-item": 3, ".k-tree-item[aria-selected=\"true\"]@data-id": "b", ".k-tree-item > .k-icon:not(.k-caret)": 0}},
+    {"title": "a click only selects; onSelect gets the node", "js": "kit.tree([{ id: \"a\", label: \"src\", children: [{ id: \"a1\", label: \"main.go\" }] }, { id: \"b\", label: \"README\" }], { toggleOnClick: false, onSelect: (n) => { box.dataset.id = n.id; } })", "steps": [["click", ".k-tree-item"]], "expect": {"#box@data-id": "a", ".k-tree-item": 2}},
+    {"title": "onError hears a failed load", "js": "kit.tree([{ id: \"z\", label: \"Remote\", lazy: true }], { load: async () => { throw new Error(\"offline\"); }, onError: (e, n) => { box.dataset.err = n.id + \" \" + e.message; } })", "steps": [["click", ".k-tree-item"]], "expect": {"#box@data-err": "z offline"}},
+    {"title": "load fills a lazy node", "js": "kit.tree([{ id: \"z\", label: \"Remote\", lazy: true }], { load: async () => [{ id: \"z1\", label: \"Loaded\" }] })", "steps": [["click", ".k-tree-item"]], "expect": {"[data-id=\"z1\"]": 1}},
+    {"title": "actions and row template", "js": "(() => { const row = document.createElement(\"template\"); row.innerHTML = '<b data-slot=\"label\"></b><span data-slot=\"actions\"></span>'; return kit.tree(Array.from({ length: 60 }, (_, i) => ({ id: \"n\" + i, label: \"Node \" + i })), { row, actions: () => [kit.btn(\"xs\", null, \"Go\")], overscan: 100 }); })()", "steps": [["wait", ".k-tree-item"]], "expect": {".k-tree-item > b": 60, ".k-tree-item .k-btn": 60}},
+    {"title": "setNodes, expand, collapse", "js": "kit.tree([])", "steps": [["eval", ".k-tree", "n.setNodes([{ id: \"p\", label: \"P\", children: [{ id: \"p1\", label: \"P1\" }] }, { id: \"q\", label: \"Q\", children: [{ id: \"q1\", label: \"Q1\" }] }]); n.expand(\"p\"); n.expand(\"q\"); n.collapse(\"q\")"]], "expect": {"[data-id=\"p1\"]": 1, "[data-id=\"q1\"]": 0, ".k-tree-item": 3}},
+    {"title": "destroy stops following the size", "js": "kit.tree(Array.from({ length: 60 }, (_, i) => ({ id: \"n\" + i, label: \"Node \" + i })), {})", "steps": [["wait", ".k-tree-item"], ["eval", ".k-tree", "n.destroy(); n.style.setProperty(\"--k-tree-h\", \"90rem\"); n.style.maxHeight = \"none\"; n.style.height = \"90rem\""], ["resize", ".k-tree", "30rem"]], "expect": {"[data-id=\"n45\"]": 0}},
+    {"title": "value can be set, and cleared", "js": "kit.tree([{ id: \"a\", label: \"A\" }, { id: \"b\", label: \"B\" }], { selected: \"a\" })", "steps": [["wait", ".k-tree-item"], ["eval", ".k-tree", "n.value = \"b\"; document.querySelector(\"#box\").dataset.v = n.value; n.value = null"]], "expect": {"#box@data-v": "b", ".k-tree@.value": null, ".k-tree-item[aria-selected=\"true\"]": 0}}
+  ],
+  "testedBy": ["tests/tree_test.py", "tests/tree_glyph_test.py"]
+}

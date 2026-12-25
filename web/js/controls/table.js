@@ -1,5 +1,5 @@
 // table.js — table builder with sortable headers.
-import { el, mods } from "../base/dom.js";
+import { el, fire, mods } from "../base/dom.js";
 
 // ---------- Table builder ----------
 // table(columns, rows, { variants: "striped hover compact sticky", sortable: true, onRow(row, tr) })
@@ -39,4 +39,5 @@ export function sortBy(th) {
   const cmp = (x, y) => (typeof x === "number" && typeof y === "number" ? x - y : sortCollator.compare(String(x), String(y)));
   const rows = [...tbody.rows].sort((a, b) => (dir === "none" ? a.dataset.i - b.dataset.i : cmp(val(a), val(b)) * (dir === "ascending" ? 1 : -1)));
   tbody.append(...rows);
+  fire(tableEl, "sort", { column: col, direction: dir });
 }

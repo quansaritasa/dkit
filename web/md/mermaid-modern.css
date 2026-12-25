@@ -1,0 +1,157 @@
+/* ===================== md-editor — modern diagrams =====================
+   The look that goes with the layout in src/features/mermaid/mermaid-init.js
+   (curved edges, roomier spacing, system font): rounded boxes, soft shadows,
+   pill edge labels and a dot-grid canvas.
+
+   Nothing here changes a box's size — mermaid measured every label before it
+   drew, so padding or font changes would spill text. Only geometry mermaid
+   leaves to attributes (rx, ry) and properties its id-keyed <style> never
+   sets (filter, border-radius, linecap) are touched, so !important is kept
+   to one display rule below and an author's `style` / classDef still wins on colour.
+
+   ER diagrams keep their own rules in base.css and are left alone here.
+   Every value is a var() with a fallback, so a theme may retune it. */
+
+/* ---------- canvas: a faint dot grid behind the diagram ---------- */
+/* Themes paint the wrapper with the `background` shorthand; this sheet loads
+   after them at equal specificity, so only the image layer is added. */
+.md-editor .mermaid-wrapper,
+.md-editor .mermaid-fullscreen-canvas {
+  background-image: radial-gradient(var(--mermaid-grid, rgb(15 23 42 / 0.09)) 1px, transparent 1.2px);
+  background-size: var(--mermaid-grid-size, 18px 18px);
+  background-position: center;
+}
+
+/* ---------- nodes: rounded, lifted off the canvas ---------- */
+.md-editor .mermaid svg[aria-roledescription^="flowchart"] g.node rect,
+.md-editor .mermaid svg[aria-roledescription^="state"] g.node rect,
+.md-editor .mermaid svg[aria-roledescription^="class"] g.node rect {
+  rx: var(--mermaid-node-radius, 10px);
+  ry: var(--mermaid-node-radius, 10px);
+}
+.md-editor .mermaid svg[aria-roledescription^="flowchart"] g.node > :is(rect, polygon, circle, ellipse, path),
+.md-editor .mermaid svg[aria-roledescription^="flowchart"] g.node > g > :is(rect, polygon, circle, ellipse, path),
+.md-editor .mermaid svg[aria-roledescription^="state"] g.node > :is(rect, polygon, circle, path),
+.md-editor .mermaid svg[aria-roledescription^="class"] g.node > :is(rect, path),
+.md-editor .mermaid svg[aria-roledescription="sequence"] rect.actor {
+  filter: var(--mermaid-node-shadow, drop-shadow(0 1px 1.5px rgb(15 23 42 / 0.10)) drop-shadow(0 4px 10px rgb(15 23 42 / 0.07)));
+  transition: filter 0.15s ease;
+}
+.md-editor .mermaid svg[aria-roledescription^="flowchart"] g.node:hover > :is(rect, polygon, circle, ellipse, path),
+.md-editor .mermaid svg[aria-roledescription^="flowchart"] g.node:hover > g > :is(rect, polygon, circle, ellipse, path) {
+  filter: var(--mermaid-node-shadow-hover, drop-shadow(0 2px 3px rgb(15 23 42 / 0.14)) drop-shadow(0 8px 18px rgb(15 23 42 / 0.12)));
+}
+
+/* ---------- subgraphs: soft rounded panels ---------- */
+.md-editor .mermaid svg g.cluster rect {
+  rx: var(--mermaid-cluster-radius, 14px);
+  ry: var(--mermaid-cluster-radius, 14px);
+}
+
+/* ---------- edges: round ends and joins on the curves ---------- */
+.md-editor .mermaid svg:not(.erDiagram) path[data-edge],
+.md-editor .mermaid svg .flowchart-link,
+.md-editor .mermaid svg[aria-roledescription="sequence"] :is(.messageLine0, .messageLine1) {
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---------- edge labels: pills ---------- */
+.md-editor .mermaid svg:not(.erDiagram) .edgeLabel :is(.labelBkg, .edgeLabel, p) {
+  border-radius: var(--mermaid-label-radius, 6px);
+}
+.md-editor .mermaid svg:not(.erDiagram) .edgeLabel rect {
+  rx: var(--mermaid-label-radius, 6px);
+  ry: var(--mermaid-label-radius, 6px);
+}
+
+/* ---------- sequence: rounded actors and notes ---------- */
+.md-editor .mermaid svg[aria-roledescription="sequence"] :is(rect.actor, rect.note, rect.labelBox) {
+  rx: var(--mermaid-node-radius, 10px);
+  ry: var(--mermaid-node-radius, 10px);
+}
+
+/* ---------- node text: centred both ways ---------- */
+/* Themes nudge node text 10px left (.nodeLabel p translateX) and leave it at
+   the top of its foreignObject, so labels sat left of and above the box
+   centre. mermaid writes the label div inline as a table-cell, which shrinks
+   to its text instead of filling the foreignObject, so the one !important in
+   this sheet turns it into a flex box that fills it and centres both ways.
+   No size mermaid measured changes. ER tables keep their own row layout.
+   Cluster titles (composite states, subgraphs) get the same: mermaid centres
+   their label box in the title band, the text then sat at its top. */
+.md-editor .mermaid svg:not(.erDiagram) g.node foreignObject > div,
+.md-editor .mermaid svg g.cluster-label foreignObject > div {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+.md-editor .mermaid-wrapper .mermaid svg:not(.erDiagram) g.node .nodeLabel,
+.md-editor .mermaid-fullscreen-canvas .mermaid svg:not(.erDiagram) g.node .nodeLabel,
+.md-editor .mermaid-wrapper .mermaid svg:not(.erDiagram) g.node .nodeLabel p,
+.md-editor .mermaid-fullscreen-canvas .mermaid svg:not(.erDiagram) g.node .nodeLabel p,
+.md-editor .mermaid-wrapper .mermaid svg g.cluster-label .nodeLabel,
+.md-editor .mermaid-fullscreen-canvas .mermaid svg g.cluster-label .nodeLabel,
+.md-editor .mermaid-wrapper .mermaid svg g.cluster-label .nodeLabel p,
+.md-editor .mermaid-fullscreen-canvas .mermaid svg g.cluster-label .nodeLabel p {
+  transform: none;
+  text-align: center;
+}
+
+/* ---------- edge labels: room either side of the text ---------- */
+/* mermaid shrinks the label box to its text, so a label's colour stopped at
+   the first and last letter. The box is made to fill its foreignObject, and
+   the <p> inside becomes the pill: it grows to fill the box and carries
+   --mermaid-label-pad either side. A wider pill overflows the foreignObject
+   evenly on both sides (it is centred and overflow is visible), so the text
+   stays where mermaid placed it. A diagram whose label colour sits on the
+   wrapper (class diagrams) has the <p> inherit it, so the padding shows. */
+.md-editor .mermaid svg:not(.erDiagram) g.edgeLabel foreignObject > div {
+  display: flex !important;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+/* The span mermaid wraps the <p> in is the box's one child: it fills the box
+   too, so the pill below runs the box's full height and its text sits on the
+   arrow, centred both ways, instead of riding at the top. Both stop at the
+   box width plus the pad: a long label mermaid wrapped (its box is two lines
+   tall) wraps here too, rather than running on one line in a two-line pill. */
+.md-editor .mermaid svg:not(.erDiagram) g.edgeLabel foreignObject > div > span {
+  display: flex;
+  flex: 1 0 auto;
+  max-width: calc(100% + 2 * var(--mermaid-label-pad, 6px));
+}
+.md-editor .mermaid-wrapper .mermaid svg:not(.erDiagram) g.edgeLabel p,
+.md-editor .mermaid-fullscreen-canvas .mermaid svg:not(.erDiagram) g.edgeLabel p {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1 0 auto;
+  box-sizing: border-box;
+  max-width: 100%;
+  padding: 0 var(--mermaid-label-pad, 6px);
+  background-color: inherit;
+}
+
+/* ---------- swatch ink: label text in its swatch's dark tone ---------- */
+/* paint/swatch.js sets --mmd-ink on every node it paints; themes pin all
+   diagram text to one ink, so this outranks that rule for painted nodes. */
+.md-editor .mermaid svg [data-mmd-swatch] :is(p, span, div) {
+  color: var(--mmd-ink);
+}
+
+/* ---------- mindmap: rounded cards, bold root and section heads ---------- */
+/* paint/mindmap.js paints the colours by depth and tags data-mmd-depth. */
+.md-editor .mermaid svg[aria-roledescription="mindmap"] g.mindmap-node rect {
+  rx: var(--mermaid-node-radius, 10px);
+  ry: var(--mermaid-node-radius, 10px);
+}
+.md-editor .mermaid svg[aria-roledescription="mindmap"] g.mindmap-node > :is(rect, path, circle) {
+  filter: var(--mermaid-node-shadow, drop-shadow(0 1px 1.5px rgb(15 23 42 / 0.10)) drop-shadow(0 4px 10px rgb(15 23 42 / 0.07)));
+}
+.md-editor .mermaid svg[aria-roledescription="mindmap"] g.mindmap-node:is([data-mmd-depth="0"], [data-mmd-depth="1"]) p {
+  font-weight: 600;
+}

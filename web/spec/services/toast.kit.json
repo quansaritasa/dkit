@@ -1,0 +1,43 @@
+{
+  "format": 1,
+  "control": "toast",
+  "api": "kit.toast",
+  "level": "core",
+  "source": "builder",
+  "about": "A short message in a corner; it leaves by itself or on click. danger is announced at once, the rest politely.",
+  "functions": [
+    {"name": "toast", "ts": "export const toast: ToastFn;", "type": {"ref": "ToastFn"}, "doc": "toast(text, intent, ms); ms 0 stays until clicked. toast.config sets the defaults"}
+  ],
+  "types": [
+    {"name": "ToastPosition", "ts": "export type ToastPosition = \"top-left\" | \"top-center\" | \"top-right\" | \"bottom-left\" | \"bottom-center\" | \"bottom-right\";", "type": {"enum": ["top-left", "top-center", "top-right", "bottom-left", "bottom-center", "bottom-right"]}},
+    {"name": "ToastFn", "ts": "export interface ToastFn {\n  (msg: string, intent?: string, ms?: number): HTMLDivElement;\n  config(opts?: { position?: ToastPosition; ms?: number }): { position: ToastPosition; ms: number };\n}", "type": {"object": {"config": {"type": {"function": {"args": [{"name": "opts", "type": {"object": {"position": {"type": {"ref": "ToastPosition"}, "optional": true}, "ms": {"type": "number", "optional": true}}}, "optional": true}], "returns": {"object": {"position": {"type": {"ref": "ToastPosition"}}, "ms": {"type": "number"}}}}}}}, "call": {"args": [{"name": "msg", "type": "string"}, {"name": "intent", "type": "string", "optional": true}, {"name": "ms", "type": "number", "optional": true}], "returns": "element"}}}
+  ],
+  "anatomy": [
+    {"part": "k-toasts", "role": "status", "required": true, "doc": "one stack per page"},
+    {"part": "k-toast", "role": ["status", "alert"], "in": "k-toasts", "many": true}
+  ],
+  "intents": "k-toast",
+  "variants": {
+    "k-toast-out": "leaving"
+  },
+  "methods": {
+    "config": {"args": [{"name": "opts", "type": {"object": {"position": {"type": {"ref": "ToastPosition"}, "optional": true}, "ms": {"type": "number", "optional": true}}}, "optional": true}], "returns": {"object": {"position": {"type": {"ref": "ToastPosition"}}, "ms": {"type": "number"}}}, "doc": "set the default corner and time; returns both"}
+  },
+  "states": {
+    "k-toasts": {"data-pos": {"type": "enum", "values": ["top-left", "top-center", "top-right", "bottom-left", "bottom-center", "bottom-right"], "doc": "the corner the stack sits in"}}
+  },
+  "keys": {
+    "k-toast": {"Enter": "dismiss", "Space": "dismiss"}
+  },
+  "examples": [
+    {"title": "Info", "js": "kit.toast(\"Saved\", \"success\", 0)"},
+    {"title": "Danger", "js": "kit.toast(\"Failed\", \"danger\", 0)"}
+  ],
+  "checks": [
+    {"title": "Enter dismisses", "steps": [["press", ".k-toast", "Enter"]], "expect": {".k-toast": 0}},
+    {"title": "Space dismisses", "steps": [["press", ".k-toast", "Space"]], "expect": {".k-toast": 0}},
+    {"title": "danger is an alert", "example": 1, "expect": {".k-toast@role": "alert"}},
+    {"title": "config sets the corner", "js": "(kit.toast.config({ position: \"top-left\" }), kit.toast(\"Hi\", \"info\", 0))", "expect": {".k-toasts@data-pos": "top-left"}}
+  ],
+  "testedBy": ["tests/toast_layer_test.py"]
+}

@@ -76,6 +76,7 @@ flowchart TB
 | `web/md/` | Go `…/dkit/web/md`; npm `@quansaritasa/dkit/md/*` | — | Optional markdown pack (md-editor + marked + highlight.js + DOMPurify, ~650 KB) |
 | `web/qr/` | Go `…/dkit/web` (embedded); npm `@quansaritasa/dkit/qr/*` | — | Vendored qrcode-generator 2.0.4 (MIT, ~50 KB) used by `kit.remoteconnect`; fix upstream, never edit here |
 | `web/color/` | Go `…/dkit/web/color`; npm `@quansaritasa/dkit/color/*` | — | Optional color-picker pack (~73 KB) |
+| `web/spec/` | Go embed `…/dkit/web`; npm `@quansaritasa/dkit/spec/*` | — | One contract per control (parts, options, states, events, keys, tokens, examples); format in `control-spec.md` |
 | `web/inspector/` | Go `…/dkit/web/inspector`; npm `@quansaritasa/dkit/inspector/*` | — | Optional ui-inspector pack (~325 KB); `kit.js` binds Ctrl/Cmd + Shift + `,` or Ctrl/Cmd + `\` when its script is loaded |
 | `go/kit/` | Go `github.com/quansaritasa/dkit/go/kit` | Go 1.24, stdlib | Router, events, asset overlay, browser dev server |
 | `go/filelist/` | Go `github.com/quansaritasa/dkit/go/filelist` | Go 1.24, stdlib | File browser arranging, no I/O: `Kind`/`TypeKey` of a name, 8 sort modes (`name`, `mtime`, `btime`, `size` × asc/desc, natural name order), the Types filter (`TypeOK`, `ToggleType`, `IsolateType`, `ToggleAll`) and `Arrange(entries, Opts{Group, Sort, Types}, nameMatch, contentHits)` grouping by folder, date, type or flat. Type keys match `kit.js` `FILE_GLYPHS` |
@@ -180,7 +181,7 @@ kit.el("div", { className: "k-card", attrs: { "data-x": 1 } }, child, …);
 kit.btn("primary sm round", "play", "Run");            // modifiers are prefixed for you: k-btn-primary k-btn-sm k-btn-round
 kit.iconBtn("flat", "trash", "Delete");                // square icon button + aria-label + tooltip
 kit.mods("k-badge", "soft success");                   // "k-badge k-badge-soft k-badge-success"
-kit.icon("search"); kit.iconNames;                      // ~45 stroke icons
+kit.icon("search"); kit.iconNames;                      // ~50 stroke icons
 <span class="k-icon k-icon-glyph">📕</span>                // fixed-width, centred box for an emoji or text icon: a column of mixed glyphs (🆆 ⌨ 📝) lines up and names start at one x. kit.tree uses it
 btn.querySelector("[data-icon]").prepend(kit.icon("caret")); // markup-first button: <button class="k-btn"><span>Label</span><span data-icon></span></button>; the slot is centred for you, fill it yourself
 kit.copyBtn("Copy ID", text); kit.busy(button, promise);
@@ -198,23 +199,25 @@ kit.shortcuts.help();                                  // k-dialog.k-shortcuts l
 await kit.palette({ items: [{ id, label, group, hint, icon, run }] | () => items, placeholder, recent: true }); // command palette: k-dialog.k-palette, fuzzy match on label and group, arrows/Enter/Esc, recent ids kept in kit.store; resolves the chosen item or null; mod+k reopens the last palette
 const dz = kit.dropzone(target, { accept: "image/*", max: 8, maxBytes: 10e6, onChange(files) {} }); // attach files to a composer: drag-drop onto target (k-dropzone-over), paste, dz.open() picker; thumbnail strip .k-dropzone (-thumb, -remove); dz.files() -> File[], dz.clear(), dz.destroy(); rejects wrong type/size with kit.toast
 kit.split(root, collapsed?); kit.splitRestore(root);  // .k-split > side + main: side is --k-side wide (data-side="end" = on the right). Optional .k-split-grip child (role=separator, tabindex=0): drag resizes (data-min 10rem / data-max; main keeps --k-split-main 10rem), drag below 70% of min or dblclick / Enter folds, ←/→ nudge 1rem, Home/End = min/max. [data-collapsed] = folded to --k-side-rail (0, side hidden; data-rail = 3.5rem rail stays shown). [data-k-split-toggle] (value = split id when outside it) folds. data-k-split-key="name" saves width + fold in localStorage, restored on load or by splitRestore. Fires bubbling "k-split" { width, collapsed }
-kit.sidebar(root, collapsed?);  // collapsible left nav: .k-sidebar + [data-k-sidebar-toggle]; [data-collapsed] = icon rail; optional .k-sidebar-grip child = drag to resize, dblclick to toggle. Top bar: .k-navbar
+kit.sidebar(root, collapsed?);  // collapsible left nav: .k-sidebar + [data-k-sidebar-toggle] (inside it, or anywhere with aria-controls="<sidebar id>"); groups: details.k-sidenav-group > summary.k-sidenav-item + .k-sidenav-sub; .k-sidenav-caption; .k-sidebar-brand / .k-sidebar-account > .k-sidebar-mark or avatar + .k-sidebar-text > strong + small; whole page: .k-shell.k-shell-page > .k-sidebar-flush + column with .k-navbar-flush (see gallery-app.html); [data-collapsed] = icon rail; optional .k-sidebar-grip child = drag to resize, dblclick to toggle. Top bar: .k-navbar
 kit.settings({ sections: [{ id, label, group, render, destroy }], user: { name, email, section } }); // kit.win({ title, body }), kit.settingsGroup(title, ...rows), kit.settingsRow(title, desc, control)
 
-// Builders
-kit.combobox({ options, value, search, placeholder, onChange });  // searchable dropdown, one value
-kit.combochip({ options, value: [], search, placeholder, onChange });  // searchable dropdown, many values as removable chips
+// Builders. One rule for every control that holds a value: .value reads it and sets it silently, "change" bubbles from the control with the value in e.detail, and onChange gets the same value.
+// kit.vtable and kit.table also fire "sort" { column, direction }. A dropzone reads its files with .files().
+kit.text({ select: "Chọn…", remove: "Bỏ {name}" });  // replace the words the controls show and read out; call it before building them. Returns every word (keys: TextKey in kit.d.ts, js/base/text.js)
+kit.combobox({ options, value, search, placeholder, disabled, onChange });  // searchable dropdown, one value; option { label, value, disabled }; .disabled
+kit.combochip({ options, value: [], search, placeholder, disabled, onChange });  // searchable dropdown, many values as removable chips; .disabled
 kit.filter({ groups: [{ id, label, options: [{ label, value, color? }] | string[], collapse }], value: { id: [values] }, onChange, onDone });  // filter panel: a row of toggle pills per group (collapse = pills shown before a dashed "+N more"), selected ones mirrored as removable chips in the footer with Clear all / Done; .value, "change"; host it in kit.popover / kit.dialog
 kit.calendar({ value, range, min, max, disabled, firstDay: 1, locale, onChange });  // month grid, ISO "YYYY-MM-DD" values; click the title for month and year views; range: true picks [from, to]
 kit.datepicker({ value, min, max, disabled, firstDay, locale, placeholder, onChange });  // select-style trigger, calendar in a popover
 kit.daterange({ value: [from, to], min, max, disabled, firstDay, locale, placeholder, onChange });  // same trigger, picks both ends, popover closes on the second click
-// disabled (all three): ISO day | [from, to] (null = open-ended) | (iso) => bool | an array of those, e.g. [["2026-12-24", "2026-12-26"], "2026-12-31", [null, "2026-01-01"], (d) => isHoliday(d)]
+// disabled: true turns datepicker and daterange off (so does .disabled = true). Any other value (all three) names days that cannot be picked: ISO day | [from, to] (null = open-ended) | (iso) => bool | an array of those, e.g. [["2026-12-24", "2026-12-26"], "2026-12-31", [null, "2026-01-01"], (d) => isHoliday(d)]
 // A range can't stretch across a disabled day: after the first click, days past the nearest disabled day are disabled too.
 kit.table(columns, rows, { variants: "striped hover compact sticky", sortable: true });
 kit.vtable(columns, rows, { sortable, resize, pin, select: "single"|"multi", rowKey, onSelect, onEdit, onRow });  // virtualized data grid, 100k+ rows; column { editable }; height via --k-vtable-h; .setRows(rows) .scrollToIndex(i) .selected() .clearSelection() .columnWidths()
 // Header row bg (kit.table and kit.vtable): set --k-thead-bg on :root, a [data-theme] block, or any ancestor. Default: accent 10% on surface.
-kit.tree(nodes, { selected, expanded, load, onSelect, actions, toggleOnClick, icons });  // nav menu or folder view; node { id, label, icon, children | lazy }; icon is a kit icon name or any text (an emoji); icons: "emoji" draws 🗂/📂 folders (📂 = no file under it) and a per-kind file glyph; actions(node) -> buttons shown at the row end; rows carry data-id; keyboard + lazy load; virtualized, 100k+ nodes. Unique ids. Height grows to fit up to --k-tree-h (default 100dvh)
-kit.decisiontree(nodes, { whenLabel, thenLabel, fields, maxDepth, onChange });  // editable if-this-then-that tree; node { label, text, children }; fields [{ key, label, hint, grow }] swaps the two inputs for one captioned input per field (node[key]); value() keeps other node props (an id); each row has its inputs, a collapse caret, add-branch-below and remove; .value() reads the nodes back, .setNodes(nodes) replaces them
+kit.tree(nodes, { selected, expanded, load, onSelect, onError, actions, toggleOnClick, icons, reveal, row, overscan, label });  // nav menu or folder view; node { id, label, icon, children | lazy }; icon is a kit icon name or any text (an emoji); icons: "emoji" draws 🗂/📂 folders (📂 = no file under it) and a per-kind file glyph; actions(node) -> buttons shown at the row end; rows carry data-id; keyboard + lazy load; virtualized, 100k+ nodes. Unique ids. Height grows to fit up to --k-tree-h (default 100dvh)
+kit.decisiontree(nodes, { whenLabel, thenLabel, fields, maxDepth, onChange });  // editable if-this-then-that tree; node { label, text, children }; fields [{ key, label, hint, grow }] swaps the two inputs for one captioned input per field (node[key]); .value keeps other node props (an id); each row has its inputs, a collapse caret, add-branch-below and remove; .value reads the nodes back, .value = nodes or .setNodes(nodes) replaces them
 await kit.folderpicker({ title, exclude: [paths], git: true });  // dialog: scanned git repos or a folder tree -> chosen path | null. Go side: kit.BindFolderPicker(router) adds folderpicker/ls + /scan; kitwails adds folderpicker/pick (native dialog, shown on Wails only) and filepicker/pick ({ path, title } -> { path }, the native open-file dialog; "" when cancelled)
 await kit.pickFolder({ title, path });  // OS folder dialog on Wails (folderpicker/pick), kit.folderpicker elsewhere -> path | null
 await kit.pickFile({ title, path });    // OS open-file dialog on Wails (filepicker/pick), a typed path elsewhere -> path | null
@@ -231,6 +234,7 @@ kit.setTransport({ name, call: async (method, args) => result, listen(event, cb)
 
 // Theme and utils
 kit.theme.button(); kit.theme.set("dark"); kit.theme.next(); kit.theme.list;  // list = --k-themes: light, sage, mint, mist, lavender, blush, dark, midnight, charcoal
+// An app with its own light/dark switch: <html data-k-theme="app">. The kit then follows html.dark and applies no saved or system theme.
 kit.statusPill("blocked"); kit.statusClass("failed");  // done/running→success, blocked→warn, fail/stop/error→danger, to ship→primary, inbox/backlog/doing/new→info
 kit.markdown(cacheKey, text); kit.inspector(opts); kit.store.get/set/del; kit.fmtDur(s); kit.fmtNum(n);
 ```
@@ -244,7 +248,7 @@ Some behaviour needs no JS call at all. kit.js handles it by event delegation: t
 | Control | `k-<control>` | `k-btn`, `k-input`, `k-select`, `k-check`, `k-radio`, `k-switch`, `k-range`, `k-menu`, `k-table`, `k-chart` |
 | JS builder | `kit.<control>()` builds `k-<control>` | `kit.table()` → `k-table`, `kit.vtable()` → `k-vtable`, `kit.tree()` → `k-tree`, `kit.combobox()` → `k-combobox`, `kit.combochip()` → `k-combochip`. Parts and CSS variables keep the full name: `k-vtable-row`, `--k-vtable-h`. Menus are the exception: `dropdown`, `contextMenu` and `menu` all render `k-menu`. |
 | Intent | `k-<control>-<intent>` | `primary success warn danger info neutral`: `k-btn-danger`, `k-badge-success`, `k-alert-warn`, `k-switch-success` |
-| Style | `k-<control>-<style>` | buttons: `outline soft flat link`; badges: `soft outline`; tabs: `pills boxed`; inputs: `flat` |
+| Style | `k-<control>-<style>` | buttons: `outline soft flat link`; badges: `soft outline`; tabs: `pills boxed cards folder soft`, plus a border highlight on any of them: `edge edge-left ring` (colour `--k-tab-c`, thickness `--k-tab-edge`), e.g. `k-tabs k-tabs-cards k-tabs-edge`; inputs: `flat` |
 | Size | `k-<control>-<size>` | `xs sm lg xl`: `k-btn-sm`, `k-input-lg`, `k-switch-sm`, `k-avatar-xl` |
 | Shape | `k-btn-<shape>` | `round` (pill), `circle` (round icon), `square` (square icon), `block` (full width) |
 | Effect | `k-fx-<effect>` | `lift press ripple glow pulse shine bounce spin shake slow none` |

@@ -4,6 +4,7 @@ import { drawCartesian } from "./cartesian.js";
 import { drawRound } from "./round.js";
 import { drawScatter } from "./scatter.js";
 import { color, compact, full, svg } from "./shared.js";
+import { t } from "../../base/text.js";
 
 // chart.js — dependency-free SVG charts: line, area, bar, stacked, hbar, donut, pie, scatter, sparkline.
 // Colors are CSS vars (--k-chart-1..8), so a theme switch recolors without re-render.
@@ -27,7 +28,7 @@ export function chart(target, spec) {
   const legendBox = el("div", { className: "k-chart-legend" });
   const plot = el("div", { style: "position:relative" });
   const tip = el("div", { className: "k-chart-tip" });
-  const tableBox = el("details", { className: "k-chart-table" }, el("summary", { textContent: "Table" }));
+  const tableBox = el("details", { className: "k-chart-table" }, el("summary", { textContent: t("table") }));
   host.replaceChildren(legendBox, plot, tableBox);
   plot.append(tip);
   const ctx = { plot, tip };
@@ -42,7 +43,7 @@ export function chart(target, spec) {
     const series = (s.series || []).map((x, i) => ({ ...x, data: x.data || [], slot: x.slot ?? i, i }));
     const visible = series.filter((x) => !hidden.has(x.i));
     plot.querySelectorAll("svg").forEach((n) => n.remove());
-    const root = svg("svg", { viewBox: `0 0 ${W} ${H}`, height: H, role: "img", "aria-label": s.title || type + " chart" });
+    const root = svg("svg", { viewBox: `0 0 ${W} ${H}`, height: H, role: "img", "aria-label": s.title || t("chart", { type }) });
     plot.prepend(root);
 
     // legend: ≥ 2 series (or any donut/pie), clickable to hide/show
@@ -67,8 +68,8 @@ export function chart(target, spec) {
     tableBox.hidden = s.table === false;
     if (s.table !== false) {
       let cols, rows;
-      if (!cartesian) { cols = [{ key: "name", label: "Series" }, { key: "value", label: "Value", num: true, format: safeFmt }]; rows = series.map((x) => ({ name: x.name, value: x.value })); }
-      else if (type === "scatter") { cols = [{ key: "s", label: "Series" }, { key: "x", label: s.xLabel || "x", num: true, format: safeFmt }, { key: "y", label: s.yLabel || "y", num: true, format: safeFmt }]; rows = series.flatMap((x) => x.data.map((p) => ({ s: x.name, ...p }))); }
+      if (!cartesian) { cols = [{ key: "name", label: t("series") }, { key: "value", label: t("value"), num: true, format: safeFmt }]; rows = series.map((x) => ({ name: x.name, value: x.value })); }
+      else if (type === "scatter") { cols = [{ key: "s", label: t("series") }, { key: "x", label: s.xLabel || "x", num: true, format: safeFmt }, { key: "y", label: s.yLabel || "y", num: true, format: safeFmt }]; rows = series.flatMap((x) => x.data.map((p) => ({ s: x.name, ...p }))); }
       else { cols = [{ key: "label", label: s.xLabel || "" }, ...series.map((x, i) => ({ key: "s" + i, label: x.name, num: true, format: safeFmt }))]; rows = (s.labels || []).map((l, j) => Object.fromEntries([["label", l], ...series.map((x, i) => ["s" + i, x.data[j]])])); }
       tableBox.replaceChildren(tableBox.firstChild, table(cols, rows, { variants: "compact striped" }));
     }
@@ -90,14 +91,14 @@ export function chart(target, spec) {
       for (const i of [...hidden]) if (i >= len) hidden.delete(i);
       draw();
     },
-    destroy() { ro.disconnect(); host.replaceChildren(); },
+    destroy() { ro.disconnect(); host.replaceChildren(); host.classList.remove("k-chart"); host.removeAttribute("data-static"); },
   };
 }
 
 // sparkline(data, { slot, width, height, area }) -> <svg class="k-spark">: tiny trend line for tables and stat tiles.
 export function sparkline(data, { slot = 0, width = 96, height = 26, area = false } = {}) {
   const vals = (data || []).filter((v) => v != null);
-  if (!vals.length) return svg("svg", { class: "k-spark", viewBox: `0 0 ${width} ${height}`, width, height, role: "img", "aria-label": "empty trend" });
+  if (!vals.length) return svg("svg", { class: "k-spark", viewBox: `0 0 ${width} ${height}`, width, height, role: "img", "aria-label": t("noTrend") });
   let lo = Infinity, hi = -Infinity;
   for (const v of vals) { if (v < lo) lo = v; if (v > hi) hi = v; }
   const span = hi - lo || 1;
@@ -105,7 +106,7 @@ export function sparkline(data, { slot = 0, width = 96, height = 26, area = fals
   const pts = data.map((v, j) => (v == null ? null : [sx(j), sy(v)])).filter(Boolean);
   const d = "M" + pts.map((p) => p.join(",")).join("L");
   const last = pts[pts.length - 1];
-  const root = svg("svg", { class: "k-spark", viewBox: `0 0 ${width} ${height}`, width, height, role: "img", "aria-label": `trend from ${vals[0]} to ${vals[vals.length - 1]}` });
+  const root = svg("svg", { class: "k-spark", viewBox: `0 0 ${width} ${height}`, width, height, role: "img", "aria-label": t("trend", { from: vals[0], to: vals[vals.length - 1] }) });
   if (area) root.append(svg("path", { d: d + `L${last[0]},${height}L${pts[0][0]},${height}Z`, fill: color(slot), opacity: ".15", stroke: "none" }));
   root.append(svg("path", { d, stroke: color(slot) }), svg("circle", { cx: last[0], cy: last[1], r: 2.2, fill: color(slot) }));
   return root;

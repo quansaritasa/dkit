@@ -1,0 +1,33 @@
+/* app.css: where things go. How they look is in skin-sprint.css, so any other dkit skin fits this page too. */
+body { margin: 0 }
+.app { display: flex; flex-direction: column; height: 100dvh }
+.app > .k-navbar { flex: none }
+.bar { flex: none; padding: var(--k-s-1) var(--k-s-3) 0; border-bottom: var(--k-bw) solid var(--k-border) }
+.bar .k-tabs { border-bottom: 0 }
+.sub { padding-block: var(--k-s-1) }
+#tab-title { display: block; max-width: 18ch }
+#panes { --k-side: 45%; flex: 1; min-height: 0 }
+.pane { display: flex; flex-direction: column; min-height: 0; background: var(--k-surface) }
+.task { flex: 1; min-height: 0; overflow: auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--k-s-5); padding: var(--k-s-3); align-items: start }
+.task p { margin: 0 }
+.props { display: grid; gap: var(--k-s-3) }
+.three { grid-template-columns: repeat(3, minmax(0, 1fr)) }
+.facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) }
+.value { min-height: var(--k-h-sm) }
+.photo { display: grid; place-items: center; aspect-ratio: 16 / 9; border-radius: var(--k-r-sm); background: var(--k-soft); color: var(--k-muted); font-size: var(--k-fs-sm) }
+.comment { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--k-s-2) }
+.comment .photo { width: 65% }
+.board { background: var(--k-bg) }
+.board .k-input-icon { flex: 0 1 14rem; min-width: 8rem }
+.now { flex: none; padding: var(--k-s-1) var(--k-s-3); background: var(--k-warn-soft) }
+.board .k-table-wrap { flex: 0 1 auto; min-height: 0; --k-table-h: none }
+.board .k-table { table-layout: fixed; min-width: 50rem }
+.board .k-table .k-btn-link { min-width: 0; overflow: hidden; text-overflow: ellipsis; display: block; text-align: left }
+.board .k-table :is(th, td) { padding-inline: var(--k-s-2) }
+.board .k-progress { width: 3rem; flex: none }
+.group td { white-space: nowrap }
+.gap td { height: var(--k-s-2); padding: 0 }
+.late { color: var(--k-danger-text) }
+#total { flex: none; margin: var(--k-s-3) 0 0 }
+@media (max-width: 64em) { .task { grid-template-columns: minmax(0, 1fr) } }
+@media (max-width: 56.25em) { .app { height: auto } .bar { flex-wrap: wrap } }

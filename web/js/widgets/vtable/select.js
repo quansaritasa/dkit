@@ -1,6 +1,7 @@
 // vtable-select.js — row selection for vtable: click, Ctrl/Cmd+click, Shift+click, arrows, Space, Ctrl+A, checkbox column.
 // Selection is kept by row key (rowKey(row), default the row object), so it survives sorting and scrolling.
-import { el } from "../../base/dom.js";
+import { el, fire } from "../../base/dom.js";
+import { t } from "../../base/text.js";
 
 export function selectable(ctx) {
   const { opts } = ctx, multi = opts.select === "multi";
@@ -8,7 +9,8 @@ export function selectable(ctx) {
   let anchor = 0, all = null;
 
   const selected = () => ctx.view.filter((r) => keys.has(keyOf(r)));
-  const changed = () => { ctx.paint(); if (opts.onSelect) opts.onSelect(selected()); };
+  const changed = () => { ctx.paint(); const rows = selected(); fire(ctx.root, "change", rows); if (opts.onSelect) opts.onSelect(rows); };
+  const quiet = (e) => e.stopPropagation(); // the grid reports the rows; its own checkboxes stay silent
   const only = (i) => { if (!ctx.view.length) return; keys.clear(); keys.add(keyOf(ctx.view[i])); anchor = i; };
   const range = (a, b) => {
     const n = ctx.view.length;
@@ -49,8 +51,8 @@ export function selectable(ctx) {
 
   const column = multi && opts.checkbox !== false ? {
     fixed: true, width: 2.75, label: "",
-    render: () => el("input", { type: "checkbox", className: "k-check", tabIndex: -1, ariaLabel: "Select row" }),
-    head: () => (all = el("input", { type: "checkbox", className: "k-check", ariaLabel: "Select all rows", onclick: () => { if (all.checked) range(0, ctx.view.length - 1); else keys.clear(); changed(); } })),
+    render: () => el("input", { type: "checkbox", className: "k-check", tabIndex: -1, ariaLabel: t("selectRow"), onchange: quiet }),
+    head: () => (all = el("input", { type: "checkbox", className: "k-check", ariaLabel: t("selectAllRows"), onchange: quiet, onclick: () => { if (all.checked) range(0, ctx.view.length - 1); else keys.clear(); changed(); } })),
   } : null;
 
   return {
@@ -65,5 +67,6 @@ export function selectable(ctx) {
       all.indeterminate = hit > 0 && hit < n;
     },
     api: { selected, clearSelection() { keys.clear(); changed(); } },
+    set(rows) { keys.clear(); (rows || []).forEach((r) => keys.add(keyOf(r))); ctx.paint(); },
   };
 }

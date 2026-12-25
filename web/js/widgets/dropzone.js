@@ -1,8 +1,9 @@
 // dropzone.js — kit.dropzone(target, { accept, max, maxBytes, onChange }) attaches files to a composer.
 // Drag-drop onto target (k-dropzone-over), paste from clipboard, dz.open() file picker; thumbnails in .k-dropzone.
 // -> { files() -> File[], open(), clear(), destroy() }. Wrong type, size or count is rejected with kit.toast.
-import { el, iconBtn } from "../base/dom.js";
+import { el, fire, iconBtn } from "../base/dom.js";
 import { toast } from "../services/toast.js";
+import { t } from "../base/text.js";
 
 // accept: "image/*", ".pdf", "image/png,.txt" (comma list, same grammar as <input accept>).
 function accepts(file, accept) {
@@ -18,7 +19,7 @@ export function dropzone(target, { accept = "", max = Infinity, maxBytes = Infin
   const input = el("input", { type: "file", multiple: max > 1, accept, hidden: true });
   target.append(strip, input);
 
-  const emit = () => { strip.hidden = !items.length; if (onChange) onChange(items.map((i) => i.file)); };
+  const emit = () => { strip.hidden = !items.length; const files = items.map((i) => i.file); fire(strip, "change", files); if (onChange) onChange(files); };
   function drop(i) {
     if (i.url) URL.revokeObjectURL(i.url);
     i.thumb.remove();
@@ -27,11 +28,11 @@ export function dropzone(target, { accept = "", max = Infinity, maxBytes = Infin
   function add(list) {
     let changed = false;
     for (const file of list) {
-      if (!accepts(file, accept)) { toast(`${file.name}: file type not allowed`, "danger"); continue; }
-      if (file.size > maxBytes) { toast(`${file.name}: larger than ${Math.round(maxBytes / 1e6 * 10) / 10} MB`, "danger"); continue; }
-      if (items.length >= max) { toast(`At most ${max} file${max === 1 ? "" : "s"}`, "danger"); break; }
+      if (!accepts(file, accept)) { toast(t("fileType", { name: file.name }), "danger"); continue; }
+      if (file.size > maxBytes) { toast(t("fileSize", { name: file.name, mb: Math.round(maxBytes / 1e6 * 10) / 10 }), "danger"); continue; }
+      if (items.length >= max) { toast(t(max === 1 ? "fileCountOne" : "fileCount", { n: max }), "danger"); break; }
       const isImg = (file.type || "").startsWith("image/"), url = isImg ? URL.createObjectURL(file) : "";
-      const rm = iconBtn("flat sm", "x", "Remove " + file.name, { className: "k-dropzone-remove" });
+      const rm = iconBtn("flat sm", "x", t("remove", { name: file.name }), { className: "k-dropzone-remove" });
       const thumb = el("div", { className: "k-dropzone-thumb", title: file.name },
         isImg ? el("img", { src: url, alt: file.name }) : el("span", { className: "k-dropzone-name", textContent: file.name }), rm);
       const item = { file, url, thumb };
@@ -51,7 +52,7 @@ export function dropzone(target, { accept = "", max = Infinity, maxBytes = Infin
     paste: (e) => { const f = [...e.clipboardData ? e.clipboardData.files : []]; if (f.length) { e.preventDefault(); add(f); } },
   };
   for (const k in on) target.addEventListener(k, on[k]);
-  input.onchange = () => { add(input.files); input.value = ""; };
+  input.onchange = (e) => { e.stopPropagation(); add(input.files); input.value = ""; };
 
   return {
     files: () => items.map((i) => i.file),

@@ -5,7 +5,7 @@ Browser builds copied in unchanged; do not edit by hand. To update, run `make sy
 | File | From |
 |---|---|
 | `md-editor.js`, `md-editor.css` | `md-editor` repo `dist/` (`npm run build`) |
-| `base.css` | `md-editor` repo `css/base.css` |
+| `base.css`, `mermaid*.css` | `md-editor` repo `css/` (`base.css` imports `mermaid.css`, which imports the other two) |
 | `themes/*.css` | `md-editor` repo `dist/themes/` |
 | `marked.min.js` | `marked` 12.0.2 (peer dependency of md-editor) |
 | `highlight.min.js` | `@highlightjs/cdn-assets` 11.12.0 (common languages; no theme CSS, `base.css` paints the `hljs-*` tokens) |

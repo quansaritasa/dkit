@@ -1,9 +1,10 @@
 // calendar.js — month grid with day, month and year views. Values are ISO "YYYY-MM-DD" (see datepicker.js for the popover controls).
 import { addDays, addMonths, allOff, blocker, iso, parse, reach } from "../base/date-util.js";
-import { btn, el, iconBtn } from "../base/dom.js";
+import { btn, el, fire, iconBtn } from "../base/dom.js";
+import { t } from "../base/text.js";
 
 // calendar({ value, range, min, max, disabled, firstDay, locale, onChange }) -> <div class="k-calendar">
-// firstDay: 0 = Sunday … 1 = Monday (default). The element has .value and fires "change".
+// firstDay: 0 = Sunday … 1 = Monday (default). The element has .value and fires "change" with it in detail.
 // range: pick a start then an end. .value is [from, to] | null (to is null after the first click); "change" fires on the second click.
 // disabled: ISO day | [from, to] (null = open-ended) | (iso) => bool | an array of those. A range can't stretch across a disabled day.
 // The calendar-icon button jumps to the current month (it doesn't select today).
@@ -25,8 +26,8 @@ export function calendar({ value = null, range = false, min = "", max = "", disa
   const head = Array.from({ length: 7 }, (_, i) => el("span", { className: "k-calendar-wd", textContent: fmt({ weekday: "short" }, new Date(2023, 0, 1 + ((firstDay + i) % 7))), attrs: { "aria-hidden": "true" } }));
   const grid = el("div", { className: "k-calendar-grid" }, ...head, days);
   const root = el("div", { className: "k-calendar " + className },
-    el("div", { className: "k-calendar-head" }, el("span"), el("div", { className: "k-calendar-nav" }, nav(-1, "Previous", "‹"), title, nav(1, "Next", "›")),
-      iconBtn("flat sm", "today", "Today", { onclick: () => { view = "days"; go(new Date(), true); } })), grid, cells);
+    el("div", { className: "k-calendar-head" }, el("span"), el("div", { className: "k-calendar-nav" }, nav(-1, t("previous"), "‹"), title, nav(1, t("next"), "›")),
+      iconBtn("flat sm", "today", t("today"), { onclick: () => { view = "days"; go(new Date(), true); } })), grid, cells);
 
   // rows(buttons, n) -> role=row wrappers of n cells (display: contents, so the CSS grid ignores them)
   const rows = (btns, n) => Array.from({ length: btns.length / n }, (_, r) => el("div", { className: "k-calendar-row", role: "row" }, btns.slice(r * n, r * n + n)));
@@ -83,7 +84,7 @@ export function calendar({ value = null, range = false, min = "", max = "", disa
     const done = !range || pts.length === 1;
     pts = range && pts.length === 1 ? [pts[0], s].sort() : [s];
     hov = null; sync(); cur = parse(s); paint(true);
-    if (done) { root.dispatchEvent(new Event("change", { bubbles: true })); onChange && onChange(root.value); }
+    if (done) { fire(root, "change", root.value); onChange && onChange(root.value); }
   };
   const blocked = (b) => b.getAttribute("aria-disabled") === "true";
   const hover = (e) => {

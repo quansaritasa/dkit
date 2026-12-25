@@ -15,7 +15,7 @@ SKINS = ("classic", "geo", "soft", "dense", "ink", "wire")
 UNSHADOWED = ", ".join((
     ":disabled", "[aria-disabled='true']",
     ".k-card-flat", ".k-set-card",
-    ".k-btn-flat", ".k-btn-link", ".k-btn-ghost", ".k-btn-soft", ".k-input-flat",
+    ".k-btn-flat", ".k-btn-link", ".k-btn-soft", ".k-input-flat",
     ".k-spinner", ".k-chip", ".k-status", ".k-badge", ".k-num", ".k-dot", ".k-avatar", ".k-meter-h",
     ".k-calendar-day", ".k-sidenav-item", ".k-tab", ".k-seg-item", ".k-tree-item", ".k-menu-item",
     "[class*='k-hud']",
@@ -25,7 +25,7 @@ SHADOWS = r"""async (depth) => {
   const kit = await import('/kit/kit.js'); kit.custom.set({ depth });
   await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
   const out = {};
-  document.querySelectorAll('[class*="k-"]').forEach((e, i) => { e.dataset.pid ??= i; const s = getComputedStyle(e);
+  document.querySelectorAll('[class*="k-"]').forEach((e) => { e.dataset.pid ??= window.pid = (window.pid || 0) + 1; /* never an index: the gallery adds chat bubbles meanwhile */ const s = getComputedStyle(e);
     out[e.dataset.pid] = s.clipPath === 'none' ? s.boxShadow : s.boxShadow.split(/,(?![^(]*\))/).filter(l => l.includes('inset')).join(','); });
   return out; }"""
 

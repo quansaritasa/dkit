@@ -1,0 +1,21 @@
+{
+  "format": 1,
+  "control": "spinner",
+  "level": "core",
+  "source": "html",
+  "about": "A turning ring. It scales with its text; name what is loading in nearby text or aria-label.",
+  "anatomy": [
+    {"part": "k-spinner", "required": true}
+  ],
+  "intents": "k-spinner",
+  "variants": {
+    "k-spinner-sm": "small",
+    "k-spinner-lg": "large"
+  },
+  "tokens": {
+    "--k-spin": {"doc": "diameter"}
+  },
+  "examples": [
+    {"title": "Basic", "html": "<span class=\"k-spinner k-spinner-lg\" role=\"status\" aria-label=\"Loading\"></span>"}
+  ]
+}

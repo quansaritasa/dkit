@@ -1,0 +1,15 @@
+{
+  "format": 1,
+  "control": "chip",
+  "level": "core",
+  "source": "html",
+  "about": "A tag; add k-chip-remove when the user can take it away. The app removes the chip.",
+  "anatomy": [
+    {"part": "k-chip", "required": true},
+    {"part": "k-chip-remove", "role": "button", "in": "k-chip", "when": "removable", "doc": "needs aria-label"}
+  ],
+  "examples": [
+    {"title": "Basic", "html": "<span class=\"k-chip\">design</span>"},
+    {"title": "Removable", "html": "<span class=\"k-chip\">Go<button type=\"button\" class=\"k-chip-remove\" aria-label=\"Remove Go\">×</button></span>"}
+  ]
+}

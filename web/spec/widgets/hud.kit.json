@@ -1,0 +1,38 @@
+{
+  "format": 1,
+  "control": "hud",
+  "api": "kit.hudFrame",
+  "level": "core",
+  "source": "both",
+  "about": "HUD readout pieces: a cut-corner panel, a tag, a glowing lead line and a dashed link. All draw in --k-hud-c.",
+  "functions": [
+    {"name": "hudFrame", "ts": "export function hudFrame(panel: Element): { destroy(): void };", "args": [{"name": "panel", "type": "element"}], "returns": {"object": {"destroy": {"type": {"function": {"args": [], "returns": "none"}}}}}, "doc": "draws the panel edge and keeps it sized; returns { destroy }"}
+  ],
+  "anatomy": [
+    {"part": "k-hud-panel", "required": true},
+    {"part": "k-hud-frame", "in": "k-hud-panel", "required": true, "doc": "empty svg; kit.hudFrame draws the edge"},
+    {"part": "k-hud-edge", "in": "k-hud-frame", "when": "kit.hudFrame ran"},
+    {"part": "k-hud-tag"},
+    {"part": "k-hud-lead"},
+    {"part": "k-hud-link", "doc": "svg around the three below"},
+    {"part": "k-hud-link-line", "in": "k-hud-link"},
+    {"part": "k-hud-link-head", "in": "k-hud-link"},
+    {"part": "k-hud-link-dot", "in": "k-hud-link"}
+  ],
+  "methods": {
+    "destroy": {"args": [], "returns": "none", "doc": "stop watching size"}
+  },
+  "tokens": {
+    "--k-hud-c": {"doc": "colour of every piece"},
+    "--k-hud-clip": {"doc": "the cut-corner shape"},
+    "--k-hud-lead-len": {"doc": "length of the lead"}
+  },
+  "examples": [
+    {"title": "Panel", "js": "(box.innerHTML = '<div class=\"k-hud-panel\"><svg class=\"k-hud-frame\"></svg><span class=\"k-hud-tag\">Geo</span></div>', kit.hudFrame(box.firstChild))"},
+    {"title": "Lead and link", "html": "<div class=\"k-hud-panel\"><svg class=\"k-hud-frame\"></svg></div><div class=\"k-hud-lead\"></div><svg class=\"k-hud-link\" width=\"120\" height=\"24\"><line class=\"k-hud-link-line\" x1=\"4\" y1=\"12\" x2=\"104\" y2=\"12\"/><polygon class=\"k-hud-link-head\" points=\"102,7 114,12 102,17\"/><circle class=\"k-hud-link-dot\" cx=\"4\" cy=\"12\" r=\"3\"/></svg>"}
+  ],
+  "checks": [
+    {"title": "destroy removes the edge", "js": "(box.innerHTML = '<div class=\"k-hud-panel\"><svg class=\"k-hud-frame\"></svg></div>', kit.hudFrame(box.firstChild).destroy())", "expect": {".k-hud-edge": 0}}
+  ],
+  "testedBy": ["tests/hud_test.py"]
+}

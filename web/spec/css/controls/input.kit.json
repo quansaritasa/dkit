@@ -1,0 +1,42 @@
+{
+  "format": 1,
+  "control": "input",
+  "level": "core",
+  "source": "html",
+  "about": "Text input for any text-like type (text, search, date, number…). k-input-group glues addons and buttons to it; k-input-icon puts an icon inside.",
+  "uses": ["btn"],
+  "anatomy": [
+    {"part": "k-input", "required": true},
+    {"part": "k-input-group", "doc": "wraps an input and its addons"},
+    {"part": "k-input-addon", "in": "k-input-group", "many": true, "doc": "fixed text beside the input"},
+    {"part": "k-input-icon", "doc": "label around a k-icon and the input"}
+  ],
+  "variants": {
+    "k-input-sm": "small",
+    "k-input-lg": "large",
+    "k-input-flat": "no frame, soft fill",
+    "k-input-error": "red frame; prefer aria-invalid=\"true\"",
+    "k-input-success": "green frame"
+  },
+  "states": {
+    "k-input": {"aria-invalid": {"type": "boolean", "doc": "red frame"}, ":disabled": {"doc": "cannot be edited"}}
+  },
+  "events": {
+    "input": {"on": "k-input", "native": true, "detail": null, "bubbles": true, "doc": "each edit"},
+    "change": {"on": "k-input", "native": true, "detail": null, "bubbles": true, "doc": "on commit"}
+  },
+  "tokens": {
+    "--k-input-h": {"doc": "height"},
+    "--k-input-radius": {"doc": "corner radius"}
+  },
+  "examples": [
+    {"title": "Basic", "html": "<input class=\"k-input\" aria-label=\"Name\">"},
+    {"title": "Invalid and disabled", "html": "<input class=\"k-input k-input-sm\" aria-invalid=\"true\" aria-label=\"Email\"><input class=\"k-input\" disabled aria-label=\"Id\">"},
+    {"title": "Group", "html": "<div class=\"k-input-group\"><span class=\"k-input-addon\">https://</span><input class=\"k-input\" aria-label=\"Site\"><button type=\"button\" class=\"k-btn\">Go</button></div>"},
+    {"title": "Icon", "html": "<label class=\"k-input-icon\"><span class=\"k-icon\"></span><input type=\"search\" class=\"k-input\" aria-label=\"Search\"></label>"}
+  ],
+  "checks": [
+    {"title": "typing fires input", "steps": [["fill", ".k-input", "Ada"]], "expect": {".k-input@.value": "Ada"}, "fires": {"event": "input"}},
+    {"title": "leaving after an edit fires change", "steps": [["focus", ".k-input"], ["press", null, "a"], ["press", null, "Tab"]], "fires": {"event": "change"}}
+  ]
+}

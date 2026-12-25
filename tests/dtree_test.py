@@ -23,7 +23,7 @@ class DecisionTree(KitPage):
         self.page.wait_for_selector(".k-dtree-node")
 
     def shape(self):
-        return self.page.evaluate("t => (" + SHAPE + ")(t.value())", self.page.query_selector(".k-dtree"))
+        return self.page.evaluate("t => (" + SHAPE + ")(t.value)", self.page.query_selector(".k-dtree"))
 
     def test_value_round_trip_and_set_nodes_is_silent(self):
         self.assertEqual(self.shape(), ["dirty:cote[clean:rfc[]]", "fail:fix[]"])
@@ -80,14 +80,14 @@ class DecisionTreeFields(KitPage):
 
     def test_value_keeps_other_props_and_reads_each_field(self):
         self.page.fill(".k-dtree-f-find", "dirty tree")
-        v = self.page.evaluate("t.value()")
+        v = self.page.evaluate("t.value")
         self.assertEqual(v, [{"id": "s1", "name": "dirty", "find": "dirty tree", "text": "cote", "children": []}])
         self.assertEqual(self.page.evaluate("changes"), 1)
 
     def test_add_focuses_the_first_field(self):
         self.page.click(".k-dtree-add")
         self.assertIn("k-dtree-f-name", self.page.evaluate("document.activeElement.className"))
-        self.assertEqual(self.page.evaluate("t.value()[1]"), {"name": "", "find": "", "text": "", "children": []})
+        self.assertEqual(self.page.evaluate("t.value[1]"), {"name": "", "find": "", "text": "", "children": []})
 
 if __name__ == "__main__":
     unittest.main()

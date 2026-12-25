@@ -1,0 +1,21 @@
+{
+  "format": 1,
+  "control": "stat",
+  "level": "core",
+  "source": "html",
+  "about": "A number with its name and change; usually on a k-card.",
+  "uses": ["card"],
+  "anatomy": [
+    {"part": "k-stat", "required": true},
+    {"part": "k-stat-label", "in": "k-stat", "order": 1},
+    {"part": "k-stat-value", "in": "k-stat", "order": 2, "required": true},
+    {"part": "k-stat-delta", "in": "k-stat", "order": 3}
+  ],
+  "variants": {
+    "k-stat-delta-up": "green, arrow up",
+    "k-stat-delta-down": "red, arrow down"
+  },
+  "examples": [
+    {"title": "Basic", "html": "<div class=\"k-card k-stat\"><span class=\"k-stat-label\">Revenue</span><span class=\"k-stat-value\">$48k</span><span class=\"k-stat-delta k-stat-delta-up\">12%</span></div>"}
+  ]
+}

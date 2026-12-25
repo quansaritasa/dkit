@@ -9,7 +9,7 @@ CP_DIR := web/color
 sync-md:
 	npm --prefix $(MD) run build
 	cp $(MD)/dist/md-editor.js $(MD)/dist/md-editor.css $(MD_DIR)/
-	cp $(MD)/css/base.css $(MD_DIR)/
+	cp $(MD)/css/base.css $(MD)/css/mermaid*.css $(MD_DIR)/
 	cp $(MD)/LICENSE $(MD_DIR)/LICENSE
 	rm -f $(MD_DIR)/themes/*.css
 	cp $(MD)/dist/themes/*.css $(MD_DIR)/themes/
