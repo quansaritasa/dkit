@@ -364,16 +364,12 @@ html.dark .md-editor .hljs-attr { color: #d97706; }html.dark .md-editor {
     padding-right: 0;
     font-size: 14px !important;
     line-height: 1.25;
-}.md-editor .mermaid-wrapper .mermaid foreignObject, .md-editor .mermaid-fullscreen-canvas .mermaid foreignObject { overflow: visible; }.md-editor .mermaid-wrapper .mermaid .edgeLabel foreignObject, .md-editor .mermaid-fullscreen-canvas .mermaid .edgeLabel foreignObject {
-    box-sizing: content-box;
-    padding: 0 .125rem;
-}.md-editor .mermaid-wrapper .mermaid p, .md-editor .mermaid-wrapper .mermaid div, .md-editor .mermaid-wrapper .mermaid span { color: #1C2333; }.md-editor .mermaid-wrapper .mermaid .nodeLabel, .md-editor .mermaid-fullscreen-canvas .mermaid .nodeLabel {
+}.md-editor .mermaid-wrapper .mermaid foreignObject, .md-editor .mermaid-fullscreen-canvas .mermaid foreignObject { overflow: visible; }.md-editor .mermaid-wrapper .mermaid p, .md-editor .mermaid-wrapper .mermaid div, .md-editor .mermaid-wrapper .mermaid span { color: #1C2333; }.md-editor .mermaid-wrapper .mermaid .nodeLabel, .md-editor .mermaid-fullscreen-canvas .mermaid .nodeLabel {
     display: block;
     width: 100%;
     text-align: center;
 }.md-editor .mermaid-wrapper .mermaid .nodeLabel p, .md-editor .mermaid-fullscreen-canvas .mermaid .nodeLabel p {
     text-align: center;
-    transform: translateX(-10px);
 }.md-editor .mermaid-zoom-controls {
     position: absolute;
     top: .5rem;

@@ -37,8 +37,8 @@
        rather than by a dark fill; --pre-text goes dark to match. */
     --pre-bg: #eef3f7;
     --pre-text: #1e293b;
-    --code-bg: #FBF6AE;
-    --code-text: #BB3841E6;
+    --code-bg: #FAF7C9;
+    --code-text: #AC3B43E6;
     --block-card-bg: #fbfcfd;
     --header-bg-start: #ffffff;
     --header-bg-end: #f7fbfb;
@@ -615,11 +615,6 @@ html.dark .md-editor ::selection { background: #2dd4bf; color: #0f172a; }
 .md-editor .mermaid-fullscreen-canvas .mermaid foreignObject{
     overflow: visible;
 }
-.md-editor .mermaid-wrapper .mermaid .edgeLabel foreignObject,
-.md-editor .mermaid-fullscreen-canvas .mermaid .edgeLabel foreignObject{
-    box-sizing: content-box;
-    padding: 0 .125rem;
-}
 .md-editor .mermaid-wrapper .mermaid p,
 .md-editor .mermaid-wrapper .mermaid div,
 .md-editor .mermaid-wrapper .mermaid span{
@@ -634,7 +629,6 @@ html.dark .md-editor ::selection { background: #2dd4bf; color: #0f172a; }
 .md-editor .mermaid-wrapper .mermaid .nodeLabel p,
 .md-editor .mermaid-fullscreen-canvas .mermaid .nodeLabel p{
     text-align: center;
-    transform: translateX(-10px);
 }
 .md-editor .mermaid-zoom-controls{
     position: absolute;

@@ -32,8 +32,8 @@
        read as body-size text while still being the right colour for h1, borders
        and the eyebrow chip. */
     --link-ink: var(--accent);
-    --code-bg: #FBF6AE;
-    --code-text: #BB3841E6;
+    --code-bg: #FAF7C9;
+    --code-text: #AC3B43E6;
     --radius: .375rem;
     --max-w: 56.25rem;
     --note-amber: #7c5c00;
@@ -448,9 +448,6 @@ html.dark .md-editor pre {
     line-height: 1.25;
 }.md-editor .mermaid-wrapper .mermaid foreignObject, .md-editor .mermaid-fullscreen-canvas .mermaid foreignObject {
     overflow: visible;
-}.md-editor .mermaid-wrapper .mermaid .edgeLabel foreignObject, .md-editor .mermaid-fullscreen-canvas .mermaid .edgeLabel foreignObject {
-    box-sizing: content-box;
-    padding: 0 .125rem;
 }.md-editor .mermaid-wrapper .mermaid p, .md-editor .mermaid-wrapper .mermaid div, .md-editor .mermaid-wrapper .mermaid span {
     color: #1f2937;
 }.md-editor .mermaid-wrapper .mermaid .nodeLabel, .md-editor .mermaid-fullscreen-canvas .mermaid .nodeLabel {
@@ -459,7 +456,6 @@ html.dark .md-editor pre {
     text-align: center;
 }.md-editor .mermaid-wrapper .mermaid .nodeLabel p, .md-editor .mermaid-fullscreen-canvas .mermaid .nodeLabel p {
     text-align: center;
-    transform: translateX(-10px);
 }.md-editor .mermaid-zoom-controls {
     position: absolute;
     top: .5rem;

@@ -27,8 +27,8 @@
        so links take one stop darker while the accent keeps painting h1, the
        eyebrow and the glow. Dark mode's accent already clears AA. */
     --link-ink: #4f46e5;
-    --code-bg: #FBF6AE;
-    --code-text: #BB3841E6;
+    --code-bg: #FAF7C9;
+    --code-text: #AC3B43E6;
     --radius: .875rem;
     --max-w: 56.25rem;
     --blur: 1.625rem;
@@ -486,9 +486,6 @@ html.dark .md-editor .hljs-attr { color: #d97706; }html.dark .md-editor {
     line-height: 1.25;
 }.md-editor .mermaid-wrapper .mermaid foreignObject, .md-editor .mermaid-fullscreen-canvas .mermaid foreignObject {
     overflow: visible;
-}.md-editor .mermaid-wrapper .mermaid .edgeLabel foreignObject, .md-editor .mermaid-fullscreen-canvas .mermaid .edgeLabel foreignObject {
-    box-sizing: content-box;
-    padding: 0 .125rem;
 }.md-editor .mermaid-wrapper .mermaid p, .md-editor .mermaid-wrapper .mermaid div, .md-editor .mermaid-wrapper .mermaid span {
     color: #1f2937;
 }.md-editor .mermaid-wrapper .mermaid .nodeLabel, .md-editor .mermaid-fullscreen-canvas .mermaid .nodeLabel {
@@ -497,7 +494,6 @@ html.dark .md-editor .hljs-attr { color: #d97706; }html.dark .md-editor {
     text-align: center;
 }.md-editor .mermaid-wrapper .mermaid .nodeLabel p, .md-editor .mermaid-fullscreen-canvas .mermaid .nodeLabel p {
     text-align: center;
-    transform: translateX(-10px);
 }.md-editor .mermaid-zoom-controls {
     position: absolute;
     top: .5rem;
