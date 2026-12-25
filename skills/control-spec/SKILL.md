@@ -19,6 +19,18 @@ Python is `.local/venv/Scripts/python.exe` on Windows (`python3` elsewhere, with
 6. **When they disagree, find out which is wrong.** A spec mistake: fix the spec. A control bug: fix the control when small and safe, with a behaviour test; else add a line to `gaps` and tell the owner. Never weaken a check just to pass.
 7. **Finish:** run the whole `spec_conformance_test` (about 30 s), since other specs use this one, and `spec_proof_test` in parallel parts (`SPEC_PART=1/8` to `8/8`). Then update this skill, see the last section.
 
+## The API every control shares
+A new control is built this way from the start, and its contract says so. A changed control is brought in line. `speclib.py check` enforces the lines marked (checked).
+- **Value:** `.value` reads it; setting `.value` redraws and fires nothing. Never a `value()` method.
+- **`change`:** use `fire(root, "change", value)` from `web/js/base/dom.js`. It fires on the root, bubbles, and has the value in `detail`; `onChange` gets the same value (checked). In the spec it is not `native`, and `detail` is the `onChange` type.
+- **One user action, one `change`:** stop the native `change` of inner inputs with `stopPropagation()`. A plain native control (`input`, `select`, `check`) keeps its native event, with `detail` null.
+- **Other events** also carry their facts in `detail`, as `sort` does with `{ column, direction }`. A callback alone is not enough.
+- **Off switch:** a value control that is not a native input takes `disabled` and calls `offSwitch(root, disabled)`, which gives `.disabled` and `aria-disabled`. List `aria-disabled` in `states`.
+- **Words:** no fixed English in a `core` control (checked). Add the word to `web/js/base/text.js` and to `TextKey` in `kit.d.ts`, then use `t("key", { name })`. An option such as `placeholder` still wins. A word needed at import time is a function: `label: () => t("key")`.
+- **Names:** `kit.<name>` and `k-<name>` match, and options reuse names other controls have (`label`, `placeholder`, `disabled`, `onChange`).
+- **Checks to write:** `change` with its exact `detail`; `.value` set from outside; `disabled` stops both mouse and key; inner inputs fire once.
+- **Models:** `web/js/controls/picker.js` (value, off switch, words), `web/js/controls/rating.js` (inner inputs).
+
 ## Rules for each field
 - **functions, types:** write `name`, `ts` (from `web/kit.d.ts`) and `doc`; `fmt` fills in the rest, and refreshes `ts` when the declaration changed.
 - **level:** `app` when it serves one kind of app or needs a dkit backend route, else `core`.
@@ -40,7 +52,7 @@ Python is `.local/venv/Scripts/python.exe` on Windows (`python3` elsewhere, with
 - Every part, state, key and event must appear in an example or a check. Add the cheapest one that shows it: an "off" or "invalid" example covers several states at once.
 - An example that opens something must open it itself, or the required root is missing: `(box.append(x), x.click())`.
 - Something that arrives later (loaded rows, a tip, an open drawer) needs a `wait` step first.
-- `click` waits for the element to be enabled. To prove a control is off, use `press`.
+- `click` waits for the element, and any `aria-disabled` parent, to be enabled. To prove a control is off, use `press`, or `eval` with `n.click()`.
 - A state only JS can set uses `eval`; one that needs a new size uses `resize`; one that exists while dragging uses `drag`.
 - A backend is faked in the example: `kit.setTransport({ name: "spec", call: async () => (...) })`, or the `backend` option.
 - Check the result, not that a key was pressed: the new value, the focused element, the closed popup.

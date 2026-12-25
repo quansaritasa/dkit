@@ -152,11 +152,17 @@ of its own (`js` or `html`):
 - **expect:** `selector` → how many match; `selector@attr` → the attribute; `selector@.prop` → the property.
 - **fires:** the `event`, and its `detail` when it matters.
 
+## The API every control shares
+
+A control that holds a value has `.value`, a `change` event with the value in `detail`, and `onChange`. One that is
+not a native input also has `disabled`. Words come from `kit.text`. The rules are in `docs/behavior-principles.md`, how to
+build and specify them in `skills/control-spec/SKILL.md`, and `speclib.py check` enforces them where it can.
+
 ## How it is proven
 
 | Check | Catches |
 |---|---|
-| `python tests/speclib.py check` | a class, token, option, default or styled state that is in the code but not in the spec, or the reverse; a class in no spec |
+| `python tests/speclib.py check` | a class, token, option, default or styled state that is in the code but not in the spec, or the reverse; a class in no spec; a value control without `change` and `onChange`; fixed English in a core control |
 | `tests/spec_conformance_test.py` | wrong role, parent, order or count; an attribute or event value of the wrong type; a key, state, part or event the control does not show in the browser |
 | `tests/spec_proof_test.py` | a check that proves nothing. It breaks one key, option or method at a time, and some check must then fail |
 

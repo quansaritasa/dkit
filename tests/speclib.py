@@ -281,6 +281,16 @@ def check(name, path, s, specs, rules, shared, dts):
         want = s["props"][opt]["type"]["function"]["args"][0]["type"]
         if (e := s.get("events", {}).get("change", {})).get("native") or e.get("detail") != want:
             say(f"{opt} needs a change event with detail {json.dumps(want)}")
+    change = s.get("events", {}).get("change", {})
+    if change and not change.get("native") and change["detail"] is None:
+        say("change carries nothing: give it the value in detail, with fire() from dom.js")
+    if s.get("functions"):
+        main = s["functions"][0]
+        if "value" in spectypes.fields(main.get("returns") or main.get("type"), all_types(dts)):  # it holds a value: the whole rule applies
+            if not change or change.get("native"):
+                say("has .value but no change event of its own")
+            if not {"onChange", "onSelect"} & set(s.get("props", {})):
+                say("has .value but no onChange option")
     for t in sorted(own_tokens(s, rules, shared) - set(s.get("tokens", {}))):
         say(f"token {t} is read by its CSS but not listed")
     for t, v in s.get("tokens", {}).items():
