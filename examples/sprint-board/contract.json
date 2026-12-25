@@ -1,0 +1,11 @@
+{
+  "routes": {
+    "board/load": {"args": {}, "result": "groups, notices and totals", "status": "stub"},
+    "task/get": {"args": {"id": "string"}, "result": "the task with its comments", "status": "stub"},
+    "task/update": {"args": {"id": "string", "...": "changed fields"}, "result": "the task", "status": "stub"},
+    "sprint/push": {"args": {"id": "string, or all"}, "result": {"pushed": "number"}, "status": "stub"}
+  },
+  "events": {
+
+  }
+}

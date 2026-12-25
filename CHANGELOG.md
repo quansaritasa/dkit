@@ -7,6 +7,8 @@ All notable changes to `dkit` are documented in this file.
 - kitwails native shims (file clipboard, image clipboard, Trash, PDF export, print #12
 
 ### Added
+- `use-dkit` skill and `skills/use-dkit/dkit.py` (`inject`, `colours`, `spec`, `controls`, `check`, `serve`): put dkit into an existing app's own pages. `inject` adds the kit classes, links the kit and writes `dkit-app.css`, which gives kit controls the kit's look and leaves the app's CSS alone; `check` tests the page against the contracts and shows before, light and dark in one image. `examples/sprint-board` is a screen rebuilt from a screenshot. Guarded by `tests/use_dkit_test.py`.
+- `<html data-k-theme="app">`: the kit follows the app's own `html.dark` instead of applying the saved or system theme at load. Guarded by `tests/theme_follow_test.py`.
 - `kit.text({ … })` replaces or translates the words the core controls show and read out. Guarded by `tests/text_test.py`.
 - `disabled` option and `.disabled` property on `kit.combobox`, `kit.combochip`, `kit.datepicker` and `kit.daterange`; single picker options can be `disabled` too.
 - `kit.tree`, `kit.vtable` (with `select`) and `kit.dropzone` fire `change`; `kit.table` and `kit.vtable` fire `sort` `{ column, direction }`. `kit.tree`, `kit.vtable` and `kit.pagination` have `.value`.

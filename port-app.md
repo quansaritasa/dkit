@@ -1,6 +1,8 @@
 # port-app: rebuild any app on dkit
 
-Status: **spec, not built**. Working name of the tool: `dclone`.
+Status: **an existing app moves to dkit with the `use-dkit` skill**, which injects the kit into the app's own pages. The full
+pipeline below (a rebuilt copy, captured routes, new backend) is a spec, not built. Working name of the tool: `dclone`.
+Steps 3 and 4 were done by hand once, from one screenshot: `examples/sprint-board`.
 
 ## Goal
 

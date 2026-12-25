@@ -234,6 +234,7 @@ kit.setTransport({ name, call: async (method, args) => result, listen(event, cb)
 
 // Theme and utils
 kit.theme.button(); kit.theme.set("dark"); kit.theme.next(); kit.theme.list;  // list = --k-themes: light, sage, mint, mist, lavender, blush, dark, midnight, charcoal
+// An app with its own light/dark switch: <html data-k-theme="app">. The kit then follows html.dark and applies no saved or system theme.
 kit.statusPill("blocked"); kit.statusClass("failed");  // done/running→success, blocked→warn, fail/stop/error→danger, to ship→primary, inbox/backlog/doing/new→info
 kit.markdown(cacheKey, text); kit.inspector(opts); kit.store.get/set/del; kit.fmtDur(s); kit.fmtNum(n);
 ```
