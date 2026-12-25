@@ -1,13 +1,13 @@
 // Gallery: every kit control, its variants, states and effects, plus charts. Open /gallery.html.
 import * as kit from "/kit/kit.js";
-import { shellDemo } from "./gallery-shell.js";
-import { filterDemo } from "./gallery-filter.js";
-import { themePicker } from "./gallery-theme.js";
-import { hudDemo } from "./gallery-hud.js";
-import { customPanel } from "./gallery-custom.js";
-import { composerDemos, popupDemos } from "./gallery-popups.js";
-import { chatSections } from "./gallery-chat.js";
-import { displaySection } from "./gallery-display.js";
+import { shellDemo } from "./shell.js";
+import { filterDemo } from "./filter.js";
+import { themePicker } from "./theme.js";
+import { hudDemo } from "./hud.js";
+import { customPanel } from "./custom.js";
+import { composerDemos, popupDemos } from "./popups.js";
+import { chatSections } from "./chat.js";
+import { displaySection } from "./display.js";
 
 const { el, btn, iconBtn, icon } = kit;
 const $ = (id) => document.getElementById(id);
@@ -175,5 +175,5 @@ kit.chart("#c-pie", { type: "pie", series: [{ name: "Desktop", value: 58 }, { na
 const rnd = (n, s) => Array.from({ length: n }, (_, i) => ({ x: +(i * 1.7 + Math.sin(i * s) * 3).toFixed(1), y: +(i * 2.1 + Math.cos(i * s) * 6 + 10).toFixed(1) }));
 kit.chart("#c-scatter", { type: "scatter", series: [{ name: "Team A", data: rnd(18, 1.3) }, { name: "Team B", data: rnd(18, 2.1).map((p) => ({ x: p.x + 2, y: p.y * 0.8 })) }], xLabel: "Hours", yLabel: "Tasks" });
 $("sections").append(hudDemo());
-await import("./gallery-data.js"); // appended last, after the sections above
-await import("./gallery-toc.js"); // the left nav lists every section, so it runs once they are all in
+await import("./data.js"); // appended last, after the sections above
+await import("./toc.js"); // the left nav lists every section, so it runs once they are all in

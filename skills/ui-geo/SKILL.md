@@ -115,7 +115,7 @@ Files (all in `dkit/web/css/skins/geo/`, imported after `widgets/hud.css` in `we
 2. Add it to the nearest existing `:is(...)` group before writing a new rule.
 3. Intent variants: ensure `[class*="-primary"]`-style classes recolour through `currentColor` / `--k-c`; plain (no intent) takes `--k-geo-c`.
 4. Check light and dark themes, and the mac scale (`data-os="mac"`).
-5. Add the class to a test in `tests/skins/skin_geo_test.py` (e.g. a `test_*_covered`) when it is a new family, and a gallery section in `templates/wails/web/gallery.js` (not `gallery.html`).
+5. Add the class to a test in `tests/skins/skin_geo_test.py` (e.g. a `test_*_covered`) when it is a new family, and a gallery section in `templates/wails/web/gallery/index.js` (not `gallery.html`).
 6. Update `docs/reference.md` Skins only if a rule or token changed, and `CHANGELOG.md`.
 
 ### Geo corrections the owner has made before

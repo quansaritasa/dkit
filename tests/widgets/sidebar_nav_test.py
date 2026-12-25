@@ -19,7 +19,10 @@ class SidebarNav(KitPage):
     def setUpClass(cls):
         super().setUpClass()
         for p in SITE.glob("gallery*"):
-            shutil.copy(p, cls.tmp.name)
+            if p.is_dir():
+                shutil.copytree(p, Path(cls.tmp.name) / p.name)
+            else:
+                shutil.copy(p, cls.tmp.name)
         shutil.copy(SITE / "dev-reload.js", cls.tmp.name)
         (Path(cls.tmp.name) / "dev-stamp.txt").write_text("")
 
