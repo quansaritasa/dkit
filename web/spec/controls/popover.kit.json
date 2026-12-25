@@ -1,0 +1,27 @@
+{
+  "control": "popover",
+  "source": "builder",
+  "about": "A panel with any content, anchored to an element. Only one is open at a time.",
+  "functions": [
+    {"name": "popover", "ts": "export function popover(anchor: Element, content: Child, opts?: { align?: \"start\" | \"end\"; onClose?: () => void; focusInput?: boolean; label?: string }): () => void;", "doc": "opens it; returns close()"}
+  ],
+  "uses": ["btn"],
+  "anatomy": [
+    {"part": "k-popover", "role": "dialog", "required": true}
+  ],
+  "props": {
+    "align": {"default": "start", "doc": "start or end edge of the anchor"},
+    "onClose": {"doc": "called after it closes"},
+    "focusInput": {"default": false, "doc": "focus the first text field"},
+    "label": {"doc": "accessible name"}
+  },
+  "keys": {
+    "document": {"Escape": "close, focus the anchor"}
+  },
+  "examples": [
+    {"title": "Basic", "js": "(box.append(kit.btn(\"\", null, \"Info\")), kit.popover(box.firstChild, \"Details\", { label: \"Info\" }))"}
+  ],
+  "checks": [
+    {"title": "Escape closes", "steps": [["press", null, "Escape"]], "expect": {".k-popover": 0, "#box .k-btn@aria-expanded": "false"}}
+  ]
+}

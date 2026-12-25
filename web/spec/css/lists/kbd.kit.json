@@ -1,0 +1,11 @@
+{
+  "control": "kbd",
+  "source": "html",
+  "about": "A keyboard key.",
+  "anatomy": [
+    {"part": "k-kbd", "required": true}
+  ],
+  "examples": [
+    {"title": "Basic", "html": "<kbd class=\"k-kbd\">Ctrl</kbd>+<kbd class=\"k-kbd\">K</kbd>"}
+  ]
+}

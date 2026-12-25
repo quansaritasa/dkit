@@ -43,7 +43,7 @@
 [data-k-custom~="depth"][data-skin="ink"] .k-reply-head { box-shadow: inset 0 0 0 var(--k-bw) var(--k-ink-pen), var(--k-shadow-sm) }
 [data-k-custom~="depth"]:not([data-skin="geo"]) :is(.k-menu, .k-popover, .k-dialog, .k-win, .k-toast, .k-drawer-panel, .k-chart-tip) { box-shadow: var(--k-shadow-pop) }
 /* framed buttons at rest: the kit's own shadow list; hover, focus and press keep their skin rules */
-[data-k-custom~="depth"]:not([data-skin="geo"]) .k-btn:not(.k-btn-flat, .k-btn-link, .k-btn-soft, .k-btn-ghost, :disabled, [aria-disabled="true"], :hover, :focus-visible, :active) {
+[data-k-custom~="depth"]:not([data-skin="geo"]) .k-btn:not(.k-btn-flat, .k-btn-link, .k-btn-soft, :disabled, [aria-disabled="true"], :hover, :focus-visible, :active) {
   box-shadow: var(--k-btn-shadow), 0 0 0 0 transparent, 0 0 0 var(--k-fx-ring-w) transparent;
 }
 /* ink: the pen offset a button presses onto grows with depth (8px depth = the skin's own 2px) */
@@ -59,7 +59,7 @@
 [data-k-custom~="depth"][data-skin="geo"] .k-meter:not(:hover) { box-shadow: inset 0 0 var(--k-u-gg) color-mix(in srgb, var(--k-geo-i) 20%, transparent), var(--k-shadow-inset) }
 [data-k-custom~="depth"][data-skin="geo"] .k-alert { box-shadow: inset 0 0 var(--k-u-gg) color-mix(in srgb, currentColor 25%, transparent), var(--k-shadow-inset) }
 [data-k-custom~="depth"][data-skin="geo"] :is(.k-seg, .k-tabs-boxed) { box-shadow: var(--k-glow), var(--k-shadow-inset) }
-[data-k-custom~="depth"][data-skin="geo"] :is(.k-btn:not(.k-btn-flat, .k-btn-link, .k-btn-soft, .k-btn-ghost, :disabled, [aria-disabled="true"], [aria-pressed="true"], [aria-current="page"], :hover, :focus-visible, :active),
+[data-k-custom~="depth"][data-skin="geo"] :is(.k-btn:not(.k-btn-flat, .k-btn-link, .k-btn-soft, :disabled, [aria-disabled="true"], [aria-pressed="true"], [aria-current="page"], :hover, :focus-visible, :active),
   :is(.k-input, .k-select, .k-textarea, .k-input-addon):not(:focus, :focus-within, :hover, :disabled, .k-input-flat),
   :is(.k-check, .k-radio, .k-switch):not(:checked, :hover, :focus-visible, :disabled)) { box-shadow: var(--k-shadow-inset) }
 /* radius: a multiplier on the default scale (0 square, 1 classic, 2 soft-like); also the geo chamfer cut */

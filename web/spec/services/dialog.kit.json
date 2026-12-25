@@ -1,0 +1,56 @@
+{
+  "control": "dialog",
+  "source": "builder",
+  "about": "Modal dialog that resolves to the pressed button. A title adds the window head; confirm is the yes/no form. Nothing is focused on open unless focusInput is set.",
+  "functions": [
+    {"name": "dialog", "ts": "export function dialog<T = unknown>(opts?: DialogOptions<T>): Promise<T | null>;", "doc": "resolves to the button value, or null when dismissed"},
+    {"name": "confirm", "ts": "export function confirm(message: string, opts?: { title?: string; ok?: string; cancel?: string; danger?: boolean }): Promise<boolean>;", "doc": "resolves to true or false"}
+  ],
+  "types": [
+    "export interface DialogButton<T = unknown> {\n  label: string;\n  value: T;\n  variants?: string;\n  icon?: string;\n}",
+    "export interface DialogOptions<T = unknown> {\n  title?: string;\n  body?: Node | string;\n  buttons?: DialogButton<T>[];\n  size?: \"\" | \"sm\" | \"lg\";\n  movable?: boolean;\n  focusInput?: boolean;\n}"
+  ],
+  "uses": ["win", "btn"],
+  "anatomy": [
+    {"part": "k-dialog", "role": "dialog", "required": true},
+    {"part": "k-win-head", "in": "k-dialog", "order": 1, "when": "title or movable", "from": "win"},
+    {"part": "k-dialog-body", "in": "k-dialog", "order": 2, "required": true},
+    {"part": "k-dialog-text", "in": "k-dialog-body", "when": "body is a string"},
+    {"part": "k-dialog-foot", "in": "k-dialog", "order": 3, "required": true, "doc": "the buttons"}
+  ],
+  "variants": {
+    "k-dialog-sm": "small",
+    "k-dialog-lg": "large",
+    "k-dialog-tall": "fills most of the height",
+    "k-dialog-max": "maximized",
+    "k-dialog-win": "marker: a movable dialog"
+  },
+  "props": {
+    "title": {"default": "", "doc": "heading and accessible name"},
+    "body": {"default": "", "doc": "text or a node"},
+    "buttons": {"default": [{"label": "OK", "value": true, "variants": "primary"}], "doc": "label, value, variants, icon"},
+    "size": {"default": "", "doc": "sm or lg"},
+    "movable": {"default": false, "doc": "drag it by the head"},
+    "focusInput": {"default": false, "doc": "focus the first text field"}
+  },
+  "states": {
+    "k-dialog": {"open": "shown"}
+  },
+  "keys": {
+    "document": {"Escape": "dismiss: null, or false for confirm"}
+  },
+  "tokens": {
+    "--k-dialog-w": "width",
+    "--k-dialog-h": "height"
+  },
+  "examples": [
+    {"title": "Basic", "js": "kit.dialog({ title: \"Export\", body: \"Choose a format.\", movable: true })"},
+    {"title": "Confirm", "js": "kit.confirm(\"Delete 3 items?\", { ok: \"Delete\", danger: true })"}
+  ],
+  "checks": [
+    {"title": "Escape dismisses", "steps": [["press", null, "Escape"]], "expect": {".k-dialog": 0}},
+    {"title": "Maximize", "steps": [["click", ".k-win-head button"]], "expect": {".k-dialog-max": 1}},
+    {"title": "a button closes it", "example": 1, "steps": [["click", ".k-btn-danger"]], "expect": {".k-dialog": 0}}
+  ],
+  "testedBy": ["tests/dialogtext_test.py", "tests/dialogwin_test.py", "tests/backdrop_test.py", "tests/winhead_test.py"]
+}

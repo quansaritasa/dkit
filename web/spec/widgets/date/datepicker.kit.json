@@ -1,0 +1,45 @@
+{
+  "control": "datepicker",
+  "source": "builder",
+  "about": "A select-style trigger that opens a calendar for one day.",
+  "functions": [
+    {"name": "datepicker", "ts": "export function datepicker(opts?: Omit<CalendarOptions, \"range\" | \"value\" | \"onChange\"> & { value?: string | null; placeholder?: string; label?: string; onChange?: (value: string | null) => void }): HTMLDivElement & { value: string | null };", "doc": "builds the trigger; .value is an ISO day or null"}
+  ],
+  "uses": ["select", "popover", "calendar", "btn"],
+  "anatomy": [
+    {"part": "k-datepicker", "with": ["k-select"], "role": "combobox", "required": true},
+    {"part": "k-datepicker-placeholder", "in": "k-datepicker", "when": "value is null"},
+    {"part": "k-popover", "when": "open", "from": "popover", "portal": true},
+    {"part": "k-calendar", "in": "k-popover", "when": "open", "from": "calendar"}
+  ],
+  "props": {
+    "value": {"default": null, "doc": "ISO day"},
+    "min": {"default": "", "doc": "first ISO day allowed"},
+    "max": {"default": "", "doc": "last ISO day allowed"},
+    "disabled": {"default": [], "doc": "ISO day, [from, to], a function, or a list of those"},
+    "firstDay": {"default": 1, "doc": "0 Sunday, 1 Monday"},
+    "locale": {"doc": "language tag for names"},
+    "className": {"default": "", "doc": "extra classes"},
+    "label": {"default": "", "doc": "accessible name"},
+    "onChange": {"doc": "called with the new value"},
+    "placeholder": {"default": "Pick a date…", "doc": "text while empty"}
+  },
+  "states": {
+    "k-datepicker": {"aria-expanded": "true while the calendar is open", "aria-disabled": "true: the calendar does not open"}
+  },
+  "events": {
+    "change": {"on": "k-datepicker", "detail": null, "bubbles": true, "doc": "read .value"}
+  },
+  "keys": {
+    "k-datepicker": {"Enter": "open", "Space": "open", "ArrowDown": "open"}
+  },
+  "examples": [
+    {"title": "With a value", "js": "kit.datepicker({ value: \"2026-12-10\", label: \"Due\" })"},
+    {"title": "Empty, off", "js": "(() => { const d = kit.datepicker({ label: \"Due\" }); d.setAttribute(\"aria-disabled\", \"true\"); return d; })()"}
+  ],
+  "checks": [
+    {"title": "Enter opens on the chosen day", "steps": [["press", ".k-datepicker", "Enter"]], "expect": {".k-calendar-day:focus@data-date": "2026-12-10", ".k-datepicker@aria-expanded": "true"}},
+    {"title": "Space opens, Escape closes", "steps": [["press", ".k-datepicker", "Space"], ["press", null, "Escape"]], "expect": {".k-popover": 0, ".k-datepicker:focus": 1}},
+    {"title": "ArrowDown opens, picking closes", "steps": [["press", ".k-datepicker", "ArrowDown"], ["click", "[data-date=\"2026-12-15\"]"]], "expect": {".k-datepicker@.value": "2026-12-15", ".k-popover": 0}, "fires": {"event": "change"}}
+  ]
+}

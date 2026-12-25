@@ -78,7 +78,6 @@ export function help() {
   const ok = (x) => { try { return !x.when || x.when(); } catch { return false; } };
   for (const x of entries) if (x.label && ok(x)) (groups.get(x.group) || groups.set(x.group, []).get(x.group)).push(x);
   const body = el("div", { className: "k-shortcuts-body" });
-  if (!groups.size) body.append(el("div", { className: "k-shortcuts-empty", textContent: "No shortcuts registered" }));
   for (const [g, list] of groups) {
     body.append(el("div", { className: "k-shortcuts-group", textContent: g }));
     for (const x of list) body.append(el("div", { className: "k-shortcuts-row" }, el("span", { textContent: x.label }), chip(x.keys)));

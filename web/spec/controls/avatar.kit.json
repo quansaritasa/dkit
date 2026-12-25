@@ -1,0 +1,40 @@
+{
+  "control": "avatar",
+  "source": "both",
+  "about": "A person: picture or initials, with an optional presence dot.",
+  "functions": [
+    {"name": "avatar", "ts": "export function avatar(opts?: { name?: string; src?: string; size?: \"\" | \"sm\" | \"lg\" | \"xl\"; presence?: \"\" | \"online\" | \"busy\" | \"away\" | \"offline\"; square?: boolean }): HTMLSpanElement;", "doc": "builds the avatar"}
+  ],
+  "anatomy": [
+    {"part": "k-avatar", "required": true},
+    {"part": "k-avatar-group", "doc": "overlapping row of avatars"},
+    {"part": "img", "in": "k-avatar", "when": "src"}
+  ],
+  "variants": {
+    "k-avatar-sm": "small",
+    "k-avatar-lg": "large",
+    "k-avatar-xl": "extra large",
+    "k-avatar-square": "square corners"
+  },
+  "props": {
+    "name": {"default": "", "doc": "full name: initials, title and alt"},
+    "src": {"default": "", "doc": "picture address"},
+    "size": {"default": "", "doc": "sm, lg or xl"},
+    "presence": {"default": "", "doc": "online, busy, away or offline"},
+    "square": {"default": false, "doc": "square corners"}
+  },
+  "states": {
+    "k-avatar": {"data-presence": "online, busy, away or offline"}
+  },
+  "tokens": {
+    "--k-avatar": "diameter"
+  },
+  "examples": [
+    {"title": "Built", "js": "kit.avatar({ name: \"Ada Lovelace\", presence: \"online\" })"},
+    {"title": "Picture", "js": "kit.avatar({ name: \"Ada\", src: \"data:,\", size: \"sm\", square: true })"},
+    {"title": "Group", "html": "<span class=\"k-avatar-group\"><span class=\"k-avatar\" title=\"Ada\">A</span><span class=\"k-avatar\" title=\"Bob\">B</span></span>"}
+  ],
+  "checks": [
+    {"title": "initials from the name", "expect": {".k-avatar@.textContent": "AL", ".k-avatar@data-presence": "online"}}
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "control": "daterange",
+  "source": "builder",
+  "about": "Like datepicker, for a start and an end day. It closes after the second pick; the two days are sorted.",
+  "functions": [
+    {"name": "daterange", "ts": "export function daterange(opts?: Omit<CalendarOptions, \"range\" | \"value\" | \"onChange\"> & { value?: [string, string] | null; placeholder?: string; label?: string; onChange?: (value: [string, string] | null) => void }): HTMLDivElement & { value: [string, string] | null };", "doc": "builds the trigger; .value is [from, to] or null"}
+  ],
+  "uses": ["datepicker", "select", "popover", "calendar", "btn"],
+  "anatomy": [
+    {"part": "k-daterange", "with": ["k-select", "k-datepicker"], "role": "combobox", "required": true},
+    {"part": "k-datepicker-placeholder", "in": "k-daterange", "when": "value is null", "from": "datepicker"},
+    {"part": "k-popover", "when": "open", "from": "popover", "portal": true},
+    {"part": "k-calendar", "in": "k-popover", "when": "open", "from": "calendar"}
+  ],
+  "props": {
+    "value": {"default": null, "doc": "[from, to]"},
+    "min": {"default": "", "doc": "first ISO day allowed"},
+    "max": {"default": "", "doc": "last ISO day allowed"},
+    "disabled": {"default": [], "doc": "ISO day, [from, to], a function, or a list of those"},
+    "firstDay": {"default": 1, "doc": "0 Sunday, 1 Monday"},
+    "locale": {"doc": "language tag for names"},
+    "className": {"default": "", "doc": "extra classes"},
+    "label": {"default": "", "doc": "accessible name"},
+    "onChange": {"doc": "called with the new value"},
+    "placeholder": {"default": "Pick a range…", "doc": "text while empty"}
+  },
+  "states": {
+    "k-daterange": {"aria-expanded": "true while the calendar is open"}
+  },
+  "events": {
+    "change": {"on": "k-daterange", "detail": null, "bubbles": true, "doc": "read .value"}
+  },
+  "keys": {
+    "k-daterange": {"Enter": "open", "Space": "open", "ArrowDown": "open"}
+  },
+  "examples": [
+    {"title": "With a value", "js": "kit.daterange({ value: [\"2026-12-07\", \"2026-12-11\"], label: \"Trip\" })"},
+    {"title": "Empty", "js": "kit.daterange({ label: \"Trip\" })"}
+  ],
+  "checks": [
+    {"title": "Enter opens on the chosen day", "steps": [["press", ".k-daterange", "Enter"]], "expect": {".k-calendar-day:focus@data-date": "2026-12-07", ".k-daterange@aria-expanded": "true"}},
+    {"title": "Space opens, Escape closes", "steps": [["press", ".k-daterange", "Space"], ["press", null, "Escape"]], "expect": {".k-popover": 0, ".k-daterange:focus": 1}},
+    {"title": "ArrowDown opens, picking closes", "steps": [["press", ".k-daterange", "ArrowDown"], ["click", "[data-date=\"2026-12-18\"]"], ["click", "[data-date=\"2026-12-15\"]"]], "expect": {".k-daterange@.value": ["2026-12-15", "2026-12-18"], ".k-popover": 0}, "fires": {"event": "change"}}
+  ]
+}

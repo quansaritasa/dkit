@@ -1,0 +1,85 @@
+{
+  "control": "vtable",
+  "source": "builder",
+  "about": "Data grid for 100k+ rows: only visible rows are in the page. Sorts, selects, pins, resizes and edits.",
+  "functions": [
+    {"name": "vtable", "ts": "export function vtable<R extends object = Record<string, unknown>>(columns: VTableColumn<R>[], rows: R[], opts?: { sortable?: boolean; resize?: boolean; pin?: number; select?: \"single\" | \"multi\"; checkbox?: boolean; rowKey?: (row: R) => unknown; onRow?: (row: R, el: HTMLElement | null) => void; onSelect?: (rows: R[]) => void; onEdit?: (row: R, key: string, value: unknown, old: unknown) => boolean | void; overscan?: number }): VTableElement<R>;", "doc": "columns, rows, options; returns the grid"}
+  ],
+  "types": [
+    "export interface VTableColumn<R = Record<string, unknown>> {\n  key: string;\n  label: string;\n  num?: boolean;\n  width?: number | string;\n  editable?: boolean;\n  fixed?: boolean;\n  format?: (value: unknown, row: R) => string | Node;\n  render?: (row: R) => string | Node;\n  head?: () => string | Node;\n}",
+    "export interface VTableElement<R = Record<string, unknown>> extends HTMLDivElement {\n  rows: R[];\n  setRows(rows: R[]): void;\n  scrollToIndex(i: number): void;\n  columnWidths(): number[];\n  selected?(): R[];\n  clearSelection?(): void;\n  destroy(): void;\n}"
+  ],
+  "uses": ["check"],
+  "anatomy": [
+    {"part": "k-vtable", "role": "grid", "required": true},
+    {"part": "k-vtable-probe", "in": "k-vtable", "required": true},
+    {"part": "k-vtable-body", "in": "k-vtable", "required": true, "doc": "the scroller, holds focus"},
+    {"part": "k-vtable-head", "role": "row", "in": "k-vtable-body", "order": 1, "required": true},
+    {"part": "k-vtable-th", "role": "columnheader", "in": "k-vtable-head", "many": true},
+    {"part": "k-vtable-grip", "role": "separator", "in": "k-vtable-th", "when": "resize"},
+    {"part": "k-vtable-sizer", "role": "rowgroup", "in": "k-vtable-body", "order": 2, "required": true},
+    {"part": "k-vtable-row", "role": "row", "in": "k-vtable-sizer", "many": true},
+    {"part": "k-vtable-cell", "role": "gridcell", "in": "k-vtable-row", "many": true},
+    {"part": "k-vtable-editor", "in": "k-vtable-cell", "when": "editing"}
+  ],
+  "variants": {
+    "k-vtable-click": "rows take a click (onRow)",
+    "k-vtable-pin": "pinned cell",
+    "k-vtable-pin-end": "last pinned cell",
+    "k-vtable-active": "the keyboard cell"
+  },
+  "props": {
+    "sortable": {"default": false, "doc": "headers sort"},
+    "resize": {"default": true, "doc": "columns resize"},
+    "pin": {"default": 0, "doc": "first n columns stay put"},
+    "select": {"doc": "single or multi"},
+    "checkbox": {"default": true, "doc": "false hides the multi checkbox column"},
+    "rowKey": {"doc": "stable key of a row; default is the row object"},
+    "onRow": {"doc": "called on row click or Enter"},
+    "onSelect": {"doc": "called with the selected rows"},
+    "onEdit": {"doc": "called before a cell changes; return false to refuse"},
+    "overscan": {"default": 6, "doc": "extra rows drawn"}
+  },
+  "methods": {
+    "setRows": "replace the rows",
+    "scrollToIndex": "scroll to a row",
+    "columnWidths": "widths in rem",
+    "selected": "selected rows, with select",
+    "clearSelection": "select none, with select",
+    "destroy": "stop watching size"
+  },
+  "states": {
+    "k-vtable-th": {"aria-sort": "none, ascending or descending"},
+    "k-vtable-row": {"aria-selected": "true: selected"},
+    "k-vtable-body": {"aria-activedescendant": "id of the keyboard cell"},
+    "k-vtable-grip": {"data-drag": "being dragged"}
+  },
+  "keys": {
+    "k-vtable-body": {"ArrowDown": "row down", "ArrowUp": "row up", "ArrowRight": "cell right", "ArrowLeft": "cell left", "Home": "first cell", "End": "last cell", "Control+Home": "first cell of the grid", "Control+End": "last cell of the grid", "PageDown": "one page down", "PageUp": "one page up", "Space": "select the row", "Control+a": "select all (multi)", "F2": "edit the cell", "Enter": "edit the cell, or call onRow"},
+    "k-vtable-th": {"Enter": "sort", "Space": "sort"},
+    "k-vtable-grip": {"ArrowLeft": "1rem narrower", "ArrowRight": "1rem wider"},
+    "k-vtable-editor": {"Enter": "save", "Escape": "cancel"}
+  },
+  "tokens": {
+    "--k-vtable-h": "height",
+    "--k-vtable-row": "row height",
+    "--k-thead-bg": "header background",
+    "--k-vtable-cols": "column widths, set by JS",
+    "--k-vtable-w": "total width, set by JS",
+    "--k-vtable-n": "row count, set by JS",
+    "--k-vtable-i": "row index, set by JS"
+  },
+  "examples": [
+    {"title": "Full", "js": "kit.vtable([{ key: \"n\", label: \"Name\", editable: true }, { key: \"r\", label: \"Runs\", num: true }], [{ n: \"Ada\", r: 2 }, { n: \"Bob\", r: 7 }], { sortable: true, select: \"multi\", pin: 1 })"}
+  ],
+  "checks": [
+    {"title": "arrows", "steps": [["wait", ".k-vtable-row"], ["press", ".k-vtable-body", "ArrowDown"], ["press", ".k-vtable-body", "ArrowRight"], ["press", ".k-vtable-body", "ArrowUp"], ["press", ".k-vtable-body", "ArrowLeft"], ["press", ".k-vtable-body", "ArrowDown"]], "expect": {".k-vtable-row:nth-child(2) .k-vtable-active": 1, ".k-vtable-row:nth-child(2)@aria-selected": "true"}},
+    {"title": "Home, End and corners", "steps": [["wait", ".k-vtable-row"], ["press", ".k-vtable-body", "End"], ["press", ".k-vtable-body", "Home"], ["press", ".k-vtable-body", "PageDown"], ["press", ".k-vtable-body", "PageUp"], ["press", ".k-vtable-body", "Control+Home"], ["press", ".k-vtable-body", "Control+End"]], "expect": {".k-vtable-row:last-child .k-vtable-cell:last-child.k-vtable-active": 1}},
+    {"title": "Control+a selects all, Space toggles one", "steps": [["wait", ".k-vtable-row"], ["press", ".k-vtable-body", "Control+a"], ["press", ".k-vtable-body", "Space"]], "expect": {".k-vtable-row[aria-selected=\"true\"]": 1}},
+    {"title": "F2 edits, Enter saves", "steps": [["wait", ".k-vtable-row"], ["press", ".k-vtable-body", "ArrowRight"], ["press", ".k-vtable-body", "F2"], ["fill", ".k-vtable-editor", "Cy"], ["press", ".k-vtable-editor", "Enter"]], "expect": {".k-vtable-cell:nth-child(2)@.textContent": "Cy"}},
+    {"title": "Enter edits, Escape cancels", "steps": [["wait", ".k-vtable-row"], ["press", ".k-vtable-body", "ArrowRight"], ["press", ".k-vtable-body", "Enter"], ["fill", ".k-vtable-editor", "Cy"], ["press", ".k-vtable-editor", "Escape"]], "expect": {".k-vtable-cell:nth-child(2)@.textContent": "Ada"}},
+    {"title": "Enter then Space on a header sorts", "steps": [["wait", ".k-vtable-row"], ["press", ".k-vtable-th[aria-sort]", "Enter"], ["press", ".k-vtable-th[aria-sort]", "Space"]], "expect": {".k-vtable-th[aria-sort]@aria-sort": "ascending"}},
+    {"title": "the grip resizes by key and drag", "steps": [["wait", ".k-vtable-row"], ["press", ".k-vtable-grip", "ArrowRight"], ["press", ".k-vtable-grip", "ArrowLeft"], ["drag", ".k-vtable-grip", 20, 0]], "expect": {".k-vtable-grip[data-drag]": 0}}
+  ],
+  "testedBy": ["tests/vtable_test.py", "tests/vtable_grid_test.py"]
+}

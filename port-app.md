@@ -32,7 +32,7 @@ and cloning a site you own or are allowed to clone.
 | Original app | Becomes in dkit | Existing dkit piece |
 |---|---|---|
 | **Look**: colours, fonts, radii, shadows, spacing | `web/css/skin-<app>.css` + `skin-<app>-ctl.css` | `--k-*` tokens, `ui-new-skin` skill |
-| **UI**: DOM and widgets | page built from dkit controls | ~40 controls, `ui-control` skill |
+| **UI**: DOM and widgets | page built from dkit controls | ~80 controls, `ui-control` skill |
 | **Behaviour**: fetch, XHR, WebSocket, IPC | routes (`kit.call`) and events (`kit.on`) | router contract shared by Go, Electron and Tauri hosts |
 
 ## Input modes

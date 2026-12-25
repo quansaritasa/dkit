@@ -1,0 +1,33 @@
+{
+  "control": "check",
+  "source": "html",
+  "about": "Checkbox: a native input, restyled. Set .indeterminate in JS for the mixed state; wrap it in k-choice for a clickable label.",
+  "anatomy": [
+    {"part": "k-check", "role": "checkbox", "required": true}
+  ],
+  "intents": "k-check",
+  "variants": {
+    "k-check-sm": "small",
+    "k-check-lg": "large"
+  },
+  "states": {
+    "k-check": {":checked": "ticked", ":indeterminate": "partly ticked: set .indeterminate in JS", ":disabled": "cannot be changed"}
+  },
+  "events": {
+    "change": {"on": "k-check", "detail": null, "bubbles": true, "doc": "native event"}
+  },
+  "keys": {
+    "k-check": {"Space": "toggle"}
+  },
+  "tokens": {
+    "--k-check-size": "width and height"
+  },
+  "examples": [
+    {"title": "Basic", "html": "<input type=\"checkbox\" class=\"k-check\" aria-label=\"Remember me\">"},
+    {"title": "Checked and disabled", "html": "<input type=\"checkbox\" class=\"k-check k-check-lg k-check-success\" checked disabled aria-label=\"Done\">"}
+  ],
+  "checks": [
+    {"title": "Space toggles", "steps": [["press", ".k-check", "Space"]], "expect": {".k-check:checked": 1}, "fires": {"event": "change"}},
+    {"title": "mixed state", "steps": [["eval", ".k-check", "n.indeterminate = true"]], "expect": {".k-check:indeterminate": 1}}
+  ]
+}

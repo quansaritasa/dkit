@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What the control contract does for you</title>
+<link rel="stylesheet" href="../web/kit.css">
+<style>
+  /* Page layout only; every control comes from kit.css. */
+  html, body { height: auto; overflow: visible }
+  main { padding: var(--k-s-6) clamp(1rem, 5vw, 5rem) }
+  p { margin: 0 }
+  .prose { max-width: 70ch }
+  .demo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--k-s-4); align-items: start }
+  #src { width: 100%; min-height: 15rem; font-family: var(--k-mono); white-space: pre-wrap }
+  #lint { margin: 0; padding: 0; list-style: none }
+  td { vertical-align: top; white-space: normal }
+  @media (max-width: 48em) { .demo { grid-template-columns: minmax(0, 1fr) } }
+</style>
+</head>
+<body>
+<main class="k-stack k-gap-6">
+
+  <header class="k-stack k-gap-3">
+    <h1 class="k-h1">What the control contract does for you</h1>
+    <p class="prose">You write plain HTML. The contract is one small file per control that says which parts it has, in what order, and which keys and events it handles. With that written down, a tool can tell you what is wrong with your page before you run it.</p>
+    <p class="prose k-muted">Status: all 79 contracts are written and tested in a browser. The page checker below is a small demo; the full one, and generated types and docs, are still to come. Details are in <a class="k-link" href="../control-spec.md">control-spec.md</a>.</p>
+  </header>
+
+  <section class="k-stack k-gap-3">
+    <h2 class="k-h2">Try it: break the tabs</h2>
+    <p class="prose">Edit the HTML, or pick a mistake. The checker knows nothing about tabs except the contract below it.</p>
+    <div class="k-row k-wrap" id="cases">
+      <button type="button" class="k-btn k-btn-primary" data-case="good">Correct HTML</button>
+      <button type="button" class="k-btn" data-case="role">Forget the role</button>
+      <button type="button" class="k-btn" data-case="parent">Tab outside the tab list</button>
+      <button type="button" class="k-btn" data-case="variant">Misspell a style</button>
+    </div>
+    <div class="demo">
+      <div class="k-stack">
+        <label class="k-strong" for="src">Your HTML</label>
+        <textarea id="src" class="k-textarea" spellcheck="false"></textarea>
+      </div>
+      <div class="k-stack k-gap-4">
+        <div class="k-stack">
+          <span class="k-strong">Preview (look only)</span>
+          <div class="k-card k-pad-lg" id="preview" inert></div>
+        </div>
+        <div class="k-stack">
+          <span class="k-strong">Checker</span>
+          <ul class="k-stack" id="lint" aria-live="polite"></ul>
+        </div>
+      </div>
+    </div>
+    <details>
+      <summary>Show the part of the contract it reads</summary>
+      <pre class="k-card k-pad-lg k-mono" id="spec" style="overflow: auto"></pre>
+    </details>
+  </section>
+
+  <section class="k-stack k-gap-3">
+    <h2 class="k-h2">What changes in your work</h2>
+    <div class="k-table-wrap">
+      <table class="k-table">
+        <thead><tr><th>When you…</th><th>Today</th><th>With the contract (<span aria-hidden="true">*</span> = still to come)</th></tr></thead>
+        <tbody>
+          <tr><td class="k-strong">Write a page</td><td>Copy markup from the gallery and look for mistakes by eye</td><td>* Write the HTML, and lint names the missing part or wrong order</td></tr>
+          <tr><td class="k-strong">Look up a control</td><td>Read one long line in the reference, then the source</td><td>Open its contract: parts, options, keys, events and examples in one file</td></tr>
+          <tr><td class="k-strong">Change a control</td><td>Update the code, the types and the reference by hand</td><td>Tests fail and name each fact in the contract that is no longer true. * Types and reference regenerate</td></tr>
+          <tr><td class="k-strong">Make a skin</td><td>Search the CSS for the variables a control uses</td><td>Read its list of tokens</td></tr>
+          <tr><td class="k-strong">Ask an agent for help</td><td>It reads the source and guesses the rules</td><td>It reads one short file with the rules in it</td></tr>
+          <tr><td class="k-strong">Port to another UI</td><td>Work out each control's behaviour from its JavaScript</td><td>Translate a written list of parts, keys and events</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="k-stack k-gap-3">
+    <h2 class="k-h2">It has already found a bug</h2>
+    <p class="prose">Writing the combobox contract meant stating what its popup is. The trigger tells screen readers to expect a <code>listbox</code>, but the popup is a <code>menu</code>. No existing file put those two facts side by side. It is fixed now: the popup is a real listbox.</p>
+  </section>
+
+  <section class="k-stack k-gap-3">
+    <h2 class="k-h2">What it costs, and what it won't do</h2>
+    <ul class="prose">
+      <li>Every change to a control now means updating its contract too. The <code>control-spec</code> skill does that.</li>
+      <li>It checks structure, not taste: a valid page can still be badly laid out.</li>
+      <li>Dragging, virtual scrolling and text input for Asian languages still need their own tests.</li>
+      <li>If you only use a few controls and rarely change them, the gain is small. It pays off as more people, agents and ports depend on the kit.</li>
+    </ul>
+  </section>
+</main>
+
+<script>
+// Same shape as tabs in control-spec.md, cut down to what this checker reads.
+const spec = {
+  control: "tabs",
+  source: "html",
+  anatomy: [
+    { part: "k-tabs", role: "tablist", required: true },
+    { part: "k-tab", in: "k-tabs", role: "tab", required: true, many: true },
+  ],
+  variants: ["k-tabs-pills", "k-tabs-boxed"],
+};
+const good = `<div class="k-tabs" role="tablist">
+  <button class="k-tab" role="tab" aria-selected="true">Overview</button>
+  <button class="k-tab" role="tab" aria-selected="false">Activity</button>
+  <button class="k-tab" role="tab" aria-selected="false">Settings</button>
+</div>`;
+const cases = {
+  good,
+  role: good.replace(' role="tablist"', ""),
+  parent: good.replace(/\n  (<button[^\n]*Settings<\/button>)\n<\/div>/, "\n</div>\n$1"),
+  variant: good.replace('"k-tabs"', '"k-tabs k-tabs-pill"'),
+};
+
+function lint(html) {
+  const doc = new DOMParser().parseFromString(html, "text/html"), out = [];
+  const root = "k-" + spec.control;
+  for (const p of spec.anatomy) {
+    const found = [...doc.querySelectorAll("." + p.part)];
+    if (p.required && !p.in && !found.length) out.push(`No .${p.part} found`);
+    for (const n of found) {
+      const name = `.${p.part}` + (p.many ? ` "${n.textContent.trim()}"` : "");
+      if (p.role && n.getAttribute("role") !== p.role) out.push(`${name} needs role="${p.role}"`);
+      if (p.in && !n.parentElement.closest("." + p.in)) out.push(`${name} must be inside .${p.in}`);
+    }
+    if (p.required && p.in) for (const parent of doc.querySelectorAll("." + p.in))
+      if (!parent.querySelector("." + p.part)) out.push(`.${p.in} needs at least one .${p.part}`);
+  }
+  for (const n of doc.querySelectorAll("." + root)) for (const c of n.classList)
+    if (c.startsWith(root + "-") && !spec.variants.includes(c)) out.push(`.${c} is not a style of ${spec.control}. Use ${spec.variants.join(" or ")}`);
+  return out;
+}
+
+const $ = (id) => document.getElementById(id);
+function run() {
+  const errors = lint($("src").value);
+  $("preview").innerHTML = $("src").value;
+  $("lint").replaceChildren(...(errors.length ? errors : ["Matches the contract"]).map((text) => {
+    const li = document.createElement("li");
+    li.className = "k-alert " + (errors.length ? "k-alert-danger" : "k-alert-success");
+    li.textContent = text;
+    return li;
+  }));
+}
+function show(name) {
+  $("src").value = cases[name];
+  document.querySelectorAll("[data-case]").forEach((b) => b.classList.toggle("k-btn-primary", b.dataset.case === name));
+  run();
+}
+$("cases").onclick = (e) => { const b = e.target.closest("[data-case]"); if (b) show(b.dataset.case); };
+$("src").oninput = run;
+$("spec").textContent = JSON.stringify(spec, null, 2);
+document.documentElement.dataset.theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+show("good");
+</script>
+</body>
+</html>

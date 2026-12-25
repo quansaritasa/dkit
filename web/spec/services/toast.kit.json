@@ -1,0 +1,36 @@
+{
+  "control": "toast",
+  "source": "builder",
+  "about": "A short message in a corner; it leaves by itself or on click. danger is announced at once, the rest politely.",
+  "functions": [
+    {"name": "toast", "ts": "export const toast: ToastFn;", "doc": "toast(text, intent, ms); ms 0 stays until clicked. toast.config sets the defaults"}
+  ],
+  "types": [
+    "export type ToastPosition = \"top-left\" | \"top-center\" | \"top-right\" | \"bottom-left\" | \"bottom-center\" | \"bottom-right\";",
+    "export interface ToastFn {\n  (msg: string, intent?: string, ms?: number): HTMLDivElement;\n  config(opts?: { position?: ToastPosition; ms?: number }): { position: ToastPosition; ms: number };\n}"
+  ],
+  "anatomy": [
+    {"part": "k-toasts", "role": "status", "required": true, "doc": "one stack per page"},
+    {"part": "k-toast", "role": ["status", "alert"], "in": "k-toasts", "many": true}
+  ],
+  "intents": "k-toast",
+  "variants": {
+    "k-toast-out": "leaving"
+  },
+  "states": {
+    "k-toasts": {"data-pos": "corner, such as bottom-right"}
+  },
+  "keys": {
+    "k-toast": {"Enter": "dismiss", "Space": "dismiss"}
+  },
+  "examples": [
+    {"title": "Info", "js": "kit.toast(\"Saved\", \"success\", 0)"},
+    {"title": "Danger", "js": "kit.toast(\"Failed\", \"danger\", 0)"}
+  ],
+  "checks": [
+    {"title": "Enter dismisses", "steps": [["press", ".k-toast", "Enter"]], "expect": {".k-toast": 0}},
+    {"title": "Space dismisses", "steps": [["press", ".k-toast", "Space"]], "expect": {".k-toast": 0}},
+    {"title": "danger is an alert", "example": 1, "expect": {".k-toast@role": "alert"}}
+  ],
+  "testedBy": ["tests/toast_layer_test.py"]
+}

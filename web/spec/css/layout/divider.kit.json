@@ -1,0 +1,15 @@
+{
+  "control": "divider",
+  "source": "html",
+  "about": "A hairline, with optional text in the middle.",
+  "anatomy": [
+    {"part": "k-divider", "required": true}
+  ],
+  "variants": {
+    "k-divider-vertical": "stands between items of a row"
+  },
+  "examples": [
+    {"title": "With text", "html": "<div class=\"k-divider\">or</div>"},
+    {"title": "Vertical", "html": "<div class=\"k-row\"><span>A</span><span class=\"k-divider k-divider-vertical\" aria-hidden=\"true\"></span><span>B</span></div>"}
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "control": "chat",
+  "source": "builder",
+  "about": "AI chat box: message list, tool lines, approval cards and a composer. The app supplies the backend.",
+  "functions": [
+    {"name": "chatbox", "ts": "export function chatbox(node: Element, opts?: { backend?: ChatBackend; mode?: string; args?: unknown | ((mode: string) => unknown); placeholder?: string; empty?: string; onLink?: (href: string) => void }): { show(next?: { mode?: string; args?: unknown }): Promise<void> | void; destroy(): void };", "doc": "fills the node; returns { show, destroy }"},
+    {"name": "chatBackend", "ts": "export const chatBackend: ChatBackend;", "doc": "the default backend: the routes of kit.BindChat"}
+  ],
+  "types": [
+    "export interface ChatBackend {\n  modes(): Promise<{ id: string; label: string; prompt?: string; default?: string; custom?: string }[]>;\n  open(mode: string, args: unknown): Promise<{ thread: string; rows?: Record<string, unknown>[]; busy?: boolean }>;\n  send(mode: string, args: unknown, text: string): Promise<unknown>;\n  stop(thread: string): Promise<unknown>;\n  approve(thread: string, request: string, allow: boolean): Promise<unknown>;\n  reset(mode: string, args: unknown): Promise<unknown>;\n  setPrompt(mode: string, prompt: string): Promise<{ id: string; label: string; prompt?: string; default?: string; custom?: string }[]>;\n  subscribe(cb: (ev: Record<string, unknown>) => void): () => void;\n}"
+  ],
+  "uses": ["btn", "textarea", "bubble", "card", "empty", "dialog", "win"],
+  "anatomy": [
+    {"part": "k-chat", "required": true},
+    {"part": "k-chat-head", "in": "k-chat", "order": 1, "required": true, "doc": "modes, system prompt, new chat"},
+    {"part": "k-chat-log", "role": "log", "in": "k-chat", "order": 2, "required": true},
+    {"part": "k-chat-empty", "with": ["k-empty"], "in": "k-chat-log", "when": "no messages"},
+    {"part": "k-chat-user", "with": ["k-bubble"], "in": "k-chat-log", "many": true},
+    {"part": "k-chat-bot", "in": "k-chat-log", "many": true},
+    {"part": "k-chat-tool", "in": "k-chat-log", "many": true},
+    {"part": "k-chat-approval", "with": ["k-card"], "role": "group", "in": "k-chat-log", "many": true},
+    {"part": "k-chat-cmd", "in": "k-chat-approval", "required": true},
+    {"part": "k-chat-composer", "in": "k-chat", "order": 3, "required": true},
+    {"part": "k-chat-input", "with": ["k-textarea"], "role": "textbox", "in": "k-chat-composer", "required": true},
+    {"part": "k-chat-prompt", "with": ["k-textarea"], "role": "textbox", "when": "system prompt open", "portal": true}
+  ],
+  "variants": {
+    "k-chat-failed": "a tool line that failed"
+  },
+  "props": {
+    "backend": {"doc": "default is kit.chatBackend"},
+    "mode": {"doc": "first mode id; default is the backend's first"},
+    "args": {"doc": "sent with each call; a function gets the mode; a string says why chat is off"},
+    "placeholder": {"doc": "composer hint"},
+    "empty": {"doc": "text for an empty chat"},
+    "onLink": {"doc": "called with a link's address; default opens it"}
+  },
+  "states": {
+    "k-chat-log": {"aria-busy": "true while a reply streams"}
+  },
+  "keys": {
+    "k-chat-input": {"Enter": "send", "Shift+Enter": "new line"}
+  },
+  "examples": [
+    {"title": "With messages", "js": "kit.chatbox(box, { backend: ({ modes: async () => [{ id: \"ask\", label: \"Ask\", prompt: \"Hi\" }], open: async () => ({ thread: \"t\", rows: [{ role: \"user\", text: \"Test it\" }, { role: \"tool\", id: \"1\", name: \"Read\", text: \"a.go\" }, { role: \"bot\", text: \"Done\" }, { role: \"approval\", name: \"Bash\", text: \"go test\", request: \"r\" }] }), send: async () => { emit({ kind: \"tool_end\", thread: \"t\", id: \"1\", failed: true }); emit({ kind: \"done\", thread: \"t\" }); }, stop: async () => {}, approve: async () => {}, reset: async () => {}, setPrompt: async () => [], subscribe: (f) => { window.emit = f; return () => {}; } }) })"},
+    {"title": "Empty", "js": "kit.chatbox(box, { backend: { ...({ modes: async () => [{ id: \"ask\", label: \"Ask\", prompt: \"Hi\" }], open: async () => ({ thread: \"t\", rows: [{ role: \"user\", text: \"Test it\" }, { role: \"tool\", id: \"1\", name: \"Read\", text: \"a.go\" }, { role: \"bot\", text: \"Done\" }, { role: \"approval\", name: \"Bash\", text: \"go test\", request: \"r\" }] }), send: async () => { emit({ kind: \"tool_end\", thread: \"t\", id: \"1\", failed: true }); emit({ kind: \"done\", thread: \"t\" }); }, stop: async () => {}, approve: async () => {}, reset: async () => {}, setPrompt: async () => [], subscribe: (f) => { window.emit = f; return () => {}; } }), open: async () => ({ thread: \"t\" }) } })"},
+    {"title": "Streaming", "js": "kit.chatbox(box, { backend: { ...({ modes: async () => [{ id: \"ask\", label: \"Ask\", prompt: \"Hi\" }], open: async () => ({ thread: \"t\", rows: [{ role: \"user\", text: \"Test it\" }, { role: \"tool\", id: \"1\", name: \"Read\", text: \"a.go\" }, { role: \"bot\", text: \"Done\" }, { role: \"approval\", name: \"Bash\", text: \"go test\", request: \"r\" }] }), send: async () => { emit({ kind: \"tool_end\", thread: \"t\", id: \"1\", failed: true }); emit({ kind: \"done\", thread: \"t\" }); }, stop: async () => {}, approve: async () => {}, reset: async () => {}, setPrompt: async () => [], subscribe: (f) => { window.emit = f; return () => {}; } }), send: async () => emit({ kind: \"delta\", thread: \"t\", text: \"On it\" }) } })"}
+  ],
+  "checks": [
+    {"title": "Enter sends", "steps": [["wait", ".k-chat-approval"], ["fill", ".k-chat-input", "Go"], ["press", ".k-chat-input", "Enter"]], "expect": {".k-chat-user": 2, ".k-chat-input@.value": "", ".k-chat-failed": 1}},
+    {"title": "Shift+Enter adds a line", "steps": [["wait", ".k-chat-approval"], ["fill", ".k-chat-input", "Go"], ["press", ".k-chat-input", "Shift+Enter"]], "expect": {".k-chat-input@.value": "Go\n"}},
+    {"title": "the prompt editor opens", "steps": [["wait", ".k-chat-approval"], ["click", "[aria-label=\"System prompt\"]"], ["wait", ".k-chat-prompt"]], "expect": {".k-chat-prompt@.value": "Hi"}},
+    {"title": "a streaming reply marks the log busy", "example": 2, "steps": [["wait", ".k-chat-approval"], ["fill", ".k-chat-input", "Go"], ["press", ".k-chat-input", "Enter"]], "expect": {".k-chat-log@aria-busy": "true"}},
+    {"title": "nothing yet", "example": 1, "steps": [["wait", ".k-chat-input:enabled"]], "expect": {".k-chat-empty": 1}}
+  ],
+  "testedBy": ["tests/chatbox_test.py"]
+}

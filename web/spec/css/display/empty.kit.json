@@ -1,0 +1,12 @@
+{
+  "control": "empty",
+  "source": "html",
+  "about": "What a list shows when it has no rows.",
+  "anatomy": [
+    {"part": "k-empty", "required": true},
+    {"part": "k-empty-title", "in": "k-empty"}
+  ],
+  "examples": [
+    {"title": "Basic", "html": "<div class=\"k-empty\"><div class=\"k-empty-title\">No runs yet</div>Start one to see it here.</div>"}
+  ]
+}

@@ -35,9 +35,9 @@ function picker(kind, multiple, { options = [], value = null, search = true, pla
     if (closeIfOpenOn(trigger, true)) return;
     const items = opts.map((o) => ({ ...o, checked: multiple ? current.includes(o.value) : o.value === current }));
     if (multiple) {
-      await menu(trigger, items, { search, keepOpen: true, onPick: (v, it) => set(it.checked ? [...current, v] : current.filter((c) => c !== v)) });
+      await menu(trigger, items, { search, listbox: "multi", keepOpen: true, onPick: (v, it) => set(it.checked ? [...current, v] : current.filter((c) => c !== v)) });
     } else {
-      const v = await menu(trigger, items, { search });
+      const v = await menu(trigger, items, { search, listbox: true });
       if (v != null) set(v);
     }
   };

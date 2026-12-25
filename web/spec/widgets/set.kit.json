@@ -1,0 +1,64 @@
+{
+  "control": "set",
+  "source": "builder",
+  "about": "Settings window: a search box over all settings, a list of sections, and the open section. Rows put text left and the control right.",
+  "functions": [
+    {"name": "settings", "ts": "export function settings(opts?: { title?: string; sections?: SettingsSection[]; user?: { name: string; email?: string; src?: string; section?: string }; active?: string; onUser?: (e: MouseEvent) => void; modal?: boolean; onClose?: () => void; focusInput?: boolean }): WinHandle & { show(id: string): void };", "doc": "opens the window; returns the kit.win handle plus show(id)"},
+    {"name": "settingsGroup", "ts": "export function settingsGroup(title: string, ...rows: Child[]): HTMLElement;", "doc": "a titled card of rows"},
+    {"name": "settingsRow", "ts": "export function settingsRow(title: string, desc?: string | null, control?: Child): HTMLDivElement;", "doc": "title, description, control"}
+  ],
+  "types": [
+    "export interface SettingsSection {\n  id: string;\n  label: string;\n  group?: string;\n  title?: string;\n  desc?: string;\n  render?: () => Child;\n  destroy?: () => void;\n}"
+  ],
+  "uses": ["win", "sidenav", "card", "btn", "input", "avatar"],
+  "anatomy": [
+    {"part": "k-win-set", "with": ["k-win-body"], "required": true},
+    {"part": "k-win-search", "in": "k-win-set", "order": 1, "required": true},
+    {"part": "k-win-set-main", "in": "k-win-set", "order": 2, "required": true},
+    {"part": "k-win-nav", "role": "navigation", "in": "k-win-set-main", "order": 1, "required": true},
+    {"part": "k-win-nav-list", "with": ["k-sidenav"], "in": "k-win-nav", "required": true},
+    {"part": "k-win-nav-title", "in": "k-win-nav-list", "many": true, "when": "section has a group"},
+    {"part": "k-win-nav-foot", "in": "k-win-nav", "when": "user"},
+    {"part": "k-win-user", "role": "button", "in": "k-win-nav-foot", "when": "user"},
+    {"part": "k-win-user-text", "in": "k-win-user"},
+    {"part": "k-win-user-name", "in": "k-win-user-text"},
+    {"part": "k-win-user-sub", "in": "k-win-user-text", "when": "email"},
+    {"part": "k-win-pane", "in": "k-win-set-main", "order": 2, "required": true},
+    {"part": "k-set-group", "in": "k-win-pane", "many": true},
+    {"part": "k-set-card", "with": ["k-card"], "in": "k-set-group"},
+    {"part": "k-set-row", "in": "k-set-card", "many": true},
+    {"part": "k-set-text", "in": "k-set-row", "required": true},
+    {"part": "k-set-title", "in": "k-set-text", "required": true},
+    {"part": "k-set-desc", "in": "k-set-text", "when": "desc"},
+    {"part": "k-set-control", "in": "k-set-row", "when": "control"},
+    {"part": "k-set-line", "in": "k-set-card", "many": true, "doc": "one-line row the app writes itself"},
+    {"part": "k-set-hit", "in": "k-win-pane", "many": true, "when": "searching"},
+    {"part": "k-set-hit-head", "in": "k-set-hit", "when": "searching"},
+    {"part": "k-set-none", "in": "k-win-pane", "when": "searching"}
+  ],
+  "props": {
+    "title": {"default": "Settings", "doc": "window title"},
+    "sections": {"default": [], "doc": "id, label, group, title, desc, render, destroy"},
+    "user": {"doc": "button at the bottom: name, email, src, section"},
+    "active": {"doc": "section to open first"},
+    "onUser": {"doc": "called when the user button has no section"},
+    "modal": {"default": true, "doc": "dims the page"},
+    "onClose": {"doc": "called after it closes"},
+    "focusInput": {"default": false, "doc": "focus the search box"}
+  },
+  "states": {
+    "k-win-user": {"aria-current": "page: the user's section is open"}
+  },
+  "keys": {
+    "document": {"ControlOrMeta+f": "go to the search box"}
+  },
+  "examples": [
+    {"title": "Basic", "js": "kit.settings({ sections: [{ id: \"g\", label: \"General\", group: \"App\", render: () => kit.settingsGroup(\"Mail\", kit.settingsRow(\"Emails\", \"Product news\", kit.btn(\"\", null, \"Edit\"))) }, { id: \"a\", label: \"About\", render: () => kit.settingsGroup(\"Build\", kit.el(\"div\", { className: \"k-set-line\" }, \"Version\")) }], user: { name: \"Ada\", email: \"ada@example.com\", section: \"a\" } })"}
+  ],
+  "checks": [
+    {"title": "Mod+F goes to the search box", "steps": [["press", null, "ControlOrMeta+f"]], "expect": {".k-win-search input:focus": 1}},
+    {"title": "search hides what does not match", "steps": [["fill", ".k-win-search input", "emails"], ["wait", ".k-set-hit"]], "expect": {".k-set-hit:not([hidden])": 1}},
+    {"title": "the user button opens its section", "steps": [["click", ".k-win-user"]], "expect": {".k-win-user@aria-current": "page", ".k-set-line": 1}}
+  ],
+  "testedBy": ["tests/settingssearch_test.py"]
+}

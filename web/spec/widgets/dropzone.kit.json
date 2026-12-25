@@ -1,0 +1,34 @@
+{
+  "control": "dropzone",
+  "source": "builder",
+  "about": "Lets a composer take files by drag, paste or picker, and shows them as thumbnails. Files that break accept, max or maxBytes are refused with a toast.",
+  "functions": [
+    {"name": "dropzone", "ts": "export function dropzone(target: Element, opts?: { accept?: string; max?: number; maxBytes?: number; onChange?: (files: File[]) => void }): { files(): File[]; open(): void; clear(): void; destroy(): void };", "doc": "returns { files, open, clear, destroy }"}
+  ],
+  "uses": ["btn"],
+  "anatomy": [
+    {"part": "k-dropzone", "required": true, "doc": "the strip, added to the target"},
+    {"part": "k-dropzone-thumb", "in": "k-dropzone", "many": true},
+    {"part": "k-dropzone-name", "in": "k-dropzone-thumb", "when": "not an image"},
+    {"part": "k-dropzone-remove", "with": ["k-btn"], "role": "button", "in": "k-dropzone-thumb", "required": true}
+  ],
+  "variants": {
+    "k-dropzone-over": "on the target while files are dragged over it"
+  },
+  "props": {
+    "accept": {"default": "", "doc": "as on a file input: \"image/*,.pdf\""},
+    "max": {"doc": "most files"},
+    "maxBytes": {"doc": "largest file"},
+    "onChange": {"doc": "called with the files"}
+  },
+  "tokens": {
+    "--k-thumb": "thumbnail size"
+  },
+  "examples": [
+    {"title": "With a file", "js": "(() => { const d = kit.dropzone(box); const t = new DataTransfer(); t.items.add(new File([\"x\"], \"a.txt\")); box.dispatchEvent(new DragEvent(\"drop\", { dataTransfer: t })); })()"}
+  ],
+  "checks": [
+    {"title": "remove takes the file away", "steps": [["click", ".k-dropzone-remove"]], "expect": {".k-dropzone-thumb": 0, ".k-dropzone[hidden]": 1}}
+  ],
+  "testedBy": ["tests/dropzone_test.py"]
+}

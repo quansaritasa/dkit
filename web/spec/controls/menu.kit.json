@@ -1,0 +1,68 @@
+{
+  "control": "menu",
+  "source": "builder",
+  "about": "Popup list of actions: under a button (dropdown), at the pointer (contextMenu) or anywhere (menu). Typing a letter jumps to the next item that starts with it.",
+  "functions": [
+    {"name": "menu", "ts": "export function menu<T = unknown>(anchor: Element | { x: number; y: number }, items: MenuEntry<T>[], opts?: MenuOptions<T>): Promise<T | null>;", "doc": "opens at an element or a point; resolves to the value, or null when dismissed"},
+    {"name": "dropdown", "ts": "export function dropdown<T = unknown, E extends HTMLElement = HTMLElement>(button: E, items: MenuEntry<T>[] | (() => MenuEntry<T>[]), onSelect?: (value: T) => void, opts?: MenuOptions<T>): E & { destroy(): void };", "doc": "opens the menu when the button is clicked or gets ArrowDown"},
+    {"name": "contextMenu", "ts": "export function contextMenu<T = unknown, E extends HTMLElement = HTMLElement>(target: E, items: MenuEntry<T>[] | ((e: MouseEvent) => MenuEntry<T>[]), onSelect?: (value: T, e: MouseEvent) => void, opts?: Omit<MenuOptions<T>, \"title\"> & { title?: string | Node | ((e: MouseEvent) => string | Node) }): E & { destroy(): void };", "doc": "opens the menu at the pointer on right-click"}
+  ],
+  "types": [
+    "export type MenuEntry<T = unknown> =\n  | { sep: true }\n  | { title: string }\n  | { label: string; value?: T; icon?: string; hint?: string; badge?: string; more?: boolean; feature?: boolean; danger?: boolean; disabled?: boolean; checked?: boolean; sub?: MenuEntry<T>[] };",
+    "export interface MenuOptions<T = unknown> {\n  align?: \"start\" | \"end\" | \"side\";\n  search?: boolean;\n  keepOpen?: boolean;\n  minWidth?: number;\n  title?: string | Node;\n  onPick?: (value: T, item: MenuEntry<T>) => void;\n}"
+  ],
+  "uses": ["btn", "input"],
+  "anatomy": [
+    {"part": "k-menu", "required": true},
+    {"part": "k-menu-head", "in": "k-menu", "order": 1, "when": "title"},
+    {"part": "k-menu-search", "with": ["k-input"], "role": ["searchbox", "combobox"], "in": "k-menu", "order": 2, "when": "search"},
+    {"part": "k-menu-title", "in": "k-menu", "many": true, "doc": "group name, an item { title }"},
+    {"part": "k-menu-sep", "role": "separator", "in": "k-menu", "many": true, "doc": "an item { sep: true }"},
+    {"part": "k-menu-item", "role": ["menuitem", "menuitemcheckbox", "option"], "in": "k-menu", "many": true},
+    {"part": "k-menu-badge", "in": "k-menu-item", "when": "badge"},
+    {"part": "k-menu-hint", "in": "k-menu-item", "when": "hint"},
+    {"part": "k-menu-more", "in": "k-menu-item", "when": "sub or more"},
+    {"part": "k-menu-empty", "in": "k-menu", "when": "no item matches the search"}
+  ],
+  "variants": {
+    "k-menu-item-danger": "red",
+    "k-menu-item-feature": "highlighted"
+  },
+  "props": {
+    "align": {"default": "start", "doc": "start, end, or side (a submenu)"},
+    "search": {"default": false, "doc": "search box on top"},
+    "keepOpen": {"default": false, "doc": "stay open after a pick; picking flips checked"},
+    "minWidth": {"doc": "px"},
+    "title": {"doc": "read-only header"},
+    "onPick": {"doc": "called with the value and the item on each pick"}
+  },
+  "states": {
+    "k-menu": {"aria-activedescendant": "id of the active item"},
+    "k-menu-item": {"data-active": "the active item", "aria-checked": "ticked", "aria-selected": "true: chosen, in the listbox of combobox, combochip and select", "aria-disabled": "true: cannot be picked", "aria-haspopup": "menu: opens a submenu"}
+  },
+  "keys": {
+    "k-menu": {"ArrowDown": "next item", "ArrowUp": "previous item", "Home": "first item", "End": "last item", "Enter": "pick", "Space": "pick", "ArrowRight": "open the submenu", "ArrowLeft": "close the submenu", "Escape": "close, focus the button", "Tab": "close"}
+  },
+  "tokens": {
+    "--k-menu-fs": "text size",
+    "--k-menu-item-h": "row height",
+    "--k-menu-icon": "icon size",
+    "--k-menu-min-w": "smallest width"
+  },
+  "examples": [
+    {"title": "Dropdown", "js": "(box.append(kit.dropdown(kit.btn(\"\", null, \"File\"), [{ title: \"File\" }, { label: \"Open\", value: \"open\", icon: \"folder\", hint: \"Ctrl+O\" }, { sep: true }, { label: \"Plan\", badge: \"New\", feature: true, sub: [{ label: \"Pro\", value: \"pro\" }] }, { label: \"Delete\", value: \"del\", danger: true }, { label: \"Locked\", disabled: true }])), box.firstChild.click())"},
+    {"title": "Checked, with search", "js": "(box.append(kit.btn(\"\", null, \"Show\")), kit.menu(box.firstChild, [{ label: \"Name\", value: 1, checked: true }, { label: \"Size\", value: 2, checked: false }], { search: true, title: \"Columns\", keepOpen: true }))"},
+    {"title": "As a listbox (internal: combobox, combochip, select)", "js": "(box.append(kit.btn(\"\", null, \"City\")), kit.menu(box.firstChild, [{ label: \"Hue\", value: 1, checked: true }], { listbox: true }))"}
+  ],
+  "checks": [
+    {"title": "arrows move the active item", "steps": [["press", null, "ArrowDown"], ["press", null, "ArrowUp"]], "expect": {"[data-active]@.textContent": "OpenCtrl+O"}},
+    {"title": "Home and End", "steps": [["press", null, "End"], ["press", null, "Home"]], "expect": {"[data-active]@.textContent": "OpenCtrl+O"}},
+    {"title": "Enter picks and closes", "steps": [["press", null, "Enter"]], "expect": {".k-menu": 0, "#box .k-btn:focus": 1}},
+    {"title": "Space picks and closes", "steps": [["press", null, "Space"]], "expect": {".k-menu": 0}},
+    {"title": "ArrowRight and ArrowLeft drive the submenu", "steps": [["press", null, "ArrowDown"], ["press", null, "ArrowRight"], ["wait", "[data-k-sub]"], ["press", null, "ArrowLeft"]], "expect": {".k-menu": 1}},
+    {"title": "Escape closes and gives focus back", "steps": [["press", null, "Escape"]], "expect": {".k-menu": 0, "#box .k-btn:focus": 1}},
+    {"title": "Tab closes", "steps": [["press", null, "Tab"]], "expect": {".k-menu": 0}},
+    {"title": "search with no match", "example": 1, "steps": [["fill", ".k-menu-search", "zzz"]], "expect": {".k-menu-empty": 1, ".k-menu-item": 0}},
+    {"title": "as a listbox", "example": 2, "steps": [["wait", ".k-menu-item[aria-selected]"]], "expect": {".k-menu [role=\"listbox\"]": 1}}
+  ]
+}

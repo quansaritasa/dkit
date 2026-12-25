@@ -1,0 +1,42 @@
+{
+  "control": "select",
+  "source": "html",
+  "about": "Native select whose list is a k-menu. The select stays the source of truth; touch devices keep the native picker.",
+  "uses": ["menu"],
+  "anatomy": [
+    {"part": "k-select", "role": ["combobox", "listbox"], "required": true},
+    {"part": "k-menu", "when": "open", "from": "menu", "portal": true},
+    {"part": "k-menu-item", "role": "option", "in": "k-menu", "many": true, "from": "menu"}
+  ],
+  "variants": {
+    "k-select-sm": "small",
+    "k-select-lg": "large"
+  },
+  "states": {
+    "k-select": {"aria-expanded": "true while the list is open", "aria-invalid": "true: red frame", ":disabled": "off", "multiple": "native list box, no k-menu"},
+    "k-menu-item": {"aria-selected": "true: the current option"}
+  },
+  "events": {
+    "input": {"on": "k-select", "detail": null, "bubbles": true},
+    "change": {"on": "k-select", "detail": null, "bubbles": true}
+  },
+  "keys": {
+    "k-select": {"ArrowDown": "open", "ArrowUp": "open", "Enter": "open", "Space": "open"},
+    "k-menu": {"ArrowDown": "next option", "Enter": "pick", "Escape": "close, focus the select"}
+  },
+  "tokens": {
+    "--k-input-h": "height",
+    "--k-input-radius": "corner radius"
+  },
+  "examples": [
+    {"title": "Basic", "html": "<select class=\"k-select\" aria-label=\"Theme\"><option>Light</option><option>Dark</option></select>"},
+    {"title": "Invalid and disabled", "html": "<select class=\"k-select k-select-sm\" aria-invalid=\"true\" aria-label=\"A\"><option>A</option></select><select class=\"k-select\" disabled aria-label=\"B\"><option>B</option></select>"},
+    {"title": "Multiple", "html": "<select class=\"k-select\" multiple aria-label=\"C\"><option>C</option></select>"}
+  ],
+  "checks": [
+    {"title": "ArrowDown opens, Enter picks", "steps": [["press", ".k-select", "ArrowDown"], ["wait", ".k-menu"], ["press", null, "ArrowDown"], ["press", null, "Enter"]], "expect": {".k-select@.value": "Dark"}, "fires": {"event": "change"}},
+    {"title": "ArrowUp opens, Escape keeps the value", "steps": [["press", ".k-select", "ArrowUp"], ["wait", ".k-menu [role=\"listbox\"]"], ["press", null, "Escape"]], "expect": {".k-menu": 0, ".k-select@.value": "Light"}},
+    {"title": "Enter opens", "steps": [["press", ".k-select", "Enter"]], "expect": {".k-menu": 1}},
+    {"title": "Space opens", "steps": [["press", ".k-select", "Space"], ["press", null, "ArrowDown"], ["press", null, "Enter"]], "fires": {"event": "input"}}
+  ]
+}

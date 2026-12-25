@@ -1,0 +1,11 @@
+{
+  "control": "skeleton",
+  "source": "html",
+  "about": "A shimmering placeholder while content loads. Size it with width and height.",
+  "anatomy": [
+    {"part": "k-skeleton", "required": true}
+  ],
+  "examples": [
+    {"title": "Basic", "html": "<div class=\"k-skeleton\" style=\"width:10rem;height:.875rem\" aria-hidden=\"true\"></div>"}
+  ]
+}

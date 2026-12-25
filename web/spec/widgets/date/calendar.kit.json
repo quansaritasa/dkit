@@ -1,0 +1,62 @@
+{
+  "control": "calendar",
+  "source": "builder",
+  "about": "Month grid; the title opens months, then years. Values are ISO days such as 2026-12-25. With range, the first click sets the start and the second the end.",
+  "functions": [
+    {"name": "calendar", "ts": "export function calendar(opts?: CalendarOptions): HTMLDivElement & { value: string | [string, string | null] | null };", "doc": "builds it; .value is a day, [from, to] or null"}
+  ],
+  "types": [
+    "export type DateDisabledRule = string | [string | null, string | null] | ((iso: string) => boolean);",
+    "export interface CalendarOptions {\n  value?: string | [string, string] | null;\n  range?: boolean;\n  min?: string;\n  max?: string;\n  disabled?: DateDisabledRule | DateDisabledRule[];\n  firstDay?: number;\n  locale?: string;\n  className?: string;\n  onChange?: (value: string | [string, string | null] | null) => void;\n}"
+  ],
+  "uses": ["btn"],
+  "anatomy": [
+    {"part": "k-calendar", "required": true},
+    {"part": "k-calendar-head", "in": "k-calendar", "order": 1, "required": true},
+    {"part": "k-calendar-nav", "in": "k-calendar-head", "required": true},
+    {"part": "k-calendar-title", "role": "button", "in": "k-calendar-nav", "required": true},
+    {"part": "k-calendar-grid", "in": "k-calendar", "order": 2, "required": true},
+    {"part": "k-calendar-wd", "in": "k-calendar-grid", "many": true},
+    {"part": "k-calendar-days", "role": "grid", "in": "k-calendar-grid", "required": true},
+    {"part": "k-calendar-cells", "role": "grid", "in": "k-calendar", "order": 3, "required": true, "doc": "months or years"},
+    {"part": "k-calendar-row", "role": "row", "in": "k-calendar", "many": true},
+    {"part": "k-calendar-day", "role": "gridcell", "in": "k-calendar-row", "many": true}
+  ],
+  "props": {
+    "value": {"default": null, "doc": "ISO day, or [from, to] with range"},
+    "range": {"default": false, "doc": "pick two days"},
+    "min": {"default": "", "doc": "first ISO day allowed"},
+    "max": {"default": "", "doc": "last ISO day allowed"},
+    "disabled": {"default": [], "doc": "ISO day, [from, to], a function, or a list of those"},
+    "firstDay": {"default": 1, "doc": "0 Sunday, 1 Monday"},
+    "locale": {"doc": "language tag for names"},
+    "className": {"default": "", "doc": "extra classes"},
+    "onChange": {"doc": "called with the new value"}
+  },
+  "states": {
+    "k-calendar-day": {"aria-selected": "true: chosen", "aria-current": "date: today", "aria-disabled": "true: cannot be picked", "data-in": "inside the range", "data-out": "belongs to the next or previous month"},
+    "k-calendar-title": {":disabled": "the years view: no level above"}
+  },
+  "events": {
+    "change": {"on": "k-calendar", "detail": null, "bubbles": true, "doc": "read .value; with range, after the second pick"}
+  },
+  "keys": {
+    "k-calendar-days": {"ArrowLeft": "day before", "ArrowRight": "day after", "ArrowUp": "week before", "ArrowDown": "week after", "PageUp": "month before", "PageDown": "month after", "Home": "start of the week", "End": "end of the week", "Enter": "pick", "Space": "pick"},
+    "k-calendar-cells": {"ArrowLeft": "cell before", "ArrowRight": "cell after", "ArrowUp": "row up", "ArrowDown": "row down", "PageUp": "year (or 12 years) before", "PageDown": "year (or 12 years) after"}
+  },
+  "tokens": {
+    "--k-cal-cell": "day size",
+    "--k-calendar-title-fs": "title text size"
+  },
+  "examples": [
+    {"title": "One day", "js": "kit.calendar({ value: \"2026-12-10\", disabled: \"2026-12-24\" })"},
+    {"title": "Range", "js": "kit.calendar({ range: true, value: [\"2026-12-07\", \"2026-12-11\"] })"}
+  ],
+  "checks": [
+    {"title": "arrows, then Enter picks", "steps": [["press", ".k-calendar-day[tabindex=\"0\"]", "ArrowRight"], ["press", null, "ArrowDown"], ["press", null, "ArrowLeft"], ["press", null, "ArrowUp"], ["press", null, "ArrowRight"], ["press", null, "Enter"]], "expect": {".k-calendar@.value": "2026-12-11"}, "fires": {"event": "change"}},
+    {"title": "End, Home, then Space picks Monday", "steps": [["press", ".k-calendar-day[tabindex=\"0\"]", "End"], ["press", null, "Home"], ["press", null, "Space"]], "expect": {".k-calendar@.value": "2026-12-07"}},
+    {"title": "PageDown, PageUp", "steps": [["press", ".k-calendar-day[tabindex=\"0\"]", "PageDown"], ["press", null, "PageUp"]], "expect": {".k-calendar-day:focus@data-date": "2026-12-10"}},
+    {"title": "months view keys", "steps": [["click", ".k-calendar-title"], ["press", null, "ArrowLeft"], ["press", null, "ArrowRight"], ["press", null, "ArrowUp"], ["press", null, "ArrowDown"], ["press", null, "PageUp"], ["press", null, "PageDown"]], "expect": {".k-calendar-title@.textContent": "2026"}},
+    {"title": "two title clicks reach the years", "steps": [["click", ".k-calendar-title"], ["click", ".k-calendar-title"]], "expect": {".k-calendar-title:disabled": 1}}
+  ]
+}

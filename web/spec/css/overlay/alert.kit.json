@@ -1,0 +1,14 @@
+{
+  "control": "alert",
+  "source": "html",
+  "about": "An inline message. With no intent it is an error. Add role=\"alert\" when it appears after the page has loaded.",
+  "anatomy": [
+    {"part": "k-alert", "required": true},
+    {"part": "button", "in": "k-alert", "when": "dismissible", "doc": "the app removes the alert"}
+  ],
+  "intents": "k-alert",
+  "examples": [
+    {"title": "Error", "html": "<div class=\"k-alert\" role=\"alert\">Could not save<button type=\"button\" aria-label=\"Dismiss\">×</button></div>"},
+    {"title": "Info", "html": "<div class=\"k-alert k-alert-info\">Saved on this device only</div>"}
+  ]
+}

@@ -262,12 +262,19 @@ export interface TreeNode {
 }
 export interface TreeElement extends HTMLDivElement {
   setNodes(nodes: TreeNode[]): void;
-  select(id: string): void;
+  select(id: string, reveal?: boolean): void;
   expand(id: string): Promise<void> | false;
   collapse(id: string): Promise<void> | false;
   destroy(): void;
 }
-export function tree(nodes: TreeNode[], opts?: { selected?: string | null; expanded?: string[]; load?: (node: TreeNode) => Promise<TreeNode[]>; onSelect?: (node: TreeNode, rowEl: Element | null) => void; onError?: (err: unknown, node: TreeNode) => void; actions?: (node: TreeNode) => Element[]; toggleOnClick?: boolean; icons?: boolean; row?: HTMLTemplateElement; overscan?: number; label?: string }): TreeElement;
+export function tree(nodes: TreeNode[], opts?: { selected?: string | null; expanded?: string[]; load?: (node: TreeNode) => Promise<TreeNode[]>; onSelect?: (node: TreeNode, rowEl: Element | null) => void; onError?: (err: unknown, node: TreeNode) => void; actions?: (node: TreeNode) => Element[]; toggleOnClick?: boolean; icons?: boolean | "emoji"; reveal?: boolean; row?: HTMLTemplateElement; overscan?: number; label?: string }): TreeElement;
+export type FileKind = "txt" | "md" | "code" | "csv" | "docx" | "pdf" | "epub" | "image" | "video" | "audio" | "zip" | "other";
+export const FILE_GLYPHS: Readonly<Record<FileKind, string>>;
+export function fileGlyphKind(name: string): FileKind;
+export function kindGlyph(kind: string): string;
+export function fileGlyph(name: string): string;
+export function folderGlyph(empty?: boolean): string;
+export function hasFiles(node: TreeNode): boolean;
 
 export interface DecisionNode {
   label?: string;

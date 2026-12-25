@@ -1,6 +1,7 @@
-# Control spec: one file per control, everything else generated
+# Control spec: one proven contract per control
 
-Status: **design, not built**. Pilot on one control (`combobox`) before writing the rest.
+Status: **all 79 contracts are written and tested.** Not built yet: generated types and docs, `dkit lint`, the
+gallery page. Write or change a contract with the `control-spec` skill.
 
 ## Problem
 
@@ -17,86 +18,150 @@ exposes, or which keys it handles. That slows reading, changing and porting.
 
 ## Idea
 
-One spec file per control, `web/spec/<control>.kit.json`, is the single source of truth. Docs,
-types, tests, lint rules and agent context are generated from it, so they cannot drift.
+One spec file per control, `web/spec/<layer>/<control>.kit.json`, states the control's whole contract, and
+tests prove it against the code. Later, docs, types and lint rules are generated from it.
 
 JSON, not YAML: Go and JS both parse it with the standard library, so no new dependency.
 
+## Where specs live
+
+Specs are grouped by the layer that holds the control's code:
+
+| Folder | Holds | Examples |
+|---|---|---|
+| `web/spec/css/` | controls with no JS module of their own; a small helper in `web/js/base/` does not count | `badge`, `card` |
+| `web/spec/controls/` | code in `web/js/controls/`, including `delegated.js` | `combobox`, `menu`, `tabs` |
+| `web/spec/services/` | code in `web/js/services/` | `dialog`, `toast` |
+| `web/spec/widgets/` | code in `web/js/widgets/`, plus the `web/reply` pack | `tree`, `vtable` |
+
+The 15-file limit in `north-star.md` counts spec files too, and three layers pass it, so they have
+subfolders. `css/` is grouped by the control's CSS file (`web/spec/css/display/badge.kit.json`), `controls/`
+moves controls that hold a value into `input/`, and `widgets/` has `date/` and `dialogs/`. The full
+split is in **Control list** below.
+
+**Specs ship with the kit**, in the npm package (`@quansaritasa/dkit/spec/*`) and the Go embed, so apps, lint
+and agents outside this repo can read them.
+
+## Control list
+
+79 controls, counted from the kit's CSS and JS on 2026-12-25. Folders are under `web/spec/`. Names are
+the CSS class without `k-`; the builder's name can differ (`dtree` is `kit.decisiontree`, `set` is
+`kit.settings`).
+
+| Folder | Count | Controls |
+|---|---|---|
+| `css/controls/` | 8 | `check`, `fab`, `field`, `fieldset`, `input`, `radio`, `switch`, `textarea` |
+| `css/display/` | 8 | `badge`, `card`, `chip`, `dot`, `empty`, `log`, `meter`, `status` |
+| `css/fx/` | 1 | `skeleton` |
+| `css/layout/` | 5 | `divider`, `indicator`, `join`, `navbar`, `sidenav` |
+| `css/lists/` | 7 | `accordion`, `fold`, `item`, `kbd`, `list`, `stat`, `timeline` |
+| `css/nav/` | 7 | `breadcrumbs`, `dots`, `progress`, `radial`, `spinner`, `steps`, `tasks` |
+| `css/overlay/` | 1 | `alert` |
+| `controls/` | 10 | `avatar`, `btn`, `bubble`, `drawer`, `menu`, `pagination`, `popover`, `table`, `tabs`, `toolbar` |
+| `controls/input/` | 9 | `combobox`, `combochip`, `file`, `filter`, `range`, `rating`, `seg`, `select`, `swap` |
+| `services/` | 4 | `dialog`, `shortcuts`, `tip`, `toast` |
+| `widgets/` | 13 | `chart`, `chat`, `dropzone`, `dtree`, `hud`, `reply`, `set`, `sidebar`, `spark`, `split`, `tree`, `vtable`, `win` |
+| `widgets/date/` | 3 | `calendar`, `datepicker`, `daterange` |
+| `widgets/dialogs/` | 3 | `folderpicker`, `palette`, `remote` |
+
+- **Parts and variants have no spec of their own**: `k-step` is in `steps`, `k-btn-danger` is in `btn`,
+  and dropdown and context menus are in `menu`.
+- **Not controls**: layout and text helpers (`k-row`, `k-gap-*`, `k-muted`, `k-doc`), effects (`k-fx-*`,
+  `kit.bounce`), and vendored packs (`md`, `inspector`, `color`, `qr`).
+
 ## Schema
 
-```json
-{
-  "control": "combobox",
-  "builder": "kit.combobox(opts)",
-  "anatomy": [
-    { "part": "k-combobox",       "role": "combobox", "required": true },
-    { "part": "k-combobox-input", "in": "k-combobox", "order": 1 },
-    { "part": "k-menu",           "role": "listbox",  "order": 2, "portal": true }
-  ],
-  "props":   { "items": "T[]", "value": "T | null", "placeholder": "string" },
-  "states":  { "data-open": "menu shown", "aria-disabled": "no input" },
-  "events":  { "change": { "detail": "{ value: T }", "bubbles": true } },
-  "keys":    { "ArrowDown": "open / next", "Enter": "pick", "Escape": "close" },
-  "tokens":  ["--k-h-sm", "--k-r-md", "--k-accent"],
-  "examples": [{ "title": "Basic", "html": "<div data-k=\"combobox\"></div>" }]
-}
-```
-
-The values above are illustrative; the pilot reads the real parts from the `combobox` code.
+Read `web/spec/controls/tabs.kit.json` (written as HTML) and `web/spec/controls/input/combobox.kit.json`
+(built by JS) as examples. Empty fields are left out; `speclib.py fmt` sets the order and layout.
 
 | Field | Meaning |
 |---|---|
 | `control` | name; the CSS class is `k-<control>` |
-| `builder` | JS builder signature, if the control has one |
-| `anatomy` | parts: class, ARIA role, parent (`in`), order among siblings, `required`, `portal` (rendered outside the root) |
-| `props` | builder options and their types |
-| `states` | `data-*` / `aria-*` attributes the control sets or reads, and what each means |
-| `events` | DOM events fired: `detail` shape, whether they bubble |
-| `keys` | keyboard map: key → action |
-| `tokens` | CSS variables the control reads, so skins know what to override |
-| `examples` | HTML snippets; the gallery renders them and lint checks them |
+| `source` | who writes the markup: `html` (the page), `builder` (JS) or `both`. Examples are `html`, `js` or both to match |
+| `about` | what it is and when to use it, in a sentence or two |
+| `functions` | its JS functions, main one first: `name`, `ts` (word for word from `kit.d.ts`), `doc` |
+| `types` | the exported types it needs, word for word from `kit.d.ts` |
+| `uses` | controls it is built from; their specs hold the details |
+| `anatomy` | parts, see below; the first is the root |
+| `intents` | the class that takes `-primary`, `-success`, `-warn`, `-danger`, `-info` and `-neutral` |
+| `variants` | other modifier classes and what each does; a trailing `-` means the app picks the end |
+| `props` | options of the main function: `default`, `doc` |
+| `methods` | methods on the returned element |
+| `attrs` | per part: attributes the page author sets |
+| `states` | per part: attributes and pseudo-classes that show state |
+| `events` | DOM events: part (`on`), `detail` type (`null` for none), `bubbles`, `doc` |
+| `keys` | per part with focus, or `document`: key → action, in Playwright's key names |
+| `tokens` | the control's own CSS variables. Shared ones in `tokens.css` are left out |
+| `examples` | `title` with `html`, or `js`: an expression that sees `kit` and `box`, the element it is shown in |
+| `checks` | what the browser test does with an example, see below |
+| `testedBy` | other tests of this control |
+| `gaps` | known problems. A part or state named here may stay unproven |
 
-## Generated from the spec
+Anatomy keys:
+
+| Key | Meaning |
+|---|---|
+| `part`, `with` | a `k-*` class or a plain selector such as `summary`; classes that always come with it |
+| `role` | ARIA role, or a list when several are right |
+| `in`, `order` | parent part (or a list), and place among its siblings |
+| `required`, `many` | must be present; may repeat |
+| `when` | when the part is there, as a short phrase |
+| `from` | the part belongs to a control in `uses` |
+| `portal` | rendered outside the root |
+| `doc` | anything a reader would miss |
+
+A check has a `title`, `example` (index, default 0), `steps`, and `expect` or `fires`:
+
+- **Steps:** `["press", selector or null, key]`, `["click", selector]`, also `dblclick`, `hover`, `focus` and `wait`;
+  `["fill", selector, text]`, `["drag", selector, dx, dy]`, `["resize", selector, width]`, `["eval", selector, js]`.
+- **expect:** `selector` → how many match; `selector@attr` → the attribute; `selector@.prop` → the property.
+- **fires:** the `event`, and its `detail` when it matters.
+
+## How it is proven
+
+| Check | Catches |
+|---|---|
+| `python tests/speclib.py check` | a class, token, option, default or styled state that is in the code but not in the spec, or the reverse; a class in no spec |
+| `tests/spec_conformance_test.py` | wrong role, parent, order or count; a key, state, part or event the control does not show in the browser |
+
+## To generate from the spec (not built)
 
 | Output | How | Gain |
 |---|---|---|
 | **Living docs** (gallery page) | reads every spec and renders each control with knobs for every prop, state, skin and theme, a live event log and the key map | reading the doc is running the control; changing a knob shows the code |
-| `kit.d.ts` | codegen | types always match the spec |
-| `docs/reference.md` control section | codegen | no hand-written reference |
-| **Conformance tests** | one shared test reads each spec and checks parts and order, ARIA roles, keys and events against the running control | a new control gets tests for free |
-| `dkit lint page.html` | checks a page's markup against each control's anatomy | wrong order or a missing part is reported before running |
+| `kit.d.ts`, control section | codegen between markers. Transport, theme, store and other non-control types stay hand-written | control types always match the spec |
+| `docs/reference.md`, control section | codegen between markers | no hand-written control reference |
+| `dkit lint page.html` | checks a page's markup, see below | wrong order or a missing part is reported before running |
 | Agent context | agents read the spec instead of the source | first edit is right |
 | **Port spec** | `ui-map.json` from `port-app.md` points at these specs | porting to GPUI, Rune or native UI means translating specs |
+
+Generated output is committed, so using the kit still needs no build step. CI runs the generator and
+fails if any committed file changes.
 
 ## Layout language: plain HTML
 
 No new DSL. Layout stays in static HTML with `k-*` classes, so the owner can edit it directly. The
-spec's `anatomy` (`in`, `order`, `required`) defines which parents and sibling order are valid, and
-`dkit lint` enforces it. Users write HTML; lint tells them what is wrong.
+spec's `anatomy` defines which parents and sibling order are valid.
+
+`dkit lint` checks only markup the page author writes: controls whose `source` is `html` or `both`.
+It skips parts marked `portal`, `when` or `from`, because JS creates those. A `builder` control
+written by hand in a page is reported, with its builder call as the fix.
 
 ## Change flow
 
-```
-edit combobox.kit.json  →  gallery updates on reload
-                         →  kit.d.ts and reference.md regenerate
-                         →  conformance test fails until the code catches up
-```
+1. Change the control.
+2. Run the tests. They fail and name each fact in the contract that is no longer true.
+3. Update the contract with the `control-spec` skill, or fix the control if the contract was right.
 
-One edit, one place; docs cannot go stale.
+## Next
 
-## Plan
+1. Codegen for the control sections of `kit.d.ts` and the reference, plus a CI check. Diff against today's
+   hand-written files to prove nothing is lost. From then on types are edited in the spec.
+2. `dkit lint` over the gallery and templates.
+3. A gallery page that renders every spec.
 
-1. **Pilot `combobox`**: write its spec from the current code and tests, the conformance test, and
-   a gallery page that renders from the spec. Settle the schema.
-2. Codegen for `kit.d.ts` and the reference section; diff against today's hand-written files to
-   prove nothing is lost.
-3. `dkit lint` over the gallery and templates.
-4. Remaining ~40 controls: an agent drafts each spec from the code and tests; the conformance test
-   confirms it.
+## Limits
 
-## Risks
-
-- Writing ~40 specs is the bulk of the work; the schema must be settled on the pilot first or every
-  spec gets rewritten.
-- Some behaviour (drag, virtual scroll, IME) does not fit a key map; the spec links to the existing
-  Python test for those instead of describing them.
+- Option meanings and `doc` texts are checked by people only. Defaults are checked when they are written in the
+  function's signature.
+- Screen readers, touch, IME and skins are not covered; the tests in `testedBy` cover some of that.

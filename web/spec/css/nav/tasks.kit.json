@@ -1,0 +1,19 @@
+{
+  "control": "tasks",
+  "source": "html",
+  "about": "A checklist of steps an agent or a job works through.",
+  "anatomy": [
+    {"part": "k-tasks", "role": "list", "required": true},
+    {"part": "k-task", "role": "listitem", "in": "k-tasks", "many": true}
+  ],
+  "variants": {
+    "k-task-done": "ticked",
+    "k-task-active": "in progress"
+  },
+  "tokens": {
+    "--k-task-fs": "text size"
+  },
+  "examples": [
+    {"title": "Basic", "html": "<ul class=\"k-tasks\"><li class=\"k-task k-task-done\">Read</li><li class=\"k-task k-task-active\">Edit</li><li class=\"k-task\">Test</li></ul>"}
+  ]
+}

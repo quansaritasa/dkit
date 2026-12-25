@@ -1,0 +1,12 @@
+{
+  "control": "join",
+  "source": "html",
+  "about": "Glues buttons or inputs into one group with shared edges.",
+  "uses": ["btn"],
+  "anatomy": [
+    {"part": "k-join", "required": true}
+  ],
+  "examples": [
+    {"title": "Buttons", "html": "<div class=\"k-join\"><button type=\"button\" class=\"k-btn\">Left</button><button type=\"button\" class=\"k-btn\">Right</button></div>"}
+  ]
+}

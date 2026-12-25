@@ -1,0 +1,81 @@
+{
+  "control": "tree",
+  "source": "builder",
+  "about": "Tree for navigation or files. Only visible rows are in the page, so 100k nodes stay fast. Focus stays on the tree; aria-activedescendant names the row.",
+  "functions": [
+    {"name": "tree", "ts": "export function tree(nodes: TreeNode[], opts?: { selected?: string | null; expanded?: string[]; load?: (node: TreeNode) => Promise<TreeNode[]>; onSelect?: (node: TreeNode, rowEl: Element | null) => void; onError?: (err: unknown, node: TreeNode) => void; actions?: (node: TreeNode) => Element[]; toggleOnClick?: boolean; icons?: boolean | \"emoji\"; reveal?: boolean; row?: HTMLTemplateElement; overscan?: number; label?: string }): TreeElement;", "doc": "builds the tree"},
+    {"name": "fileGlyph", "ts": "export function fileGlyph(name: string): string;", "doc": "emoji for a file name, for rows a page draws itself"},
+    {"name": "kindGlyph", "ts": "export function kindGlyph(kind: string): string;", "doc": "emoji for a kind of file"},
+    {"name": "folderGlyph", "ts": "export function folderGlyph(empty?: boolean): string;", "doc": "emoji for a folder; true for an empty one"},
+    {"name": "fileGlyphKind", "ts": "export function fileGlyphKind(name: string): FileKind;", "doc": "kind of a file name, such as \"pdf\""},
+    {"name": "FILE_GLYPHS", "ts": "export const FILE_GLYPHS: Readonly<Record<FileKind, string>>;", "doc": "the emoji of each kind"},
+    {"name": "hasFiles", "ts": "export function hasFiles(node: TreeNode): boolean;", "doc": "true when a file sits anywhere under the node"}
+  ],
+  "types": [
+    "export interface TreeNode {\n  id: string;\n  label: string;\n  icon?: string;\n  children?: TreeNode[];\n  lazy?: boolean;\n}",
+    "export interface TreeElement extends HTMLDivElement {\n  setNodes(nodes: TreeNode[]): void;\n  select(id: string, reveal?: boolean): void;\n  expand(id: string): Promise<void> | false;\n  collapse(id: string): Promise<void> | false;\n  destroy(): void;\n}",
+    "export type FileKind = \"txt\" | \"md\" | \"code\" | \"csv\" | \"docx\" | \"pdf\" | \"epub\" | \"image\" | \"video\" | \"audio\" | \"zip\" | \"other\";"
+  ],
+  "uses": ["btn"],
+  "anatomy": [
+    {"part": "k-tree", "role": "tree", "required": true},
+    {"part": "k-tree-probe", "in": "k-tree", "required": true, "doc": "measures one row"},
+    {"part": "k-tree-sizer", "in": "k-tree", "required": true},
+    {"part": "k-tree-item", "role": "treeitem", "in": "k-tree-sizer", "many": true},
+    {"part": "k-tree-gap", "in": "k-tree-item", "when": "no children"},
+    {"part": "k-tree-label", "in": "k-tree-item"},
+    {"part": "k-tree-actions", "in": "k-tree-item", "when": "actions"}
+  ],
+  "variants": {
+    "k-tree-active": "the keyboard row"
+  },
+  "props": {
+    "selected": {"default": null, "doc": "selected node id"},
+    "expanded": {"default": [], "doc": "ids of open nodes"},
+    "load": {"doc": "returns the children of a lazy node"},
+    "onSelect": {"doc": "called with the node and its row"},
+    "onError": {"doc": "called when load fails"},
+    "actions": {"doc": "buttons at the right of a row"},
+    "toggleOnClick": {"default": true, "doc": "false: a click only selects; use the caret or double-click"},
+    "icons": {"default": true, "doc": "false hides them; \"emoji\" draws folder and file-type emoji"},
+    "reveal": {"default": true, "doc": "false: selecting a hidden node does not open its parents; the nearest visible one is marked"},
+    "row": {"doc": "template for the inside of a row"},
+    "overscan": {"default": 6, "doc": "extra rows drawn"},
+    "label": {"doc": "accessible name"}
+  },
+  "methods": {
+    "setNodes": "replace all nodes",
+    "select": "select and scroll to a node, opening its parents; the second argument overrides reveal for this call",
+    "expand": "open a node",
+    "collapse": "close a node",
+    "destroy": "stop watching size"
+  },
+  "states": {
+    "k-tree": {"aria-activedescendant": "id of the keyboard row"},
+    "k-tree-item": {"aria-selected": "true: selected", "aria-expanded": "open or closed, branches only", "aria-busy": "children are loading"}
+  },
+  "keys": {
+    "k-tree": {"ArrowDown": "next row", "ArrowUp": "previous row", "Home": "first row", "End": "last row", "PageDown": "one page down", "PageUp": "one page up", "ArrowRight": "open, then go to the first child", "ArrowLeft": "close, then go to the parent", "Enter": "select, and toggle a branch", "Space": "select, and toggle a branch"}
+  },
+  "tokens": {
+    "--k-tree-h": "largest height",
+    "--k-tree-row": "row height",
+    "--k-tree-n": "row count, set by JS",
+    "--k-tree-i": "row index, set by JS"
+  },
+  "examples": [
+    {"title": "Basic", "js": "kit.tree([{ id: \"a\", label: \"src\", children: [{ id: \"a1\", label: \"main.go\" }] }, { id: \"b\", label: \"README\" }], { label: \"Files\", actions: () => [kit.iconBtn(\"flat xs\", \"more\", \"More\")] })"},
+    {"title": "Lazy", "js": "kit.tree([{ id: \"z\", label: \"Remote\", lazy: true }], { load: () => new Promise(() => {}) })"},
+    {"title": "Emoji icons, parents stay closed", "js": "kit.tree([{ id: \"a\", label: \"src\", children: [{ id: \"a1\", label: \"notes.md\" }] }], { icons: \"emoji\", reveal: false })"}
+  ],
+  "checks": [
+    {"title": "ArrowRight opens, ArrowLeft closes", "steps": [["wait", ".k-tree-item"], ["press", ".k-tree", "ArrowRight"], ["wait", ".k-tree-item >> nth=2"], ["press", null, "ArrowRight"], ["press", null, "ArrowLeft"], ["press", null, "ArrowLeft"]], "expect": {".k-tree-item": 2}},
+    {"title": "End, Home, down, up", "steps": [["wait", ".k-tree-item"], ["press", ".k-tree", "End"], ["press", null, "Home"], ["press", null, "ArrowDown"], ["press", null, "ArrowUp"]], "expect": {".k-tree-active .k-tree-label@.textContent": "src"}},
+    {"title": "PageDown, PageUp", "steps": [["wait", ".k-tree-item"], ["press", ".k-tree", "PageDown"], ["press", null, "PageUp"]], "expect": {".k-tree-active .k-tree-label@.textContent": "src"}},
+    {"title": "Enter opens and selects", "steps": [["wait", ".k-tree-item"], ["press", ".k-tree", "Enter"]], "expect": {".k-tree-item": 3, ".k-tree-item@aria-selected": "true"}},
+    {"title": "Space on a lazy node loads", "example": 1, "steps": [["wait", ".k-tree-item"], ["press", ".k-tree", "Space"]], "expect": {".k-tree-item[aria-busy]": 1}},
+    {"title": "select leaves the parent closed", "example": 2, "steps": [["wait", ".k-tree-item"], ["eval", ".k-tree", "n.select(\"a1\")"]], "expect": {".k-tree-item": 1, ".k-tree-item .k-icon-glyph": 1}},
+    {"title": "select with reveal opens the parent", "example": 2, "steps": [["wait", ".k-tree-item"], ["eval", ".k-tree", "n.select(\"a1\", true)"]], "expect": {".k-tree-item[aria-selected=\"true\"] .k-tree-label@.textContent": "notes.md", ".k-tree-item[aria-selected=\"true\"] .k-icon-glyph@.textContent": "📝"}}
+  ],
+  "testedBy": ["tests/tree_test.py", "tests/tree_glyph_test.py"]
+}

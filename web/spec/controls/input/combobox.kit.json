@@ -1,0 +1,52 @@
+{
+  "control": "combobox",
+  "source": "builder",
+  "about": "Searchable dropdown for one value.",
+  "functions": [
+    {"name": "combobox", "ts": "export function combobox<T = string>(opts?: PickerOptions<T>): HTMLDivElement & { value: T | null };", "doc": "builds the trigger; .value is the value or null"}
+  ],
+  "types": [
+    "export type PickerOption<T = string> = T | { label: string; value: T };",
+    "export interface PickerOptions<T = string> {\n  options?: PickerOption<T>[];\n  value?: T | null;\n  search?: boolean;\n  placeholder?: string;\n  label?: string;\n  className?: string;\n  onChange?: (value: T | null) => void;\n}"
+  ],
+  "uses": ["menu", "select"],
+  "anatomy": [
+    {"part": "k-combobox", "with": ["k-select"], "role": "combobox", "required": true},
+    {"part": "k-combobox-placeholder", "in": "k-combobox", "when": "value is null"},
+    {"part": "k-menu", "when": "open", "from": "menu", "portal": true},
+    {"part": "k-menu-search", "role": "combobox", "in": "k-menu", "when": "search", "from": "menu"},
+    {"part": "k-menu-item", "role": "option", "in": "k-menu", "many": true, "from": "menu"}
+  ],
+  "props": {
+    "options": {"default": [], "doc": "choices; a string is both label and value"},
+    "search": {"default": true, "doc": "search box on top"},
+    "placeholder": {"default": "Select…", "doc": "text while empty"},
+    "label": {"default": "", "doc": "accessible name"},
+    "className": {"default": "", "doc": "extra classes"},
+    "value": {"default": null, "doc": "chosen value"},
+    "onChange": {"doc": "called with the new value"}
+  },
+  "states": {
+    "k-combobox": {"aria-expanded": "true while the list is open", "aria-controls": "id of the open listbox", "aria-disabled": "true: the list does not open"},
+    "k-menu-item": {"aria-selected": "true: the current value", "data-active": "the highlighted option"},
+    "k-menu-search": {"aria-activedescendant": "id of the highlighted option"}
+  },
+  "events": {
+    "change": {"on": "k-combobox", "detail": null, "bubbles": true, "doc": "read .value"}
+  },
+  "keys": {
+    "k-combobox": {"Enter": "open", "Space": "open", "ArrowDown": "open"},
+    "k-menu": {"ArrowDown": "next option", "ArrowUp": "previous option", "Home": "first option", "End": "last option", "Enter": "pick", "Escape": "close, focus the trigger", "Tab": "close"}
+  },
+  "examples": [
+    {"title": "Basic", "js": "kit.combobox({ options: [\"Hanoi\", \"Hue\"], label: \"City\" })"},
+    {"title": "With a value, off", "js": "(() => { const c = kit.combobox({ options: [{ label: \"Hue\", value: 2 }], value: 2, label: \"City\" }); c.setAttribute(\"aria-disabled\", \"true\"); return c; })()"}
+  ],
+  "checks": [
+    {"title": "ArrowDown opens a listbox", "steps": [["press", ".k-combobox", "ArrowDown"], ["press", null, "ArrowDown"], ["press", null, "ArrowUp"]], "expect": {".k-menu [role=\"listbox\"]": 1, ".k-combobox@aria-expanded": "true"}},
+    {"title": "Enter opens, Enter picks", "steps": [["press", ".k-combobox", "Enter"], ["press", null, "ArrowDown"], ["press", null, "Enter"]], "expect": {".k-combobox@.value": "Hanoi", ".k-menu": 0}, "fires": {"event": "change"}},
+    {"title": "Space opens, Escape closes", "steps": [["press", ".k-combobox", "Space"], ["press", null, "Escape"]], "expect": {".k-menu": 0, ".k-combobox:focus": 1}},
+    {"title": "Home, End, then Tab closes", "steps": [["press", ".k-combobox", "Enter"], ["press", null, "End"], ["press", null, "Home"], ["press", null, "Tab"]], "expect": {".k-menu": 0}},
+    {"title": "off: a click does nothing", "example": 1, "steps": [["press", ".k-combobox", "Enter"]], "expect": {".k-menu": 0, ".k-combobox@.value": 2}}
+  ]
+}

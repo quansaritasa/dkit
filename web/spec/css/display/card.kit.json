@@ -1,0 +1,20 @@
+{
+  "control": "card",
+  "source": "html",
+  "about": "A framed surface. Head, body and foot are optional; k-pad on the card replaces them for simple content.",
+  "uses": ["btn"],
+  "anatomy": [
+    {"part": "k-card", "required": true},
+    {"part": "k-card-head", "in": "k-card", "order": 1},
+    {"part": "k-card-title", "in": "k-card-head"},
+    {"part": "k-card-body", "in": "k-card", "order": 2},
+    {"part": "k-card-foot", "in": "k-card", "order": 3, "doc": "actions, right aligned"}
+  ],
+  "variants": {
+    "k-card-flat": "no shadow",
+    "k-card-hover": "the whole card reacts to the pointer"
+  },
+  "examples": [
+    {"title": "Full", "html": "<section class=\"k-card\"><header class=\"k-card-head\"><h3 class=\"k-card-title\">Usage</h3></header><div class=\"k-card-body\">42 runs</div><footer class=\"k-card-foot\"><button type=\"button\" class=\"k-btn\">Close</button></footer></section>"}
+  ]
+}

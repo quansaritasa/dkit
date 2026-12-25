@@ -1,0 +1,41 @@
+{
+  "control": "shortcuts",
+  "source": "builder",
+  "about": "Keyboard shortcut registry, and a help sheet that lists them by group. \"mod\" is Cmd on macOS and Ctrl elsewhere; \"g t\" is a chord.",
+  "functions": [
+    {"name": "shortcuts", "ts": "export const shortcuts: {\n  register(spec: ShortcutSpec): () => void;\n  help(): Promise<unknown>;\n};", "doc": "register(spec) returns an unregister function; help() opens the sheet"}
+  ],
+  "types": [
+    "export interface ShortcutSpec {\n  keys: string;\n  label?: string;\n  group?: string;\n  run: (e: KeyboardEvent) => void;\n  when?: (e?: KeyboardEvent) => boolean;\n  allowInInput?: boolean;\n}"
+  ],
+  "uses": ["dialog", "win", "btn", "kbd"],
+  "anatomy": [
+    {"part": "k-shortcuts", "with": ["k-dialog"], "role": "dialog"},
+    {"part": "k-shortcuts-body", "in": "k-shortcuts", "required": true},
+    {"part": "k-shortcuts-group", "in": "k-shortcuts-body", "many": true},
+    {"part": "k-shortcuts-row", "in": "k-shortcuts-body", "many": true},
+    {"part": "k-shortcuts-keys", "in": "k-shortcuts-row", "required": true},
+    {"part": "k-shortcuts-then", "in": "k-shortcuts-keys", "when": "chord"},
+    {"part": "k-kbd", "in": "k-shortcuts-keys", "many": true, "from": "kbd"}
+  ],
+  "props": {
+    "keys": {"doc": "\"mod+k\", \"?\" or a chord \"g t\""},
+    "label": {"default": "", "doc": "text in the help sheet; left out of it when empty"},
+    "group": {"default": "General", "doc": "heading in the help sheet"},
+    "run": {"doc": "called with the key event"},
+    "when": {"doc": "return false to skip"},
+    "allowInInput": {"default": false, "doc": "also while typing in a field"}
+  },
+  "keys": {
+    "document": {"?": "open the help sheet"}
+  },
+  "examples": [
+    {"title": "Help sheet", "js": "(kit.shortcuts.register({ keys: \"g t\", label: \"Go to tasks\", run() {} }), kit.shortcuts.help(), null)"},
+    {"title": "Registered only", "js": "(kit.shortcuts.register({ keys: \"mod+j\", label: \"Jump\", run() { box.dataset.ran = \"yes\"; } }), null)"}
+  ],
+  "checks": [
+    {"title": "? opens the sheet", "example": 1, "steps": [["press", null, "?"]], "expect": {".k-shortcuts": 1}},
+    {"title": "a registered key runs", "example": 1, "steps": [["press", null, "ControlOrMeta+j"]], "expect": {"#box@data-ran": "yes"}}
+  ],
+  "testedBy": ["tests/shortcuts_test.py"]
+}

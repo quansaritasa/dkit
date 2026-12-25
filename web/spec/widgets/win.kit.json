@@ -1,0 +1,51 @@
+{
+  "control": "win",
+  "source": "builder",
+  "about": "Floating window: drag it by the head, resize it from the corner, maximize or close it. The top one takes Escape.",
+  "functions": [
+    {"name": "win", "ts": "export function win(opts?: { title?: string; body?: Child; modal?: boolean; flush?: boolean; onClose?: () => void; focusInput?: boolean }): WinHandle;", "doc": "opens it; returns { el, body, close, toggleMax }"}
+  ],
+  "types": [
+    "export interface WinHandle {\n  el: HTMLDivElement;\n  body: HTMLDivElement;\n  close(): void;\n  toggleMax(): void;\n}"
+  ],
+  "uses": ["btn"],
+  "anatomy": [
+    {"part": "k-win-layer", "required": true},
+    {"part": "k-win", "role": "dialog", "in": "k-win-layer", "required": true},
+    {"part": "k-win-head", "in": "k-win", "required": true},
+    {"part": "k-win-title", "in": "k-win-head", "required": true},
+    {"part": "k-win-body", "in": "k-win", "required": true}
+  ],
+  "variants": {
+    "k-win-flush": "body without padding",
+    "k-win-head-fixed": "head that does not move its box; used by dialog and drawer"
+  },
+  "props": {
+    "title": {"default": "", "doc": "heading and accessible name"},
+    "body": {"default": "", "doc": "content"},
+    "modal": {"default": true, "doc": "dims the page and traps Tab"},
+    "flush": {"default": false, "doc": "no padding around the body"},
+    "onClose": {"doc": "called after it closes"},
+    "focusInput": {"default": false, "doc": "focus the first text field"}
+  },
+  "states": {
+    "k-win-layer": {"data-modal": "dims the page"},
+    "k-win": {"data-max": "fills the screen"}
+  },
+  "keys": {
+    "document": {"Escape": "close", "Tab": "stays inside while modal"}
+  },
+  "tokens": {
+    "--k-win-w": "width",
+    "--k-win-h": "height"
+  },
+  "examples": [
+    {"title": "Basic", "js": "kit.win({ title: \"Notes\", body: \"Text\" })"}
+  ],
+  "checks": [
+    {"title": "Escape closes", "steps": [["press", null, "Escape"]], "expect": {".k-win": 0}},
+    {"title": "Tab goes into the window", "steps": [["press", null, "Tab"]], "expect": {".k-win button:focus": 1}},
+    {"title": "Maximize", "steps": [["click", ".k-win-head button"]], "expect": {".k-win[data-max]": 1}}
+  ],
+  "testedBy": ["tests/winesc_test.py", "tests/winhead_test.py", "tests/layers_test.py"]
+}

@@ -1,0 +1,44 @@
+{
+  "control": "split",
+  "source": "html",
+  "about": "Two panes: a side of a set width and a main that takes the rest. A grip or a [data-k-split-toggle] button resizes or folds the side.",
+  "functions": [
+    {"name": "split", "ts": "export function split(root: Element, collapsed?: boolean): boolean;", "doc": "fold, unfold, or toggle when the second argument is left out"},
+    {"name": "splitRestore", "ts": "export function splitRestore(root: Element): void;", "doc": "put back what data-k-split-key saved, for a split added after load"}
+  ],
+  "anatomy": [
+    {"part": "k-split", "required": true},
+    {"part": "k-split-grip", "role": "separator", "in": "k-split", "doc": "needs tabindex=0"}
+  ],
+  "attrs": {
+    "k-split": {"data-side": "end: the side is on the right", "data-rail": "fold to a rail instead of nothing", "data-min": "smallest side, rem", "data-max": "largest side, rem", "data-k-split-key": "remember width and fold under this name"}
+  },
+  "states": {
+    "k-split": {"data-collapsed": "side folded", "data-resizing": "the grip is being dragged"},
+    "k-split-grip": {"aria-valuenow": "side width in rem", "aria-valuemax": "largest width", "aria-valuemin": "always 0"}
+  },
+  "events": {
+    "k-split": {"on": "k-split", "detail": "{ width: number, collapsed: boolean }", "bubbles": true}
+  },
+  "keys": {
+    "k-split-grip": {"ArrowLeft": "1rem left", "ArrowRight": "1rem right", "Home": "smallest side", "End": "largest side", "Enter": "fold or unfold", "Space": "fold or unfold"}
+  },
+  "tokens": {
+    "--k-side": "side width",
+    "--k-side-rail": "folded width",
+    "--k-split-main": "least width kept for main",
+    "--k-split-gap": "copy of the gap, for the grip",
+    "--k-split-w": "computed side width"
+  },
+  "examples": [
+    {"title": "Basic", "html": "<div class=\"k-split\"><aside>Side</aside><main>Main <button type=\"button\" data-k-split-toggle>Fold</button></main><div class=\"k-split-grip\" role=\"separator\" aria-orientation=\"vertical\" aria-label=\"Resize\" tabindex=\"0\"></div></div>"}
+  ],
+  "checks": [
+    {"title": "Enter folds, Space unfolds", "steps": [["press", ".k-split-grip", "Enter"], ["press", ".k-split-grip", "Space"]], "expect": {".k-split[data-collapsed]": 0}, "fires": {"event": "k-split"}},
+    {"title": "arrows resize", "steps": [["press", ".k-split-grip", "ArrowRight"], ["press", ".k-split-grip", "ArrowLeft"]], "expect": {".k-split[style*=\"--k-side\"]": 1}},
+    {"title": "End, then Home", "steps": [["press", ".k-split-grip", "End"], ["press", ".k-split-grip", "Home"]], "expect": {".k-split-grip@aria-valuenow": "10"}},
+    {"title": "the toggle folds", "steps": [["click", "[data-k-split-toggle]"]], "expect": {".k-split[data-collapsed]": 1}},
+    {"title": "drag resizes", "steps": [["drag", ".k-split-grip", -40, 0]], "expect": {".k-split[style*=\"--k-side\"]": 1}}
+  ],
+  "testedBy": ["tests/split_test.py"]
+}

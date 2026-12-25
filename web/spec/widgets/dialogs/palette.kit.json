@@ -1,0 +1,49 @@
+{
+  "control": "palette",
+  "source": "builder",
+  "about": "Command palette: type to filter, Enter to run. Recent choices come first. Mod+K reopens the last one.",
+  "functions": [
+    {"name": "palette", "ts": "export function palette(opts?: { items?: PaletteItem[] | (() => PaletteItem[]); placeholder?: string; recent?: boolean }): Promise<PaletteItem | null>;", "doc": "resolves to the chosen item, or null"}
+  ],
+  "types": [
+    "export interface PaletteItem {\n  id?: string;\n  label: string;\n  group?: string;\n  hint?: string;\n  icon?: string;\n  run?: (item: PaletteItem) => void;\n}"
+  ],
+  "uses": ["dialog", "input", "menu"],
+  "anatomy": [
+    {"part": "k-palette", "with": ["k-dialog"], "role": "dialog", "required": true},
+    {"part": "k-palette-input", "with": ["k-input"], "role": "combobox", "in": "k-palette", "order": 1, "required": true},
+    {"part": "k-palette-list", "role": "listbox", "in": "k-palette", "order": 2, "required": true},
+    {"part": "k-menu-title", "in": "k-palette-list", "many": true, "from": "menu", "doc": "group name"},
+    {"part": "k-menu-item", "role": "option", "in": "k-palette-list", "many": true, "from": "menu"},
+    {"part": "k-palette-label", "in": "k-menu-item", "required": true},
+    {"part": "k-palette-mark", "in": "k-palette-label", "many": true, "when": "matched letters"},
+    {"part": "k-menu-hint", "in": "k-menu-item", "when": "hint", "from": "menu"},
+    {"part": "k-menu-empty", "in": "k-palette-list", "when": "no match", "from": "menu"}
+  ],
+  "props": {
+    "items": {"default": [], "doc": "id, label, group, hint, icon, run; or a function that returns them"},
+    "placeholder": {"default": "Type a command…", "doc": "input hint and accessible name"},
+    "recent": {"default": true, "doc": "remember and show recent choices"}
+  },
+  "states": {
+    "k-palette-input": {"aria-activedescendant": "id of the active row"},
+    "k-menu-item": {"aria-selected": "true: the active row", "data-active": "the active row"}
+  },
+  "keys": {
+    "k-palette-input": {"ArrowDown": "next row", "ArrowUp": "previous row", "Enter": "run", "Escape": "close"}
+  },
+  "tokens": {
+    "--k-palette-input-h": "input height",
+    "--k-palette-input-fs": "input text size"
+  },
+  "examples": [
+    {"title": "Basic", "js": "kit.palette({ recent: false, items: [{ id: \"n\", label: \"New file\", group: \"File\", hint: \"Ctrl+N\" }, { id: \"o\", label: \"Open\", group: \"File\" }] })"}
+  ],
+  "checks": [
+    {"title": "arrows move, Enter runs", "steps": [["press", null, "ArrowDown"], ["press", null, "ArrowUp"], ["press", null, "Enter"]], "expect": {".k-palette": 0}},
+    {"title": "typing marks the match", "steps": [["fill", ".k-palette-input", "op"]], "expect": {".k-menu-item": 1, ".k-palette-mark@.textContent": "Op"}},
+    {"title": "no match", "steps": [["fill", ".k-palette-input", "zzz"]], "expect": {".k-menu-empty": 1}},
+    {"title": "Escape closes", "steps": [["press", null, "Escape"]], "expect": {".k-palette": 0}}
+  ],
+  "testedBy": ["tests/palette_test.py"]
+}

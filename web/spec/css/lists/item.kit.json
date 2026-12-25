@@ -1,0 +1,28 @@
+{
+  "control": "item",
+  "source": "html",
+  "about": "A selectable row with a coloured bar on its left.",
+  "anatomy": [
+    {"part": "k-item", "role": "button", "required": true}
+  ],
+  "variants": {
+    "k-item-primary": "primary bar",
+    "k-item-success": "success bar",
+    "k-item-warn": "warn bar",
+    "k-item-danger": "danger bar",
+    "k-item-info": "info bar",
+    "k-item-raise": "moves up on hover",
+    "k-item-slide": "moves right on hover",
+    "k-item-raise-left": "moves up and left on hover"
+  },
+  "states": {
+    "k-item": {"aria-current": "true: the selected row"}
+  },
+  "tokens": {
+    "--k-item-x": "hover movement, sideways",
+    "--k-item-y": "hover movement, up and down"
+  },
+  "examples": [
+    {"title": "List", "html": "<button type=\"button\" class=\"k-item k-item-success\" aria-current=\"true\">Build</button><button type=\"button\" class=\"k-item k-item-raise\">Test</button>"}
+  ]
+}

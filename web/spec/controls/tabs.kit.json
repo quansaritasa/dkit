@@ -1,0 +1,35 @@
+{
+  "control": "tabs",
+  "source": "html",
+  "about": "Tabs that show one panel at a time. A click or an arrow key selects; the panel named by aria-controls is shown and the others get hidden.",
+  "anatomy": [
+    {"part": "k-tabs", "role": "tablist", "required": true},
+    {"part": "k-tab", "role": "tab", "in": "k-tabs", "required": true, "many": true}
+  ],
+  "variants": {
+    "k-tabs-pills": "filled pills",
+    "k-tabs-boxed": "inside a sunken box"
+  },
+  "attrs": {
+    "k-tabs": {"data-manual": "the app switches tabs itself"},
+    "k-tab": {"aria-controls": "id of the panel to show", "data-value": "value sent in change; default is the tab's text"}
+  },
+  "states": {
+    "k-tab": {"aria-selected": "true on the current tab", "aria-disabled": "true: skipped"}
+  },
+  "events": {
+    "change": {"on": "k-tabs", "detail": "string", "bubbles": true}
+  },
+  "keys": {
+    "k-tab": {"ArrowRight": "next tab", "ArrowLeft": "previous tab", "Home": "first tab", "End": "last tab"}
+  },
+  "examples": [
+    {"title": "With panels", "html": "<div class=\"k-tabs\" role=\"tablist\"><button type=\"button\" class=\"k-tab\" role=\"tab\" aria-selected=\"true\" aria-controls=\"p1\" data-value=\"one\">Overview</button><button type=\"button\" class=\"k-tab\" role=\"tab\" aria-selected=\"false\" aria-controls=\"p2\" tabindex=\"-1\">Activity</button><button type=\"button\" class=\"k-tab\" role=\"tab\" aria-selected=\"false\" aria-disabled=\"true\" tabindex=\"-1\">Later</button></div><div id=\"p1\" role=\"tabpanel\">One</div><div id=\"p2\" role=\"tabpanel\" hidden>Two</div>"}
+  ],
+  "checks": [
+    {"title": "a click shows the panel", "steps": [["click", ".k-tab:nth-child(2)"]], "expect": {"#p1:not([hidden])": 0, "#p2:not([hidden])": 1}, "fires": {"event": "change", "detail": "Activity"}},
+    {"title": "ArrowRight selects, then wraps past the disabled tab", "steps": [["press", ".k-tab", "ArrowRight"], ["press", null, "ArrowRight"]], "expect": {".k-tab:nth-child(1)@aria-selected": "true"}, "fires": {"event": "change", "detail": "one"}},
+    {"title": "ArrowLeft wraps", "steps": [["press", ".k-tab", "ArrowLeft"]], "expect": {".k-tab:nth-child(2):focus": 1}},
+    {"title": "End and Home", "steps": [["press", ".k-tab", "End"], ["press", null, "Home"]], "expect": {".k-tab:nth-child(1):focus": 1}}
+  ]
+}

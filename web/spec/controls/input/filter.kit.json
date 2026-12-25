@@ -1,0 +1,49 @@
+{
+  "control": "filter",
+  "source": "builder",
+  "about": "Filter panel: a row of toggle pills per group. Chosen ones are repeated as removable chips in the footer.",
+  "functions": [
+    {"name": "filter", "ts": "export function filter(opts?: { groups?: FilterGroup[]; value?: Record<string, string[]>; onChange?: (value: Record<string, string[]>) => void; onDone?: (value: Record<string, string[]>) => void; className?: string }): HTMLDivElement & { value: Record<string, string[]> };", "doc": "builds the panel; .value is { id: [values] }"}
+  ],
+  "types": [
+    "export interface FilterGroup {\n  id: string;\n  label: string;\n  options: (string | { label: string; value: string; color?: string })[];\n  collapse?: number;\n}"
+  ],
+  "uses": ["btn", "chip", "dot"],
+  "anatomy": [
+    {"part": "k-filter", "required": true},
+    {"part": "k-filter-body", "in": "k-filter", "order": 1, "required": true},
+    {"part": "k-filter-row", "in": "k-filter-body", "many": true, "doc": "one per group"},
+    {"part": "k-filter-label", "in": "k-filter-row", "order": 1},
+    {"part": "k-filter-pills", "in": "k-filter-row", "order": 2},
+    {"part": "k-filter-pill", "with": ["k-btn"], "role": "button", "in": "k-filter-pills", "many": true},
+    {"part": "k-filter-more", "with": ["k-btn"], "role": "button", "in": "k-filter-pills", "when": "collapse hides pills"},
+    {"part": "k-filter-dot", "with": ["k-dot"], "in": "k-filter", "many": true, "when": "color"},
+    {"part": "k-filter-foot", "in": "k-filter", "order": 2, "required": true},
+    {"part": "k-filter-chips", "in": "k-filter-foot", "required": true},
+    {"part": "k-chip", "in": "k-filter-chips", "many": true, "from": "chip"}
+  ],
+  "props": {
+    "groups": {"default": [], "doc": "rows of options; collapse = pills shown before \"+N more\""},
+    "value": {"default": {}, "doc": "chosen values by group id"},
+    "onChange": {"doc": "called with the new value"},
+    "onDone": {"doc": "called with the value when Done is pressed"},
+    "className": {"default": "", "doc": "extra classes"}
+  },
+  "states": {
+    "k-filter-pill": {"aria-pressed": "true: chosen"}
+  },
+  "events": {
+    "change": {"on": "k-filter", "detail": null, "bubbles": true, "doc": "read .value"},
+    "done": {"on": "k-filter", "detail": null, "bubbles": true, "doc": "Done was pressed"}
+  },
+  "examples": [
+    {"title": "Basic", "js": "kit.filter({ groups: [{ id: \"s\", label: \"State\", collapse: 2, options: [{ label: \"Open\", value: \"open\", color: \"green\" }, \"done\", \"late\"] }] })"}
+  ],
+  "checks": [
+    {"title": "a pill adds a chip", "steps": [["click", ".k-filter-pill"]], "expect": {".k-filter-chips .k-chip": 1, ".k-filter-pill@aria-pressed": "true"}, "fires": {"event": "change"}},
+    {"title": "Done", "steps": [["click", ".k-filter-foot .k-btn-primary"]], "fires": {"event": "done"}},
+    {"title": "more shows the rest", "steps": [["click", ".k-filter-more"]], "expect": {".k-filter-pill": 3}},
+    {"title": "Clear all is a flat button that empties the choice", "steps": [["click", ".k-filter-pill"], ["click", ".k-filter-foot .k-btn-flat"]], "expect": {".k-filter-chips .k-chip": 0, ".k-filter-pill@aria-pressed": "false"}}
+  ],
+  "testedBy": ["tests/filter_test.py"]
+}

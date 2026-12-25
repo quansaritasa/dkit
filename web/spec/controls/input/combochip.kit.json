@@ -1,0 +1,51 @@
+{
+  "control": "combochip",
+  "source": "builder",
+  "about": "Searchable dropdown for many values, shown as removable chips.",
+  "functions": [
+    {"name": "combochip", "ts": "export function combochip<T = string>(opts?: Omit<PickerOptions<T>, \"value\" | \"onChange\"> & { value?: T[]; onChange?: (value: T[]) => void }): HTMLDivElement & { value: T[] };", "doc": "builds the trigger; .value is an array"}
+  ],
+  "uses": ["menu", "chip", "select"],
+  "anatomy": [
+    {"part": "k-combochip", "with": ["k-select"], "role": "combobox", "required": true},
+    {"part": "k-combochip-placeholder", "in": "k-combochip", "when": "value is empty"},
+    {"part": "k-chip", "in": "k-combochip", "many": true, "from": "chip"},
+    {"part": "k-chip-remove", "role": "button", "in": "k-chip", "from": "chip"},
+    {"part": "k-menu", "when": "open", "from": "menu", "portal": true},
+    {"part": "k-menu-search", "role": "combobox", "in": "k-menu", "when": "search", "from": "menu"},
+    {"part": "k-menu-item", "role": "option", "in": "k-menu", "many": true, "from": "menu"}
+  ],
+  "props": {
+    "options": {"default": [], "doc": "choices; a string is both label and value"},
+    "search": {"default": true, "doc": "search box on top"},
+    "placeholder": {"default": "Select…", "doc": "text while empty"},
+    "label": {"default": "", "doc": "accessible name"},
+    "className": {"default": "", "doc": "extra classes"},
+    "value": {"default": [], "doc": "chosen values"},
+    "onChange": {"doc": "called with the new array"}
+  },
+  "states": {
+    "k-combochip": {"aria-expanded": "true while the list is open", "aria-controls": "id of the open listbox", "aria-disabled": "true: the list does not open"},
+    "k-menu-item": {"aria-selected": "true: chosen", "data-active": "the highlighted option"},
+    "k-menu-search": {"aria-activedescendant": "id of the highlighted option"}
+  },
+  "events": {
+    "change": {"on": "k-combochip", "detail": null, "bubbles": true, "doc": "read .value"}
+  },
+  "keys": {
+    "k-combochip": {"Enter": "open", "Space": "open", "ArrowDown": "open"},
+    "k-menu": {"ArrowDown": "next option", "ArrowUp": "previous option", "Home": "first option", "End": "last option", "Enter": "add or remove the option; the list stays open", "Escape": "close, focus the trigger", "Tab": "close"}
+  },
+  "examples": [
+    {"title": "Empty", "js": "kit.combochip({ options: [\"Go\", \"Rust\"], label: \"Languages\" })"},
+    {"title": "With values", "js": "kit.combochip({ options: [\"Go\", \"Rust\"], value: [\"Go\"], label: \"Languages\" })"},
+    {"title": "Off", "js": "(() => { const c = kit.combochip({ options: [\"Go\"], label: \"Languages\" }); c.setAttribute(\"aria-disabled\", \"true\"); return c; })()"}
+  ],
+  "checks": [
+    {"title": "ArrowDown opens a listbox", "steps": [["press", ".k-combochip", "ArrowDown"], ["press", null, "ArrowDown"], ["press", null, "ArrowUp"]], "expect": {".k-menu [role=\"listbox\"]": 1, ".k-combochip@aria-expanded": "true"}},
+    {"title": "Enter opens, Enter picks", "steps": [["press", ".k-combochip", "Enter"], ["press", null, "ArrowDown"], ["press", null, "Enter"]], "expect": {".k-chip": 1, ".k-menu": 1, "[role=\"listbox\"]@aria-multiselectable": "true"}, "fires": {"event": "change"}},
+    {"title": "Space opens, Escape closes", "steps": [["press", ".k-combochip", "Space"], ["press", null, "Escape"]], "expect": {".k-menu": 0, ".k-combochip:focus": 1}},
+    {"title": "Home, End, then Tab closes", "steps": [["press", ".k-combochip", "Enter"], ["press", null, "End"], ["press", null, "Home"], ["press", null, "Tab"]], "expect": {".k-menu": 0}},
+    {"title": "the chip button removes it", "example": 1, "steps": [["click", ".k-chip-remove"]], "expect": {".k-chip": 0}, "fires": {"event": "change"}}
+  ]
+}

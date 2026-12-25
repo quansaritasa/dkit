@@ -1,0 +1,36 @@
+{
+  "control": "seg",
+  "source": "html",
+  "about": "Segmented control: a few choices in one strip, one pressed. It scrolls by drag when it is too narrow.",
+  "anatomy": [
+    {"part": "k-seg", "required": true},
+    {"part": "k-seg-item", "role": ["button", "radio"], "in": "k-seg", "required": true, "many": true}
+  ],
+  "attrs": {
+    "k-seg-item": {"data-value": "value sent in change; default is the item's text"}
+  },
+  "states": {
+    "k-seg-item": {"aria-pressed": "true on the chosen item", "aria-checked": "true on the chosen item, when the app makes it a radio group; it then handles clicks itself"},
+    "k-seg": {"data-more-l": "items hidden on the left", "data-more-r": "items hidden on the right"}
+  },
+  "events": {
+    "change": {"on": "k-seg", "detail": "string", "bubbles": true}
+  },
+  "keys": {
+    "k-seg-item": {"Enter": "choose", "Space": "choose"}
+  },
+  "tokens": {
+    "--k-seg-fl": "left fade width",
+    "--k-seg-fr": "right fade width"
+  },
+  "examples": [
+    {"title": "Basic", "html": "<div class=\"k-seg\"><button type=\"button\" class=\"k-seg-item\" aria-pressed=\"true\" data-value=\"d\">Day</button><button type=\"button\" class=\"k-seg-item\" aria-pressed=\"false\">Week</button></div>"},
+    {"title": "Too narrow", "html": "<div class=\"k-seg\" style=\"width:9rem\"><button type=\"button\" class=\"k-seg-item\" aria-pressed=\"true\">Yesterday</button><button type=\"button\" class=\"k-seg-item\" aria-pressed=\"false\">Today</button><button type=\"button\" class=\"k-seg-item\" aria-pressed=\"false\">Tomorrow</button></div>"},
+    {"title": "As a radio group", "html": "<div class=\"k-seg\" role=\"radiogroup\" aria-label=\"View\"><button type=\"button\" class=\"k-seg-item\" role=\"radio\" aria-checked=\"true\">List</button></div>"}
+  ],
+  "checks": [
+    {"title": "a click chooses", "steps": [["click", ".k-seg-item:nth-child(2)"]], "expect": {".k-seg-item:nth-child(1)@aria-pressed": "false"}, "fires": {"event": "change", "detail": "Week"}},
+    {"title": "Enter chooses", "steps": [["press", ".k-seg-item:nth-child(2)", "Enter"]], "expect": {".k-seg-item:nth-child(2)@aria-pressed": "true"}},
+    {"title": "Space chooses, and the strip scrolls to it", "example": 1, "steps": [["press", ".k-seg-item:nth-child(3)", "Space"]], "expect": {".k-seg[data-more-l]": 1}}
+  ]
+}

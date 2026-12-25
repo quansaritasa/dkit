@@ -1,0 +1,47 @@
+{
+  "control": "table",
+  "source": "both",
+  "about": "Data table. th[aria-sort] sorts on click, also in plain HTML: descending, ascending, off. For thousands of rows use vtable.",
+  "functions": [
+    {"name": "table", "ts": "export function table<R extends object = Record<string, unknown>>(columns: TableColumn<R>[], rows: R[], opts?: { variants?: string; sortable?: boolean; onRow?: (row: R, tr: HTMLTableRowElement) => void }): HTMLDivElement;", "doc": "columns, rows, options; returns the k-table-wrap"}
+  ],
+  "types": [
+    "export interface TableColumn<R = Record<string, unknown>> {\n  key: string;\n  label: string;\n  num?: boolean;\n  format?: (value: unknown, row: R) => string | Node;\n}"
+  ],
+  "anatomy": [
+    {"part": "k-table-wrap", "doc": "frame and scroller"},
+    {"part": "k-table", "role": "table", "required": true},
+    {"part": "th", "role": "columnheader", "in": "k-table", "many": true},
+    {"part": "tr", "role": "row", "in": "k-table", "many": true}
+  ],
+  "variants": {
+    "k-table-striped": "every other row tinted",
+    "k-table-hover": "rows react to the pointer",
+    "k-table-compact": "less padding",
+    "k-table-sticky": "the header stays while rows scroll"
+  },
+  "props": {
+    "variants": {"default": "hover", "doc": "modifier words: striped hover compact sticky"},
+    "sortable": {"default": false, "doc": "headers sort"},
+    "onRow": {"doc": "called with the row and its tr on click or Enter"}
+  },
+  "states": {
+    "th": {"aria-sort": "none, ascending or descending"},
+    "tr": {"aria-selected": "true: tinted row, set by the app"}
+  },
+  "keys": {
+    "th": {"Enter": "sort", "Space": "sort"}
+  },
+  "tokens": {
+    "--k-table-h": "largest height with k-table-sticky",
+    "--k-thead-bg": "header background"
+  },
+  "examples": [
+    {"title": "Built", "js": "kit.table([{ key: \"n\", label: \"Name\" }, { key: \"r\", label: \"Runs\", num: true }], [{ n: \"Ada\", r: 2 }, { n: \"Bob\", r: 7 }], { sortable: true })"},
+    {"title": "HTML", "html": "<div class=\"k-table-wrap\"><table class=\"k-table k-table-striped\"><thead><tr><th>Name</th></tr></thead><tbody><tr aria-selected=\"true\"><td>Ada</td></tr></tbody></table></div>"}
+  ],
+  "checks": [
+    {"title": "Enter sorts descending", "steps": [["press", "th:nth-child(2)", "Enter"]], "expect": {"th:nth-child(2)@aria-sort": "descending", "tbody tr:first-child td@.textContent": "Bob"}},
+    {"title": "Space twice sorts ascending", "steps": [["press", "th", "Space"], ["press", "th", "Space"]], "expect": {"th@aria-sort": "ascending", "tbody tr:first-child td@.textContent": "Ada"}}
+  ]
+}

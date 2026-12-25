@@ -1,0 +1,23 @@
+{
+  "control": "toolbar",
+  "source": "html",
+  "about": "One row of controls that scrolls sideways instead of wrapping. Arrow keys move focus between its controls.",
+  "uses": ["btn"],
+  "anatomy": [
+    {"part": "k-toolbar", "role": "toolbar", "required": true},
+    {"part": "k-toolbar-sep", "in": "k-toolbar", "many": true, "doc": "thin divider"},
+    {"part": "k-toolbar-grow", "in": "k-toolbar", "doc": "takes the free space"},
+    {"part": "k-toolbar-end", "in": "k-toolbar", "doc": "this and what follows go right"}
+  ],
+  "keys": {
+    "k-toolbar": {"ArrowRight": "next control", "ArrowLeft": "previous control", "Home": "first control", "End": "last control"}
+  },
+  "examples": [
+    {"title": "Basic", "html": "<div class=\"k-toolbar\" role=\"toolbar\" aria-label=\"Edit\"><button type=\"button\" class=\"k-btn\">Cut</button><span class=\"k-toolbar-sep\"></span><button type=\"button\" class=\"k-btn\">Copy</button><span class=\"k-toolbar-grow\">notes.md</span><button type=\"button\" class=\"k-btn k-toolbar-end\">Save</button></div>"}
+  ],
+  "checks": [
+    {"title": "ArrowRight and ArrowLeft", "steps": [["press", ".k-btn", "ArrowRight"], ["press", null, "ArrowRight"], ["press", null, "ArrowLeft"]], "expect": {".k-toolbar-sep + .k-btn:focus": 1}},
+    {"title": "End and Home", "steps": [["press", ".k-btn", "End"], ["press", null, "Home"]], "expect": {".k-btn:first-child:focus": 1}}
+  ],
+  "testedBy": ["tests/toolbar_test.py"]
+}

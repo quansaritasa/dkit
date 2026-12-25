@@ -10,7 +10,7 @@ export function filter({ groups = [], value = {}, onChange, onDone, className = 
   const root = el("div", { className: "k-filter " + className });
   const body = el("div", { className: "k-filter-body" });
   const chips = el("div", { className: "k-filter-chips" });
-  const clear = el("button", { type: "button", className: "k-btn k-btn-sm k-btn-ghost", textContent: "Clear all" });
+  const clear = el("button", { type: "button", className: "k-btn k-btn-sm k-btn-flat", textContent: "Clear all" });
   const done = el("button", { type: "button", className: "k-btn k-btn-sm k-btn-primary", textContent: "Done" });
   root.append(body, el("div", { className: "k-filter-foot" }, chips, clear, done));
 

@@ -1,0 +1,13 @@
+{
+  "control": "indicator",
+  "source": "html",
+  "about": "Pins a badge or dot to the top right corner of its child.",
+  "uses": ["badge", "btn"],
+  "anatomy": [
+    {"part": "k-indicator", "required": true},
+    {"part": "k-indicator-item", "in": "k-indicator", "required": true, "doc": "the badge or dot"}
+  ],
+  "examples": [
+    {"title": "Basic", "html": "<span class=\"k-indicator\"><span class=\"k-indicator-item k-badge k-badge-danger k-badge-sm\">3</span><button type=\"button\" class=\"k-btn\">Inbox</button></span>"}
+  ]
+}

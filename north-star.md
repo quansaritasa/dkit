@@ -24,7 +24,7 @@ In this order.
    `port-app.md`.
 2. **Any host, any backend language.** The page only knows `kit.call` / `kit.on`; a backend is a set
    of route handlers that can be rewritten in Go, Rust or Node without touching the page.
-3. **Every control has a readable contract.** One spec per control (`web/spec/<control>.kit.json`)
+3. **Every control has a readable contract.** One spec per control (`web/spec/<layer>/<control>.kit.json`)
    is the single source for living docs, types, conformance tests, lint and port specs. See
    `control-spec.md`.
 4. **Used worldwide.** English-first docs, i18n string tables, RTL and CJK support, packages on npm,
@@ -41,7 +41,7 @@ moves its backend to another language without the UI breaking.
 | Contract | Page ↔ host only through `call(method, argsJSON) → resultJSON \| error` and `emit(event, data)`. Every host implements the same contract. |
 | Markup | UI layout is static HTML with `k-*` classes. JS fills content and wires handlers; it builds structure only in builders (`kit.<control>()`). |
 | Skins | A skin is `[data-skin="<name>"]` in `web/css/skin-<name>*.css`, built on `--k-*` tokens. An app's own look is a skin, never app-local CSS outside skin files. |
-| Control specs | JSON, parsed with the standard library in Go and JS. Docs, `kit.d.ts` and reference sections are generated from specs once a control has one; never hand-edit the generated parts. |
+| Control specs | JSON, parsed with the standard library in Go and JS. Docs and the control sections of `kit.d.ts` and `docs/reference.md` are generated from specs once a control has one; never hand-edit the generated parts. |
 | Units | As `AGENTS.md`: `rem` through tokens, `em` for icons, `px` for hairlines, no fixed `max-width`. |
 | Vendored code | `web/md`, `web/inspector`, `web/color`, `web/qr` are fixed upstream and re-vendored, never edited here. |
 | Cloning | `port-app` is for the owner's apps or apps whose licence allows it. A default skin is built from tokens; logos, licensed fonts and trademarks are not copied. |
@@ -61,10 +61,10 @@ Structure is grouped, never flat: a reader finds code by meaning, from the folde
 
 | Rule | Detail |
 |---|---|
-| Layer, then feature | Top level by layer (`web/css`, `web/js/base`, `web/js/controls`, `web/js/services`, `web/js/widgets`, `go/<package>`, `hosts/<host>`, `templates/<host>`). Inside a layer, by feature. |
-| **15 files max** per folder | At most 15 source files directly in one folder. Go `_test.go` files sit next to their code and do not count. Past 15, group by feature into subfolders. |
+| Layer, then feature | Top level by layer (`web/css`, `web/js/base`, `web/js/controls`, `web/js/services`, `web/js/widgets`, `web/spec/<layer>`, `go/<package>`, `hosts/<host>`, `templates/<host>`). Inside a layer, by feature. |
+| **15 files max** per folder | At most 15 source files, control specs included, directly in one folder. Go `_test.go` files sit next to their code and do not count. Past 15, group by feature into subfolders. |
 | Feature folder at 3 files | A feature with 3+ files (code, CSS, parts) gets its own folder named after it, as `widgets/chart/`, `widgets/vtable/` do. 1–2 files stay as flat files in the layer. |
-| One name per feature | A feature keeps one name across layers: `widgets/tree.js`, `css/tree.css` (or `css/tree/`), `tests/widgets/tree_test.py`, `web/spec/tree.kit.json`. |
+| One name per feature | A feature keeps one name across layers: `widgets/tree.js`, `css/tree.css` (or `css/tree/`), `tests/widgets/tree_test.py`, `web/spec/widgets/tree.kit.json`. |
 | Skins in one folder each | `web/css/skins/<name>/` holds `tokens.css`, `ctl.css` and any extra parts of that skin. A new skin never adds files to `web/css` itself. |
 | Tests mirror source | `tests/<layer>/<feature>_test.py` mirrors `web/js/<layer>/`; skin tests go in `tests/skins/`; shared helpers (`kitpage.py`, `skincss.py`) in `tests/lib/`. Go tests stay next to their code. |
 | Go packages by concern | Split a package that passes 15 source files into sub-packages by concern (as `go/filelist` is). Platform files keep the `_darwin` / `_windows` / `_other` suffix inside the package that owns the feature. |

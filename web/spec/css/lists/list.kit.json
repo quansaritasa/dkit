@@ -1,0 +1,15 @@
+{
+  "control": "list",
+  "source": "html",
+  "about": "A framed list of rows.",
+  "anatomy": [
+    {"part": "k-list", "role": "list", "required": true},
+    {"part": "k-list-item", "role": "listitem", "in": "k-list", "many": true}
+  ],
+  "variants": {
+    "k-list-hover": "rows react to the pointer"
+  },
+  "examples": [
+    {"title": "Basic", "html": "<ul class=\"k-list k-list-hover\"><li class=\"k-list-item\">API</li><li class=\"k-list-item\">Worker</li></ul>"}
+  ]
+}

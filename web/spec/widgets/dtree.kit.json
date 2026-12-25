@@ -1,0 +1,57 @@
+{
+  "control": "dtree",
+  "source": "builder",
+  "about": "Editable if-this-then-that tree. Read it with .value(); blank rows are kept.",
+  "functions": [
+    {"name": "decisiontree", "ts": "export function decisiontree(nodes?: DecisionNode[], opts?: { whenLabel?: string; thenLabel?: string; fields?: DecisionField[]; maxDepth?: number; onChange?: (nodes: DecisionNode[]) => void }): HTMLDivElement & { value(): DecisionNode[]; setNodes(nodes: DecisionNode[]): void };", "doc": "builds the tree"}
+  ],
+  "types": [
+    "export interface DecisionNode {\n  label?: string;\n  text?: string;\n  children?: DecisionNode[];\n  [key: string]: unknown;\n}",
+    "export interface DecisionField { key: string; label: string; hint?: string; grow?: number }"
+  ],
+  "uses": ["btn", "input"],
+  "anatomy": [
+    {"part": "k-dtree", "required": true},
+    {"part": "k-dtree-list", "in": "k-dtree", "required": true, "many": true},
+    {"part": "k-dtree-node", "role": "listitem", "in": "k-dtree-list", "many": true},
+    {"part": "k-dtree-row", "in": "k-dtree-node", "required": true},
+    {"part": "k-dtree-toggle", "with": ["k-btn"], "role": "button", "in": "k-dtree-row", "order": 1, "required": true},
+    {"part": "k-dtree-when", "with": ["k-input"], "in": "k-dtree-row", "order": 2, "doc": "the condition"},
+    {"part": "k-dtree-then", "with": ["k-input"], "in": "k-dtree-row", "order": 3, "doc": "what to do"},
+    {"part": "k-dtree-field", "in": "k-dtree-row", "many": true, "when": "fields"},
+    {"part": "k-dtree-cap", "in": "k-dtree-field", "when": "fields"},
+    {"part": "k-dtree-actions", "in": "k-dtree-row", "order": 4, "required": true},
+    {"part": "k-dtree-kids", "with": ["k-dtree-list"], "in": "k-dtree-node", "required": true},
+    {"part": "k-dtree-add", "with": ["k-btn"], "role": "button", "in": "k-dtree", "required": true}
+  ],
+  "variants": {
+    "k-dtree-f-": "plus the field key, on each field of your own",
+    "k-dtree-row-cap": "row with captions, when fields is set"
+  },
+  "props": {
+    "whenLabel": {"default": "When", "doc": "placeholder of the condition"},
+    "thenLabel": {"default": "Then", "doc": "placeholder of the action"},
+    "fields": {"doc": "replaces the two inputs: [{ key, label, hint, grow }]"},
+    "maxDepth": {"default": 5, "doc": "most levels"},
+    "onChange": {"doc": "called with value() after each edit"}
+  },
+  "methods": {
+    "value": "the nodes as they stand",
+    "setNodes": "replace all nodes; does not fire change"
+  },
+  "states": {
+    "k-dtree-toggle": {"aria-expanded": "branches shown", "data-leaf": "no branches: hidden"}
+  },
+  "events": {
+    "change": {"on": "k-dtree", "detail": "DecisionNode[]", "bubbles": true}
+  },
+  "examples": [
+    {"title": "Basic", "js": "kit.decisiontree([{ label: \"Build fails\", text: \"Open the log\", children: [{ label: \"Flaky\", text: \"Fix it\" }] }])"},
+    {"title": "Own fields", "js": "kit.decisiontree([{ who: \"Ada\" }], { fields: [{ key: \"who\", label: \"Owner\" }] })"}
+  ],
+  "checks": [
+    {"title": "Add branch", "steps": [["click", ".k-dtree-add"]], "expect": {".k-dtree > .k-dtree-list > .k-dtree-node": 2}, "fires": {"event": "change"}},
+    {"title": "the toggle hides branches", "steps": [["click", ".k-dtree-toggle"]], "expect": {".k-dtree-toggle@aria-expanded": "false", ".k-dtree-kids[hidden]": 1}}
+  ],
+  "testedBy": ["tests/dtree_test.py"]
+}

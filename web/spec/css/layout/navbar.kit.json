@@ -1,0 +1,14 @@
+{
+  "control": "navbar",
+  "source": "html",
+  "about": "Top bar: brand on the left, actions on the right.",
+  "uses": ["btn"],
+  "anatomy": [
+    {"part": "k-navbar", "role": "navigation", "required": true},
+    {"part": "k-navbar-brand", "in": "k-navbar", "order": 1},
+    {"part": "k-navbar-end", "in": "k-navbar", "order": 2}
+  ],
+  "examples": [
+    {"title": "Basic", "html": "<nav class=\"k-navbar\"><span class=\"k-navbar-brand\">dkit</span><span class=\"k-navbar-end\"><button type=\"button\" class=\"k-btn\">Sign in</button></span></nav>"}
+  ]
+}
