@@ -1,5 +1,5 @@
 // tree-row.js — draws one row of kit.tree: the built-in layout, or the page's opts.row <template>.
-import { caret, el, icon, iconNames } from "../base/dom.js";
+import { caret, el, icon, iconNames } from "../../base/dom.js";
 import { fileGlyph, folderGlyph, hasFiles } from "./fileglyph.js";
 
 export const isBranch = (n) => !!(n.children || n.lazy);

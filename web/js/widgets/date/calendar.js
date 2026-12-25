@@ -1,7 +1,7 @@
 // calendar.js — month grid with day, month and year views. Values are ISO "YYYY-MM-DD" (see datepicker.js for the popover controls).
-import { addDays, addMonths, allOff, blocker, iso, parse, reach } from "../base/date-util.js";
-import { btn, el, fire, iconBtn } from "../base/dom.js";
-import { t } from "../base/text.js";
+import { addDays, addMonths, allOff, blocker, iso, parse, reach } from "../../base/date-util.js";
+import { btn, el, fire, iconBtn } from "../../base/dom.js";
+import { t } from "../../base/text.js";
 
 // calendar({ value, range, min, max, disabled, firstDay, locale, onChange }) -> <div class="k-calendar">
 // firstDay: 0 = Sunday … 1 = Monday (default). The element has .value and fires "change" with it in detail.

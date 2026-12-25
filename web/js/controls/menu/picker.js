@@ -1,7 +1,7 @@
 // picker.js — combobox (one value) and combochip (many values as chips): searchable dropdowns.
-import { el, fire, offSwitch } from "../base/dom.js";
-import { closeIfOpenOn, menu } from "./menu.js";
-import { t } from "../base/text.js";
+import { el, fire, offSwitch } from "../../base/dom.js";
+import { closeIfOpenOn, menu } from "./index.js";
+import { t } from "../../base/text.js";
 
 // ---------- Combobox (one value) and Combochip (many values, shown as chips): searchable dropdowns ----------
 // combobox / combochip({ options: [{ label, value, disabled }] | string[], value, search, placeholder, disabled, onChange }) -> <div role="combobox">

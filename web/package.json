@@ -26,11 +26,11 @@
     "js/services/tooltip.js",
     "js/services/shortcuts.js",
     "js/controls/delegated.js",
-    "js/controls/select.js",
+    "js/controls/menu/select.js",
     "js/widgets/sidebar.js",
     "js/widgets/split.js",
     "js/widgets/inspector.js",
-    "js/widgets/palette.js"
+    "js/widgets/dialogs/palette.js"
   ],
   "exports": {
     ".": {

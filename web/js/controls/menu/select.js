@@ -1,6 +1,6 @@
 // select.js — native <select class="k-select"> opens a k-menu list instead of the OS popup, so the list
 // sits below or above the control (flips by free space) and never covers it. The <select> stays the source of truth.
-import { closeIfOpenOn, menu } from "./menu.js";
+import { closeIfOpenOn, menu } from "./index.js";
 
 const sel = (t) => t instanceof Element && t.closest("select.k-select:not([multiple]):not(:disabled)");
 const coarse = () => typeof matchMedia === "function" && matchMedia("(pointer: coarse)").matches; // touch keeps the native picker

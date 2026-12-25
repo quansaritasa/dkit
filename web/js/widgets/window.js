@@ -2,7 +2,7 @@
 import { closeOutside, el, focusInput } from "../base/dom.js";
 import { winHead } from "../base/winhead.js";
 import { avatar } from "../controls/avatar.js";
-import { settingsSearch } from "./settingssearch.js";
+import { settingsSearch } from "./dialogs/settingssearch.js";
 import { t } from "../base/text.js";
 
 const KEEP = 64; // px of the window that must stay on screen

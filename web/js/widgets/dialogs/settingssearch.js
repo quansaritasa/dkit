@@ -1,7 +1,7 @@
 // settingssearch.js — the search box on top of kit.settings. It searches every section's rows, not just the tab names:
 // all sections render into the pane, rows that do not match hide, and the matched words are highlighted.
-import { el, icon } from "../base/dom.js";
-import { t } from "../base/text.js";
+import { el, icon } from "../../base/dom.js";
+import { t } from "../../base/text.js";
 
 const ROWS = ".k-set-row, .k-set-line, .k-set-card > :not(.k-set-row, .k-set-line), .k-set-group > :not(.k-h3, .k-set-card)";
 const HL = "k-set-find";

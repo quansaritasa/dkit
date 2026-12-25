@@ -1,7 +1,7 @@
 // menu.js — menu / dropdown / context menu: keyboard list, search, submenus.
-import { el, icon, mods } from "../base/dom.js";
-import { closeOn, place } from "./float.js";
-import { t } from "../base/text.js";
+import { el, icon, mods } from "../../base/dom.js";
+import { closeOn, place } from "../float.js";
+import { t } from "../../base/text.js";
 
 // ---------- Menu ----------
 // menu(anchor | {x, y}, items, opts) -> Promise<value | null>

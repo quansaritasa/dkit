@@ -29,7 +29,7 @@ A new control is built this way from the start, and its contract says so. A chan
 - **Words:** no fixed English in a `core` control (checked). Add the word to `web/js/base/text.js` and to `TextKey` in `kit.d.ts`, then use `t("key", { name })`. An option such as `placeholder` still wins. A word needed at import time is a function: `label: () => t("key")`.
 - **Names:** `kit.<name>` and `k-<name>` match, and options reuse names other controls have (`label`, `placeholder`, `disabled`, `onChange`).
 - **Checks to write:** `change` with its exact `detail`; `.value` set from outside; `disabled` stops both mouse and key; inner inputs fire once.
-- **Models:** `web/js/controls/picker.js` (value, off switch, words), `web/js/controls/rating.js` (inner inputs).
+- **Models:** `web/js/controls/menu/picker.js` (value, off switch, words), `web/js/controls/rating.js` (inner inputs).
 
 ## Rules for each field
 - **functions, types:** write `name`, `ts` (from `web/kit.d.ts`) and `doc`; `fmt` fills in the rest, and refreshes `ts` when the declaration changed.

@@ -1,6 +1,6 @@
 // fileglyph.js — colour emoji for a folder/file browser row, one per file kind (the set Qview's tree uses).
 // kit.tree draws them with icons: "emoji"; a page can also put them in its own rows or group headers.
-import { os } from "../base/os.js";
+import { os } from "../../base/os.js";
 
 // data-os wins over the platform: an app can force it (see os.js).
 const win = ((typeof document !== "undefined" && document.documentElement.dataset.os) || os) === "win";

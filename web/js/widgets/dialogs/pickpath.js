@@ -1,9 +1,9 @@
 // pickpath.js — kit.pickFolder() / kit.pickFile(): the OS dialog where the host has one, a kit dialog where it does not.
 // The OS dialog is the kitwails route folderpicker/pick or filepicker/pick ({ path, title } -> { path }, "" when cancelled).
 // Without it (a browser, a host that lacks the route): kit.folderpicker for a folder, a typed path for a file.
-import { el } from "../base/dom.js";
-import { call, transportName } from "../base/transport.js";
-import { dialog } from "../services/dialog.js";
+import { el } from "../../base/dom.js";
+import { call, transportName } from "../../base/transport.js";
+import { dialog } from "../../services/dialog.js";
 import { folderpicker } from "./folderpicker.js";
 
 // native -> the picked path, "" when cancelled, null when the host has no OS dialog.
