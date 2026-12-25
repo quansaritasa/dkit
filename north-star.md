@@ -73,16 +73,11 @@ Structure is grouped, never flat: a reader finds code by meaning, from the folde
 | Root stays small | The repo root holds only top-level docs (`README`, `AGENTS`, `north-star`, `port-app`, `control-spec`, `growth`, `CHANGELOG`…) and build files. No code at the root. |
 | Moves keep paths working | Files hosts load directly (`web/kit.css`, `web/kit.js`, `kit.d.ts`, packages, Go import paths) never move. Internal files move freely, with every import and doc reference updated in the same commit. |
 
-Folders over the limit today (2026-12-25), to migrate in their own tasks, one area per commit:
+Folders over the limit today (2026-12-25):
 
 | Folder | Source files | Plan |
 |---|---|---|
-| `tests/` | 59 | `tests/{lib,controls,widgets,services,skins,layout}/` |
-| `web/css/` | 31 | `skins/<name>/`, then feature folders for multi-file features |
-| `go/kitwails/` | 24 | sub-packages by concern (window, native dialogs, file ops, pdf) |
-| `web/js/widgets/` | 17 | feature folders (`tree/`, `picker/`…) |
-| `web/js/controls/` | 16 | feature folders (`menu/`, `table/`…) |
-| `templates/wails/web/` | 16 | match the `web/` layout |
+| `go/kitwails/` | 24 | sub-packages by concern (window, native dialogs, file ops, pdf); moves exported API, so it waits for the owner |
 
 ## Deciding alone
 

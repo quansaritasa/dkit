@@ -1,0 +1,7 @@
+# web/css
+
+Kit styles, imported in order by `web/kit.css`: tokens, base, layout, controls and display at the top level, one file per area.
+
+- `skins/<name>/` — one skin per folder: `tokens.css` (bare `[data-skin]` tokens), `ctl.css` and any extra parts.
+- `widgets/` — styles for one widget each (calendar, chart, chatbox, dtree, hud, window).
+- `fonts/` — the bundled Inter variable font.

@@ -5,6 +5,10 @@ dkit follows its own `north-star.md` (from 2026-12-25), **Deciding alone** rules
 
 | Date | Decision | Reason | Rule |
 |---|---|---|---|
+| 2026-12-25 | Test helpers reach `tests/lib` through a one-line `__init__.py` per test folder, not a `-t` flag | `python3 -m unittest discover -s tests` keeps working unchanged for Makefile, CI and docs | 4 |
+| 2026-12-25 | `controls/float.js` stays flat while the rest of the layer gains feature folders | `dview` imports it by path; moving it breaks a sibling repo | Ask-the-owner list (breaks a host) |
+| 2026-12-25 | Feature folders open with `index.js` (`menu/`, `tree/`), collections keep file names (`dialogs/`, `date/`) | Matches the existing `chart/`, `vtable/` and `chatbox/` folders | 2 |
+| 2026-12-25 | Gallery modules move to `templates/wails/web/gallery/`; `gallery.html` and `gallery-app.html` stay at the root | Their URLs are linked from tests, the Makefile and the live demo | Folder rules: moves keep paths working |
 | 2026-12-25 | An app with its own light/dark switch opts out with `data-k-theme="app"`; the kit still picks the theme by default | kit.js overrode qview's saved dark mode. Guessing from an existing `html.dark` fails when the app is light on a dark system | 3, 4 |
 | 2026-12-25 | The skill is `use-dkit`: it injects the kit into the app's own page instead of rebuilding the page beside it. App CSS stays as it is; `dkit-app.css` rolls only the look of kit controls back to the kit (`revert-layer`) | The owner asked for it, and a rebuild spent its time on sample data, routes and a skin the app already has. `@layer app` was tried first: on qview's kind of page it brought hidden buttons back, moved positioned ones, recoloured what has no kit class, and lost theme links that scripts swap | 3, 4 |
 | 2026-12-25 | The `sprint` skin stays in `examples/`, not in the kit | One app's look is not a look for every app | 3, 4 |
