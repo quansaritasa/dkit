@@ -69,6 +69,10 @@ export const theme: {
 /** User overrides on top of any skin (css/custom.css). Colours are CSS colour strings; bw and depth are px (depth = the largest shadow y offset); radius and scale are multipliers. */
 export interface CustomValues {
   text?: string; bg?: string; panel?: string; head?: string; accent?: string; line?: string;
+  /** table (k-table, k-vtable): header text and band, row, alternate (striped) row, row text, hover and selected text and fill */
+  thtext?: string; thbg?: string; rowbg?: string; altbg?: string; rowtext?: string; hovtext?: string; hovbg?: string; seltext?: string; selbg?: string;
+  /** line colour of the k-sel-corners / k-sel-glow / k-sel-inglow selected styles (--k-sel-color) */
+  sel?: string;
   bw?: number; depth?: number; radius?: number; scale?: number;
 }
 export const customKeys: Record<keyof CustomValues, "color" | "px" | "number">;

@@ -34,7 +34,12 @@
   "tokens": {
     "--k-sidebar-w": {"doc": "open width"},
     "--k-sidebar-rail": {"doc": "collapsed width"},
-    "--k-sidebar-bg": {"doc": "fill of k-sidebar-flush"}
+    "--k-sidebar-bg": {"doc": "fill of k-sidebar-flush"},
+    "--k-nav-hover-bg": {"doc": "hovered row fill (a skin sets it)"},
+    "--k-nav-hover-sh": {"doc": "hovered row shadow or frame (a skin sets it)"},
+    "--k-nav-sel-bg": {"doc": "selected row fill (a skin sets it)"},
+    "--k-nav-sel-c": {"doc": "selected row text (a skin sets it)"},
+    "--k-nav-sel-sh": {"doc": "selected row shadow or frame (a skin sets it)"}
   },
   "examples": [
     {"title": "Basic", "html": "<aside class=\"k-sidebar\"><div class=\"k-sidebar-head\"><span class=\"k-sidebar-title\">dkit</span><button type=\"button\" class=\"k-btn\" data-k-sidebar-toggle aria-expanded=\"true\">Menu</button></div><nav class=\"k-sidenav\"><a class=\"k-sidenav-item\" href=\"#a\"><span class=\"k-icon\"></span><span class=\"k-sidenav-label\">Runs</span></a></nav><div class=\"k-sidebar-grip\" role=\"separator\" aria-orientation=\"vertical\" aria-label=\"Resize\" tabindex=\"0\"></div></aside>"},

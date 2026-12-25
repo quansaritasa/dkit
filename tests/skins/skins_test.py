@@ -50,7 +50,8 @@ class Skins(unittest.TestCase):
                                 self.assertTrue(decl.strip().startswith("--"), f"{f.name}: {decl.strip()}")
 
     def test_classes_exist_in_kit(self):
-        others = "".join(f.read_text(encoding="utf-8") for f in CSS.rglob("*.css") if f not in ALL)
+        kit = [f for f in CSS.rglob("*.css") if f not in ALL] + sorted((WEB / "reply").glob("*.css"))  # reply add-on parts are skinnable too
+        others = "".join(f.read_text(encoding="utf-8") for f in kit)
         for name, files, _ in self.each():
             with self.subTest(skin=name):
                 for f in files:
@@ -71,12 +72,13 @@ class Skins(unittest.TestCase):
                 self.assertIn(f"--k-{name}-c: light-dark(", css)
 
     def test_imported_last_in_skin_layer(self):
-        """Every skin file is imported after hud.css, in layer dkit.skin, each skin's files together."""
+        """Every skin file is imported after hud.css, in layer dkit.skin, each skin's files together; then sel.css and custom.css."""
         imports = re.findall(r'@import url\("css/([^"]+)"\)\s*(layer\([\w.]+\))?', (WEB / "kit.css").read_text(encoding="utf-8"))
         names = [n for n, _ in imports]
         tail = imports[names.index("widgets/hud.css") + 1:]
         self.assertEqual(tail[-1], ("custom.css", "layer(dkit.custom)"), "user overrides load after every skin")
-        tail = tail[:-1]
+        self.assertEqual(tail[-2], ("sel.css", "layer(dkit.sel)"), "selected styles beat every skin, under user overrides")
+        tail = tail[:-2]
         self.assertEqual(sorted(n for n, _ in tail), sorted(f.relative_to(CSS).as_posix() for f in ALL))
         for n, layer in tail:
             self.assertEqual(layer, "layer(dkit.skin)", n)

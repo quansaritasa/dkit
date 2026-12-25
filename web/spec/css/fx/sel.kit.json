@@ -1,0 +1,39 @@
+{
+  "format": 1,
+  "control": "sel",
+  "level": "core",
+  "source": "html",
+  "about": "Selected-row styles from one colour: corner brackets, an outer glow or an inner glow. Put the class on a selectable item or any ancestor.",
+  "anatomy": [
+    {"part": "k-sel-item", "doc": "any other element that should take the selected style"}
+  ],
+  "variants": {
+    "k-sel": "tinted fill and text only, no frame or shadow",
+    "k-sel-corners": "faint frame plus four corner brackets",
+    "k-sel-glow": "hairline plus an outer halo",
+    "k-sel-inglow": "hairline plus an inner halo",
+    "k-sel-bar": "fill plus a bar on the start edge",
+    "k-sel-solid": "full colour fill, --k-sel-on text",
+    "k-sel-underline": "a line under the row, no fill",
+    "k-sel-dot": "a dot in the start padding, no fill"
+  },
+  "tokens": {
+    "--k-sel-color": {"doc": "line colour; fill, frame and glow mix from it (default the accent)"},
+    "--k-sel-fill": {"doc": "fill strength, a % of --k-sel-color (10%, glow 7%)"},
+    "--k-sel-glow-a": {"doc": "glow strength, a % of --k-sel-color"},
+    "--k-sel-w": {"doc": "bracket line width"},
+    "--k-sel-arm": {"doc": "bracket arm length"},
+    "--k-sel": {"internal": true, "doc": "resolved colour, set by the CSS"},
+    "--k-sel-bg": {"internal": true, "doc": "fill, set by the CSS"},
+    "--k-sel-halo": {"internal": true, "doc": "glow colour, set by the CSS"},
+    "--k-sel-line": {"internal": true, "doc": "frame colour, set by the CSS"},
+    "--k-sel-text": {"internal": true, "doc": "text colour, set by the CSS"},
+    "--k-sel-ring": {"internal": true, "doc": "ring colour, set by the CSS"},
+    "--k-sel-on": {"doc": "text colour on k-sel-solid (default white)"}
+  },
+  "examples": [
+    {"title": "Corners", "html": "<div class=\"k-sidenav k-sel-corners\"><a class=\"k-sidenav-item\" aria-current=\"page\">Inbox</a><a class=\"k-sidenav-item\">Sent</a></div>"},
+    {"title": "Inner glow, own colour", "html": "<div class=\"k-sel-inglow\" style=\"--k-sel-color:#e11d48\"><div class=\"k-item\" aria-current=\"true\">work.md</div></div>"},
+    {"title": "Any element", "html": "<div class=\"k-sel-glow\"><button class=\"k-sel-item k-card\" aria-pressed=\"true\">Compare choices</button></div>"}
+  ]
+}

@@ -1,0 +1,67 @@
+/* sel.css — selected-row styles from one colour. Put k-sel | -corners | -glow | -inglow | -bar | -solid | -underline | -dot on a selectable item or on any
+   ancestor (a list, the sidebar, <html>); it restyles the selected k-item, k-sidenav-item, k-tree-item, k-vtable-row and any k-sel-item.
+   Selected: aria-selected, aria-current, aria-pressed or aria-checked set true. Layer dkit.sel: above every skin, below kit.custom.
+   Tokens: --k-sel-color (the line colour, default the accent); fill, frame and glow are mixes of it: --k-sel-fill (10%),
+   --k-sel-glow-a (35%); --k-sel-w (line px), --k-sel-arm (corner arm length, default the radius + .375rem); --k-sel-on (text on k-sel-solid). */
+:is(.k-sel, .k-sel-corners, .k-sel-glow, .k-sel-inglow, .k-sel-bar, .k-sel-solid, .k-sel-underline, .k-sel-dot,
+  .k-sel *, .k-sel-corners *, .k-sel-glow *, .k-sel-inglow *, .k-sel-bar *, .k-sel-solid *, .k-sel-underline *, .k-sel-dot *):is(.k-item, .k-sidenav-item, .k-tree-item, .k-vtable-row, .k-sel-item):is(
+  [aria-selected="true"], [aria-current]:not([aria-current="false"]), [aria-pressed="true"], [aria-checked="true"]) {
+  --k-sel: var(--k-sel-color, var(--k-accent));
+  --k-sel-bg: color-mix(in srgb, var(--k-sel) var(--k-sel-fill, 10%), transparent);
+  --k-sel-halo: color-mix(in srgb, var(--k-sel) var(--k-sel-glow-a, 35%), transparent);
+  --k-sel-ring: color-mix(in srgb, var(--k-sel) 45%, transparent);
+  --k-sel-line: color-mix(in srgb, var(--k-sel) 35%, transparent);
+  --k-sel-text: light-dark(color-mix(in oklab, var(--k-sel) 75%, black), color-mix(in oklab, var(--k-sel) 70%, white));
+  background: var(--k-sel-bg); color: var(--k-sel-text); border-color: var(--k-sel-line);
+}
+
+/* bare: the tinted fill and text only; no frame and no shadow, whatever the skin draws */
+:is(.k-sel, .k-sel *):is(.k-item, .k-sidenav-item, .k-tree-item, .k-vtable-row, .k-sel-item):is(
+  [aria-selected="true"], [aria-current]:not([aria-current="false"]), [aria-pressed="true"], [aria-checked="true"]) { box-shadow: none; border-color: transparent }
+
+/* corners: a faint frame plus four solid brackets; the brackets are a bordered ::before masked to its corners, so they follow the radius */
+:is(.k-sel-corners, .k-sel-corners *):is(.k-item, .k-sidenav-item, .k-tree-item, .k-vtable-row, .k-sel-item):is(
+  [aria-selected="true"], [aria-current]:not([aria-current="false"]), [aria-pressed="true"], [aria-checked="true"]) {
+  box-shadow: inset 0 0 0 1px var(--k-sel-line);
+}
+:is(.k-sel-corners, .k-sel-corners *):is(.k-item, .k-sidenav-item, .k-sel-item):is(
+  [aria-selected="true"], [aria-current]:not([aria-current="false"]), [aria-pressed="true"], [aria-checked="true"]) { position: relative } /* tree and vtable rows are already positioned */
+:is(.k-sel-corners, .k-sel-corners *):is(.k-sidenav-item, .k-tree-item, .k-vtable-row, .k-sel-item):is(
+  [aria-selected="true"], [aria-current]:not([aria-current="false"]), [aria-pressed="true"], [aria-checked="true"])::before,
+:is(.k-sel-corners, .k-sel-corners *).k-item:is([aria-selected="true"], [aria-current]:not([aria-current="false"]), [aria-pressed="true"], [aria-checked="true"])::after {
+  --a: var(--k-sel-arm, calc(var(--k-r) + .375rem)); /* longer than the corner's curve, so a round skin (soft) still shows straight arms */
+  --av: min(var(--a), 30%); /* the up-down arms stop short of the middle, or a short row reads as ( ) */
+  content: ""; position: absolute; inset: 0; box-sizing: border-box; border: var(--k-sel-w, 2px) solid var(--k-sel); border-radius: inherit; pointer-events: none;
+  -webkit-mask: linear-gradient(90deg, #000 var(--a), #0000 0 calc(100% - var(--a)), #000 0), linear-gradient(#000 var(--av), #0000 0 calc(100% - var(--av)), #000 0);
+  -webkit-mask-composite: source-in; mask-composite: intersect;
+}
+
+/* glow (dcoder's suggest-bubble hover): a solid hairline, a 45% ring and a 6px 35% halo outside, on a 7% fill.
+   A scrolling list clips the halo at its edges: pad the list or use inglow */
+:is(.k-sel-glow, .k-sel-glow *):is(.k-item, .k-sidenav-item, .k-tree-item, .k-vtable-row, .k-sel-item):is(
+  [aria-selected="true"], [aria-current]:not([aria-current="false"]), [aria-pressed="true"], [aria-checked="true"]) {
+  --k-sel-bg: color-mix(in srgb, var(--k-sel) var(--k-sel-fill, 7%), transparent); background: var(--k-sel-bg);
+  box-shadow: 0 0 0 1px var(--k-sel), 0 0 0 2px var(--k-sel-ring), 0 0 6px 2px var(--k-sel-halo);
+}
+
+/* inglow: the same line, ring and halo drawn inward, so nothing spills out of a scroller */
+:is(.k-sel-inglow, .k-sel-inglow *):is(.k-item, .k-sidenav-item, .k-tree-item, .k-vtable-row, .k-sel-item):is(
+  [aria-selected="true"], [aria-current]:not([aria-current="false"]), [aria-pressed="true"], [aria-checked="true"]) {
+  box-shadow: inset 0 0 0 1px var(--k-sel), inset 0 0 0 2px var(--k-sel-ring), inset 0 0 .5rem 2px var(--k-sel-halo);
+}
+
+/* bar: the fill plus a 3px bar on the start edge (the VS Code / Linear list) */
+:is(.k-sel-bar, .k-sel-bar *):is(.k-item, .k-sidenav-item, .k-tree-item, .k-vtable-row, .k-sel-item):is(
+  [aria-selected="true"], [aria-current]:not([aria-current="false"]), [aria-pressed="true"], [aria-checked="true"]) { box-shadow: inset 3px 0 0 var(--k-sel); border-color: transparent }
+
+/* solid: the full colour behind --k-sel-on text (white by default; set it dark for a light --k-sel-color) */
+:is(.k-sel-solid, .k-sel-solid *):is(.k-item, .k-sidenav-item, .k-tree-item, .k-vtable-row, .k-sel-item):is(
+  [aria-selected="true"], [aria-current]:not([aria-current="false"]), [aria-pressed="true"], [aria-checked="true"]) { background: var(--k-sel); color: var(--k-sel-on, #fff); border-color: var(--k-sel); box-shadow: none }
+
+/* underline: no fill, a 2px line under the row (suits tabs and toolbars) */
+:is(.k-sel-underline, .k-sel-underline *):is(.k-item, .k-sidenav-item, .k-tree-item, .k-vtable-row, .k-sel-item):is(
+  [aria-selected="true"], [aria-current]:not([aria-current="false"]), [aria-pressed="true"], [aria-checked="true"]) { background: transparent; box-shadow: inset 0 -2px 0 var(--k-sel); border-color: transparent; border-radius: 0 } /* square: a rounded row would curl the line up at its ends */
+
+/* dot: no fill, a small dot in the start padding; drawn as a background, so no pseudo element is taken */
+:is(.k-sel-dot, .k-sel-dot *):is(.k-item, .k-sidenav-item, .k-tree-item, .k-vtable-row, .k-sel-item):is(
+  [aria-selected="true"], [aria-current]:not([aria-current="false"]), [aria-pressed="true"], [aria-checked="true"]) { background: radial-gradient(circle at .3125rem 50%, var(--k-sel) .1875rem, transparent calc(.1875rem + .5px)) no-repeat; box-shadow: none; border-color: transparent }

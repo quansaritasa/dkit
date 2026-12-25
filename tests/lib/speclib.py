@@ -21,6 +21,8 @@ MAX_FILES = 15
 INTERNAL = {"listbox", "nested"}  # kit.menu options only the kit itself passes
 INTENTS = ("primary", "success", "warn", "danger", "info", "neutral")
 # Variables every control shares: intent colours, a skin's or user's own, layout gaps.
+# CSS files that restyle other controls (user overrides, selected styles): their rules do not define those controls.
+CROSS = ("custom", "sel")
 COMMON = re.compile(r"--k-(c(-.+)?|u-.+|geo-.+|ink-.+|gap|pad-x)$")
 
 # Files of controls for one kind of app (level app): their words are not in kit.text.
@@ -176,7 +178,7 @@ def own_tokens(spec, rules, shared):
     """Variables only this control's rules read or set: what an app may override."""
     mine, out = own(spec), set()
     for sel, body, f in rules:
-        if classes(sel) & mine and f != "custom":  # custom.css holds the user's overrides, not the control
+        if classes(sel) & mine and (f not in CROSS or spec["control"] == f):  # custom.css and sel.css restyle many controls: not theirs
             out |= {t for t in re.findall(r"var\((--k-[a-z0-9-]+)", body) if t not in shared and not COMMON.match(t)}
     return out
 
@@ -184,7 +186,9 @@ def own_tokens(spec, rules, shared):
 def styled_states(spec, rules):
     """(class, state) pairs the CSS styles: `.k-x[aria-y]`, `.k-x:checked` and the like."""
     out = set()
-    for sel, _, _ in rules:
+    for sel, _, f in rules:
+        if f in CROSS:
+            continue
         for c, tail in re.findall(r"\.(k-[a-z0-9-]+)((?:\[[^\]]*\]|:[a-z-]+(?:\((?:[^()]|\([^()]*\))*\))?)*)", sel):
             if c in own(spec):
                 tail = re.sub(r":not\((?:[^()]|\([^()]*\))*\)", "", tail)

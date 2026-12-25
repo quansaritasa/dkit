@@ -17,4 +17,6 @@
   --k-shadow-sm: 0 1px 2px var(--k-soft-sh), 0 .5rem 1.5rem -.5rem color-mix(in srgb, var(--k-ink) 18%, transparent);
   --k-shadow: 0 2px .5rem var(--k-soft-sh), 0 1rem 2rem -.75rem color-mix(in srgb, var(--k-ink) 22%, transparent);
   --k-thead-bg: color-mix(in srgb, var(--k-soft-c) 9%, var(--k-sunken)); /* tinted header band */
+  --k-nav-hover-bg: color-mix(in srgb, var(--k-soft-c) 8%, transparent); /* sidebar rows: accent-tinted hover, fuller tint when selected */
+  --k-nav-sel-bg: color-mix(in srgb, var(--k-soft-c) 15%, transparent); --k-nav-sel-hover-bg: color-mix(in srgb, var(--k-soft-c) 20%, transparent); --k-nav-sel-c: var(--k-soft-c);
 }

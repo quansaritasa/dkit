@@ -43,8 +43,10 @@
 /* Sidebar nav (vertical menu inside an aside) */
 .k-sidenav { display: flex; flex-direction: column; gap: var(--k-s-0); padding: var(--k-s-2); min-height: 0; overflow: auto }
 .k-sidenav-item { display: flex; align-items: center; gap: var(--k-s-3); padding: var(--k-s-2) var(--k-s-3); border-radius: var(--k-r); color: var(--k-muted); text-decoration: none; cursor: pointer; border: 0; background: none; text-align: left; font-weight: 550; transition: background var(--k-fx-speed) var(--k-ease-ctl), color var(--k-fx-speed) var(--k-ease-ctl) }
-.k-sidenav-item:hover { background: var(--k-soft); color: var(--k-ink) }
-.k-sidenav-item[aria-current="page"], .k-sidenav-item[aria-selected="true"] { background: var(--k-accent-soft); color: var(--k-accent-text) }
+/* Row states read from --k-nav-* so every skin tunes them in its tokens: hover is an ink tint, so it shows on any sidebar fill (card or flush) */
+.k-sidenav-item:hover { background: var(--k-nav-hover-bg, color-mix(in srgb, var(--k-ink) 6%, transparent)); color: var(--k-nav-hover-c, var(--k-ink)); box-shadow: var(--k-nav-hover-sh, none) }
+.k-sidenav-item:is([aria-current="page"], [aria-selected="true"]) { background: var(--k-nav-sel-bg, var(--k-accent-soft)); color: var(--k-nav-sel-c, var(--k-accent-text)); box-shadow: var(--k-nav-sel-sh, none) }
+.k-sidenav-item:is([aria-current="page"], [aria-selected="true"]):hover { background: var(--k-nav-sel-hover-bg, color-mix(in srgb, var(--k-accent) 10%, var(--k-nav-sel-bg, var(--k-accent-soft)))) }
 
 /* Groups: <details class="k-sidenav-group" open><summary class="k-sidenav-item">icon + label</summary><div class="k-sidenav-sub">items</div></details>.
    The guide line runs under the middle of the group's icon (half of its 1.18rem box), and sub labels line up with the group's label */
@@ -53,7 +55,7 @@
 .k-sidenav-group > summary::-webkit-details-marker { display: none }
 .k-sidenav-group > summary::after { content: ""; flex: none; box-sizing: border-box; margin-inline: auto var(--k-s-0); width: .5em; height: .5em; border: solid var(--k-faint); border-width: 0 2px 2px 0; transform: rotate(-45deg); transition: transform var(--k-med) var(--k-ease) }
 .k-sidenav-group[open] > summary::after { transform: translateY(-25%) rotate(45deg) }
-.k-sidenav-group:not([open]):has([aria-current="page"]) > summary { color: var(--k-accent-text) } /* closed over the open page */
+.k-sidenav-group:not([open]):has([aria-current="page"]) > summary { color: var(--k-nav-sel-c, var(--k-accent-text)) } /* closed over the open page */
 .k-sidenav-sub { display: flex; flex-direction: column; gap: var(--k-s-0); margin-block: var(--k-s-0) var(--k-s-1); margin-inline-start: calc(var(--k-s-3) + .59rem); padding-inline-start: calc(.59rem - var(--k-bw)); border-inline-start: var(--k-bw) solid var(--k-line) }
 .k-sidenav-sub > .k-sidenav-item { padding-block: var(--k-s-1); font-size: var(--k-fs-md); font-weight: 500 }
 .k-sidenav-label { min-width: 0; overflow: hidden; text-overflow: ellipsis }
@@ -77,20 +79,20 @@
 .k-sidenav-item > .k-icon { font-size: 1.125rem }
 .k-sidebar[data-collapsed] .k-sidenav { overflow-x: hidden }
 /* Rail: rows keep their padding and icon spot, so folding only narrows the sidebar and fades the words; nothing jumps */
-.k-sidenav-item, .k-sidebar-brand, .k-sidebar-account { transition: background var(--k-fx-speed) var(--k-ease-ctl), color var(--k-fx-speed) var(--k-ease-ctl), gap var(--k-med) var(--k-ease), padding var(--k-med) var(--k-ease) }
+.k-sidenav-item, .k-sidebar-brand, .k-sidebar-account { transition: background var(--k-fx-speed) ease-out, color var(--k-fx-speed) ease-out, box-shadow var(--k-fx-speed) ease-out, gap var(--k-med) var(--k-ease), padding var(--k-med) var(--k-ease) }
 :is(.k-sidenav-label, .k-sidebar-text, .k-sidenav-caption, .k-sidebar-brand > .k-icon, .k-sidebar-account > .k-icon), .k-sidenav-group > summary::after { transition: opacity var(--k-med) var(--k-ease) }
 .k-sidebar[data-collapsed] :is(.k-sidenav-item, .k-sidebar-brand, .k-sidebar-account) { gap: 0 }
 .k-sidebar[data-collapsed] .k-sidenav-item { padding-inline: calc((var(--k-sidebar-rail, 3.5rem) - 2 * var(--k-s-2) - 1.125rem) / 2) } /* icon centred on the rail */
 .k-sidebar[data-collapsed] .k-sidenav-group > summary::after { width: 0; margin: 0; border-width: 0 }
 .k-sidebar[data-collapsed] :is(.k-sidenav-label, .k-sidebar-text, .k-sidenav-caption, .k-sidebar-brand > .k-icon, .k-sidebar-account > .k-icon), .k-sidebar[data-collapsed] .k-sidenav-group > summary::after { opacity: 0; pointer-events: none } /* faded, still the row's name for a screen reader */
 .k-sidebar[data-collapsed] :is(.k-sidebar-title, .k-sidenav-sub) { display: none }
-.k-sidebar[data-collapsed] .k-sidenav-group:has([aria-current="page"]) > summary { background: var(--k-accent-soft); color: var(--k-accent-text) }
+.k-sidebar[data-collapsed] .k-sidenav-group:has([aria-current="page"]) > summary { background: var(--k-nav-sel-bg, var(--k-accent-soft)); color: var(--k-nav-sel-c, var(--k-accent-text)); box-shadow: var(--k-nav-sel-sh, none) }
 .k-sidebar[data-collapsed] .k-sidebar-head { justify-content: center }
 /* Brand (top) and account (bottom) rows: a k-sidebar-mark or avatar, k-sidebar-text > strong + small, then an optional icon */
 .k-sidebar-brand, .k-sidebar-account { flex: none; display: flex; align-items: center; gap: var(--k-s-2); box-sizing: border-box; width: 100%; min-height: var(--k-head-h); padding: var(--k-s-1) var(--k-s-2); border: 0; border-radius: var(--k-r); background: none; color: var(--k-ink); text-align: start; text-decoration: none }
 .k-sidebar-account { margin-top: auto }
 :is(a, button):is(.k-sidebar-brand, .k-sidebar-account) { cursor: pointer }
-:is(a, button):is(.k-sidebar-brand, .k-sidebar-account):hover, .k-sidebar-account[aria-expanded="true"] { background: var(--k-soft) }
+:is(a, button):is(.k-sidebar-brand, .k-sidebar-account):hover, .k-sidebar-account[aria-expanded="true"] { background: var(--k-nav-hover-bg, color-mix(in srgb, var(--k-ink) 6%, transparent)); box-shadow: var(--k-nav-hover-sh, none) }
 .k-sidebar-mark { flex: none; display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: var(--k-r); background: var(--k-accent); color: var(--k-on-accent); font-size: var(--k-fs-sm); font-weight: 700 }
 .k-sidebar-text { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.3; font-size: var(--k-fs-md) }
 .k-sidebar-text > * { overflow: hidden; text-overflow: ellipsis; white-space: nowrap }

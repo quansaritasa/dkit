@@ -40,7 +40,16 @@
   },
   "tokens": {
     "--k-table-h": {"doc": "largest height with k-table-sticky"},
-    "--k-thead-bg": {"doc": "header background"}
+    "--k-thead-bg": {"doc": "header background"},
+    "--k-tbl-th-text": {"doc": "header text"},
+    "--k-tbl-th-bg": {"doc": "header fill (defaults to --k-thead-bg)"},
+    "--k-tbl-text": {"doc": "row text"},
+    "--k-tbl-row-bg": {"doc": "row fill"},
+    "--k-tbl-alt-bg": {"doc": "alternate row fill (k-table-striped)"},
+    "--k-tbl-hover-text": {"doc": "hovered row text"},
+    "--k-tbl-hover-bg": {"doc": "hovered row fill"},
+    "--k-tbl-sel-text": {"doc": "selected row text"},
+    "--k-tbl-sel-bg": {"doc": "selected row fill"}
   },
   "examples": [
     {"title": "Built", "js": "kit.table([{ key: \"n\", label: \"Name\" }, { key: \"r\", label: \"Runs\", num: true }], [{ n: \"Ada\", r: 2 }, { n: \"Bob\", r: 7 }], { sortable: true })"},

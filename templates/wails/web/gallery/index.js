@@ -73,6 +73,8 @@ $("sections").append(section("Effects (k-fx-*)",
   row("Press effect|k-fx-press", btn("k-fx-press", null, "Deep press")),
   row("Ripple effect|k-fx-ripple", btn("primary k-fx-ripple", null, "Ripple", { id: "demo-ripple" }), btn("outline k-fx-ripple", null, "Ripple outline")),
   row("Glow effect|k-fx-glow", btn("k-fx-glow", null, "Glow on hover")),
+  row("Selected style|k-sel · -corners · -glow · -inglow · -bar · -solid · -underline · -dot · --k-sel-color", ...[["k-sel", "", "Bare"], ["k-sel-corners", "", "Corners"], ["k-sel-glow", "", "Outer glow"], ["k-sel-inglow", "", "Inner glow"], ["k-sel-bar", "", "Edge bar"], ["k-sel-solid", "", "Solid"], ["k-sel-underline", "", "Underline"], ["k-sel-dot", "", "Dot"], ["k-sel-corners", "#e11d48", "Corners + --k-sel-color"]].map(([c, col, cap]) => html(
+    `<div class="k-stack k-gap-1"><small class="k-small k-muted">${cap}</small><div class="k-sidenav ${c}" style="width:11rem;padding:.5rem${col ? ";--k-sel-color:" + col : ""}"><a class="k-sidenav-item">npm-test.log</a><a class="k-sidenav-item" aria-current="page">work.md</a><a class="k-sidenav-item">build.sh</a></div></div>`))),
   row("Pulse / shine / bounce|k-fx-pulse shine bounce", btn("primary round k-fx-pulse", null, "Pulse"), btn("success k-fx-shine", null, "Shine"), el("span", { className: "k-badge k-fx-bounce", textContent: "3" })),
   row("Combined effects|k-fx-lift k-fx-ripple", btn("info k-fx-lift k-fx-ripple", null, "Combined")),
   row("No effect|k-fx-none", btn("primary k-fx-none", null, "No effects", { id: "demo-fx-none" })),

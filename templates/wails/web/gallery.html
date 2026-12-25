@@ -19,8 +19,6 @@
   .g-shell > .k-sidebar { position: sticky; top: 0; height: 100dvh; box-sizing: border-box }
   .g-shell > .g-layout { flex: 1; min-width: 0 }
   .g-sec { scroll-margin-top: calc(var(--k-head-h) + var(--k-s-3) * 2 + var(--k-s-5)) } /* clears the sticky navbar (top + height) with a gap */
-  html { scroll-behavior: smooth }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } }
   .g-pick { display: inline-flex; align-items: center; gap: var(--k-s-2); flex: none }
   .g-sec { padding: var(--k-s-5) }
   .g-sec > h2 { margin: 0 0 var(--k-s-4); padding-bottom: var(--k-s-3); border-bottom: 1px solid var(--k-line) }
@@ -34,6 +32,7 @@
   .g-custom-col { position: sticky; top: 0; max-height: 100dvh; overflow: auto; box-sizing: border-box; padding: var(--k-s-5) var(--k-s-5) var(--k-s-5) 0 }
   .g-custom { display: flex; flex-direction: column; gap: var(--k-s-3); padding: var(--k-s-4) }
   .g-custom p { margin: 0 }
+  .g-cu-group { margin: var(--k-s-2) 0 0; padding-top: var(--k-s-2); border-top: var(--k-bw) solid var(--k-line) }
   .g-cu-row { display: flex; align-items: center; justify-content: space-between; gap: var(--k-s-2); min-height: var(--k-h-sm); font-size: var(--k-fs-sm); color: var(--k-text) }
   .g-cu-range { display: flex; flex-direction: column; gap: var(--k-s-1) }
   .g-cu-out { font: var(--k-fs-sm) var(--k-mono); color: var(--k-muted) }

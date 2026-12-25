@@ -1,10 +1,11 @@
 // custom.js — user overrides on top of any skin (css/custom.css). Saved in localStorage "kit-custom", applied on load.
 //   custom.set({ accent: "#e11d48", bw: 2, depth: 3 })  merge; null or "" clears a key
 //   custom.get() -> { ...values }   custom.reset()   custom.css() -> CSS text an app can ship instead
-// Keys: text bg panel head accent line (CSS colours), bw depth (px), radius scale (numbers). Fires "kit:custom".
+// Keys: text bg panel head accent line, table thtext thbg rowbg altbg rowtext hovtext hovbg seltext selbg, k-sel-* line sel (CSS colours), bw depth (px), radius scale (numbers). Fires "kit:custom".
 const KEY = "kit-custom";
 export const customKeys = {
   text: "color", bg: "color", panel: "color", head: "color", accent: "color", line: "color",
+  thtext: "color", thbg: "color", rowbg: "color", altbg: "color", rowtext: "color", hovtext: "color", hovbg: "color", seltext: "color", selbg: "color", sel: "color",
   bw: "px", depth: "px", radius: "number", scale: "number",
 };
 let values = {};

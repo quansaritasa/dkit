@@ -20,7 +20,14 @@
     "k-sidenav-group": {"Enter": "open or close the group"}
   },
   "tokens": {
-    "--k-sidebar-rail": {"doc": "rail width of the k-sidebar it sits in; centres the icon there"}
+    "--k-sidebar-rail": {"doc": "rail width of the k-sidebar it sits in; centres the icon there"},
+    "--k-nav-hover-bg": {"doc": "hovered row fill (a skin sets it)"},
+    "--k-nav-hover-c": {"doc": "hovered row text (a skin sets it)"},
+    "--k-nav-hover-sh": {"doc": "hovered row shadow or frame (a skin sets it)"},
+    "--k-nav-sel-bg": {"doc": "selected row fill (a skin sets it)"},
+    "--k-nav-sel-c": {"doc": "selected row text (a skin sets it)"},
+    "--k-nav-sel-hover-bg": {"doc": "selected row fill on hover (a skin sets it)"},
+    "--k-nav-sel-sh": {"doc": "selected row shadow or frame (a skin sets it)"}
   },
   "examples": [
     {"title": "Basic", "html": "<nav class=\"k-sidenav\"><a class=\"k-sidenav-item\" href=\"#a\" aria-current=\"page\"><span class=\"k-icon\"></span><span class=\"k-sidenav-label\">Runs</span></a><a class=\"k-sidenav-item\" role=\"tab\" aria-selected=\"true\" href=\"#b\"><span class=\"k-icon\"></span><span class=\"k-sidenav-label\">Settings</span></a></nav>"},

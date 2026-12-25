@@ -19,4 +19,6 @@
   --k-head-h: var(--k-h); --k-head-h-compact: var(--k-h-sm); --k-ctl-h: var(--k-h); --k-ctl-fs: var(--k-fs-lg); --k-ctl-icon: 1rem; /* root tokens derived from the scale, re-derived here */
   --k-shadow-xs: 0 0 0 0 transparent; --k-shadow-sm: 0 0 0 0 transparent;
   --k-thead-bg: color-mix(in srgb, var(--k-dense-c) 7%, var(--k-soft)); /* grey header band with a hint of accent */
+  --k-nav-hover-bg: color-mix(in srgb, var(--k-ink) 5%, transparent); /* sidebar rows: flat grey hover, accent fill when selected */
+  --k-nav-sel-bg: color-mix(in srgb, var(--k-dense-c) 12%, transparent); --k-nav-sel-hover-bg: color-mix(in srgb, var(--k-dense-c) 17%, transparent); --k-nav-sel-c: var(--k-dense-c);
 }

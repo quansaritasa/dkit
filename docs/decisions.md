@@ -5,6 +5,8 @@ dkit follows its own `north-star.md` (from 2026-12-25), **Deciding alone** rules
 
 | Date | Decision | Reason | Rule |
 |---|---|---|---|
+| 2026-12-25 | The gallery page drops `scroll-behavior: smooth`; a sidebar click jumps to its section | The smooth scroll walked the highlight through every item on the way. All 13 items now light up on the first frame after a click. A jump is a one-line revert | owner, 3 |
+| 2026-12-25 | No click handler that sets `aria-current` by hand in `toc.js` | With an instant jump the scroll spy already marks the clicked item, the last sections included. A second source of truth would add code for nothing | 3 |
 | 2026-12-25 | Nav names stay: `shell` frames the page, `sidebar` is the docked side panel, `sidenav` the link list inside it, `navbar` the top bar, `drawer` the overlay panel; card is the default style and `-flush` the page-edge style for both `sidebar` and `navbar` | Every name is public and used by sibling apps; renaming breaks them for no gain, and the set already follows `k-<control>-<part|variant>` | 1, Ask-the-owner list |
 | 2026-12-25 | A right-hand docked panel is a `sidebar` variant, `k-sidebar-end`, not a new control | It is the same thing mirrored: rail, grip, flush, toggle, groups. One control means one spec and one set of rules to learn, as `drawer` does with its side modifiers | 2, 3 |
 | 2026-12-25 | The side word is `-end` (logical), not `-right` | `k-sidebar` is already built on logical properties, so the default sidebar flips in RTL; `-right` would be wrong there, and RTL is a goal. `-end` already names a variant in `k-vtable-pin-end` and `k-bubble-tip-end`. `drawer` keeps `-left`/`-right` (public names) | 1, Goal 4 |

@@ -51,15 +51,19 @@ button.k-meter:hover, a.k-meter:hover { border-color: var(--k-line-strong); box-
 .k-avatar-group > .k-avatar:first-child { margin-left: 0 }
 
 /* ---------- Table: k-table [k-table-striped] [k-table-hover] [k-table-compact] [k-table-sticky] (bounds its k-table-wrap to --k-table-h, default 70dvh, so the header has a scroller to stick to); th[aria-sort] for sortable. Header bg: --k-thead-bg (default accent 10% on surface), set on :root, a theme, or any ancestor ---------- */
+/* colours: --k-tbl-th-text -th-bg -row-bg -alt-bg (striped) -text -hover-text -hover-bg -sel-text -sel-bg, set on the table (skins and kit.custom do) */
+.k-table, .k-vtable { --k-tbl-th-text: var(--k-ink); --k-tbl-th-bg: var(--k-thead-bg, color-mix(in srgb, var(--k-accent) 10%, var(--k-surface))); --k-tbl-row-bg: transparent; --k-tbl-alt-bg: var(--k-soft); --k-tbl-text: var(--k-text);
+  --k-tbl-hover-text: var(--k-tbl-text); --k-tbl-hover-bg: var(--k-soft); --k-tbl-sel-text: var(--k-tbl-text); --k-tbl-sel-bg: var(--k-accent-soft) }
+.k-vtable { --k-tbl-th-text: var(--k-muted); --k-tbl-row-bg: var(--k-surface) }
 .k-table-wrap { overflow: auto; border: var(--k-bw) solid var(--k-border); border-radius: var(--k-r-lg); background: var(--k-surface); box-shadow: var(--k-shadow-sm) }
-.k-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: var(--k-fs-md); color: var(--k-text) }
-.k-table th { text-align: left; font-size: var(--k-fs-xs); font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--k-ink); background: var(--k-thead-bg, color-mix(in srgb, var(--k-accent) 10%, var(--k-surface))); padding: calc(var(--k-s-2) + .0625rem) var(--k-s-3) var(--k-s-2); border-bottom: var(--k-bw) solid var(--k-border); white-space: nowrap; height: var(--k-head-h); box-sizing: border-box; text-box: trim-both cap alphabetic } /* trim to cap height and baseline: the text centres by its letters, whatever the font metrics; the 1px extra top pad balances the bottom rule */
-.k-table td { padding: var(--k-s-2) var(--k-s-3); border-bottom: var(--k-bw) solid var(--k-border) }
+.k-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: var(--k-fs-md); color: var(--k-tbl-text) }
+.k-table th { text-align: left; font-size: var(--k-fs-xs); font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--k-tbl-th-text); background: var(--k-tbl-th-bg); padding: calc(var(--k-s-2) + .0625rem) var(--k-s-3) var(--k-s-2); border-bottom: var(--k-bw) solid var(--k-border); white-space: nowrap; height: var(--k-head-h); box-sizing: border-box; text-box: trim-both cap alphabetic } /* trim to cap height and baseline: the text centres by its letters, whatever the font metrics; the 1px extra top pad balances the bottom rule */
+.k-table td { padding: var(--k-s-2) var(--k-s-3); background: var(--k-tbl-row-bg); border-bottom: var(--k-bw) solid var(--k-border) }
 .k-table tr:last-child td { border-bottom: 0 }
 .k-table .k-num { text-align: right; font-variant-numeric: tabular-nums }
-.k-table-striped tbody tr:nth-child(even) td { background: var(--k-soft) }
+.k-table-striped :where(tbody tr:nth-child(even)) td { background: var(--k-tbl-alt-bg) } /* :where: hover and selected rows win over the stripe */
 .k-table-hover tbody tr { transition: background var(--k-fx-speed) var(--k-ease-ctl) }
-.k-table-hover tbody tr:hover td { background: var(--k-soft) }
+.k-table-hover tbody tr:hover td { background: var(--k-tbl-hover-bg); color: var(--k-tbl-hover-text) }
 .k-table-compact th, .k-table-compact td { padding: var(--k-s-1) var(--k-s-3) }
 .k-table-compact th { padding-top: calc(var(--k-s-1) + .0625rem) }
 .k-table-wrap:has(> .k-table-compact), .k-table-compact { --k-head-h: var(--k-head-h-compact) } /* compact rows are ~h-sm tall: a full header bar would dwarf them */
@@ -69,7 +73,7 @@ button.k-meter:hover, a.k-meter:hover { border-color: var(--k-line-strong); box-
 @supports selector(::-webkit-scrollbar) { .k-table-wrap:has(.k-table-sticky), .k-table-wrap.k-table-sticky, .k-vtable-body { scrollbar-width: auto; scrollbar-color: auto } }
 .k-table-wrap:has(.k-table-sticky)::-webkit-scrollbar-track, .k-table-wrap.k-table-sticky::-webkit-scrollbar-track { margin-top: var(--k-head-h) }
 .k-table-wrap:has(.k-table-sticky), .k-table-wrap.k-table-sticky { background: linear-gradient(var(--k-thead-bg, color-mix(in srgb, var(--k-accent) 10%, var(--k-surface))) calc(var(--k-head-h) - 1px), var(--k-line) 0) top / 100% var(--k-head-h) no-repeat, var(--k-surface) }
-.k-table tr[aria-selected="true"] td { background: var(--k-accent-soft) }
+.k-table tr[aria-selected="true"] td { background: var(--k-tbl-sel-bg); color: var(--k-tbl-sel-text) }
 .k-table th[aria-sort], .k-vtable-th[aria-sort] { cursor: pointer; user-select: none }
 .k-table th[aria-sort]:hover, .k-vtable-th[aria-sort]:hover { color: var(--k-ink) }
 .k-table th[aria-sort]::after, .k-vtable-th[aria-sort]::after { content: "↕"; display: inline-block; width: 1em; text-align: center; margin-left: var(--k-s-2); opacity: .35 } /* fixed box: ↕ ↑ ↓ differ in width, and the header text must not move when the sort state changes */
@@ -77,21 +81,21 @@ button.k-meter:hover, a.k-meter:hover { border-color: var(--k-line-strong); box-
 .k-table th[aria-sort="descending"]::after, .k-vtable-th[aria-sort="descending"]::after { content: "↓"; opacity: 1; color: var(--k-accent-text) }
 
 /* ---------- Data grid: vtable(columns, rows). Every size is rem, so zoom and root font size scale it. Height: --k-vtable-h ---------- */
-.k-vtable { --k-vtable-row: 2.25rem; display: flex; flex-direction: column; height: var(--k-vtable-h, 24rem); min-height: 0; overflow: hidden; border: var(--k-bw) solid var(--k-border); border-radius: var(--k-r-lg); background: var(--k-surface); box-shadow: var(--k-shadow-sm); font-size: var(--k-fs-md); color: var(--k-text) }
+.k-vtable { --k-vtable-row: 2.25rem; display: flex; flex-direction: column; height: var(--k-vtable-h, 24rem); min-height: 0; overflow: hidden; border: var(--k-bw) solid var(--k-border); border-radius: var(--k-r-lg); background: var(--k-surface); box-shadow: var(--k-shadow-sm); font-size: var(--k-fs-md); color: var(--k-tbl-text) }
 .k-vtable-body { flex: 1; min-height: 0; overflow: auto; overflow-anchor: none; outline: 0; scroll-padding-top: var(--k-vtable-row) }
 .k-vtable-body::-webkit-scrollbar-track { margin-top: var(--k-vtable-row) }
-.k-vtable-body { background: linear-gradient(var(--k-thead-bg, color-mix(in srgb, var(--k-accent) 10%, var(--k-surface))) calc(var(--k-vtable-row) - 1px), var(--k-line) 0) top / 100% var(--k-vtable-row) no-repeat }
+.k-vtable-body { background: linear-gradient(var(--k-tbl-th-bg) calc(var(--k-vtable-row) - 1px), var(--k-line) 0) top / 100% var(--k-vtable-row) no-repeat }
 .k-vtable-head, .k-vtable-sizer { width: max(100%, var(--k-vtable-w, 0px)) }
 .k-vtable-head, .k-vtable-row { display: grid; grid-template-columns: var(--k-vtable-cols); align-items: center; box-sizing: border-box; height: var(--k-vtable-row); border-bottom: var(--k-bw) solid var(--k-border) }
-.k-vtable-head { position: sticky; top: 0; z-index: 2; background: var(--k-thead-bg, color-mix(in srgb, var(--k-accent) 10%, var(--k-surface))) }
+.k-vtable-head { position: sticky; top: 0; z-index: 2; background: var(--k-tbl-th-bg) }
 .k-vtable-th, .k-vtable-cell { box-sizing: border-box; height: 100%; display: flex; align-items: center; padding-inline: var(--k-s-3); overflow: hidden; white-space: nowrap }
-.k-vtable-th { position: relative; font-size: var(--k-fs-xs); font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--k-muted); text-overflow: ellipsis }
+.k-vtable-th { position: relative; font-size: var(--k-fs-xs); font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--k-tbl-th-text); text-overflow: ellipsis }
 .k-vtable-cell { text-overflow: ellipsis }
 .k-vtable-sizer { position: relative; height: calc(var(--k-vtable-n, 0) * var(--k-vtable-row)) }
 .k-vtable-probe { position: absolute; visibility: hidden; height: var(--k-vtable-row); width: 0; pointer-events: none }
-.k-vtable-row { position: absolute; inset-inline: 0; top: calc(var(--k-vtable-i) * var(--k-vtable-row)); background: var(--k-surface) }
-.k-vtable-row:hover { background: var(--k-soft) }
-.k-vtable-row[aria-selected="true"] { background: var(--k-accent-soft) }
+.k-vtable-row { position: absolute; inset-inline: 0; top: calc(var(--k-vtable-i) * var(--k-vtable-row)); background: var(--k-tbl-row-bg) }
+.k-vtable-row:hover { background: var(--k-tbl-hover-bg); color: var(--k-tbl-hover-text) }
+.k-vtable-row[aria-selected="true"] { background: var(--k-tbl-sel-bg); color: var(--k-tbl-sel-text) }
 .k-vtable-click .k-vtable-row { cursor: pointer }
 .k-vtable-pin { position: sticky; z-index: 1; background: inherit }
 .k-vtable-head .k-vtable-pin { z-index: 3 }

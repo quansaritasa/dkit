@@ -51,6 +51,26 @@ class Custom(KitPage):
                     self.assertNotEqual(a, b)
             self.page.evaluate(SET, {"depth": None})
 
+    def test_table_colours_beat_every_skin(self):
+        # header, row, stripe and selection colours reach k-table and k-vtable in every skin; hover and selected share the token path
+        self.page.evaluate("""() => document.body.innerHTML = '<table class="k-table k-table-striped"><thead><tr><th>H</th></tr></thead><tbody><tr><td>a</td></tr>'
+          + '<tr aria-selected="true"><td>b</td></tr></tbody></table><div class="k-vtable"><div class="k-vtable-row" aria-selected="true">r</div></div><style>*{transition:none!important}</style>'""")
+        cols = {"thtext": "#7c2d12", "thbg": "#fef3c7", "rowtext": "#1e3a8a", "rowbg": "#f0fdf4", "altbg": "#fce7f3", "seltext": "#581c87", "selbg": "#ccfbf1"}
+        read = """() => { const c = (s, p) => getComputedStyle(document.querySelector(s))[p];
+          return [c('th', 'color'), c('th', 'backgroundColor'), c('tr:first-child td', 'color'), c('tr:first-child td', 'backgroundColor'),
+                  c('tr:nth-child(2) td', 'backgroundColor'), c('tr:nth-child(2) td', 'color'), c('.k-vtable-row', 'backgroundColor')] }"""
+        rgb = lambda h: f"rgb({int(h[1:3], 16)}, {int(h[3:5], 16)}, {int(h[5:], 16)})"
+        want = [rgb(cols[k]) for k in ("thtext", "thbg", "rowtext", "rowbg", "selbg", "seltext", "selbg")]
+        for skin in ("", "geo", "soft", "dense", "ink", "wire"):
+            with self.subTest(skin=skin or "classic"):
+                self.page.evaluate("s => s ? document.documentElement.dataset.skin = s : delete document.documentElement.dataset.skin", skin)
+                self.page.evaluate(SET, {**cols, "head": "#000000"})  # thtext wins over the heading colour
+                self.assertEqual(self.page.evaluate(read), want)
+                self.page.evaluate(SET, {"selbg": None})
+                self.page.evaluate("() => document.querySelector('tr[aria-selected]').removeAttribute('aria-selected')")
+                self.assertEqual(self.page.evaluate("() => getComputedStyle(document.querySelector('tr:nth-child(2) td')).backgroundColor"), rgb(cols["altbg"]))
+                self.page.evaluate("() => document.querySelector('tr:nth-child(2)').setAttribute('aria-selected', 'true')")
+
     def test_saved_and_reset(self):
         self.page.evaluate(SET, {"accent": "#16a34a", "depth": 2, "bogus": 1})
         self.assertEqual(self.page.evaluate("JSON.parse(localStorage.getItem('kit-custom'))"), {"accent": "#16a34a", "depth": 2})

@@ -155,3 +155,21 @@
 .md-editor .mermaid svg[aria-roledescription="mindmap"] g.mindmap-node:is([data-mmd-depth="0"], [data-mmd-depth="1"]) p {
   font-weight: 600;
 }
+
+/* ---------- zoom buttons: round, icon centred ---------- */
+/* One shape for every theme and host page: the extra .mermaid-zoom-controls
+   step outranks a theme's own .mermaid-zoom-btn radius and a host's button
+   skin. The icon is an SVG (viewer/icons.js), so flex centring puts it dead
+   centre — a text glyph rode on its font's baseline instead. */
+.md-editor .mermaid-zoom-controls .mermaid-zoom-btn {
+  border-radius: 50em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  line-height: 0;
+}
+.md-editor .mermaid-zoom-controls .mermaid-zoom-btn svg {
+  display: block;
+  flex: none;
+}
