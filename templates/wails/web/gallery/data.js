@@ -23,6 +23,18 @@ const vt = kit.vtable([
 vt.id = "demo-vtable";
 const jump = kit.btn("sm", "down", "Jump to row 99,999", { onclick: () => vt.scrollToIndex(N - 1) });
 
+// ---------- vtable: nested rows + pinned total ----------
+const team = (dept, names) => names.map((n, i) => ({ id: dept + "/" + n, name: n, kind: "Team", cost: 1200 * (i + 2) + dept.length * 300 }));
+const depts = [["Engineering", ["Platform", "Apps", "Data"]], ["Design", ["Brand", "Product"]], ["Sales", ["EMEA", "APAC", "Americas"]]]
+  .map(([d, teams]) => { const kids = team(d, teams); return { id: d, name: d, kind: "Department", cost: kids.reduce((a, k) => a + k.cost, 0), kids }; });
+const budget = kit.vtable([
+  { key: "name", label: "Name", width: "1fr" },
+  { key: "kind", label: "Kind", width: 10 },
+  { key: "cost", label: "Cost / month", num: true, width: 10, format: (v) => kit.fmtNum(v) },
+], depts, { sortable: true, rowKey: (r) => r.id, children: (r) => r.kids, expanded: ["Engineering"], pinBottom: [{ name: "Total", kind: "", cost: depts.reduce((a, d) => a + d.cost, 0) }] });
+budget.id = "demo-vtable-nested";
+budget.style.setProperty("--k-vtable-h", "16rem");
+
 // ---------- tree: nav menu + lazy folder view ----------
 const nav = kit.tree([
   { id: "home", label: "Home", icon: "home" },
@@ -49,6 +61,7 @@ files.id = "demo-tree-files";
 document.getElementById("sections").append(
   section("Data (kit.vtable, kit.tree)",
     el("div", { className: "k-stack" }, el("div", { className: "k-row k-gap-3" }, label("Virtual table (kit.vtable): 100,000 rows. Sort, multi-select, drag column edges, pinned columns, Enter/double-click to edit"), jump, status), vt),
+    el("div", { className: "k-stack", style: "margin-top:1rem" }, label("Nested rows (children) and a pinned total (pinBottom): click a chevron, or → / ← on the Name column"), budget),
     el("div", { className: "k-grid k-cols-2", style: "margin-top:1rem" },
       el("div", { className: "k-stack" }, label("Tree menu (kit.tree) (arrow keys, click toggles branches)"), nav),
       el("div", { className: "k-stack" }, label("Folder tree (kit.tree), lazy children (caret / double-click / → to open)"), files))));

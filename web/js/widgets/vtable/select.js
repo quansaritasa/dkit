@@ -8,7 +8,7 @@ export function selectable(ctx) {
   const keys = new Set(), keyOf = (r) => (opts.rowKey ? opts.rowKey(r) : r);
   let anchor = 0, all = null;
 
-  const selected = () => ctx.view.filter((r) => keys.has(keyOf(r)));
+  const selected = () => (ctx.all ? ctx.all() : ctx.view).filter((r) => keys.has(keyOf(r))); // nested rows: folded rows stay selected
   const changed = () => { ctx.paint(); const rows = selected(); fire(ctx.root, "change", rows); if (opts.onSelect) opts.onSelect(rows); };
   const quiet = (e) => e.stopPropagation(); // the grid reports the rows; its own checkboxes stay silent
   const only = (i) => { if (!ctx.view.length) return; keys.clear(); keys.add(keyOf(ctx.view[i])); anchor = i; };

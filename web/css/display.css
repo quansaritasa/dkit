@@ -105,6 +105,18 @@ button.k-meter:hover, a.k-meter:hover { border-color: var(--k-line-strong); box-
 .k-vtable-grip:hover, .k-vtable-grip:focus-visible, .k-vtable-grip[data-drag] { background: var(--k-accent-ring) }
 .k-vtable-editor { width: 100%; height: 100%; box-sizing: border-box; padding: 0 var(--k-s-3); border: 0; outline: 2px solid var(--k-accent); outline-offset: -2px; background: var(--k-surface); color: var(--k-ink); font: inherit }
 .k-vtable .k-num { justify-content: flex-end; font-variant-numeric: tabular-nums }
+/* Nested rows (children): the first data column indents by level and shows a chevron on rows that have children; state is the row's aria-expanded */
+.k-vtable-tree { padding-inline-start: calc(var(--k-s-3) + var(--k-vtable-depth, 0) * var(--k-vtable-indent, var(--k-s-4))); gap: var(--k-s-1) }
+.k-vtable-toggle { flex: none; display: inline-flex; align-items: center; justify-content: center; width: .875rem; height: 100%; cursor: pointer; color: var(--k-muted) }
+.k-vtable-row[aria-expanded] .k-vtable-toggle::before { content: ""; width: .35em; height: .35em; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(-45deg); transition: transform var(--k-fx-speed) var(--k-ease-ctl) }
+.k-vtable-row[aria-expanded="false"]:dir(rtl) .k-vtable-toggle::before { transform: rotate(135deg) }
+.k-vtable-row[aria-expanded="true"] .k-vtable-toggle::before { transform: rotate(45deg) }
+.k-vtable-row[aria-expanded]:hover .k-vtable-toggle { color: var(--k-ink) }
+/* Pinned rows (pinTop / pinBottom): stick under the header and to the bottom edge; read-only, so no hover */
+.k-vtable-pinned { position: sticky; z-index: 2; width: max(100%, var(--k-vtable-w, 0px)) }
+.k-vtable-pinned-top { top: var(--k-vtable-row) }
+.k-vtable-pinned-bottom { bottom: 0; border-top: var(--k-bw) solid var(--k-border) }
+.k-vtable-pinned .k-vtable-row, .k-vtable-pinned .k-vtable-row:hover { position: relative; top: auto; background: var(--k-tbl-pin-bg, var(--k-soft)); color: var(--k-tbl-text); font-weight: 600 }
 
 /* ---------- Tree: tree(nodes, opts). Indent is rem per level, so zoom and root font size scale it ---------- */
 .k-tree { --k-tree-row: var(--k-h-sm); position: relative; overflow: auto; overflow-anchor: none; max-height: var(--k-tree-h, 100dvh); font-size: var(--k-fs-md); color: var(--k-text); outline: 0 }

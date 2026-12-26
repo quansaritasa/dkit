@@ -45,10 +45,10 @@ One fix came out of this: `.k-end` and `.k-navbar-end` pushed themselves right w
 | Row source | row models: client, infinite, server, viewport | `get*RowModel()` pipeline | `rows` + server mode | `dataSource` | `rows` + `setRows` |
 | Selection | `rowSelection` | `row.getIsSelected()` | `checkboxSelection` | `rowSelection` | `select`, `checkbox`, `onSelect` |
 | Activate | `onRowClicked` | user wires it | `onRowClick` | `onRow` | `onRow` |
-| Nesting | tree data, grouping | `subRows`, `getExpandedRowModel` | tree data (Pro) | `expandable`, `children` | — |
-| Pinned rows | top / bottom | row pinning | pinned rows (Pro) | summary row | — (columns only, `pin`) |
+| Nesting | tree data, grouping | `subRows`, `getExpandedRowModel` | tree data (Pro) | `expandable`, `children` | `children(row)`, `expand`/`collapse` |
+| Pinned rows | top / bottom | row pinning | pinned rows (Pro) | summary row | `pinTop`, `pinBottom`, `setPinned` |
 | Height | `rowHeight`, auto | headless | `rowHeight`, `density` | `size` | fixed rem (virtualized) |
 
 ### Where dkit stands
 
-Identity, selection and activation match the industry. The two common features missing are **nested rows** (expand / tree) and **pinned summary rows**. Plan: `tasks/261226-vtable-nested-pinned-rows/plan.md`.
+Identity, selection and activation match the industry. The two common features that were missing, **nested rows** (`children`) and **pinned summary rows** (`pinTop` / `pinBottom`), were added on 2026-12-26. Plan: `tasks/261226-vtable-nested-pinned-rows/plan.md`.

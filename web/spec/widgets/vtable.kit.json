@@ -4,32 +4,37 @@
   "api": "kit.vtable",
   "level": "core",
   "source": "builder",
-  "about": "Data grid for 100k+ rows: only visible rows are in the page. Sorts, selects, pins, resizes and edits.",
+  "about": "Data grid for 100k+ rows: only visible rows are in the page. Sorts, selects, pins, resizes, edits, nests rows and keeps summary rows in place.",
   "functions": [
-    {"name": "vtable", "ts": "export function vtable<R extends object = Record<string, unknown>>(columns: VTableColumn<R>[], rows: R[], opts?: { sortable?: boolean; resize?: boolean; pin?: number; select?: \"single\" | \"multi\"; checkbox?: boolean; rowKey?: (row: R) => unknown; onRow?: (row: R, el: HTMLElement | null) => void; onSelect?: (rows: R[]) => void; onEdit?: (row: R, key: string, value: unknown, old: unknown) => boolean | void; overscan?: number }): VTableElement<R>;", "args": [{"name": "columns", "type": {"list": {"ref": "VTableColumn"}}}, {"name": "rows", "type": {"list": {"param": "R"}}}, {"name": "opts", "type": {"object": {"sortable": {"type": "boolean", "optional": true}, "resize": {"type": "boolean", "optional": true}, "pin": {"type": "number", "optional": true}, "select": {"type": {"enum": ["single", "multi"]}, "optional": true}, "checkbox": {"type": "boolean", "optional": true}, "rowKey": {"type": {"function": {"args": [{"name": "row", "type": {"param": "R"}}], "returns": "any"}}, "optional": true}, "onRow": {"type": {"function": {"args": [{"name": "row", "type": {"param": "R"}}, {"name": "el", "type": {"union": ["element", "null"]}}], "returns": "none"}}, "optional": true}, "onSelect": {"type": {"function": {"args": [{"name": "rows", "type": {"list": {"param": "R"}}}], "returns": "none"}}, "optional": true}, "onEdit": {"type": {"function": {"args": [{"name": "row", "type": {"param": "R"}}, {"name": "key", "type": "string"}, {"name": "value", "type": "any"}, {"name": "old", "type": "any"}], "returns": {"union": ["boolean", "none"]}}}, "optional": true}, "overscan": {"type": "number", "optional": true}}}, "optional": true}], "returns": {"ref": "VTableElement"}, "doc": "columns, rows, options; returns the grid"}
+    {"name": "vtable", "ts": "export function vtable<R extends object = Record<string, unknown>>(columns: VTableColumn<R>[], rows: R[], opts?: { sortable?: boolean; resize?: boolean; pin?: number; select?: \"single\" | \"multi\"; checkbox?: boolean; rowKey?: (row: R) => unknown; onRow?: (row: R, el: HTMLElement | null) => void; onSelect?: (rows: R[]) => void; onEdit?: (row: R, key: string, value: unknown, old: unknown) => boolean | void; overscan?: number; children?: (row: R) => R[] | undefined; expanded?: unknown[]; pinTop?: R[]; pinBottom?: R[] }): VTableElement<R>;", "args": [{"name": "columns", "type": {"list": {"ref": "VTableColumn"}}}, {"name": "rows", "type": {"list": {"param": "R"}}}, {"name": "opts", "type": {"object": {"sortable": {"type": "boolean", "optional": true}, "resize": {"type": "boolean", "optional": true}, "pin": {"type": "number", "optional": true}, "select": {"type": {"enum": ["single", "multi"]}, "optional": true}, "checkbox": {"type": "boolean", "optional": true}, "rowKey": {"type": {"function": {"args": [{"name": "row", "type": {"param": "R"}}], "returns": "any"}}, "optional": true}, "onRow": {"type": {"function": {"args": [{"name": "row", "type": {"param": "R"}}, {"name": "el", "type": {"union": ["element", "null"]}}], "returns": "none"}}, "optional": true}, "onSelect": {"type": {"function": {"args": [{"name": "rows", "type": {"list": {"param": "R"}}}], "returns": "none"}}, "optional": true}, "onEdit": {"type": {"function": {"args": [{"name": "row", "type": {"param": "R"}}, {"name": "key", "type": "string"}, {"name": "value", "type": "any"}, {"name": "old", "type": "any"}], "returns": {"union": ["boolean", "none"]}}}, "optional": true}, "overscan": {"type": "number", "optional": true}, "children": {"type": {"function": {"args": [{"name": "row", "type": {"param": "R"}}], "returns": {"union": [{"list": {"param": "R"}}, "none"]}}}, "optional": true}, "expanded": {"type": {"list": "any"}, "optional": true}, "pinTop": {"type": {"list": {"param": "R"}}, "optional": true}, "pinBottom": {"type": {"list": {"param": "R"}}, "optional": true}}}, "optional": true}], "returns": {"ref": "VTableElement"}, "doc": "columns, rows, options; returns the grid"}
   ],
   "types": [
     {"name": "VTableColumn", "ts": "export interface VTableColumn<R = Record<string, unknown>> {\n  key: string;\n  label: string;\n  num?: boolean;\n  width?: number | string;\n  editable?: boolean;\n  fixed?: boolean;\n  format?: (value: unknown, row: R) => string | Node;\n  render?: (row: R) => string | Node;\n  head?: () => string | Node;\n}", "type": {"object": {"key": {"type": "string"}, "label": {"type": "string"}, "num": {"type": "boolean", "optional": true}, "width": {"type": {"union": ["number", "string"]}, "optional": true}, "editable": {"type": "boolean", "optional": true}, "fixed": {"type": "boolean", "optional": true}, "format": {"type": {"function": {"args": [{"name": "value", "type": "any"}, {"name": "row", "type": {"param": "R"}}], "returns": {"union": ["string", "node"]}}}, "optional": true}, "render": {"type": {"function": {"args": [{"name": "row", "type": {"param": "R"}}], "returns": {"union": ["string", "node"]}}}, "optional": true}, "head": {"type": {"function": {"args": [], "returns": {"union": ["string", "node"]}}}, "optional": true}}}},
-    {"name": "VTableElement", "ts": "export interface VTableElement<R = Record<string, unknown>> extends HTMLDivElement {\n  rows: R[];\n  value?: R[];\n  setRows(rows: R[]): void;\n  scrollToIndex(i: number): void;\n  columnWidths(): number[];\n  selected?(): R[];\n  clearSelection?(): void;\n  destroy(): void;\n}", "type": {"all": ["element", {"object": {"rows": {"type": {"list": {"param": "R"}}}, "value": {"type": {"list": {"param": "R"}}, "optional": true}, "setRows": {"type": {"function": {"args": [{"name": "rows", "type": {"list": {"param": "R"}}}], "returns": "none"}}}, "scrollToIndex": {"type": {"function": {"args": [{"name": "i", "type": "number"}], "returns": "none"}}}, "columnWidths": {"type": {"function": {"args": [], "returns": {"list": "number"}}}}, "selected": {"type": {"function": {"args": [], "returns": {"list": {"param": "R"}}}}, "optional": true}, "clearSelection": {"type": {"function": {"args": [], "returns": "none"}}, "optional": true}, "destroy": {"type": {"function": {"args": [], "returns": "none"}}}}}]}}
+    {"name": "VTableElement", "ts": "export interface VTableElement<R = Record<string, unknown>> extends HTMLDivElement {\n  rows: R[];\n  value?: R[];\n  setRows(rows: R[]): void;\n  scrollToIndex(i: number): void;\n  columnWidths(): number[];\n  selected?(): R[];\n  clearSelection?(): void;\n  expand?(key: unknown): void;\n  collapse?(key: unknown): void;\n  setPinned(rows: { top?: R[]; bottom?: R[] }): void;\n  destroy(): void;\n}", "type": {"all": ["element", {"object": {"rows": {"type": {"list": {"param": "R"}}}, "value": {"type": {"list": {"param": "R"}}, "optional": true}, "setRows": {"type": {"function": {"args": [{"name": "rows", "type": {"list": {"param": "R"}}}], "returns": "none"}}}, "scrollToIndex": {"type": {"function": {"args": [{"name": "i", "type": "number"}], "returns": "none"}}}, "columnWidths": {"type": {"function": {"args": [], "returns": {"list": "number"}}}}, "selected": {"type": {"function": {"args": [], "returns": {"list": {"param": "R"}}}}, "optional": true}, "clearSelection": {"type": {"function": {"args": [], "returns": "none"}}, "optional": true}, "expand": {"type": {"function": {"args": [{"name": "key", "type": "any"}], "returns": "none"}}, "optional": true}, "collapse": {"type": {"function": {"args": [{"name": "key", "type": "any"}], "returns": "none"}}, "optional": true}, "setPinned": {"type": {"function": {"args": [{"name": "rows", "type": {"object": {"top": {"type": {"list": {"param": "R"}}, "optional": true}, "bottom": {"type": {"list": {"param": "R"}}, "optional": true}}}}], "returns": "none"}}}, "destroy": {"type": {"function": {"args": [], "returns": "none"}}}}}]}}
   ],
   "uses": ["check"],
   "anatomy": [
-    {"part": "k-vtable", "role": "grid", "required": true},
+    {"part": "k-vtable", "role": ["grid", "treegrid"], "required": true, "doc": "treegrid with children"},
     {"part": "k-vtable-probe", "in": "k-vtable", "required": true, "internal": true, "doc": "measures one row"},
     {"part": "k-vtable-body", "in": "k-vtable", "required": true, "doc": "the scroller, holds focus"},
     {"part": "k-vtable-head", "role": "row", "in": "k-vtable-body", "order": 1, "required": true},
     {"part": "k-vtable-th", "role": "columnheader", "in": "k-vtable-head", "many": true},
     {"part": "k-vtable-grip", "role": "separator", "in": "k-vtable-th", "when": "resize"},
     {"part": "k-vtable-sizer", "role": "rowgroup", "in": "k-vtable-body", "order": 2, "required": true, "internal": true, "doc": "as tall as all rows together"},
-    {"part": "k-vtable-row", "role": "row", "in": "k-vtable-sizer", "many": true},
+    {"part": "k-vtable-pinned", "role": "rowgroup", "in": "k-vtable-body", "when": "pinTop or pinBottom", "many": true, "doc": "rows that stay put; hidden when empty"},
+    {"part": "k-vtable-row", "role": "row", "in": ["k-vtable-sizer", "k-vtable-pinned"], "many": true},
     {"part": "k-vtable-cell", "role": "gridcell", "in": "k-vtable-row", "many": true},
-    {"part": "k-vtable-editor", "in": "k-vtable-cell", "when": "editing"}
+    {"part": "k-vtable-editor", "in": "k-vtable-cell", "when": "editing"},
+    {"part": "k-vtable-toggle", "in": "k-vtable-cell", "when": "children", "doc": "opens and folds a row; the chevron shows on rows with children"}
   ],
   "variants": {
     "k-vtable-click": "rows take a click (onRow)",
     "k-vtable-pin": "pinned cell",
     "k-vtable-pin-end": "last pinned cell",
-    "k-vtable-active": "the keyboard cell"
+    "k-vtable-active": "the keyboard cell",
+    "k-vtable-tree": "the cell that indents and holds the toggle",
+    "k-vtable-pinned-top": "pinned rows under the header",
+    "k-vtable-pinned-bottom": "pinned rows at the bottom"
   },
   "props": {
     "sortable": {"type": "boolean", "default": false, "doc": "headers sort"},
@@ -41,7 +46,11 @@
     "onRow": {"type": {"function": {"args": [{"name": "row", "type": {"param": "R"}}, {"name": "el", "type": {"union": ["element", "null"]}}], "returns": "none"}}, "doc": "called on row click or Enter"},
     "onSelect": {"type": {"function": {"args": [{"name": "rows", "type": {"list": {"param": "R"}}}], "returns": "none"}}, "doc": "called with the selected rows"},
     "onEdit": {"type": {"function": {"args": [{"name": "row", "type": {"param": "R"}}, {"name": "key", "type": "string"}, {"name": "value", "type": "any"}, {"name": "old", "type": "any"}], "returns": {"union": ["boolean", "none"]}}}, "doc": "called before a cell changes; return false to refuse"},
-    "overscan": {"type": "number", "default": 6, "doc": "extra rows drawn"}
+    "overscan": {"type": "number", "default": 6, "doc": "extra rows drawn"},
+    "children": {"type": {"function": {"args": [{"name": "row", "type": {"param": "R"}}], "returns": {"union": [{"list": {"param": "R"}}, "none"]}}}, "doc": "child rows of a row; makes the grid a treegrid"},
+    "expanded": {"type": {"list": "any"}, "doc": "keys of rows open at start"},
+    "pinTop": {"type": {"list": {"param": "R"}}, "doc": "rows that stay under the header"},
+    "pinBottom": {"type": {"list": {"param": "R"}}, "doc": "rows that stay at the bottom"}
   },
   "methods": {
     "setRows": {"args": [{"name": "rows", "type": {"list": {"param": "R"}}}], "returns": "none", "doc": "replace the rows"},
@@ -49,20 +58,24 @@
     "columnWidths": {"args": [], "returns": {"list": "number"}, "doc": "widths in rem"},
     "selected": {"args": [], "returns": {"list": {"param": "R"}}, "doc": "selected rows, with select"},
     "clearSelection": {"args": [], "returns": "none", "doc": "select none, with select"},
+    "expand": {"args": [{"name": "key", "type": "any"}], "returns": "none", "doc": "open a row by key, with children; no event"},
+    "collapse": {"args": [{"name": "key", "type": "any"}], "returns": "none", "doc": "fold a row by key, with children; no event"},
+    "setPinned": {"args": [{"name": "rows", "type": {"object": {"top": {"type": {"list": {"param": "R"}}, "optional": true}, "bottom": {"type": {"list": {"param": "R"}}, "optional": true}}}}], "returns": "none", "doc": "replace the top and/or bottom pinned rows"},
     "destroy": {"args": [], "returns": "none", "doc": "stop watching size"}
   },
   "states": {
     "k-vtable-th": {"aria-sort": {"type": "enum", "values": ["none", "ascending", "descending"], "doc": "how the column is sorted"}},
-    "k-vtable-row": {"aria-selected": {"type": "boolean", "doc": "selected"}},
+    "k-vtable-row": {"aria-selected": {"type": "boolean", "doc": "selected"}, "aria-expanded": {"type": "boolean", "doc": "open, on rows with children"}, "aria-level": {"type": "number", "doc": "depth, 1 at the top, with children"}, "aria-posinset": {"type": "number", "doc": "place among its siblings, with children"}, "aria-setsize": {"type": "number", "doc": "count of its siblings, with children"}},
     "k-vtable-body": {"aria-activedescendant": {"type": "id", "doc": "the keyboard cell"}},
     "k-vtable-grip": {"data-drag": {"type": "flag", "doc": "being dragged"}}
   },
   "events": {
     "change": {"on": "k-vtable", "detail": {"list": {"param": "R"}}, "bubbles": true, "doc": "the selected rows, with select; also in .value"},
-    "sort": {"on": "k-vtable", "detail": {"object": {"column": {"type": "number"}, "direction": {"type": {"enum": ["ascending", "descending", "none"]}}}}, "bubbles": true, "doc": "a header was activated: the index of its column, and how it now sorts"}
+    "sort": {"on": "k-vtable", "detail": {"object": {"column": {"type": "number"}, "direction": {"type": {"enum": ["ascending", "descending", "none"]}}}}, "bubbles": true, "doc": "a header was activated: the index of its column, and how it now sorts"},
+    "toggle": {"on": "k-vtable", "detail": {"object": {"row": {"type": {"param": "R"}}, "open": {"type": "boolean"}}}, "bubbles": true, "doc": "the user opened or folded a row"}
   },
   "keys": {
-    "k-vtable-body": {"ArrowDown": "row down", "ArrowUp": "row up", "ArrowRight": "cell right", "ArrowLeft": "cell left", "Home": "first cell", "End": "last cell", "Control+Home": "first cell of the grid", "Control+End": "last cell of the grid", "PageDown": "one page down", "PageUp": "one page up", "Space": "select the row", "Control+a": "select all (multi)", "F2": "edit the cell", "Enter": "edit the cell, or call onRow"},
+    "k-vtable-body": {"ArrowDown": "row down", "ArrowUp": "row up", "ArrowRight": "cell right; on the toggle column opens a folded row", "ArrowLeft": "cell left; on the toggle column folds an open row or goes to the parent", "Home": "first cell", "End": "last cell", "Control+Home": "first cell of the grid", "Control+End": "last cell of the grid", "PageDown": "one page down", "PageUp": "one page up", "Space": "select the row", "Control+a": "select all (multi)", "F2": "edit the cell", "Enter": "edit the cell, or call onRow"},
     "k-vtable-th": {"Enter": "sort", "Space": "sort"},
     "k-vtable-grip": {"ArrowLeft": "1rem narrower", "ArrowRight": "1rem wider"},
     "k-vtable-editor": {"Enter": "save", "Escape": "cancel"}
@@ -79,6 +92,9 @@
     "--k-tbl-hover-bg": {"doc": "hovered row fill"},
     "--k-tbl-sel-text": {"doc": "selected row text"},
     "--k-tbl-sel-bg": {"doc": "selected row fill"},
+    "--k-vtable-indent": {"doc": "indent per nested level"},
+    "--k-tbl-pin-bg": {"doc": "pinned row fill"},
+    "--k-vtable-depth": {"internal": true, "doc": "nested level of a row, set by JS"},
     "--k-vtable-cols": {"internal": true, "doc": "column widths, set by JS"},
     "--k-vtable-w": {"internal": true, "doc": "total width, set by JS"},
     "--k-vtable-n": {"internal": true, "doc": "row count, set by JS"},
@@ -110,7 +126,12 @@
     {"title": "destroy stops following the size", "js": "kit.vtable([\"a\", \"b\", \"c\"].map((key) => ({ key, label: key })), Array.from({ length: 100 }, (_, i) => ({ a: \"a\" + i, b: \"b\" + i, c: \"c\" + i })), {})", "steps": [["wait", ".k-vtable-cell"], ["eval", ".k-vtable", "n.destroy(); n.style.setProperty(\"--k-vtable-h\", \"90rem\")"], ["resize", ".k-vtable", "30rem"]], "expect": {"[aria-rowindex=\"40\"]": 0}},
     {"title": "change carries the rows", "js": "kit.vtable([{ key: \"a\", label: \"a\" }, { key: \"b\", label: \"b\" }], [{ a: 1, b: 2 }, { a: 3, b: 4 }], { select: \"multi\", sortable: true })", "steps": [["wait", ".k-vtable-row"], ["click", ".k-vtable-row:nth-child(2) .k-check"]], "fires": {"event": "change", "detail": [{"a": 3, "b": 4}]}},
     {"title": "sort names the column", "js": "kit.vtable([{ key: \"a\", label: \"a\" }, { key: \"b\", label: \"b\" }], [{ a: 1, b: 2 }, { a: 3, b: 4 }], { select: \"multi\", sortable: true })", "steps": [["wait", ".k-vtable-row"], ["press", ".k-vtable-th[aria-sort] >> nth=1", "Enter"]], "fires": {"event": "sort", "detail": {"column": 1, "direction": "descending"}}},
+    {"title": "children nest, expanded opens, pinned rows stay", "js": "kit.vtable([{ key: \"a\", label: \"a\" }, { key: \"b\", label: \"b\" }], [{ a: \"p\", b: 1, kids: [{ a: \"c1\", b: 2 }, { a: \"c2\", b: 3 }] }, { a: \"q\", b: 4 }], { rowKey: (r) => r.a, children: (r) => r.kids, expanded: [\"p\"], pinTop: [{ a: \"top\", b: 0 }], pinBottom: [{ a: \"sum\", b: 10 }] })", "steps": [["wait", ".k-vtable-row"]], "expect": {".k-vtable-sizer .k-vtable-row": 4, ".k-vtable-row[aria-level=\"2\"]": 2, ".k-vtable-row[aria-expanded=\"true\"]": 1, ".k-vtable-pinned-top .k-vtable-row": 1, ".k-vtable-pinned-bottom .k-vtable-cell@.textContent": "sum", ".k-vtable-toggle": 4}},
+    {"title": "ArrowLeft folds, ArrowRight opens", "js": "kit.vtable([{ key: \"a\", label: \"a\" }, { key: \"b\", label: \"b\" }], [{ a: \"p\", b: 1, kids: [{ a: \"c1\", b: 2 }, { a: \"c2\", b: 3 }] }, { a: \"q\", b: 4 }], { rowKey: (r) => r.a, children: (r) => r.kids, expanded: [\"p\"], pinTop: [{ a: \"top\", b: 0 }], pinBottom: [{ a: \"sum\", b: 10 }] })", "steps": [["wait", ".k-vtable-row"], ["press", ".k-vtable-body", "ArrowLeft"], ["press", ".k-vtable-body", "ArrowRight"], ["press", ".k-vtable-body", "ArrowLeft"]], "expect": {".k-vtable-sizer .k-vtable-row": 2, ".k-vtable-row[aria-expanded=\"false\"]": 1}},
+    {"title": "a toggle click fires toggle", "js": "kit.vtable([{ key: \"a\", label: \"a\" }, { key: \"b\", label: \"b\" }], [{ a: \"p\", b: 1, kids: [{ a: \"c1\", b: 2 }, { a: \"c2\", b: 3 }] }, { a: \"q\", b: 4 }], { rowKey: (r) => r.a, children: (r) => r.kids, expanded: [\"p\"], pinTop: [{ a: \"top\", b: 0 }], pinBottom: [{ a: \"sum\", b: 10 }] })", "steps": [["wait", ".k-vtable-row"], ["click", ".k-vtable-row[aria-expanded] .k-vtable-toggle"]], "fires": {"event": "toggle", "detail": {"row": {"a": "p", "b": 1, "kids": [{"a": "c1", "b": 2}, {"a": "c2", "b": 3}]}, "open": false}}},
+    {"title": "collapse and setPinned", "js": "kit.vtable([{ key: \"a\", label: \"a\" }, { key: \"b\", label: \"b\" }], [{ a: \"p\", b: 1, kids: [{ a: \"c1\", b: 2 }, { a: \"c2\", b: 3 }] }, { a: \"q\", b: 4 }], { rowKey: (r) => r.a, children: (r) => r.kids, expanded: [\"p\"], pinTop: [{ a: \"top\", b: 0 }], pinBottom: [{ a: \"sum\", b: 10 }] })", "steps": [["wait", ".k-vtable-row"], ["eval", ".k-vtable", "n.collapse(\"p\"); n.setPinned({ top: [], bottom: [{ a: \"total\" }] })"]], "expect": {".k-vtable-sizer .k-vtable-row": 2, ".k-vtable-pinned-bottom .k-vtable-cell@.textContent": "total", ".k-vtable-pinned-top .k-vtable-row": 0}},
+    {"title": "expand opens again", "js": "kit.vtable([{ key: \"a\", label: \"a\" }, { key: \"b\", label: \"b\" }], [{ a: \"p\", b: 1, kids: [{ a: \"c1\", b: 2 }, { a: \"c2\", b: 3 }] }, { a: \"q\", b: 4 }], { rowKey: (r) => r.a, children: (r) => r.kids, expanded: [\"p\"], pinTop: [{ a: \"top\", b: 0 }], pinBottom: [{ a: \"sum\", b: 10 }] })", "steps": [["wait", ".k-vtable-row"], ["eval", ".k-vtable", "n.collapse(\"p\"); n.expand(\"p\")"]], "expect": {".k-vtable-sizer .k-vtable-row": 4}},
     {"title": "value can be set", "js": "kit.vtable([{ key: \"a\", label: \"a\" }, { key: \"b\", label: \"b\" }], [{ a: 1, b: 2 }, { a: 3, b: 4 }], { select: \"multi\", sortable: true })", "steps": [["wait", ".k-vtable-row"], ["eval", ".k-vtable", "n.value = [n.rows[1]]"]], "expect": {".k-vtable-row:nth-child(2)@aria-selected": "true", ".k-vtable-row[aria-selected=\"true\"]": 1}}
   ],
-  "testedBy": ["tests/widgets/vtable_test.py", "tests/widgets/vtable_grid_test.py"]
+  "testedBy": ["tests/widgets/vtable_test.py", "tests/widgets/vtable_grid_test.py", "tests/widgets/vtable_rows_test.py"]
 }

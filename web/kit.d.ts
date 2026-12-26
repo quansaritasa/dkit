@@ -254,9 +254,12 @@ export interface VTableElement<R = Record<string, unknown>> extends HTMLDivEleme
   columnWidths(): number[];
   selected?(): R[];
   clearSelection?(): void;
+  expand?(key: unknown): void;
+  collapse?(key: unknown): void;
+  setPinned(rows: { top?: R[]; bottom?: R[] }): void;
   destroy(): void;
 }
-export function vtable<R extends object = Record<string, unknown>>(columns: VTableColumn<R>[], rows: R[], opts?: { sortable?: boolean; resize?: boolean; pin?: number; select?: "single" | "multi"; checkbox?: boolean; rowKey?: (row: R) => unknown; onRow?: (row: R, el: HTMLElement | null) => void; onSelect?: (rows: R[]) => void; onEdit?: (row: R, key: string, value: unknown, old: unknown) => boolean | void; overscan?: number }): VTableElement<R>;
+export function vtable<R extends object = Record<string, unknown>>(columns: VTableColumn<R>[], rows: R[], opts?: { sortable?: boolean; resize?: boolean; pin?: number; select?: "single" | "multi"; checkbox?: boolean; rowKey?: (row: R) => unknown; onRow?: (row: R, el: HTMLElement | null) => void; onSelect?: (rows: R[]) => void; onEdit?: (row: R, key: string, value: unknown, old: unknown) => boolean | void; overscan?: number; children?: (row: R) => R[] | undefined; expanded?: unknown[]; pinTop?: R[]; pinBottom?: R[] }): VTableElement<R>;
 
 export function sidebar(root: Element, collapsed?: boolean): boolean;
 /** Fold (true) or unfold (false) the side of a .k-split; omit to toggle. Returns the folded state. */

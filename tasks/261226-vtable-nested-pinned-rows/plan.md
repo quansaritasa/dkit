@@ -44,4 +44,5 @@ Field names follow existing vtable words (`pin` for columns, `rowKey`, `setRows`
 
 ## Progress
 
-- Iteration 1: plan written. Not started.
+- Iteration 1: plan written.
+- Iteration 2: built as planned, except no `expandAll`/`collapseAll` and no pinned-row keyboard access (see `docs/decisions.md`, 2026-12-26). Keyboard moved to `keys.js`. Tests: `tests/widgets/vtable_rows_test.py` and spec checks.

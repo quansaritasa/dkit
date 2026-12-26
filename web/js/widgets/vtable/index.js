@@ -1,18 +1,22 @@
 // vtable.js — virtualized data grid: only the visible rows are in the DOM, so 100k+ rows stay fast.
 // Every size is rem (--k-vtable-row, column widths), so browser zoom and root font size scale it with no JS.
 // JS measures the rendered row height in px only for the scroll -> row index maths, and re-measures on any resize.
-// Features live in select.js, resize.js and edit.js. With select, .value is the chosen rows and "change" fires with them; "sort" fires on a header click.
+// Features live in select.js, resize.js, edit.js, keys.js, tree.js (nested rows) and pinned.js (rows that stay put). With select, .value is the chosen rows and "change" fires with them; "sort" fires on a header click.
 import { el, fire } from "../../base/dom.js";
 import { editable } from "./edit.js";
+import { keyboard } from "./keys.js";
+import { pinnable } from "./pinned.js";
 import { resizable } from "./resize.js";
 import { selectable } from "./select.js";
+import { nested } from "./tree.js";
 
-// vtable(columns, rows, opts) -> element (.setRows(rows), .scrollToIndex(i), .selected(), .clearSelection(), .columnWidths())
+// vtable(columns, rows, opts) -> element (.setRows(rows), .scrollToIndex(i), .selected(), .clearSelection(), .columnWidths(), .expand(key), .collapse(key), .setPinned({ top, bottom }))
 // columns: [{ key, label, num, width, editable, format(value, row) -> string | Node }]
 //   width: number = rem, "8rem", or "2fr" (flexible, never narrower than 8rem). Default "1fr".
 // opts: { sortable, resize: true, pin: n (first n columns stay put on horizontal scroll),
 //   select: "single" | "multi" (multi adds a checkbox column; checkbox: false hides it), rowKey(row),
-//   onRow(row, rowEl), onSelect(rows), onEdit(row, key, value, old) -> false rejects, overscan }
+//   onRow(row, rowEl), onSelect(rows), onEdit(row, key, value, old) -> false rejects, overscan,
+//   children(row) -> child rows, expanded: [keys open at start], pinTop: [rows], pinBottom: [rows] }
 // Keyboard: arrows, Home/End (Ctrl: grid corners), PageUp/Down, Space, Ctrl+A, Enter/F2 edits the active cell.
 // Give it a height with --k-vtable-h (default 24rem) or k-fill.
 const collator = new Intl.Collator(undefined, { numeric: true });
@@ -24,7 +28,7 @@ const track = (w) => (typeof w === "number" ? `${w}rem` : /fr$/.test(w) ? `minma
 
 export function vtable(columns, rows, opts = {}) {
   const prefix = `k-vt-${++vtUid}-`, overscan = opts.overscan ?? 6;
-  const ctx = { opts, view: rows, rowH: 0, active: { r: 0, c: 0 }, decorate: [], keys: [], clicks: [], moved: [] };
+  const ctx = { opts, view: rows, rowH: 0, pinned: 0, pinTop: 0, active: { r: 0, c: 0 }, decorate: [], keys: [], clicks: [], moved: [] };
   const sel = opts.select ? selectable(ctx) : null;
   const cols = (ctx.cols = sel && sel.column ? [sel.column, ...columns] : columns);
   const pin = opts.pin ? opts.pin + cols.length - columns.length : 0;
@@ -40,6 +44,7 @@ export function vtable(columns, rows, opts = {}) {
   const body = el("div", { className: "k-vtable-body", attrs: { tabindex: "0" } }, head, sizer);
   const root = el("div", { className: opts.onRow ? "k-vtable k-vtable-click" : "k-vtable", attrs: { role: "grid", "aria-rowcount": rows.length + 1, "aria-colcount": cols.length, "aria-multiselectable": opts.select === "multi" || null } }, probe, body);
   Object.assign(ctx, { root, head, body, sizer });
+  const tree = opts.children ? nested(ctx, cols.length - columns.length) : null;
 
   function applyWidths() {
     root.style.setProperty("--k-vtable-cols", widths.map(track).join(" "));
@@ -56,8 +61,10 @@ export function vtable(columns, rows, opts = {}) {
     return stick(td, i);
   };
   const paintRow = (tr, r, i) => ctx.decorate.forEach((f) => f(tr, r, i));
+  Object.assign(ctx, { cell, setActive, reset: () => setRows(root.rows), all: tree && tree.all });
+  const pins = pinnable(ctx);
   const rowEl = (r, i) => {
-    const tr = el("div", { className: "k-vtable-row", attrs: { role: "row", "aria-rowindex": i + 2 } }, ...cols.map((c, k) => cell(c, k, r, i)));
+    const tr = el("div", { className: "k-vtable-row", attrs: { role: "row", "aria-rowindex": i + 2 + ctx.pinTop } }, ...cols.map((c, k) => cell(c, k, r, i)));
     tr.dataset.i = i;
     tr.style.setProperty("--k-vtable-i", i);
     paintRow(tr, r, i);
@@ -113,9 +120,10 @@ export function vtable(columns, rows, opts = {}) {
 
   function setRows(next) {
     if (ctx.endEdit) ctx.endEdit();
-    ctx.view = sort ? [...next].sort((a, b) => sort.dir * cmp(a[sort.key], b[sort.key])) : next;
+    const order = (list) => (sort ? [...list].sort((a, b) => sort.dir * cmp(a[sort.key], b[sort.key])) : list);
+    ctx.view = tree ? tree.flat(next, order) : order(next);
     ctx.active.r = Math.min(ctx.active.r, Math.max(0, ctx.view.length - 1));
-    root.setAttribute("aria-rowcount", ctx.view.length + 1);
+    pins.sync();
     layout(true);
   }
 
@@ -136,7 +144,7 @@ export function vtable(columns, rows, opts = {}) {
     if (!n) return;
     ctx.active = { r: Math.max(0, Math.min(r, n - 1)), c: Math.max(0, Math.min(c, cols.length - 1)) };
     if (ctx.active.r * H < body.scrollTop) body.scrollTop = ctx.active.r * H; // the sticky header covers one row-height
-    else if ((ctx.active.r + 2) * H > body.scrollTop + body.clientHeight) body.scrollTop = (ctx.active.r + 2) * H - body.clientHeight;
+    else if ((ctx.active.r + 2 + ctx.pinned) * H > body.scrollTop + body.clientHeight) body.scrollTop = (ctx.active.r + 2 + ctx.pinned) * H - body.clientHeight;
     if (H) anchor = body.scrollTop / H;
     render();
     ctx.paint();
@@ -155,6 +163,7 @@ export function vtable(columns, rows, opts = {}) {
   };
   root.columnWidths = () => widths.map(remOf);
   if (sel) Object.defineProperty(Object.assign(root, sel.api), "value", { get: sel.api.selected, set: sel.set });
+  Object.assign(root, pins.api, tree && tree.api);
 
   body.addEventListener("scroll", () => {
     if (frame) return;
@@ -171,24 +180,11 @@ export function vtable(columns, rows, opts = {}) {
     ctx.clicks.forEach((f) => f(e, h));
     if (opts.onRow) opts.onRow(ctx.view[h.r], sizer.querySelector(`[data-i="${h.r}"]`));
   });
-  body.addEventListener("keydown", (e) => {
-    if (e.target !== body) return; // an open cell editor handles its own keys
-    if (ctx.keys.some((f) => f(e))) return e.preventDefault();
-    const n = ctx.view.length;
-    if (!n || !ctx.rowH) return;
-    const { r, c } = ctx.active, last = cols.length - 1, mod = e.ctrlKey || e.metaKey;
-    if (e.key === "Enter" && opts.onRow && !cols[c]?.editable) { e.preventDefault(); opts.onRow(ctx.view[r], sizer.querySelector(`[data-i="${r}"]`)); return; }
-    const page = Math.max(1, Math.floor(body.clientHeight / ctx.rowH) - 2);
-    const to = { ArrowDown: [r + 1, c], ArrowUp: [r - 1, c], ArrowRight: [r, c + 1], ArrowLeft: [r, c - 1], PageDown: [r + page, c], PageUp: [r - page, c], Home: mod ? [0, 0] : [r, 0], End: mod ? [n - 1, last] : [r, last] }[e.key];
-    if (!to) return;
-    e.preventDefault();
-    setActive(to[0], to[1]);
-    if (ctx.active.r !== r) ctx.moved.forEach((f) => f(e));
-  });
 
   applyWidths();
   if (opts.resize !== false) resizable(ctx);
   editable(ctx);
+  keyboard(ctx);
   // Fires on attach, container resize (zoom changes the CSS-px viewport) and root font-size change (probe height is rem-based).
   const ro = new ResizeObserver(() => layout());
   ro.observe(body);
