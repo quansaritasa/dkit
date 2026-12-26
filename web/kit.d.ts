@@ -98,8 +98,11 @@ export interface DialogOptions<T = unknown> {
   buttons?: DialogButton<T>[];
   size?: "" | "sm" | "lg";
   movable?: boolean;
+  resizable?: boolean;
   focusInput?: boolean;
 }
+/** Makes a box movable by its head and, with resize, resizable by a corner grip. Works on a page's own markup. */
+export function windowize<H extends HTMLElement>(box: HTMLElement, head: H, opts?: { resize?: boolean }): H;
 export function dialog<T = unknown>(opts?: DialogOptions<T>): Promise<T | null>;
 export function confirm(message: string, opts?: { title?: string; ok?: string; cancel?: string; danger?: boolean }): Promise<boolean>;
 
