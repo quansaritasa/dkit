@@ -9,7 +9,7 @@
 .k-fill { flex: 1; min-height: 0; min-width: 0 }
 .k-none { flex: none }
 .k-scroll { overflow: auto; min-height: 0 }
-.k-between { justify-content: space-between } .k-end { justify-content: flex-end; margin-left: auto } .k-center { justify-content: center; align-items: center }
+.k-between { justify-content: space-between } .k-end { justify-content: flex-end; margin-inline-start: auto } .k-center { justify-content: center; align-items: center }
 .k-top { align-items: flex-start }
 .k-grid { display: grid; gap: var(--k-gap, var(--k-s-3)) }
 .k-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)) } .k-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)) }
@@ -38,7 +38,7 @@
 .k-navbar { display: flex; align-items: center; gap: var(--k-s-3); min-height: 3.25rem; padding: var(--k-s-2) var(--k-s-4); background: color-mix(in srgb, var(--k-surface) 92%, transparent); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border: var(--k-bw) solid var(--k-border); border-radius: var(--k-r-lg); box-shadow: var(--k-shadow-sm) }
 .k-navbar-brand { display: flex; align-items: center; gap: var(--k-s-2); font-weight: 700; letter-spacing: -.02em; color: var(--k-ink); font-size: var(--k-fs-lg) }
 .k-navbar-flush { border-width: 0 0 var(--k-bw); border-color: var(--k-line); border-radius: 0; box-shadow: none } /* edge to edge: only the bottom line */
-.k-navbar-end { margin-left: auto; display: flex; align-items: center; gap: var(--k-s-2) }
+.k-navbar-end { margin-inline-start: auto; display: flex; align-items: center; gap: var(--k-s-2) }
 
 /* Sidebar nav (vertical menu inside an aside) */
 .k-sidenav { display: flex; flex-direction: column; gap: var(--k-s-0); padding: var(--k-s-2); min-height: 0; overflow: auto }
