@@ -13,7 +13,7 @@
 [data-skin="geo"] .k-tab[aria-selected="true"] { color: var(--k-geo-c) }
 [data-skin="geo"] .k-tip { color: var(--k-ink) }
 /* controls: the kit already reads --k-clip, --k-ctl-bg, --k-bw, --k-border; add cyan hover/focus and currentColor glow */
-[data-skin="geo"] .k-btn:not(.k-btn-flat, .k-btn-link, .k-btn-soft, [aria-pressed="true"], [aria-current="page"]) { background: transparent; box-shadow: none; --k-rest-line: var(--k-border) }
+[data-skin="geo"] .k-btn:not(.k-btn-flat, .k-btn-link, .k-btn-soft, [aria-pressed="true"], [aria-current="page"]) { background: transparent; box-shadow: inset 0 0 .5rem color-mix(in srgb, var(--k-geo-c) 20%, transparent); --k-rest-line: var(--k-border) }
 [data-skin="geo"] .k-btn:is([aria-pressed="true"], [aria-current="page"]) { background: color-mix(in srgb, var(--k-geo-c) 18%, transparent); --k-rest-line: var(--k-geo-c); border-color: var(--k-geo-c); color: var(--k-geo-c); box-shadow: inset 0 0 .5rem color-mix(in srgb, var(--k-geo-c) 35%, transparent) }
 [data-skin="geo"] .k-btn:hover:not(:disabled, [aria-disabled="true"], .k-btn-primary, .k-btn-success, .k-btn-danger, .k-btn-warn, .k-btn-info, .k-btn-neutral) { background: color-mix(in srgb, var(--k-geo-c) 14%, transparent); border-color: var(--k-border-strong); color: var(--k-geo-c); box-shadow: inset 0 0 .5rem color-mix(in srgb, var(--k-geo-c) 30%, transparent) }
 [data-skin="geo"] .k-btn:is(.k-btn-primary, .k-btn-success, .k-btn-danger, .k-btn-warn, .k-btn-info, .k-btn-neutral):hover:not(:disabled, [aria-disabled="true"]) { background: color-mix(in srgb, currentColor 14%, transparent); border-color: currentColor; color: var(--k-c-text, var(--k-c)); box-shadow: inset 0 0 .5rem color-mix(in srgb, currentColor 35%, transparent) }
