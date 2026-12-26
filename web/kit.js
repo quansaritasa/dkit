@@ -33,6 +33,7 @@ export * from "./js/base/store.js";
 export * from "./js/services/theme.js";
 export * from "./js/services/custom.js";
 export * from "./js/services/dialog.js";
+export { windowize } from "./js/services/dialogwin.js";
 export * from "./js/services/clipboard.js";
 export * from "./js/services/markdown.js";
 export * from "./js/services/toast.js";

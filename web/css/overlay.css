@@ -39,6 +39,13 @@
 .k-dialog-max { --k-dialog-w: 96vw; translate: none !important; height: 94dvh; max-height: none }
 .k-dialog-max[open] { display: flex; flex-direction: column }
 .k-dialog-max .k-dialog-body { flex: 1; min-height: 0; overflow: auto }
+/* Movable / resizable (kit.windowize, dialog({ movable, resizable })): the head drags, the corner grip sizes; works on a page's own box too */
+.k-dialog-handle { cursor: grab; user-select: none; touch-action: none } .k-dialog-handle:active { cursor: grabbing } .k-dialog-max .k-dialog-handle { cursor: default }
+.k-dialog-resize { box-sizing: border-box; min-width: var(--k-dialog-min-w, 18rem); min-height: var(--k-dialog-min-h, 10rem); max-width: calc(100vw - var(--k-s-2)); max-height: calc(100dvh - var(--k-s-2)); overflow: hidden }
+.k-dialog-resize:not(dialog) { position: relative } .k-dialog-resize:is([open], :not(dialog)) { display: flex; flex-direction: column } .k-dialog-resize > .k-dialog-body { flex: 1; min-height: 0; overflow: auto }
+.k-dialog-max.k-dialog-resize { width: 96vw !important; height: 94dvh !important }
+.k-dialog-grip { position: absolute; right: 0; bottom: 0; width: var(--k-s-4); height: var(--k-s-4); cursor: nwse-resize; touch-action: none; opacity: .55; background: linear-gradient(135deg, transparent 55%, var(--k-faint) 55% 62%, transparent 62% 75%, var(--k-faint) 75% 82%, transparent 82%) }
+.k-dialog-grip:hover { opacity: 1 } .k-dialog-max .k-dialog-grip { display: none }
 .k-dialog-body { padding: var(--k-s-4) var(--k-s-5) var(--k-s-2); white-space: pre-wrap; overflow-wrap: anywhere }
 /* Title and detail must not read alike: the title is a larger heading over a hairline, the detail is smaller muted text */
 .k-dialog-text { color: var(--k-muted); font-size: var(--k-fs-md); line-height: 1.55 }

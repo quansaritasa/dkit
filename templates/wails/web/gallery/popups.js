@@ -26,7 +26,7 @@ const COMMANDS = [["new", "New file", "File", "file"], ["open", "Open folder", "
 
 export function popupDemos(row) {
   return [
-    row("Movable dialog popup|kit.dialog movable", btn("", null, "Movable dialog", { id: "demo-movable", onclick: () => kit.dialog({ title: "Drag me by the title", body: "Drag the title, or use the maximize button.", movable: true }) })),
+    row("Movable dialog popup|kit.dialog movable", btn("", null, "Movable dialog", { id: "demo-movable", onclick: () => kit.dialog({ title: "Drag me by the title", body: "Drag the title, size it from the corner, or use the maximize button.", resizable: true }) })),
     row("Command palette popup|kit.palette", btn("", "search", "Command palette", { id: "demo-palette", onclick: () => kit.palette({ items: COMMANDS }) })),
     row("Keyboard shortcuts popup|kit.shortcuts.help", btn("", null, "Shortcuts (or press ?)", { id: "demo-shortcuts", onclick: () => kit.shortcuts.help() })),
     row("Folder picker popup|kit.folderpicker", btn("", "folder", "Pick a folder", { id: "demo-folderpicker", onclick: async () => { const path = await kit.folderpicker(); if (path) kit.toast("Picked " + path, "success"); } })),
