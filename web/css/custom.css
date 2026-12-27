@@ -5,6 +5,7 @@
 [data-k-custom~="bg"] { --k-bg: var(--k-u-bg); --k-bg-grad: var(--k-u-bg) }
 [data-k-custom~="panel"] { --k-surface: var(--k-u-panel); --k-raised: var(--k-u-panel) }
 [data-k-custom~="panel"] :is(.k-card, .k-dialog, .k-win, .k-drawer-panel) { background-color: var(--k-u-panel) } /* outline skins (geo) draw cards clear: the user asked for a fill */
+[data-k-custom~="head"] { --k-head-ink: var(--k-u-head) }
 [data-k-custom~="head"] :is(.k-h1, .k-h2, .k-h3, .k-card-title, .k-card-head) { color: var(--k-u-head) }
 [data-k-custom~="head"] :is(.k-table, .k-vtable) { --k-tbl-th-text: var(--k-u-head) }
 [data-k-custom~="accent"] {
@@ -33,16 +34,17 @@
 [data-k-custom~="selbg"] :is(.k-table, .k-vtable) { --k-tbl-sel-bg: var(--k-u-selbg) }
 [data-k-custom~="sel"] { --k-sel-color: var(--k-u-sel) } /* the k-sel-* selected styles (sel.css) */
 [data-k-custom~="bw"] { --k-bw: var(--k-u-bw); --k-bw-strong: calc(var(--k-u-bw) + 1px) }
-/* depth: a px length, the largest y offset of the panel shadow (--k-shadow-sm): 0 flat, 1px classic, 8px soft, 10px heavy.
+/* depth: a px length, the blur scale of the panel shadow (--k-shadow-sm): 0 flat, 1px classic, 8px soft, 10px heavy.
    The other shadows scale from it. Shadow offsets stay px (hairline rule). */
 [data-k-custom~="depth"] {
   --k-btn-sh: var(--k-shadow-xs); /* the depth slider lifts classic buttons too */
   --k-u-sh: color-mix(in srgb, var(--k-ink) 10%, transparent);
   --k-u-sh2: color-mix(in srgb, var(--k-ink) 18%, transparent);
-  --k-shadow-xs: 0 calc(var(--k-u-depth) / 4) calc(var(--k-u-depth) / 2) var(--k-u-sh);
-  --k-shadow-sm: 0 calc(var(--k-u-depth) / 4) calc(var(--k-u-depth) / 2) var(--k-u-sh), 0 var(--k-u-depth) calc(var(--k-u-depth) * 3) calc(var(--k-u-depth) / -2) var(--k-u-sh2);
-  --k-shadow: 0 calc(var(--k-u-depth) / 2) var(--k-u-depth) var(--k-u-sh), 0 calc(var(--k-u-depth) * 2) calc(var(--k-u-depth) * 6) calc(var(--k-u-depth) * -1.5) var(--k-u-sh2);
-  --k-shadow-pop: 0 var(--k-u-depth) calc(var(--k-u-depth) * 3) var(--k-u-sh), 0 calc(var(--k-u-depth) * 4) calc(var(--k-u-depth) * 9) calc(var(--k-u-depth) * -1.5) var(--k-u-sh2);
+  /* centred glows (no y offset), so the halo stays even on all four sides; depth sets the blur */
+  --k-shadow-xs: 0 0 calc(var(--k-u-depth) / 2) var(--k-u-sh);
+  --k-shadow-sm: 0 0 calc(var(--k-u-depth) / 2) var(--k-u-sh), 0 0 calc(var(--k-u-depth) * 3) calc(var(--k-u-depth) / -2) var(--k-u-sh2);
+  --k-shadow: 0 0 var(--k-u-depth) var(--k-u-sh), 0 0 calc(var(--k-u-depth) * 6) calc(var(--k-u-depth) * -1.5) var(--k-u-sh2);
+  --k-shadow-pop: 0 0 calc(var(--k-u-depth) * 3) var(--k-u-sh), 0 0 calc(var(--k-u-depth) * 9) calc(var(--k-u-depth) * -1.5) var(--k-u-sh2);
   --k-shadow-inset: inset 0 calc(var(--k-u-depth) / 4) calc(var(--k-u-depth) / 2) var(--k-u-sh2); /* sunken wells (doc, seg, boxed tabs, file drop, checks) and pressed buttons */
 }
 /* Skins hard-code some shadows (none on dense/wire panels, fixed popup shadows); depth puts the token shadow back on every
@@ -63,7 +65,7 @@
 /* geo: chamfered (clip-path) pieces lose any outer shadow, so depth grows their inner glow (--k-u-gg) and adds the inset shadow */
 [data-k-custom~="depth"][data-skin="geo"] { --k-u-gg: calc(.5rem + var(--k-u-depth)) }
 [data-k-custom~="depth"][data-skin="geo"] :is(.k-list, .k-accordion, .k-tasks, .k-navbar:not(.k-navbar-flush), .k-sidebar:not(.k-sidebar-flush), .k-bubble, .k-table-wrap, .k-vtable, .k-menu, .k-popover, .k-dialog, .k-win, .k-toast,
-  .k-drawer-panel, .k-chart-tip, .k-card:has(.k-chart), .k-stat, .k-filter, .k-fieldset, .k-file:not(:hover, .k-file-over), .k-dropzone-thumb, .k-item:not([aria-current="true"])) {
+  .k-drawer-panel, .k-chart-tip, .k-card:has(.k-chart), .k-stat, .k-filter, .k-group, .k-file:not(:hover, .k-file-over), .k-dropzone-thumb, .k-item:not([aria-current="true"])) {
   box-shadow: inset 0 0 var(--k-u-gg) color-mix(in srgb, var(--k-geo-c) 30%, transparent), var(--k-shadow-inset) }
 [data-k-custom~="depth"][data-skin="geo"] :is(.k-log, .k-reply-head) { box-shadow: inset 0 0 0 1px var(--k-border), inset 0 0 var(--k-u-gg) color-mix(in srgb, var(--k-geo-c) 30%, transparent), var(--k-shadow-inset) }
 [data-k-custom~="depth"][data-skin="geo"] :is(.k-item[aria-current="true"], .k-btn:is([aria-pressed="true"], [aria-current="page"]):not(.k-btn-flat, .k-btn-link, :hover, :focus-visible),
@@ -74,6 +76,7 @@
 [data-k-custom~="depth"][data-skin="geo"] :is(.k-btn:not(.k-btn-flat, .k-btn-link, .k-btn-soft, :disabled, [aria-disabled="true"], [aria-pressed="true"], [aria-current="page"], :hover, :focus-visible, :active),
   :is(.k-input, .k-select, .k-textarea, .k-input-addon):not(:focus, :focus-within, :hover, :disabled, .k-input-flat),
   :is(.k-check, .k-radio, .k-switch):not(:checked, :hover, :focus-visible, :disabled)) { box-shadow: var(--k-shadow-inset) }
+[data-k-custom~="depth"][data-skin="soft"] :is(.k-input, .k-select, .k-textarea):not(:focus, :hover, :disabled, .k-input-flat) { box-shadow: var(--k-shadow-xs) } /* soft fields rest flat; depth still lifts them */
 /* radius: a multiplier on the default scale (0 square, 1 classic, 2 soft-like); also the geo chamfer cut */
 [data-k-custom~="radius"] {
   --k-r-xs: calc(.25rem * var(--k-u-radius)); --k-r-sm: calc(.375rem * var(--k-u-radius));

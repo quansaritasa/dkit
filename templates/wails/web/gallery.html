@@ -22,6 +22,9 @@
   .g-pick { display: inline-flex; align-items: center; gap: var(--k-s-2); flex: none }
   .g-sec { padding: var(--k-s-5) }
   .g-sec > h2 { margin: 0 0 var(--k-s-4); padding-bottom: var(--k-s-3); border-bottom: 1px solid var(--k-line) }
+  .g-sec > h3 { margin: var(--k-s-5) 0 var(--k-s-2) } /* layout demo: sub-headings */
+  .g-box { padding: var(--k-s-2) var(--k-s-3); outline: 1px dashed var(--k-line); outline-offset: -1px; border-radius: var(--k-r-sm) } /* layout demo: shows the box each helper makes; an outline, not a border, so it is no framed control */
+  .g-span-2 { grid-column: 1 / -1 }
   .g-name { display: flex; flex-direction: column; width: 13rem; flex: none }
   .g-name b { font-size: var(--k-fs-sm); font-weight: 600; color: var(--k-ink) }
   .g-name code { font: var(--k-fs-xs) var(--k-mono); color: var(--k-faint) }
@@ -49,7 +52,7 @@
 <body>
 <div class="k-shell g-shell">
 <aside class="k-sidebar k-sidebar-flush" id="gallery-nav">
-  <a class="k-sidebar-brand" href="#"><span class="k-sidebar-mark" aria-hidden="true">dk</span><span class="k-sidebar-text"><strong>dkit Gallery</strong><small>Every control</small></span></a>
+  <button type="button" class="k-sidebar-brand" id="page-switch" aria-haspopup="menu" title="Switch demo page"><span class="k-sidebar-mark" aria-hidden="true">dk</span><span class="k-sidebar-text"><strong>dkit Gallery</strong><small>Every control</small></span><span data-icon="upDown"></span></button>
   <nav class="k-sidenav" id="toc" aria-label="Sections"><div class="k-sidenav-caption">Sections</div></nav>
   <div class="k-sidebar-grip" role="separator" aria-orientation="vertical" aria-label="Resize the sidebar" tabindex="0"></div>
 </aside>
@@ -67,6 +70,42 @@
 <div id="custom-col" class="g-custom-col"></div>
 </div>
 </div>
+<template id="layout-demo">
+  <h2 class="k-h2">Layout and forms (k-row · k-stack · k-grid · k-field)</h2>
+  <p class="k-muted k-small">Page structure from helper classes only. Edit this markup in gallery.html; layout.js only wires the form. Full pages built from these: <a class="k-link" href="gallery-forms.html">sign in, register and settings</a>.</p>
+  <h3 class="k-h3">Rows (k-row)</h3>
+  <div class="k-stack k-gap-2">
+    <div class="k-row g-box"><span class="k-badge">A</span><span class="k-badge">B</span><span class="k-badge">C</span><span class="k-small k-muted">k-row: side by side, centred, small gap</span></div>
+    <div class="k-row k-between g-box"><span class="k-badge">Start</span><span class="k-small k-muted">k-between</span><span class="k-badge">End</span></div>
+    <div class="k-row g-box"><span class="k-badge">Title</span><span class="k-end k-row"><button type="button" class="k-btn k-btn-sm">Cancel</button><button type="button" class="k-btn k-btn-sm k-btn-primary">Save</button></span></div>
+    <div class="k-row g-box"><input class="k-input k-grow" placeholder="k-grow takes the free space" aria-label="Search"><button type="button" class="k-btn">Search</button></div>
+    <div class="k-row k-wrap k-gap-1 g-box"><span class="k-badge k-badge-soft">k-wrap</span><span class="k-badge k-badge-soft">wraps</span><span class="k-badge k-badge-soft">onto</span><span class="k-badge k-badge-soft">a new line</span><span class="k-badge k-badge-soft">when</span><span class="k-badge k-badge-soft">narrow</span><span class="k-badge k-badge-soft">k-gap-1</span></div>
+  </div>
+  <h3 class="k-h3">Columns (k-grid)</h3>
+  <div class="k-grid k-cols-3"><div class="g-box">k-cols-3</div><div class="g-box">equal</div><div class="g-box">columns</div></div>
+  <div class="k-grid k-cols-auto"><div class="g-box">k-cols-auto</div><div class="g-box">as many as fit</div><div class="g-box">min 13.75rem</div><div class="g-box">then wrap</div></div>
+  <h3 class="k-h3">Form (k-field in k-grid, actions in a k-row)</h3>
+  <form id="demo-form" class="k-stack k-gap-4" novalidate>
+    <div class="k-grid k-cols-2">
+      <label class="k-field"><span class="k-field-label">First name <span class="k-req">*</span></span><input class="k-input" name="first" required autocomplete="given-name"></label>
+      <label class="k-field"><span class="k-field-label">Last name <span class="k-req">*</span></span><input class="k-input" name="last" required autocomplete="family-name"></label>
+      <label class="k-field"><span class="k-field-label">Email <span class="k-req">*</span></span><input class="k-input" name="email" type="email" required autocomplete="email" aria-describedby="demo-form-email"><span class="k-field-error" id="demo-form-email" data-text hidden>Enter a valid email address.</span></label>
+      <label class="k-field"><span class="k-field-label">Role</span><select class="k-select" name="role"><option>Viewer</option><option>Editor</option><option>Admin</option></select></label>
+      <label class="k-field g-span-2"><span class="k-field-label">Notes</span><textarea class="k-textarea" name="notes" rows="3"></textarea><span class="k-field-hint">Optional. Shown to admins only.</span></label>
+    </div>
+    <fieldset class="k-group"><legend class="k-head-text">Notifications</legend>
+      <div class="k-row k-wrap k-gap-4"><label class="k-choice"><input type="checkbox" class="k-check" name="mail" checked> Email</label><label class="k-choice"><input type="checkbox" class="k-check" name="push"> Push</label><label class="k-choice"><input type="checkbox" role="switch" class="k-switch" name="digest"> Weekly digest</label></div>
+    </fieldset>
+    <div class="k-row"><span class="k-small k-muted" id="demo-form-status" role="status"></span><span class="k-end k-row"><button type="reset" class="k-btn">Reset</button><button type="submit" class="k-btn k-btn-primary">Save</button></span></div>
+  </form>
+  <h3 class="k-h3">Record rows (k-list)</h3>
+  <ul id="demo-rows" class="k-list k-list-hover">
+    <li class="k-list-item"><span class="k-avatar">AL</span><span class="k-stack k-gap-0 k-grow"><b class="k-head-text">Ada Lovelace</b><span class="k-small k-muted">ada@example.com</span></span><span class="k-badge k-badge-soft k-badge-success">Admin</span><button type="button" class="k-btn k-btn-sm k-btn-flat">Edit</button></li>
+    <li class="k-list-item"><span class="k-avatar">GH</span><span class="k-stack k-gap-0 k-grow"><b class="k-head-text">Grace Hopper</b><span class="k-small k-muted">grace@example.com</span></span><span class="k-badge k-badge-soft">Editor</span><button type="button" class="k-btn k-btn-sm k-btn-flat">Edit</button></li>
+    <li class="k-list-item"><span class="k-avatar">AT</span><span class="k-stack k-gap-0 k-grow"><b class="k-head-text">Alan Turing</b><span class="k-small k-muted">alan@example.com</span></span><span class="k-badge k-badge-soft">Viewer</span><button type="button" class="k-btn k-btn-sm k-btn-flat">Edit</button></li>
+  </ul>
+  <p class="k-small k-muted">Many rows, sorting or editing: use kit.table, or kit.vtable for 10k+ rows (see Data).</p>
+</template>
 <template id="hud-demo">
   <h2 class="k-h2">HUD (k-hud-*)</h2>
   <p class="k-muted k-small">Each piece draws with currentColor; set --k-hud-c on any ancestor to recolour. kit.hudFrame draws the panel edge.</p>
@@ -98,6 +137,7 @@
 <script src="/kit/inspector/ui-inspector.js"></script>
 <script type="module" src="/gallery/skin.js"></script>
 <script type="module" src="/gallery/index.js"></script>
+<script type="module" src="/gallery/pages.js"></script>
 <script type="module" src="/dev-reload.js"></script>
 </body>
 </html>

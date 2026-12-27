@@ -7,6 +7,9 @@ All notable changes to `dkit` are documented in this file.
 - kitwails native shims (file clipboard, image clipboard, Trash, PDF export, print #12
 
 ### Added
+- Card head band: `k-card-head` now fills with the table header tint (`--k-thead-bg`) in every skin and theme, with rounded top corners matching the card. Override with `--k-card-head-bg` and `--k-card-head-ink`. New `k-head-text` class puts header-like text (a fieldset legend, a record name) in the header ink `--k-head-ink` (default `--k-ink`; the `head` custom colour sets it); legends read `--k-legend-ink`.
+- Demo page switcher: the brand row of every demo page (gallery, forms, app demo) opens a menu of the demo pages (`gallery/pages.js`, one list). New page `gallery-forms.html` with sign-in, register and settings screens built from `k-field`, `k-grid`, `k-row`, `k-card` and `k-tabs`, using the browser's own form validation (`gallery/forms/validate.js`, which also checks that two password fields match). The forms and app demos also carry the Skin and Theme pickers (`#skin-select`, `#theme-select` in the page markup; `gallery/theme.js` fills the theme list). Guarded by `tests/kit/gallery_forms_test.py`.
+- Gallery section "Layout and forms": `k-row` knobs (`k-between`, `k-end`, `k-grow`, `k-wrap`), `k-grid` columns, a two-column form with required fields, inline errors and an actions row, and record rows in a `k-list`. The markup is a `<template>` in `gallery.html`. Guarded by `tests/kit/gallery_layout_test.py`.
 - `kit.vtable` nested rows and pinned rows. `children(row)` gives a row's child rows; `expanded`, `.expand(key)` and `.collapse(key)` open and fold by `rowKey`, and a user toggle fires `toggle` `{ row, open }`. Role `treegrid` with level, set size and position. `pinTop` / `pinBottom` and `.setPinned({ top, bottom })` keep read-only summary rows under the header and at the bottom. Guarded by `tests/widgets/vtable_rows_test.py`.
 - `kit.dialog({ resizable: true })` and `kit.windowize(box, head, { resize })`: a dialog sized from a corner grip (`k-dialog-resize`, `k-dialog-grip`) as well as dragged by its head. `windowize` works on a page's own markup, a `<dialog>` or a box centred in an overlay, so a static settings popup can move and resize. Guarded by `tests/services/dialogwin_test.py`.
 - `k-sidebar-end`: a sidebar docked on the far side of the page (right in LTR), with the same rail, grip, flush style and toggle. Drag, arrow keys and rail tips follow its side, in RTL too. The gallery shell demo shows one. Guarded by `tests/widgets/sidebar_end_test.py`.
@@ -37,6 +40,7 @@ All notable changes to `dkit` are documented in this file.
 - Skins `soft`, `dense`, `ink` and `wire` (`web/css/skin-<name>.css` and `skin-<name>-ctl.css`), listed in the gallery skin switch. Each one sets `--k-thead-bg`, so table headers keep a tinted band. `dense` changes size only through the type, spacing and height tokens.
 
 ### Changed
+- **Breaking:** `k-fieldset` is renamed `k-group` (still on a `<fieldset>` with a `<legend>`); the spec is `web/spec/css/controls/group.kit.json`. Replace the class in existing markup.
 - **Breaking:** `kit.decisiontree` reads its nodes with `.value`, not `.value()`.
 - **Breaking:** `change` of `kit.rating` fires on the `.k-rating`, not on the star, and inner inputs of `kit.decisiontree` and `kit.vtable` no longer leak their native `change`.
 - `change` carries the value in `detail` on every control that holds one: `combobox`, `combochip`, `filter` (also `done`), `calendar`, `datepicker`, `daterange`, `rating`, `.k-btn-toggle` and `.k-swap` (was empty). Setting `.value` stays silent.
@@ -53,6 +57,9 @@ All notable changes to `dkit` are documented in this file.
 - `skills/ui-control`, `ui-geo`, `ui-new-skin`: correct test command, gallery file, `web/kit.css` path and skin import rules; fence the Geo bot rules off from controls.
 
 ### Fixed
+- Shadows are centred glows with no y offset in classic (base `tokens.css`, light and dark), dense popups, soft, and the `depth` slider in every skin, so panels, buttons and popups show the same halo on top as below. Ink keeps its offset block shadow; geo's chamfered surfaces still clip outer shadows.
+- Soft skin: `k-input`, `k-select` and `k-textarea` are white with a crisp `--k-line` hairline and no shadow at rest (the outer xs glow blurred their frameless edge). The `depth` slider still lifts them.
+- Soft skin: `k-group` draws a hairline frame (`--k-line`). With a clear border and only the `0 1px 2px` shadow, the top edge vanished (the 1px drop cancels the blur) and the other sides looked smeared.
 - `kit.vtable` in RTL: pinned columns stick to the right edge, and dragging a column grip, or pressing the arrow toward it, widens the column. The sort arrow sits on the inline-start side in `kit.table` and `kit.vtable`. `.k-end` and `.k-navbar-end` push to the inline end. Guarded by `tests/widgets/vtable_grid_test.py`.
 - Geo skin: buttons joined with `k-join` (a split button) read as one chamfered shape — only the outer top-left and bottom-right corners are cut, the seams stay square. A menu inside the same wrapper no longer counts as the last button.
 - `kit.tree` marks a loading row `aria-busy="true"`; it was an empty value, which reads as false, so the row was neither dimmed nor announced. `kit.chart` `destroy()` also takes `k-chart` off the target.

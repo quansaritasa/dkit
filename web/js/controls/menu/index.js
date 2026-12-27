@@ -127,7 +127,7 @@ export function menu(anchor, items, opts = {}) {
     box.addEventListener("k-sub-close", () => close(null, false));
     if (!opts.nested) { openMenu = close; openAnchor = isPoint ? null : anchor; }
     (search || owner).focus({ preventScroll: true });
-    if (!search) move(1);
+    if (!search) { const xs = itemsEls(); activate(xs.find((x) => x.getAttribute(mark) === "true") || xs[0]); } // opens on the ticked row, else the first
   });
 }
 

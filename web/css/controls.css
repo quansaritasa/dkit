@@ -187,5 +187,5 @@ input.k-input[type="search"]::-webkit-search-cancel-button { cursor: pointer }
 .k-field-label .k-req { color: var(--k-danger-text); margin-left: var(--k-s-0) }
 .k-field-hint { font-size: var(--k-fs-sm); color: var(--k-faint) }
 .k-field-error { font-size: var(--k-fs-sm); color: var(--k-danger-text) }
-.k-fieldset { border: var(--k-bw) solid var(--k-border); border-radius: var(--k-r-lg); box-shadow: var(--k-shadow-xs); padding: var(--k-s-3) var(--k-s-4) var(--k-s-4); margin: 0; display: flex; flex-direction: column; gap: var(--k-s-3) }
-.k-fieldset > legend { padding: 0 var(--k-s-2); font-size: var(--k-fs-sm); font-weight: 700; color: var(--k-muted); text-transform: uppercase; letter-spacing: .05em }
+.k-group { border: var(--k-bw) solid var(--k-border); border-radius: var(--k-r-lg); box-shadow: var(--k-shadow-xs); padding: var(--k-s-3) var(--k-s-4) var(--k-s-4); margin: 0; display: flex; flex-direction: column; gap: var(--k-s-3) }
+.k-group > legend { padding: 0 var(--k-s-2); font-size: var(--k-fs-sm); font-weight: 700; color: var(--k-legend-ink, var(--k-muted)); text-transform: uppercase; letter-spacing: .05em }

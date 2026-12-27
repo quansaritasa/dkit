@@ -40,7 +40,7 @@
     "onPick": {"type": {"function": {"args": [{"name": "value", "type": {"param": "T"}}, {"name": "item", "type": {"ref": "MenuEntry"}}], "returns": "none"}}, "doc": "called with the value and the item on each pick"}
   },
   "states": {
-    "k-menu": {"aria-activedescendant": {"type": "id", "doc": "the active item"}},
+    "k-menu": {"aria-activedescendant": {"type": "id", "doc": "the active item: on open the ticked one, else the first"}},
     "k-menu-item": {"data-active": {"type": "flag", "doc": "the active item"}, "aria-checked": {"type": "boolean", "doc": "ticked"}, "aria-selected": {"type": "boolean", "doc": "chosen, in the listbox of combobox, combochip and select"}, "aria-disabled": {"type": "boolean", "doc": "cannot be picked"}, "aria-haspopup": {"type": "enum", "values": ["menu"], "doc": "opens a submenu"}}
   },
   "keys": {

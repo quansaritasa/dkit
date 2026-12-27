@@ -5,6 +5,9 @@ dkit follows its own `north-star.md` (from 2026-12-25), **Deciding alone** rules
 
 | Date | Decision | Reason | Rule |
 |---|---|---|---|
+| 2026-12-27 | The forms demo keeps its open tab in `?tab=`, not the URL hash | The host passes its token in the hash (`#token=`); writing the hash could drop it before `transport.js` reads it | 2 |
+| 2026-12-27 | The page switcher and the skin and theme pickers sit on every demo page, the app demo too (its brand opens the switcher) | The owner asked for the switcher in the app demo and a way to change skin and theme on each demo page; one list in `pages.js`, one theme binding in `theme.js` | 1 |
+| 2026-12-27 | Gallery "Layout and forms" demo validates with the browser's own `checkValidity()` plus `aria-invalid`, in page code; no `kit.form` helper | Existing classes (`k-field`, `k-field-error`, `aria-invalid` styling) already cover forms; smaller API, a helper can come when two apps need the same code | 3 |
 | 2026-12-27 | `vtable.expand` / `collapse` keep the active cell on the same row; if that row is folded away, it moves to the nearest shown parent | Code must not move the user's place; same rule as `kit.tree` and the WAI-ARIA treegrid pattern. Index-keeping looked like a jump to a different row | 2 |
 | 2026-12-27 | In RTL the vtable grip's arrow keys mirror: the arrow toward the grip widens, as a drag does | The grip sits on the left in RTL, so keys and pointer agree; matches `k-sidebar-end`, whose keys follow its side | 1, 2 |
 | 2026-12-27 | Branch summaries for the owner go in `docs/changelog/YYYYMMDD-slug.html`, one static file each | The owner asked for that folder and a date prefix (read "yyyymmyy" as `yyyymmdd`); `CHANGELOG.md` stays the public record | 1 |

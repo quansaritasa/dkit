@@ -17,7 +17,7 @@ INTENT = {"primary": "primary", "success": "success", "warning": "warn", "warn":
 SIZE = {"sm": "sm", "small": "sm", "lg": "lg", "large": "lg"}
 INPUT = {"checkbox": "k-check", "radio": "k-radio", "range": "k-range", "file": "k-file", "button": "k-btn", "submit": "k-btn", "reset": "k-btn",
          "hidden": None, "image": None, "color": None}
-TAG = {"button": "k-btn", "select": "k-select", "textarea": "k-textarea", "table": "k-table", "progress": "k-progress", "fieldset": "k-fieldset",
+TAG = {"button": "k-btn", "select": "k-select", "textarea": "k-textarea", "table": "k-table", "progress": "k-progress", "fieldset": "k-group",
        "kbd": "k-kbd", "details": "k-accordion"}
 CLASS = {"btn": "k-btn", "button": "k-btn", "badge": "k-badge", "alert": "k-alert", "card": "k-card", "card-header": "k-card-head",
          "card-title": "k-card-title", "card-body": "k-card-body", "card-footer": "k-card-foot"}

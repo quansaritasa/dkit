@@ -11,7 +11,9 @@
 [data-skin="soft"] .k-btn:hover:not(:disabled, [aria-disabled="true"]) { transform: translateY(-1px) }
 [data-skin="soft"] .k-btn:active:not(:disabled, [aria-disabled="true"]) { transform: translateY(0) scale(.97) }
 /* fields: filled, no frame; focus lifts the field to the surface with a soft ring */
-[data-skin="soft"] :is(.k-input, .k-select, .k-textarea):focus { background: var(--k-surface) }
+/* fields: white with a crisp hairline, no blur. Tokens, not border-color/background, so invalid, success and disabled keep their kit colours */
+[data-skin="soft"] :is(.k-input, .k-select, .k-textarea):not(.k-input-flat) { --k-border: var(--k-line); --k-ctl-bg: var(--k-surface) }
+[data-skin="soft"] :is(.k-input, .k-select, .k-textarea):not(:focus, .k-input-flat) { box-shadow: none }
 [data-skin="soft"] :is(.k-input, .k-select, .k-textarea):hover { border-color: var(--k-border-strong) }
 /* segmented control and tabs: a sunken pill track, the active item a raised pill */
 [data-skin="soft"] .k-seg { border-radius: var(--k-r-pill); border-color: transparent }
@@ -37,4 +39,7 @@
 [data-skin="soft"] :is(.k-badge-soft, .k-badge-outline) { box-shadow: none }
 [data-skin="soft"] .k-badge-outline { box-shadow: inset 0 0 0 1px var(--k-c-line) }
 [data-skin="soft"] :is(.k-check, .k-radio) { border-color: var(--k-border-strong) }
-[data-skin="soft"] .k-switch::before { box-shadow: 0 1px .25rem var(--k-soft-sh) }
+[data-skin="soft"] .k-switch::before { box-shadow: 0 0 .25rem var(--k-soft-sh) }
+/* fieldset: a hairline frame under the xs shadow. Shadow alone has no top edge (the 1px drop eats the 2px blur) and smears the other three;
+   the border draws all four sides crisply and keeps the legend notch, which a box-shadow cannot cut. The shadow stays so depth still reaches it */
+[data-skin="soft"] .k-group { border-color: var(--k-line) }

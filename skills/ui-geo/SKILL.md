@@ -119,7 +119,7 @@ Files (all in `dkit/web/css/skins/geo/`, imported after `widgets/hud.css` in `we
 6. Update `docs/reference.md` Skins only if a rule or token changed, and `CHANGELOG.md`.
 
 ### Geo corrections the owner has made before
-- Too rounded is the usual complaint: bubbles, dividers, list items, tree icons, timeline diamonds, tasks, accordion, list, navbar, sidebar, table, dropzone, filter, stat, sparkline, fieldset, file, context menu, radial, chart cards all get square/chamfered frames (grep the lists in `skins/geo/more.css` first).
+- Too rounded is the usual complaint: bubbles, dividers, list items, tree icons, timeline diamonds, tasks, accordion, list, navbar, sidebar, table, dropzone, filter, stat, sparkline, group (k-group), file, context menu, radial, chart cards all get square/chamfered frames (grep the lists in `skins/geo/more.css` first).
 - Capitalised mono text widens buttons: keep the `.85` size and `.08em` tracking, so buttons do not grow.
 - Checks, radios, switches and choices use the second accent `--k-geo-c2` (`light-dark(#0273ae, #0284c7)`, a blue), not cyan. Use the token, never the hex.
 - Tab pills: selected fill is a cyan tint with cyan text, so the label stays readable.

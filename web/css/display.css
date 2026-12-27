@@ -2,12 +2,16 @@
    timeline, accordion, tabs, steps, breadcrumbs, pagination, progress, radial, spinner, tooltip, bubble, empty. */
 
 /* ---------- Card ---------- */
-.k-card { background: var(--k-surface); border: var(--k-bw) solid var(--k-border); border-radius: var(--k-r-lg); box-shadow: var(--k-shadow-sm) }
+.k-card { background: var(--k-surface); border: var(--k-bw) solid var(--k-border); border-radius: var(--k-card-r, var(--k-r-lg)); box-shadow: var(--k-shadow-sm) }
 .k-card-flat { box-shadow: none }
 .k-card-hover { cursor: pointer; --k-fx-shadow: var(--k-shadow); transition: transform var(--k-fx-speed) var(--k-ease), box-shadow var(--k-fx-speed) var(--k-ease-ctl), border-color var(--k-fx-speed) var(--k-ease-ctl) }
 .k-card-hover:hover { box-shadow: var(--k-fx-shadow); border-color: var(--k-line-strong) } /* add k-fx-lift to also lift it */
-.k-card-head { display: flex; align-items: center; gap: var(--k-s-3); box-sizing: border-box; min-height: var(--k-head-h); padding: 0 var(--k-s-4); border-bottom: var(--k-bw) solid var(--k-border) }
+/* header band: --k-card-head-bg / --k-card-head-ink, default the table header tint (--k-thead-bg), so every skin tints both alike */
+.k-card-head { display: flex; align-items: center; gap: var(--k-s-3); box-sizing: border-box; min-height: var(--k-head-h); padding: 0 var(--k-s-4); border-bottom: var(--k-bw) solid var(--k-border);
+  background: var(--k-card-head-bg, var(--k-thead-bg, color-mix(in srgb, var(--k-accent) 10%, var(--k-surface)))); color: var(--k-card-head-ink, var(--k-head-ink, var(--k-ink)));
+  border-radius: max(0rem, calc(var(--k-card-r, var(--k-r-lg)) - var(--k-bw))) max(0rem, calc(var(--k-card-r, var(--k-r-lg)) - var(--k-bw))) 0 0 }
 .k-card-title { margin: 0; font-size: var(--k-fs-lg); font-weight: 650; letter-spacing: -.01em; color: var(--k-ink) }
+.k-card-head .k-card-title { color: var(--k-card-head-ink, var(--k-head-ink, var(--k-ink))) }
 .k-card-body { padding: var(--k-s-4) var(--k-s-4) }
 .k-card-foot { display: flex; justify-content: flex-end; gap: var(--k-s-2); padding: var(--k-s-3) var(--k-s-4); border-top: var(--k-bw) solid var(--k-border) }
 .k-doc { background: var(--k-soft); border: var(--k-bw) solid var(--k-border); border-radius: var(--k-r); box-shadow: var(--k-shadow-inset); padding: var(--k-s-3) var(--k-s-4); overflow: auto }

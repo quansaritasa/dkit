@@ -19,4 +19,4 @@
 [data-skin="dense"] :is(.k-badge, .k-chip, .k-tabs-pills .k-tab, .k-switch) { border-radius: var(--k-r-sm) }
 [data-skin="dense"] .k-switch::before { border-radius: var(--k-r-xs) }
 /* popups: hairline frame, one small shadow */
-[data-skin="dense"] :is(.k-menu, .k-dialog, .k-popover, .k-win, .k-toast) { box-shadow: 0 .25rem .75rem color-mix(in srgb, var(--k-ink) 14%, transparent) }
+[data-skin="dense"] :is(.k-menu, .k-dialog, .k-popover, .k-win, .k-toast) { box-shadow: 0 0 .75rem color-mix(in srgb, var(--k-ink) 16%, transparent) }

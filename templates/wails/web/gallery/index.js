@@ -4,6 +4,7 @@ import { shellDemo } from "./shell.js";
 import { filterDemo } from "./filter.js";
 import { themePicker } from "./theme.js";
 import { hudDemo } from "./hud.js";
+import { layoutDemo } from "./forms/layout.js";
 import { customPanel } from "./custom.js";
 import { composerDemos, popupDemos } from "./popups.js";
 import { chatSections } from "./chat.js";
@@ -122,9 +123,10 @@ $("sections").append(section("Inputs",
   row("Slider|k-range", el("input", { type: "range", className: "k-range", value: 35, style: "width:220px", id: "demo-range", ariaLabel: "Volume" }), el("input", { type: "range", className: "k-range k-range-success", value: 70, style: "width:220px", ariaLabel: "Level" })),
   row("Star rating|kit.rating · k-rating", rate, kit.rating({ value: 4, size: "sm" }), kit.rating({ value: 2, size: "lg" })),
   ...composerDemos(row),
-  html('<fieldset class="k-fieldset"><legend>Fieldset (k-fieldset)</legend><div class="k-grid k-cols-2"><input class="k-input" placeholder="First"><input class="k-input" placeholder="Last"></div></fieldset>'),
+  html('<fieldset class="k-group"><legend>Group (k-group)</legend><div class="k-grid k-cols-2"><input class="k-input" placeholder="First"><input class="k-input" placeholder="Last"></div></fieldset>'),
 ));
 
+$("sections").append(layoutDemo());
 $("sections").append(displaySection({ section, row, html, INTENTS }));
 
 // ---------- Overlays ----------

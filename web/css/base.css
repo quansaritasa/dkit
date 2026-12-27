@@ -30,6 +30,7 @@ button, input, select, textarea { font: inherit; color: inherit }
 .k-link { color: var(--k-accent-text); text-decoration: none; cursor: pointer; border-radius: var(--k-r-xs); transition: color var(--k-fx-speed) var(--k-ease-ctl) }
 .k-link:hover { color: var(--k-accent-hover); text-decoration: underline; text-underline-offset: 3px }
 .k-mono { font-family: var(--k-mono) } .k-muted { color: var(--k-muted) } .k-faint { color: var(--k-faint) } .k-strong { color: var(--k-ink); font-weight: 600 }
+.k-head-text { color: var(--k-head-ink, var(--k-ink)); --k-legend-ink: var(--k-head-ink, var(--k-ink)) } /* header-like text (a fieldset legend, a record name) in the header ink; set --k-head-ink to recolour */
 .k-small { font-size: var(--k-fs-sm) } .k-tabular { font-variant-numeric: tabular-nums }
 .k-truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0 }
 .k-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden }

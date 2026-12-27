@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forms demo: sign in, register, settings</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/kit/kit.css">
+<style>
+  body { margin: 0; min-height: 100dvh; display: flex; flex-direction: column; background: var(--k-bg) }
+  .f-top { position: sticky; top: 0; z-index: 5 }
+  .f-top .k-sidebar-brand { width: auto; min-height: 0 }
+  .f-top .k-tabs { border: 0 }
+  .f-page { flex: 1; padding: var(--k-s-5) }
+  .f-auth { width: min(100%, 24rem); margin: 0 auto }
+  .f-auth-wide { width: min(100%, 34rem) }
+  .f-auth .k-card-body { display: flex; flex-direction: column; gap: var(--k-s-4) }
+  .f-auth .k-card-foot { padding: var(--k-s-3) var(--k-s-4); text-align: center }
+  .f-or { display: flex; align-items: center; gap: var(--k-s-3); color: var(--k-muted); font-size: var(--k-fs-sm) }
+  .f-or::before, .f-or::after { content: ""; flex: 1; border-top: var(--k-bw) solid var(--k-line) }
+  .f-settings { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: var(--k-s-5); max-width: 60rem; margin: 0 auto; align-items: start }
+  .f-settings > nav { position: sticky; top: calc(var(--k-head-h) + var(--k-s-5)) }
+  .f-set-row { display: flex; align-items: center; justify-content: space-between; gap: var(--k-s-4); padding: var(--k-s-3) 0; border-top: var(--k-bw) solid var(--k-line) }
+  .f-set-row:first-child { border-top: 0; padding-top: 0 }
+  .f-set-row > .k-stack { min-width: 0 }
+  .f-set-row > .k-select, .f-set-row > .k-input { width: 14rem; flex: none }
+  .f-save { position: sticky; bottom: 0; padding: var(--k-s-3) 0; background: var(--k-bg) }
+  @media (max-width: 48rem) { .f-settings { grid-template-columns: minmax(0, 1fr) } .f-settings > nav { position: static } .f-auth .k-cols-2 { grid-template-columns: minmax(0, 1fr) } }
+</style>
+</head>
+<body>
+<header class="k-navbar k-navbar-flush f-top">
+  <button type="button" class="k-sidebar-brand" id="page-switch" aria-haspopup="menu" title="Switch demo page"><span class="k-sidebar-mark" aria-hidden="true">dk</span><span class="k-sidebar-text"><strong>dkit Forms</strong><small>Sign in, register, settings</small></span><span data-icon="upDown"></span></button>
+  <div class="k-tabs k-tabs-pills" role="tablist" aria-label="Form demos" id="form-tabs">
+    <button type="button" class="k-tab" role="tab" aria-selected="true" aria-controls="p-signin" data-value="signin">Sign in</button>
+    <button type="button" class="k-tab" role="tab" aria-selected="false" aria-controls="p-register" data-value="register" tabindex="-1">Register</button>
+    <button type="button" class="k-tab" role="tab" aria-selected="false" aria-controls="p-settings" data-value="settings" tabindex="-1">Settings</button>
+  </div>
+  <span class="k-navbar-end"><label class="k-row"><span class="k-label">Skin</span><select id="skin-select" class="k-select k-select-sm"><option value="">classic</option><option value="geo">geo</option><option value="soft">soft</option><option value="dense">dense</option><option value="ink">ink</option><option value="wire">wire</option></select></label><label class="k-row"><span class="k-label">Theme</span><select id="theme-select" class="k-select k-select-sm"></select></label><button type="button" class="k-btn k-btn-sm k-btn-soft k-btn-primary" id="demo-inspect" data-inspect-toggle aria-pressed="false" data-tip="Toggle UI Inspector (Ctrl/Cmd + Shift + , or Ctrl/Cmd + \)" data-tip-pos="bottom"><span data-icon="search"></span>Inspect</button><button type="button" class="k-btn k-btn-flat k-btn-square" id="theme-toggle" aria-label="Switch light or dark"><span data-icon="moon"></span></button></span>
+</header>
+
+<main class="f-page">
+  <!-- Sign in: one centred card, email + password, a remember row, one primary action -->
+  <section id="p-signin" role="tabpanel" aria-label="Sign in">
+    <form class="k-card f-auth" id="signin-form" novalidate>
+      <div class="k-card-head"><h1 class="k-card-title">Sign in</h1></div>
+      <div class="k-card-body">
+        <label class="k-field"><span class="k-field-label">Email</span><input class="k-input" name="email" type="email" required autocomplete="username" placeholder="you@example.com"><span class="k-field-error" hidden></span></label>
+        <label class="k-field"><span class="k-field-label">Password</span><input class="k-input" name="password" type="password" required minlength="8" autocomplete="current-password"><span class="k-field-error" hidden></span></label>
+        <div class="k-row k-between"><label class="k-choice"><input type="checkbox" class="k-check" name="remember" checked> Remember me</label><a class="k-link k-small" href="#">Forgot password?</a></div>
+        <button type="submit" class="k-btn k-btn-primary k-btn-block">Sign in</button>
+        <div class="f-or">or</div>
+        <div class="k-grid k-cols-2"><button type="button" class="k-btn">Google</button><button type="button" class="k-btn">GitHub</button></div>
+        <p class="k-small k-muted" role="status" id="signin-status"></p>
+      </div>
+      <div class="k-card-foot k-small">No account? <a class="k-link" href="?tab=register" data-tab="register">Create one</a></div>
+    </form>
+  </section>
+
+  <!-- Register: two-column name row, password with hint and confirmation, terms checkbox -->
+  <section id="p-register" role="tabpanel" aria-label="Register" hidden>
+    <form class="k-card f-auth f-auth-wide" id="register-form" novalidate>
+      <div class="k-card-head"><h1 class="k-card-title">Create your account</h1></div>
+      <div class="k-card-body">
+        <div class="k-grid k-cols-2">
+          <label class="k-field"><span class="k-field-label">First name <span class="k-req">*</span></span><input class="k-input" name="first" required autocomplete="given-name"><span class="k-field-error" hidden></span></label>
+          <label class="k-field"><span class="k-field-label">Last name <span class="k-req">*</span></span><input class="k-input" name="last" required autocomplete="family-name"><span class="k-field-error" hidden></span></label>
+        </div>
+        <label class="k-field"><span class="k-field-label">Work email <span class="k-req">*</span></span><input class="k-input" name="email" type="email" required autocomplete="email"><span class="k-field-error" hidden></span></label>
+        <div class="k-grid k-cols-2">
+          <label class="k-field"><span class="k-field-label">Password <span class="k-req">*</span></span><input class="k-input" name="password" type="password" required minlength="8" autocomplete="new-password"><span class="k-field-hint">At least 8 characters.</span><span class="k-field-error" hidden></span></label>
+          <label class="k-field"><span class="k-field-label">Confirm password <span class="k-req">*</span></span><input class="k-input" name="confirm" type="password" required data-match="password" autocomplete="new-password"><span class="k-field-error" hidden></span></label>
+        </div>
+        <label class="k-field"><span class="k-field-label">Company size</span><select class="k-select" name="size"><option>Just me</option><option>2-10</option><option>11-50</option><option>51+</option></select></label>
+        <div class="k-field"><label class="k-choice"><input type="checkbox" class="k-check" name="terms" required> I agree to the <a class="k-link" href="#">terms</a></label><span class="k-field-error" data-text hidden>Accept the terms to continue.</span></div>
+        <div class="k-row"><span class="k-small k-muted" role="status" id="register-status"></span><span class="k-end k-row"><button type="reset" class="k-btn">Clear</button><button type="submit" class="k-btn k-btn-primary">Create account</button></span></div>
+      </div>
+      <div class="k-card-foot k-small">Have an account? <a class="k-link" href="?tab=signin" data-tab="signin">Sign in</a></div>
+    </form>
+  </section>
+
+  <!-- Settings: section nav on the side, one card per group, label + hint on the left and the control on the right -->
+  <section id="p-settings" role="tabpanel" aria-label="Settings" hidden>
+    <form class="f-settings" id="settings-form" novalidate>
+      <nav class="k-sidenav" aria-label="Settings sections">
+        <a class="k-sidenav-item" href="#set-profile" aria-current="true"><span data-icon="user"></span><span class="k-sidenav-label">Profile</span></a>
+        <a class="k-sidenav-item" href="#set-notify"><span data-icon="bell"></span><span class="k-sidenav-label">Notifications</span></a>
+        <a class="k-sidenav-item" href="#set-security"><span data-icon="settings"></span><span class="k-sidenav-label">Security</span></a>
+      </nav>
+      <div class="k-stack k-gap-4">
+        <section class="k-card" id="set-profile">
+          <div class="k-card-head"><h2 class="k-card-title">Profile</h2></div>
+          <div class="k-card-body">
+            <div class="f-set-row"><span class="k-stack k-gap-0"><b>Display name</b><span class="k-small k-muted">Shown on your comments and tasks.</span></span><input class="k-input" name="display" value="Ada Lovelace" required aria-label="Display name"></div>
+            <div class="f-set-row"><span class="k-stack k-gap-0"><b>Language</b><span class="k-small k-muted">For menus and emails.</span></span><select class="k-select" name="lang" aria-label="Language"><option>English</option><option>Tiếng Việt</option><option>日本語</option><option>العربية</option></select></div>
+            <div class="f-set-row"><span class="k-stack k-gap-0"><b>Time zone</b><span class="k-small k-muted">Dates and reminders use it.</span></span><select class="k-select" name="tz" aria-label="Time zone"><option>UTC</option><option selected>Asia/Ho_Chi_Minh</option><option>Europe/London</option><option>America/New_York</option></select></div>
+          </div>
+        </section>
+        <section class="k-card" id="set-notify">
+          <div class="k-card-head"><h2 class="k-card-title">Notifications</h2></div>
+          <div class="k-card-body">
+            <div class="f-set-row"><span class="k-stack k-gap-0"><b>Email me about mentions</b><span class="k-small k-muted">When someone writes @you.</span></span><input type="checkbox" role="switch" class="k-switch" name="mentions" checked aria-label="Email me about mentions"></div>
+            <div class="f-set-row"><span class="k-stack k-gap-0"><b>Weekly digest</b><span class="k-small k-muted">A Monday summary of open work.</span></span><input type="checkbox" role="switch" class="k-switch" name="digest" aria-label="Weekly digest"></div>
+            <div class="f-set-row"><span class="k-stack k-gap-0"><b>Desktop alerts</b><span class="k-small k-muted">Which events pop up.</span></span><select class="k-select" name="alerts" aria-label="Desktop alerts"><option>All</option><option selected>Mentions only</option><option>None</option></select></div>
+          </div>
+        </section>
+        <section class="k-card" id="set-security">
+          <div class="k-card-head"><h2 class="k-card-title">Security</h2></div>
+          <div class="k-card-body">
+            <div class="f-set-row"><span class="k-stack k-gap-0"><b>Two-step sign in</b><span class="k-small k-muted">Ask for a code from your phone.</span></span><input type="checkbox" role="switch" class="k-switch" name="2fa" checked aria-label="Two-step sign in"></div>
+            <div class="f-set-row"><span class="k-stack k-gap-0"><b>Password</b><span class="k-small k-muted">Last changed 3 months ago.</span></span><button type="button" class="k-btn">Change password</button></div>
+            <div class="f-set-row"><span class="k-stack k-gap-0"><b>Delete account</b><span class="k-small k-muted">Removes your data for good.</span></span><button type="button" class="k-btn k-btn-danger k-btn-outline" id="delete-account">Delete</button></div>
+          </div>
+        </section>
+        <div class="k-row f-save"><span class="k-small k-muted" role="status" id="settings-status"></span><span class="k-end k-row"><button type="reset" class="k-btn">Discard</button><button type="submit" class="k-btn k-btn-primary">Save changes</button></span></div>
+      </div>
+    </form>
+  </section>
+</main>
+<script src="/kit/inspector/ui-inspector.js"></script>
+<script type="module" src="/gallery/skin.js"></script>
+<script type="module" src="/gallery/forms/page.js"></script>
+<script type="module" src="/gallery/pages.js"></script>
+<script type="module" src="/gallery/theme.js"></script>
+<script type="module" src="/dev-reload.js"></script>
+</body>
+</html>

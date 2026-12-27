@@ -1,0 +1,18 @@
+{
+  "format": 1,
+  "control": "group",
+  "level": "core",
+  "source": "html",
+  "about": "A framed group of fields with a legend (k-group on a <fieldset>).",
+  "uses": ["input"],
+  "anatomy": [
+    {"part": "k-group", "role": "group", "required": true},
+    {"part": "legend", "in": "k-group", "required": true}
+  ],
+  "tokens": {
+    "--k-legend-ink": {"doc": "legend color; default --k-muted (geo: its accent). k-head-text on the legend sets it to --k-head-ink"}
+  },
+  "examples": [
+    {"title": "Basic", "html": "<fieldset class=\"k-group\"><legend>Name</legend><input class=\"k-input\" aria-label=\"First name\"></fieldset>"}
+  ]
+}
