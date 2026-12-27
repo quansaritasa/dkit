@@ -64,6 +64,14 @@ export function wailsTransport(runtime, bridge) {
   };
 }
 
+// The phone token lives in localStorage so it survives closing the browser; sessionStorage dies with the tab.
+const TOKEN_KEY = "kit-token";
+const keep = {
+  get() { try { return localStorage.getItem(TOKEN_KEY) || store.get(TOKEN_KEY, ""); } catch { return store.get(TOKEN_KEY, ""); } },
+  set(v) { try { localStorage.setItem(TOKEN_KEY, v); } catch { store.set(TOKEN_KEY, v); } },
+  del() { try { localStorage.removeItem(TOKEN_KEY); } catch { /* ignore */ } store.del(TOKEN_KEY); },
+};
+
 export function httpTransport(base = "") {
   let tok = "";
   const token = () => {
@@ -75,9 +83,9 @@ export function httpTransport(base = "") {
         p.delete("token");
         const rest = p.toString();
         try { history.replaceState(null, "", location.pathname + location.search + (rest ? "#" + rest : "")); } catch { /* ignore */ }
-        store.set("kit-token", tok);
+        keep.set(tok);
       } else {
-        tok = store.get("kit-token", "");
+        tok = keep.get();
       }
     }
     return tok;
@@ -123,6 +131,7 @@ export function httpTransport(base = "") {
         headers: { Authorization: "Bearer " + token(), "Content-Type": "application/json" },
         body: JSON.stringify({ method, args: args ?? null }),
       });
+      if (r.status === 401) { tok = ""; keep.del(); } // rotated or stale: forget it so a fresh link takes over
       if (!r.ok) { const j = await r.json().catch(() => ({})); throw new Error(j.error || "HTTP " + r.status); }
       return r.json();
     },
