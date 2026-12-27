@@ -52,6 +52,7 @@ All notable changes to `dkit` are documented in this file.
 - `skills/ui-control`, `ui-geo`, `ui-new-skin`: correct test command, gallery file, `web/kit.css` path and skin import rules; fence the Geo bot rules off from controls.
 
 ### Fixed
+- Geo skin: buttons joined with `k-join` (a split button) read as one chamfered shape — only the outer top-left and bottom-right corners are cut, the seams stay square. A menu inside the same wrapper no longer counts as the last button.
 - `kit.tree` marks a loading row `aria-busy="true"`; it was an empty value, which reads as false, so the row was neither dimmed nor announced. `kit.chart` `destroy()` also takes `k-chart` off the target.
 - `k-sidebar` folds smoothly to the icon rail: rows keep their place and the words fade, instead of rows re-centring and labels vanishing on the first frame.
 - `.k-btn-square` and `.k-btn-circle` no longer shrink in a crowded flex row (the gallery's theme toggle was squeezed to ~15px wide). The gallery navbar puts the Skin and Theme pickers side by side, each with a visible label. Guarded by `tests/btn_square_test.py`.

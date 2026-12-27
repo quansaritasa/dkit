@@ -17,6 +17,12 @@
 [data-skin="geo"] .k-btn:is([aria-pressed="true"], [aria-current="page"]) { background: color-mix(in srgb, var(--k-geo-c) 18%, transparent); --k-rest-line: var(--k-geo-c); border-color: var(--k-geo-c); color: var(--k-geo-c); box-shadow: inset 0 0 .5rem color-mix(in srgb, var(--k-geo-c) 35%, transparent) }
 [data-skin="geo"] .k-btn:hover:not(:disabled, [aria-disabled="true"], .k-btn-primary, .k-btn-success, .k-btn-danger, .k-btn-warn, .k-btn-info, .k-btn-neutral) { background: color-mix(in srgb, var(--k-geo-c) 14%, transparent); border-color: var(--k-border-strong); color: var(--k-geo-c); box-shadow: inset 0 0 .5rem color-mix(in srgb, var(--k-geo-c) 30%, transparent) }
 [data-skin="geo"] .k-btn:is(.k-btn-primary, .k-btn-success, .k-btn-danger, .k-btn-warn, .k-btn-info, .k-btn-neutral):hover:not(:disabled, [aria-disabled="true"]) { background: color-mix(in srgb, currentColor 14%, transparent); border-color: currentColor; color: var(--k-c-text, var(--k-c)); box-shadow: inset 0 0 .5rem color-mix(in srgb, currentColor 35%, transparent) }
+/* joined buttons (.k-join, e.g. a split button): ONE chamfer outline across the group — the outer top-left and bottom-right cut, every seam square.
+   Counted among the .k-btn children only, so a dropdown menu sitting in the same wrapper does not steal :last-child */
+[data-skin="geo"] .k-join > .k-btn { clip-path: none }
+[data-skin="geo"] .k-join > .k-btn:nth-child(1 of .k-btn) { clip-path: polygon(var(--k-cut) 0, 100% 0, 100% 100%, 0 100%, 0 var(--k-cut)) }
+[data-skin="geo"] .k-join > .k-btn:nth-last-child(1 of .k-btn) { clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--k-cut)), calc(100% - var(--k-cut)) 100%, 0 100%) }
+[data-skin="geo"] .k-join > .k-btn:nth-child(1 of .k-btn):nth-last-child(1 of .k-btn) { clip-path: var(--k-clip) }
 [data-skin="geo"] .k-btn:focus-visible, [data-skin="geo"] :is(.k-input, .k-select, .k-textarea):focus { border-color: var(--k-focus-color); box-shadow: inset 0 0 0 2px var(--k-focus-color), inset 0 0 .5rem color-mix(in srgb, var(--k-focus-color) 35%, transparent); outline: 2px solid transparent }
 /* intents recolour border and glow through currentColor */
 [data-skin="geo"] :is(.k-btn, .k-badge, .k-alert, .k-toast)[class*="-primary"], [data-skin="geo"] :is(.k-btn, .k-badge, .k-alert, .k-toast)[class*="-success"],
