@@ -1,12 +1,16 @@
 // tooltip.js — draws data-tip in the top layer, so no dialog, window or scroller can clip it.
 // Without the popover API the CSS tooltip in nav.css stays.
 import { el } from "../base/dom.js";
+import { createTipState } from "../base/tipstate.js";
 
-const WAIT = 250, GAP = 8, EDGE = 4; // ms, px, px
+const GAP = 8, EDGE = 4; // px, px
+const machine = createTipState({ delay: 250, cooldown: 300 }); // ms
 let owner = null, tip = null, timer = 0, tipSeq = 0, prevDesc = null;
 
-function hide() {
+function hide(hard) {
   clearTimeout(timer);
+  if (hard === true) machine.reset(performance.now());
+  else machine.leave(performance.now());
   if (owner && tip) {
     if (prevDesc) owner.setAttribute("aria-describedby", prevDesc);
     else owner.removeAttribute("aria-describedby");
@@ -29,7 +33,7 @@ function place(a) {
 }
 
 function show() {
-  if (!owner.isConnected || !owner.dataset.tip) return hide();
+  if (!owner.isConnected || !owner.dataset.tip) return hide(true);
   const id = "k-tip-" + ++tipSeq;
   tip = el("div", { id, role: "tooltip", className: "k-tip", popover: "manual", textContent: owner.dataset.tip });
   prevDesc = owner.getAttribute("aria-describedby");
@@ -45,7 +49,8 @@ function enter(node) {
   hide();
   if (!next) return;
   owner = next;
-  timer = setTimeout(show, WAIT);
+  if (machine.enter(performance.now()) === "show") show();
+  else timer = setTimeout(() => { if (machine.ready(performance.now())) show(); }, machine.delay);
 }
 
 if (typeof HTMLElement !== "undefined" && HTMLElement.prototype.showPopover) {
@@ -57,8 +62,9 @@ if (typeof HTMLElement !== "undefined" && HTMLElement.prototype.showPopover) {
   document.addEventListener("focusin", (e) => { if (e.target instanceof Element && e.target.matches(":focus-visible")) enter(e.target); });
   document.addEventListener("focusout", hide);
   // A press or a scroll makes the label or the position stale.
-  document.addEventListener("click", hide, true);
-  document.addEventListener("pointerdown", hide, true);
-  document.addEventListener("scroll", hide, true);
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape") hide(); }, true);
+  const hard = () => hide(true);
+  document.addEventListener("click", hard, true);
+  document.addEventListener("pointerdown", hard, true);
+  document.addEventListener("scroll", hard, true);
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") hard(); }, true);
 }
