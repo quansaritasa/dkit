@@ -76,7 +76,7 @@ button.k-meter:hover, a.k-meter:hover { border-color: var(--k-line-strong); box-
 .k-table tr[aria-selected="true"] td { background: var(--k-tbl-sel-bg); color: var(--k-tbl-sel-text) }
 .k-table th[aria-sort], .k-vtable-th[aria-sort] { cursor: pointer; user-select: none }
 .k-table th[aria-sort]:hover, .k-vtable-th[aria-sort]:hover { color: var(--k-ink) }
-.k-table th[aria-sort]::after, .k-vtable-th[aria-sort]::after { content: "↕"; display: inline-block; width: 1em; text-align: center; margin-left: var(--k-s-2); opacity: .35 } /* fixed box: ↕ ↑ ↓ differ in width, and the header text must not move when the sort state changes */
+.k-table th[aria-sort]::after, .k-vtable-th[aria-sort]::after { content: "↕"; display: inline-block; width: 1em; text-align: center; margin-inline-start: var(--k-s-2); opacity: .35 } /* fixed box: ↕ ↑ ↓ differ in width, and the header text must not move when the sort state changes */
 .k-table th[aria-sort="ascending"]::after, .k-vtable-th[aria-sort="ascending"]::after { content: "↑"; opacity: 1; color: var(--k-accent-text) }
 .k-table th[aria-sort="descending"]::after, .k-vtable-th[aria-sort="descending"]::after { content: "↓"; opacity: 1; color: var(--k-accent-text) }
 
@@ -99,7 +99,7 @@ button.k-meter:hover, a.k-meter:hover { border-color: var(--k-line-strong); box-
 .k-vtable-click .k-vtable-row { cursor: pointer }
 .k-vtable-pin { position: sticky; z-index: 1; background: inherit }
 .k-vtable-head .k-vtable-pin { z-index: 3 }
-.k-vtable-pin-end { box-shadow: 1px 0 0 var(--k-line) }
+.k-vtable-pin-end { box-shadow: 1px 0 0 var(--k-line) } .k-vtable-pin-end:dir(rtl) { box-shadow: -1px 0 0 var(--k-line) }
 .k-vtable-body:focus-visible .k-vtable-active { outline: 2px solid var(--k-accent); outline-offset: -2px }
 .k-vtable-grip { position: absolute; inset-block: 0; inset-inline-end: 0; width: .5rem; cursor: col-resize; touch-action: none }
 .k-vtable-grip:hover, .k-vtable-grip:focus-visible, .k-vtable-grip[data-drag] { background: var(--k-accent-ring) }

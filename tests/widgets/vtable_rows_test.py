@@ -86,6 +86,17 @@ class Nested(Base):
         self.assertEqual(self.ids()[:2], ["r0", "r1"])
         self.assertIsNone(self.page.evaluate("window.toggled ?? null"))
 
+    def test_methods_keep_the_active_row(self):
+        self.page.click(self.row(5) + " .k-vtable-cell >> nth=1")  # r2, below the open r1
+        self.page.evaluate("t.collapse('r1')")
+        act = ".k-vtable-sizer .k-vtable-active"
+        self.assertEqual(self.page.inner_text(act), "r2")  # same row, now at index 2
+        self.page.click(self.row(1) + " .k-vtable-cell >> nth=1")  # r1
+        self.page.evaluate("t.expand('r1')")
+        self.page.click(self.row(3) + " .k-vtable-cell >> nth=1")  # r1.1
+        self.page.evaluate("t.collapse('r1')")
+        self.assertEqual(self.page.inner_text(act), "r1")  # folded away: its parent
+
     def test_many_rows_stay_virtual(self):
         self.page.evaluate("t.setRows(Array.from({ length: 20000 }, (_, i) => ({ id: 'x' + i, n: i, kids: [{ id: 'x' + i + '.0', n: 0 }] })))")
         self.page.evaluate("t.setRows(t.rows)")

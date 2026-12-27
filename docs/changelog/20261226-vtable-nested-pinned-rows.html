@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Branch vtable-nested-pinned-rows — summary (2026-12-26)</title>
+<style>
+  :root { color-scheme: light dark; --ink: #1d2433; --muted: #5d6677; --line: #d9dee7; --soft: #f4f6fa; --accent: #3b6fd8; --ok: #1f8a4c; --warn: #b26a00; }
+  @media (prefers-color-scheme: dark) { :root { --ink: #e6e9ef; --muted: #9aa3b2; --line: #2e3543; --soft: #1b2029; --accent: #7aa2ff; --ok: #4cc27f; --warn: #e0a24a; } body { background: #12161d } }
+  body { margin: 0; font: 15px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink) }
+  main { max-width: 60rem; margin: 0 auto; padding: 2rem 1.25rem 4rem }
+  h1 { font-size: 1.6rem; margin: 0 0 .25rem; letter-spacing: -.01em }
+  h2 { font-size: 1.15rem; margin: 2.25rem 0 .75rem; padding-bottom: .35rem; border-bottom: 1px solid var(--line) }
+  h3 { font-size: 1rem; margin: 1.25rem 0 .4rem }
+  p.meta { margin: 0; color: var(--muted) }
+  code { font: .88em ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--soft); padding: .1em .35em; border-radius: 4px }
+  table { width: 100%; border-collapse: collapse; margin: .5rem 0 1rem; font-size: .93rem }
+  th, td { text-align: start; vertical-align: top; padding: .5rem .6rem; border-bottom: 1px solid var(--line) }
+  th { background: var(--soft); font-weight: 600 }
+  .tag { display: inline-block; font-size: .75rem; font-weight: 600; padding: .05rem .5rem; border-radius: 999px; border: 1px solid currentColor }
+  .ok { color: var(--ok) } .warn { color: var(--warn) } .new { color: var(--accent) }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: .75rem; margin: 1rem 0 }
+  .card { border: 1px solid var(--line); border-radius: 10px; padding: .85rem 1rem; background: var(--soft) }
+  .card b { display: block; font-size: 1.4rem }
+  .card span { color: var(--muted); font-size: .85rem }
+  ul { padding-inline-start: 1.25rem } li { margin: .2rem 0 }
+  pre { background: var(--soft); border: 1px solid var(--line); border-radius: 8px; padding: .75rem 1rem; overflow: auto; font-size: .85rem }
+</style>
+</head>
+<body>
+<main>
+  <h1>Branch <code>vtable-nested-pinned-rows</code></h1>
+  <p class="meta">Summary as of 2026-12-26 · base <code>main</code> · 5 commits, including the audit fixes · not merged yet</p>
+
+  <div class="cards">
+    <div class="card"><b>2</b><span>new vtable features: nested rows and pinned rows</span></div>
+    <div class="card"><b>RTL</b><span>fixes to layout margins, pinned columns and column resize</span></div>
+    <div class="card"><b>29 / 29</b><span>vtable tests pass (3 test files)</span></div>
+    <div class="card"><b>1</b><span>extra commit: dialog resize and <code>windowize</code></span></div>
+  </div>
+
+  <h2>Verdict</h2>
+  <p>The branch is ready to merge. Nested and pinned rows are data-grid features for app screens: budget trees, org charts, file sizes and totals rows. They are not a page-layout tool. The logical-margin change in <code>layout.css</code> is the one real page-layout fix: navbar and toolbar end slots now stay correct in right-to-left pages.</p>
+
+  <h2>Commits</h2>
+  <table>
+    <tr><th>Commit</th><th>What it does</th></tr>
+    <tr><td><code>3435835</code></td><td>Research doc on rows (<code>docs/research/rows.md</code>). <code>.k-end</code> and <code>.k-navbar-end</code> use <code>margin-inline-start: auto</code>. Task plan.</td></tr>
+    <tr><td><code>68311e2</code></td><td>vtable nested rows (<code>children</code>, <code>expanded</code>, <code>expand</code>/<code>collapse</code>, <code>toggle</code> event) and pinned rows (<code>pinTop</code>, <code>pinBottom</code>, <code>setPinned</code>). Keyboard code moved to <code>keys.js</code>. Gallery demo, spec, types and tests.</td></tr>
+    <tr><td><code>7cf9379</code></td><td>Decision log rules in <code>AGENTS.md</code> (log only a real fork), new <code>docs/adr/</code> folder, today's log pruned.</td></tr>
+    <tr><td><code>1d5d0eb</code></td><td>Added from another session: <code>kit.dialog({ resizable })</code> adds a corner grip. <code>kit.windowize(box, head, { resize })</code> is now public.</td></tr>
+  </table>
+
+  <h2>New in vtable</h2>
+  <h3>Nested rows <span class="tag new">new</span></h3>
+  <ul>
+    <li><code>children(row)</code> returns a row's child rows, so any data shape works. The first data column indents by level and shows a chevron.</li>
+    <li><code>ctx.view</code> stays a flat list of the open rows. Select, edit, <code>onRow</code> and virtualization work as before, at 100k+ rows.</li>
+    <li>Open state is keyed by <code>rowKey</code>, so branches stay open through sorting and <code>setRows</code>. Sorting orders siblings inside each parent.</li>
+    <li>Clicking the chevron opens or folds the row without selecting it. On the first column, ArrowRight opens, and ArrowLeft folds or goes to the parent row.</li>
+    <li>Rows under a folded branch stay selected. <code>.value</code> reads every row.</li>
+    <li>ARIA: <code>role="treegrid"</code> with <code>aria-level</code>, <code>aria-setsize</code>, <code>aria-posinset</code> and <code>aria-expanded</code>.</li>
+  </ul>
+  <h3>Pinned rows <span class="tag new">new</span></h3>
+  <ul>
+    <li><code>pinTop</code> and <code>pinBottom</code> rows stick under the header and to the bottom edge. They reuse the column cells, so widths, pinned columns and <code>format()</code> match.</li>
+    <li>They are read-only: no selection, no editing, no <code>onRow</code>, and keyboard focus skips them.</li>
+    <li>Keyboard paging and scroll padding allow for them, so the active row never hides behind a pinned row.</li>
+  </ul>
+  <pre>kit.vtable(columns, depts, {
+  rowKey: (r) =&gt; r.id, children: (r) =&gt; r.kids, expanded: ["Engineering"],
+  pinBottom: [{ name: "Total", cost: total }],
+});
+table.expand("Sales"); table.setPinned({ bottom: [newTotal] });</pre>
+
+  <h2>Audit fixes</h2>
+  <table>
+    <tr><th>Fix</th><th>Before</th><th>After</th></tr>
+    <tr><td><code>expand(key)</code> / <code>collapse(key)</code></td><td>The active cell was kept by index. Folding a branch above it moved the focus ring onto a different row.</td><td>The active cell stays on the same row. If that row is folded away, it moves to the nearest visible parent. Still no event and no scroll.</td></tr>
+    <tr><td>Pinned columns in RTL</td><td>Pinned columns used <code>left</code>, so in RTL they stuck to the wrong side.</td><td>They use <code>inset-inline-start</code>. The divider shadow flips with <code>:dir(rtl)</code>.</td></tr>
+    <tr><td>Column resize in RTL</td><td>Dragging the grip, which sits on the left in RTL, shrank the column. The arrow keys were mirrored the wrong way too.</td><td>Dragging or pressing the arrow toward the grip widens the column in both directions.</td></tr>
+    <tr><td>Sort arrow spacing</td><td><code>margin-left</code></td><td><code>margin-inline-start</code>, for both <code>kit.table</code> and <code>vtable</code>.</td></tr>
+  </table>
+  <p>Two regression tests were added. Both fail without the fixes and pass with them: <code>test_methods_keep_the_active_row</code> and <code>test_rtl_pins_from_the_right_and_drag_left_widens</code>.</p>
+
+  <h2>Known limits <span class="tag warn">by design</span></h2>
+  <ul>
+    <li>Row height is fixed, so cell text cannot wrap. Widths are in rem, so on a phone the grid scrolls sideways rather than reflowing. Use <code>kit.table</code> or cards for responsive content.</li>
+    <li>Without <code>rowKey</code>, open state is keyed by row object, so <code>setRows()</code> with fresh objects closes every branch.</li>
+    <li>Ctrl+A selects only the rows on screen, not the rows under folded branches.</li>
+    <li>There is no <code>expandAll</code>: loop <code>expand()</code> over your keys instead.</li>
+    <li>Each open or fold walks the whole tree. That is fine up to tens of thousands of rows.</li>
+  </ul>
+
+  <h2>Before merging</h2>
+  <ul>
+    <li>The audit fixes are committed, along with <code>CHANGELOG.md</code> entries, the vtable spec (grip keys in RTL, where <code>expand</code>/<code>collapse</code> leave the active cell) and three lines in <code>docs/decisions.md</code>.</li>
+    <li>The vtable and spec tests pass. One earlier full <code>make test</code> run had 2 failures while another session was editing other files; a rerun of the Python suite passed.</li>
+    <li>The branch is not merged yet.</li>
+  </ul>
+</main>
+</body>
+</html>

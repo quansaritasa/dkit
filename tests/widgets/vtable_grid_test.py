@@ -108,6 +108,25 @@ class Grid(KitPage):
         self.assertLess(after[3], before[3] - 100)  # the fourth column (not pinned) scrolled away
         self.assertGreater(self.page.evaluate("t.querySelector('.k-vtable-body').scrollWidth"), 900)
 
+    def test_rtl_pins_from_the_right_and_drag_left_widens(self):
+        self.page.evaluate("document.documentElement.dir = 'rtl'")
+        self.page.wait_for_timeout(50)
+        right = "document.querySelector('.k-vtable-row .k-vtable-cell:nth-child(%d)').getBoundingClientRect().right"
+        before = [self.page.evaluate(right % n) for n in (2, 4)]
+        self.page.evaluate("t.querySelector('.k-vtable-body').scrollLeft = -300")
+        self.page.wait_for_timeout(100)
+        after = [self.page.evaluate(right % n) for n in (2, 4)]
+        self.assertAlmostEqual(after[0], before[0], delta=0.5)  # pinned column stays on the right
+        self.assertGreater(after[1], before[1] + 100)  # unpinned column scrolled away to the right
+        self.page.evaluate("t.querySelector('.k-vtable-body').scrollLeft = 0")
+        w0 = self.page.evaluate("t.columnWidths()")[2]
+        box = self.page.locator(".k-vtable-grip").nth(1).bounding_box()
+        self.page.mouse.move(box["x"] + 2, box["y"] + 4)
+        self.page.mouse.down()
+        self.page.mouse.move(box["x"] + 2 - 64, box["y"] + 4, steps=4)
+        self.page.mouse.up()
+        self.assertAlmostEqual(self.page.evaluate("t.columnWidths()")[2] - w0, 4, delta=0.2)
+
     # edit
     def test_edit_commit_cancel_and_validate(self):
         cell = self.row(3) + " .k-vtable-cell >> nth=2"  # Name column

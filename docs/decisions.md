@@ -5,6 +5,9 @@ dkit follows its own `north-star.md` (from 2026-12-25), **Deciding alone** rules
 
 | Date | Decision | Reason | Rule |
 |---|---|---|---|
+| 2026-12-27 | `vtable.expand` / `collapse` keep the active cell on the same row; if that row is folded away, it moves to the nearest shown parent | Code must not move the user's place; same rule as `kit.tree` and the WAI-ARIA treegrid pattern. Index-keeping looked like a jump to a different row | 2 |
+| 2026-12-27 | In RTL the vtable grip's arrow keys mirror: the arrow toward the grip widens, as a drag does | The grip sits on the left in RTL, so keys and pointer agree; matches `k-sidebar-end`, whose keys follow its side | 1, 2 |
+| 2026-12-27 | Branch summaries for the owner go in `docs/changelog/YYYYMMDD-slug.html`, one static file each | The owner asked for that folder and a date prefix (read "yyyymmyy" as `yyyymmdd`); `CHANGELOG.md` stays the public record | 1 |
 | 2026-12-26 | Nested rows take `children(row)`, a function, not a fixed field name | Any row shape works with no data copy, as `rowKey` already does; matches TanStack `getSubRows` | 2 |
 | 2026-12-26 | `ctx.view` stays a flat list of plain rows; `tree.js` flattens open branches into it | `select.js`, `edit.js`, `onRow` and virtualization work unchanged; one row height keeps the 100k-row maths | 3 |
 | 2026-12-26 | Open rows are kept by `rowKey`, like selection; `expand(key)` / `collapse(key)` fire no event, a user toggle fires `toggle` { row, open } | One key rule across the grid; behaviour rule: setting by code fires nothing | 1, 2 |

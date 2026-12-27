@@ -58,8 +58,8 @@
     "columnWidths": {"args": [], "returns": {"list": "number"}, "doc": "widths in rem"},
     "selected": {"args": [], "returns": {"list": {"param": "R"}}, "doc": "selected rows, with select"},
     "clearSelection": {"args": [], "returns": "none", "doc": "select none, with select"},
-    "expand": {"args": [{"name": "key", "type": "any"}], "returns": "none", "doc": "open a row by key, with children; no event"},
-    "collapse": {"args": [{"name": "key", "type": "any"}], "returns": "none", "doc": "fold a row by key, with children; no event"},
+    "expand": {"args": [{"name": "key", "type": "any"}], "returns": "none", "doc": "open a row by key, with children; no event; the active cell stays on its row"},
+    "collapse": {"args": [{"name": "key", "type": "any"}], "returns": "none", "doc": "fold a row by key, with children; no event; the active cell stays on its row, or its shown parent"},
     "setPinned": {"args": [{"name": "rows", "type": {"object": {"top": {"type": {"list": {"param": "R"}}, "optional": true}, "bottom": {"type": {"list": {"param": "R"}}, "optional": true}}}}], "returns": "none", "doc": "replace the top and/or bottom pinned rows"},
     "destroy": {"args": [], "returns": "none", "doc": "stop watching size"}
   },
@@ -77,7 +77,7 @@
   "keys": {
     "k-vtable-body": {"ArrowDown": "row down", "ArrowUp": "row up", "ArrowRight": "cell right; on the toggle column opens a folded row", "ArrowLeft": "cell left; on the toggle column folds an open row or goes to the parent", "Home": "first cell", "End": "last cell", "Control+Home": "first cell of the grid", "Control+End": "last cell of the grid", "PageDown": "one page down", "PageUp": "one page up", "Space": "select the row", "Control+a": "select all (multi)", "F2": "edit the cell", "Enter": "edit the cell, or call onRow"},
     "k-vtable-th": {"Enter": "sort", "Space": "sort"},
-    "k-vtable-grip": {"ArrowLeft": "1rem narrower", "ArrowRight": "1rem wider"},
+    "k-vtable-grip": {"ArrowLeft": "1rem narrower (wider in RTL)", "ArrowRight": "1rem wider (narrower in RTL)"},
     "k-vtable-editor": {"Enter": "save", "Escape": "cancel"}
   },
   "tokens": {

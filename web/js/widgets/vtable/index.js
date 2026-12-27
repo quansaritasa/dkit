@@ -36,7 +36,7 @@ export function vtable(columns, rows, opts = {}) {
   let sort = null, start = -1, end = -1, anchor = 0, frame = 0;
 
   const pinCls = (i) => (i < pin ? " k-vtable-pin" + (i === pin - 1 ? " k-vtable-pin-end" : "") : "");
-  const stick = (node, i) => { if (i < pin) node.style.left = `var(--k-vtable-pin-${i})`; return node; };
+  const stick = (node, i) => { if (i < pin) node.style.insetInlineStart = `var(--k-vtable-pin-${i})`; return node; };
   const th = (c, i) => stick(el("div", { className: "k-vtable-th" + (c.num ? " k-num" : "") + pinCls(i), attrs: { role: "columnheader", "data-col": i, "aria-sort": opts.sortable && !c.fixed ? "none" : null, tabindex: opts.sortable && !c.fixed ? "0" : null } }, c.head ? c.head() : c.label), i);
   const head = el("div", { className: "k-vtable-head", attrs: { role: "row", "aria-rowindex": 1 } }, ...cols.map(th));
   const sizer = el("div", { className: "k-vtable-sizer", attrs: { role: "rowgroup" } });

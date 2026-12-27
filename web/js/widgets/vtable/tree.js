@@ -67,7 +67,14 @@ export function nested(ctx, first) {
     return true;
   });
 
-  const program = (key, on) => { if (on) open.add(key); else open.delete(key); ctx.reset(); }; // no event: the page asked for it
+  // The page asked: no event, no scroll. The active row stays on the same row, or on its nearest shown parent if folded away.
+  function program(key, on) {
+    let row = ctx.view[ctx.active.r];
+    if (on) open.add(key); else open.delete(key);
+    ctx.reset();
+    while (row && ctx.view.indexOf(row) < 0) row = info.get(row)?.parent;
+    if (row) { ctx.active.r = ctx.view.indexOf(row); ctx.paint(); }
+  }
   return {
     flat,
     all: () => all,
