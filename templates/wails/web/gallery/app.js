@@ -20,7 +20,7 @@ const two = (main, sub) => el("span", {}, main, el("small", { textContent: sub }
 const MORE = [{ label: "Open visit", value: "Open", icon: "external" }, { label: "Copy number", value: "Copy", icon: "copy" }, { sep: true }, { label: "Remove", value: "Remove", icon: "trash", danger: true }];
 const actions = (_, r) => {
   const more = iconBtn("flat sm", "more", "More for " + r.id);
-  kit.dropdown(more, MORE, (v) => kit.toast(`${v}: ${r.id}`));
+  kit.dropdown(more, MORE, (v) => kit.toast(`${v}: ${r.id}`), { align: "end" }); // last column: hang the menu inward from the button
   return el("div", { className: "k-row a-actions" }, btn("sm", null, "Upload", { onclick: () => kit.toast("Upload for " + r.id) }), more);
 };
 const COLUMNS = [
@@ -72,3 +72,10 @@ document.addEventListener("click", (e) => { // demo links go nowhere; a nav row 
 });
 if (matchMedia("(max-width: 56.25em)").matches) kit.sidebar($("app-nav"), true); // small screen: start as the icon rail
 draw();
+
+// UI Inspector (Ctrl/Cmd + Shift + , or the Inspect button): hover any element to see its classes and the CSS files that style it.
+kit.inspector({
+  ignore: ["[data-inspect-toggle]"],
+  onToggle: (on) => document.querySelectorAll("[data-inspect-toggle]").forEach((b) => b.setAttribute("aria-pressed", String(!!on))),
+});
+$("demo-inspect").addEventListener("click", () => window.UIInspector && window.UIInspector.toggle());

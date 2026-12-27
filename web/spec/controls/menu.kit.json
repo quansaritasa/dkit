@@ -32,7 +32,7 @@
     "k-menu-item-feature": "highlighted"
   },
   "props": {
-    "align": {"type": {"enum": ["start", "end", "side"]}, "default": "start", "doc": "start, end, or side (a submenu)"},
+    "align": {"type": {"enum": ["start", "end", "side"]}, "default": "start", "doc": "start (left edges line up; right edges in RTL), end (the other edge), or side (a submenu). start and end flip to the other edge when the menu would run off the window"},
     "search": {"type": "boolean", "default": false, "doc": "search box on top"},
     "keepOpen": {"type": "boolean", "default": false, "doc": "stay open after a pick; picking flips checked"},
     "minWidth": {"type": "number", "doc": "px"},

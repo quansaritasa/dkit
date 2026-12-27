@@ -24,3 +24,6 @@ Decided alone by `north-star.md` → "Deciding alone" unless the owner chose.
 | 12 | Demo Sign-in status moved under its button as a `k-field-hint` | Rule 2: the card no longer grows on submit |
 | 13 | Dev reload polls `/dev-stamp.txt` every 5s (was 1s), one named constant `EVERY_MS` in `dev-reload.js`; the `create-dkit` copy changed too | Owner asked for a longer period; 5s cuts requests 5× and still picks up a save quickly. Rule 4: keep both template copies in sync |
 | 14 | Dev server default port 8765 → 8790 (`cmd/web` in both template copies, docs example); test and demo fake URLs keep 8765 | Owner: 8765 belongs to sprints-planner. 8790 was free; fake addresses in tests never bind, so leaving them avoids churn (rule 3) |
+| 15 | Gallery app row "…" menu opens with `align: "end"` (option already existed on `kit.dropdown`/`kit.menu`) | Owner: the button sits in the app's corner |
+| 16 | `place()` (menu, popover): `start`/`end` flip to the other edge when the menu would run off the window, instead of being shoved sideways; `start`/`end` are logical (RTL swaps them) | Rule 2 and goal 4 (RTL): edge-aligned by default anywhere, no per-call config needed near a corner |
+| 17 | `place()` measures the menu with `offsetWidth/Height`, not `getBoundingClientRect()` | Root cause of a 4px misalignment: the `k-drop` open animation starts at `scale(.98)` |

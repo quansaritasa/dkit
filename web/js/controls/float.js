@@ -1,9 +1,15 @@
 // float.js — placement and outside-dismiss for floating nodes (menu, popover).
 
 export function place(node, anchorRect, align = "start", gap = 6) {
-  const vw = innerWidth, vh = innerHeight, r = node.getBoundingClientRect();
+  const vw = innerWidth, vh = innerHeight, r = { width: node.offsetWidth, height: node.offsetHeight }; // layout size: the open animation's scale would shrink a measured rect and misalign the edges
   const side = align === "side"; // submenu: beside the anchor row, flipped left when it would overflow
-  let x = side ? (anchorRect.right + 2 + r.width > vw - 8 ? anchorRect.left - 2 - r.width : anchorRect.right + 2) : align === "end" ? anchorRect.right - r.width : anchorRect.left;
+  // start / end are logical: in RTL, start lines up the right edges. Either one flips to the other edge when it
+  // would run off the viewport and the other fits, so a menu from a button in a corner hangs inward, still edge-aligned.
+  const rightEdge = (align === "end") !== (getComputedStyle(node).direction === "rtl");
+  const fromLeft = anchorRect.left, fromRight = anchorRect.right - r.width;
+  let x = side ? (anchorRect.right + 2 + r.width > vw - 8 ? anchorRect.left - 2 - r.width : anchorRect.right + 2) : rightEdge ? fromRight : fromLeft;
+  if (!side && !rightEdge && x + r.width > vw - 8 && fromRight >= 8) x = fromRight;
+  if (!side && rightEdge && x < 8 && fromLeft + r.width <= vw - 8) x = fromLeft;
   let y = side ? anchorRect.top - 8 : anchorRect.bottom + gap;
   if (!side && y + r.height > vh - 8 && anchorRect.top - gap - r.height > 8) y = anchorRect.top - gap - r.height; // flip up
   x = Math.max(8, Math.min(x, vw - r.width - 8));
