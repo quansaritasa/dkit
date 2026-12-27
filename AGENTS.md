@@ -83,4 +83,27 @@ Folders over the limit today (2026-12-25):
 - `make test` passes.
 - No code file over 200 lines.
 - `README.md`, `docs/reference.md` and any control spec still match what the code does.
-- A line in `docs/decisions.md` for each non-trivial decision.
+- Each decision that passes the log test below is logged: a line in `docs/decisions.md`, or an ADR in `docs/adr/`.
+
+## Logging decisions
+
+A decision is a real fork: two or more options that all fit the rules. Ask one question, then route.
+
+**The test: would the owner, reading the diff, ask "why this and not that?"** No → do not log. Yes → log it.
+
+Do **not** log:
+
+- What a rule already settled (AGENTS.md, `north-star.md`, the principles docs). The rule is the record.
+- What the code or a comment already says plainly, and nobody would argue with.
+- Task mechanics: branches, commit splits, test runs, retries. They go in the commit message or `changelog.md`.
+
+**Do** log, one line in `docs/decisions.md`, when any of these is true:
+
+- Another sensible developer would have picked differently.
+- It drops, skips or postpones something a user might expect (no `expandAll`, pinned rows read-only).
+- It breaks a convention, the plan, or what a similar library does.
+
+**Write an ADR** in `docs/adr/` instead when it is also hard to undo **and** reaches past one control: a public contract or name, a data format, a folder or layer rule, a host or backend choice, or a change to a hard decision. A hard decision changes only with the owner's yes, so its ADR records that yes.
+
+Budget: a typical task logs 0-3 lines. More means the test is being skipped.
+

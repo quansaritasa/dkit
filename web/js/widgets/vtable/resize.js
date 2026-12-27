@@ -15,8 +15,8 @@ export function resizable(ctx) {
       e.preventDefault();
       grip.setPointerCapture(e.pointerId);
       grip.dataset.drag = "";
-      const x0 = e.clientX, w0 = th.getBoundingClientRect().width;
-      const move = (ev) => set((w0 + ev.clientX - x0) / remPx());
+      const x0 = e.clientX, w0 = th.getBoundingClientRect().width, dir = getComputedStyle(th).direction === "rtl" ? -1 : 1; // RTL: the grip is on the left, so dragging left widens
+      const move = (ev) => set((w0 + dir * (ev.clientX - x0)) / remPx());
       const up = () => {
         delete grip.dataset.drag;
         grip.removeEventListener("pointermove", move);
@@ -33,7 +33,8 @@ export function resizable(ctx) {
       const dir = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
       if (!dir) return;
       e.preventDefault();
-      set(th.getBoundingClientRect().width / remPx() + dir * STEP);
+      const rtl = getComputedStyle(th).direction === "rtl" ? -1 : 1; // RTL: the arrow toward the grip widens, as in a drag
+      set(th.getBoundingClientRect().width / remPx() + rtl * dir * STEP);
     });
     grip.addEventListener("click", (e) => e.stopPropagation());
     th.append(grip);

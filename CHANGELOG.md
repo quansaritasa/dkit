@@ -7,6 +7,7 @@ All notable changes to `dkit` are documented in this file.
 - kitwails native shims (file clipboard, image clipboard, Trash, PDF export, print #12
 
 ### Added
+- `kit.vtable` nested rows and pinned rows. `children(row)` gives a row's child rows; `expanded`, `.expand(key)` and `.collapse(key)` open and fold by `rowKey`, and a user toggle fires `toggle` `{ row, open }`. Role `treegrid` with level, set size and position. `pinTop` / `pinBottom` and `.setPinned({ top, bottom })` keep read-only summary rows under the header and at the bottom. Guarded by `tests/widgets/vtable_rows_test.py`.
 - `kit.dialog({ resizable: true })` and `kit.windowize(box, head, { resize })`: a dialog sized from a corner grip (`k-dialog-resize`, `k-dialog-grip`) as well as dragged by its head. `windowize` works on a page's own markup, a `<dialog>` or a box centred in an overlay, so a static settings popup can move and resize. Guarded by `tests/services/dialogwin_test.py`.
 - `k-sidebar-end`: a sidebar docked on the far side of the page (right in LTR), with the same rail, grip, flush style and toggle. Drag, arrow keys and rail tips follow its side, in RTL too. The gallery shell demo shows one. Guarded by `tests/widgets/sidebar_end_test.py`.
 - App shell parts: nav groups that open and close (`k-sidenav-group` on a `details`, `k-sidenav-sub`), `k-sidenav-caption`, `k-sidebar-brand` and `k-sidebar-account` rows (`k-sidebar-mark`, `k-sidebar-text`), `k-sidebar-flush`, `k-navbar-flush` and the full-height `k-shell-page`. `[data-k-sidebar-toggle]` with `aria-controls` works from anywhere, such as a top bar. On the icon rail a click on a group opens the sidebar and that group, and rows keep their name for screen readers. New icons `sidebar upDown pin flask database clipboard sliders`. The gallery has a full-page demo, `gallery-app.html`. Guarded by `tests/sidebar_nav_test.py`.
@@ -52,6 +53,7 @@ All notable changes to `dkit` are documented in this file.
 - `skills/ui-control`, `ui-geo`, `ui-new-skin`: correct test command, gallery file, `web/kit.css` path and skin import rules; fence the Geo bot rules off from controls.
 
 ### Fixed
+- `kit.vtable` in RTL: pinned columns stick to the right edge, and dragging a column grip, or pressing the arrow toward it, widens the column. The sort arrow sits on the inline-start side in `kit.table` and `kit.vtable`. `.k-end` and `.k-navbar-end` push to the inline end. Guarded by `tests/widgets/vtable_grid_test.py`.
 - Geo skin: buttons joined with `k-join` (a split button) read as one chamfered shape — only the outer top-left and bottom-right corners are cut, the seams stay square. A menu inside the same wrapper no longer counts as the last button.
 - `kit.tree` marks a loading row `aria-busy="true"`; it was an empty value, which reads as false, so the row was neither dimmed nor announced. `kit.chart` `destroy()` also takes `k-chart` off the target.
 - `k-sidebar` folds smoothly to the icon rail: rows keep their place and the words fade, instead of rows re-centring and labels vanishing on the first frame.

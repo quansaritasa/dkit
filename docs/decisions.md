@@ -1,10 +1,21 @@
 # Decisions
 
-One line per non-trivial decision: date, decision, reason, the rule that settled it. Newest on top.
+One line per decision that passes the log test in `AGENTS.md` (**Logging decisions**): date, decision, reason, the rule that settled it. Newest on top. Big, hard-to-undo choices go in `adr/` instead.
 dkit follows its own `north-star.md` (from 2026-12-25), **Deciding alone** rules 1-4. Lines before the trim below use its old 1-5 numbering (old 3-5 = new 2-4); earlier still cite `../dcoder/north-star.md`.
 
 | Date | Decision | Reason | Rule |
 |---|---|---|---|
+| 2026-12-27 | `vtable.expand` / `collapse` keep the active cell on the same row; if that row is folded away, it moves to the nearest shown parent | Code must not move the user's place; same rule as `kit.tree` and the WAI-ARIA treegrid pattern. Index-keeping looked like a jump to a different row | 2 |
+| 2026-12-27 | In RTL the vtable grip's arrow keys mirror: the arrow toward the grip widens, as a drag does | The grip sits on the left in RTL, so keys and pointer agree; matches `k-sidebar-end`, whose keys follow its side | 1, 2 |
+| 2026-12-27 | Branch summaries for the owner go in `docs/changelog/YYYYMMDD-slug.html`, one static file each | The owner asked for that folder and a date prefix (read "yyyymmyy" as `yyyymmdd`); `CHANGELOG.md` stays the public record | 1 |
+| 2026-12-26 | Nested rows take `children(row)`, a function, not a fixed field name | Any row shape works with no data copy, as `rowKey` already does; matches TanStack `getSubRows` | 2 |
+| 2026-12-26 | `ctx.view` stays a flat list of plain rows; `tree.js` flattens open branches into it | `select.js`, `edit.js`, `onRow` and virtualization work unchanged; one row height keeps the 100k-row maths | 3 |
+| 2026-12-26 | Open rows are kept by `rowKey`, like selection; `expand(key)` / `collapse(key)` fire no event, a user toggle fires `toggle` { row, open } | One key rule across the grid; behaviour rule: setting by code fires nothing | 1, 2 |
+| 2026-12-26 | No `expandAll` / `collapseAll` | A host loops `expand` over its keys in one line; smaller API, easy to add later | 3 |
+| 2026-12-26 | Folded rows stay selected: `.value` / `selected()` read every row, not only the visible ones | Folding is a view change; dropping a selection on fold would surprise users (AG Grid keeps it) | 2 |
+| 2026-12-26 | A toggle click opens or folds only: no select, no `onRow` | Same as Ant and AG Grid; clicking an expander is not choosing a row | 2 |
+| 2026-12-26 | Pinned rows are `pinTop` / `pinBottom` arrays plus `setPinned({ top, bottom })`; read-only, not keyboard-reachable, select column left blank | They are totals and summaries; editing or selecting them has no meaning. Names follow vtable's `pin` | 2, 3 |
+| 2026-12-26 | Pinned rows sit in the scroller as sticky rowgroups, reusing `.k-vtable-row` and the column cells; the bottom group follows the last row when rows do not fill the grid | Widths, pinned columns, horizontal scroll and skins match for free; sticky top rows cover exactly their own offset, so the row-index maths stays the same | 3 |
 | 2026-12-25 | The gallery page drops `scroll-behavior: smooth`; a sidebar click jumps to its section | The smooth scroll walked the highlight through every item on the way. All 13 items now light up on the first frame after a click. A jump is a one-line revert | owner, 3 |
 | 2026-12-25 | No click handler that sets `aria-current` by hand in `toc.js` | With an instant jump the scroll spy already marks the clicked item, the last sections included. A second source of truth would add code for nothing | 3 |
 | 2026-12-25 | Nav names stay: `shell` frames the page, `sidebar` is the docked side panel, `sidenav` the link list inside it, `navbar` the top bar, `drawer` the overlay panel; card is the default style and `-flush` the page-edge style for both `sidebar` and `navbar` | Every name is public and used by sibling apps; renaming breaks them for no gain, and the set already follows `k-<control>-<part|variant>` | 1, Ask-the-owner list |
