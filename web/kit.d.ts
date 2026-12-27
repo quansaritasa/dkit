@@ -328,6 +328,7 @@ export interface ChartSpec {
 }
 export function chart(target: string | Element, spec: ChartSpec): { el: Element; update(next: Partial<ChartSpec>): void; destroy(): void };
 export function sparkline(data: (number | null | undefined)[], opts?: { slot?: number; width?: number; height?: number; area?: boolean }): SVGSVGElement;
+export function odometer(target: string | Element, opts?: { value?: number; columns?: number; ms?: number }): { el: Element; readonly current: number; set(value: number): void; setColumns(columns: number): void; destroy(): void };
 
 export interface PaletteItem {
   id?: string;

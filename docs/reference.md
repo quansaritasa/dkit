@@ -311,6 +311,7 @@ Copy the `[data-theme="dark"]` block in `css/tokens.css` and rename it, change t
 | `css/md.css` | resets the optional markdown pack's `.md-view.md-editor` box inside `.k-doc` and `.k-chat-bot` (unlayered) |
 | `css/widgets/chatbox.css` | `kit.chatbox`: head, message list, approval card, composer (`k-chat*`) |
 | `reply/reply.css` | `kit.reply`: an agent reply drawn as typed blocks (`k-reply*`); a self-contained pack with `reply/reply.js`, see `go/reply/README.md` |
+| `css/widgets/odometer.css` | rolling number: `k-odo`, `k-odo-col`, `k-odo-strip` |
 | `css/widgets/hud.css` | HUD pieces: `k-hud-panel` (+`k-hud-frame`, `k-hud-edge`), `k-hud-tag`, `k-hud-lead`, `k-hud-link` |
 | `css/skins/geo/tokens.css`, `css/skins/geo/ctl.css`, `css/skins/geo/more.css` | `[data-skin="geo"]` skin: tokens, then outline surfaces, cyan focus, mono caps labels, glow pulse, and extended control styling (imported last) |
 | `css/skins/soft/tokens.css`, `css/skins/soft/ctl.css` | `[data-skin="soft"]`: rounded, filled fields with no frame, pill buttons and tabs, layered shadows, spring easing, tinted table header band |

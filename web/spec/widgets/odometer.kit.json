@@ -1,0 +1,46 @@
+{
+  "format": 1,
+  "control": "odometer",
+  "api": "kit.odometer",
+  "level": "core",
+  "source": "builder",
+  "about": "A rolling number. Each digit column springs to its new digit, rolling up when the value rises and down when it falls. It snaps under reduced motion.",
+  "functions": [
+    {"name": "odometer", "ts": "export function odometer(target: string | Element, opts?: { value?: number; columns?: number; ms?: number }): { el: Element; readonly current: number; set(value: number): void; setColumns(columns: number): void; destroy(): void };", "args": [{"name": "target", "type": {"union": ["string", "element"]}}, {"name": "opts", "type": {"object": {"value": {"type": "number", "optional": true}, "columns": {"type": "number", "optional": true}, "ms": {"type": "number", "optional": true}}}, "optional": true}], "returns": {"object": {"el": {"type": "element"}, "current": {"type": "number"}, "set": {"type": {"function": {"args": [{"name": "value", "type": "number"}], "returns": "none"}}}, "setColumns": {"type": {"function": {"args": [{"name": "columns", "type": "number"}], "returns": "none"}}}, "destroy": {"type": {"function": {"args": [], "returns": "none"}}}}}, "doc": "builds the columns inside target and returns the handle"}
+  ],
+  "anatomy": [
+    {"part": "k-odo", "role": "img", "required": true},
+    {"part": "k-odo-col", "in": "k-odo", "many": true, "required": true, "doc": "one digit window"},
+    {"part": "k-odo-strip", "in": "k-odo-col", "required": true, "doc": "the 0-9,0-9 stack that slides"}
+  ],
+  "props": {
+    "value": {"type": "number", "default": 0, "doc": "start value, a whole number from 0"},
+    "columns": {"type": "number", "doc": "digit columns, 1 to 20; default fits the start value"},
+    "ms": {"type": "number", "default": 520, "doc": "roll time in ms"}
+  },
+  "methods": {
+    "set": {"args": [{"name": "value", "type": "number"}], "returns": "none", "doc": "roll to a new value; clamped to the columns"},
+    "setColumns": {"args": [{"name": "columns", "type": "number"}], "returns": "none", "doc": "rebuild with 1 to 20 columns, at rest"},
+    "destroy": {"args": [], "returns": "none", "doc": "remove it"}
+  },
+  "tokens": {
+    "--k-odo-font": {"doc": "font family, default inherited"},
+    "--k-odo-size": {"doc": "font size, default inherited"},
+    "--k-odo-weight": {"doc": "font weight"},
+    "--k-odo-ink": {"doc": "digit colour"},
+    "--k-odo-h": {"doc": "height of one digit cell"},
+    "--k-odo-i": {"doc": "the digit a strip rests on; set by kit.odometer", "internal": true}
+  },
+  "examples": [
+    {"title": "Basic", "js": "kit.odometer(box, { value: 1234 })"},
+    {"title": "Fixed columns", "js": "kit.odometer(box, { value: 42, columns: 6 })"}
+  ],
+  "checks": [
+    {"title": "columns pad the value", "js": "kit.odometer(box, { value: 42, columns: 5 })", "expect": {".k-odo-col": 5, ".k-odo@aria-label": "42"}},
+    {"title": "set rolls and records the trend", "js": "(() => { const o = kit.odometer(box, { value: 5, columns: 3 }); o.set(120); box.dataset.v = o.current; })()", "expect": {"#box@data-v": "120", ".k-odo@data-trend": "up", ".k-odo@aria-label": "120"}},
+    {"title": "setColumns rebuilds", "js": "kit.odometer(box, { value: 7 }).setColumns(4)", "expect": {".k-odo-col": 4}},
+    {"title": "ms sets the roll time", "js": "(() => { kit.odometer(box, { value: 1, ms: 900 }).set(2); box.dataset.ms = document.getAnimations()[0].effect.getTiming().duration; })()", "expect": {"#box@data-ms": "900"}},
+    {"title": "destroy removes it", "js": "kit.odometer(box, { value: 1 }).destroy()", "expect": {".k-odo": 0}}
+  ],
+  "testedBy": ["tests/widgets/odometer_test.py"]
+}
