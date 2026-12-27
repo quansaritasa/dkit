@@ -42,6 +42,8 @@ All notable changes to `dkit` are documented in this file.
 - Skins `soft`, `dense`, `ink` and `wire` (`web/css/skin-<name>.css` and `skin-<name>-ctl.css`), listed in the gallery skin switch. Each one sets `--k-thead-bg`, so table headers keep a tinted band. `dense` changes size only through the type, spacing and height tokens.
 
 ### Changed
+- Geo skin: `k-btn-flat` stays frameless on hover — no accent border and no clipped outer ring — and shows only a faint fill and a soft inner glow, cyan on the plain button and the intent colour on an intent flat button.
+- Settings popup on the form system: `kit.settingsGroup` now builds a `fieldset.k-group.k-set-group` titled by its `legend`, and `kit.settingsRow` builds a `k-field.k-set-row` whose title is a `k-field-label` (a real `<label for>` when the control is an input, select or textarea) and whose description is a `k-field-hint`. The signatures are unchanged. The old `k-set-card` / `k-set-text` markup is still styled for apps that write it by hand. Search reads the legend as the group title.
 - **Breaking:** `k-fieldset` is renamed `k-group` (still on a `<fieldset>` with a `<legend>`); the spec is `web/spec/css/controls/group.kit.json`. Replace the class in existing markup.
 - **Breaking:** `kit.decisiontree` reads its nodes with `.value`, not `.value()`.
 - **Breaking:** `change` of `kit.rating` fires on the `.k-rating`, not on the star, and inner inputs of `kit.decisiontree` and `kit.vtable` no longer leak their native `change`.

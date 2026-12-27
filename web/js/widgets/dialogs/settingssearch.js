@@ -3,12 +3,12 @@
 import { el, icon } from "../../base/dom.js";
 import { t } from "../../base/text.js";
 
-const ROWS = ".k-set-row, .k-set-line, .k-set-card > :not(.k-set-row, .k-set-line), .k-set-group > :not(.k-h3, .k-set-card)";
+const ROWS = ".k-set-row, .k-set-line, .k-set-card > :not(.k-set-row, .k-set-line), .k-set-group > :not(legend, .k-h3, .k-set-card)";
 const HL = "k-set-find";
 // fold case and accents so "che do" finds "Chế độ"
 const fold = (s) => s.normalize("NFD").replace(/\p{M}/gu, "").replace(/đ/g, "d").replace(/Đ/g, "D").toLowerCase();
 const has = (text, words) => { const t = fold(text); return words.every((w) => t.includes(w)); };
-const rowText = (r) => [r.querySelector(".k-set-text")?.textContent ?? r.textContent, r.getAttribute("aria-label"),
+const rowText = (r) => [[...r.querySelectorAll(":scope > :is(.k-set-title, .k-set-desc), :scope > .k-set-text")].map((x) => x.textContent).join(" ") || r.textContent, r.getAttribute("aria-label"),
   ...[...r.querySelectorAll("[aria-label], [placeholder]")].map((c) => c.getAttribute("aria-label") || c.getAttribute("placeholder"))].join(" ");
 
 // settingsSearch({ sections, pane, list, items, show, current }) -> { bar, input, clear }
@@ -48,7 +48,7 @@ export function settingsSearch({ sections, pane, list, items, show, current, onS
       else if (!rows.length) { const ok = has(ctx + " " + content.map((c) => c.textContent).join(" "), words); for (const c of content) c.hidden = !ok; shown = +ok; }
       else {
         for (const g of block.querySelectorAll(".k-set-group")) {
-          const gctx = ctx + " " + (g.querySelector(":scope > .k-h3")?.textContent || "");
+          const gctx = ctx + " " + (g.querySelector(":scope > :is(legend, .k-h3)")?.textContent || "");
           const whole = has(gctx, words);
           let n = 0;
           for (const r of g.querySelectorAll(ROWS)) { if (!rows.includes(r)) continue; r.hidden = !whole && !has(gctx + " " + rowText(r), words); n += !r.hidden; }

@@ -3,15 +3,13 @@
 [data-skin="wire"] :is(.k-card, .k-stat, .k-accordion, .k-list, .k-tasks) { background: transparent }
 [data-skin="wire"] :is(.k-card-title, .k-h1, .k-h2, .k-h3) { font-weight: 400 }
 [data-skin="wire"] :is(.k-menu, .k-dialog, .k-popover, .k-win, .k-toast) { box-shadow: 0 .5rem 1.5rem -.75rem color-mix(in srgb, var(--k-ink) 25%, transparent) }
-/* buttons: outline only; intent colours the frame and the text, never the fill */
-[data-skin="wire"] .k-btn { background: transparent; font-weight: 400 }
-[data-skin="wire"] .k-btn:is(.k-btn-primary, .k-btn-success, .k-btn-warn, .k-btn-danger, .k-btn-info, .k-btn-neutral) {
-  background: transparent; color: var(--k-c-text, var(--k-c)); --k-rest-line: var(--k-c); border-color: var(--k-c); box-shadow: none
+/* buttons: the plain button is outline only; intent, outline, soft and flat keep the classic look */
+[data-skin="wire"] .k-btn:not(.k-btn-primary, .k-btn-success, .k-btn-warn, .k-btn-danger, .k-btn-info, .k-btn-neutral, .k-btn-outline, .k-btn-soft) { background: transparent; font-weight: 400 }
+[data-skin="wire"] .k-btn:hover:not(:disabled, [aria-disabled="true"], .k-btn-primary, .k-btn-success, .k-btn-warn, .k-btn-danger, .k-btn-info, .k-btn-neutral, .k-btn-outline, .k-btn-soft) { background: color-mix(in srgb, var(--k-ink) 4%, transparent) }
+/* flat hover: the classic halo (1px edge plus a soft 6px glow), the same on every intent */
+[data-skin="wire"] .k-btn.k-btn-flat:hover:not(:disabled, [aria-disabled="true"], [data-fx~="no-ring"] *) {
+  box-shadow: var(--k-btn-shadow), var(--k-fx-shadow), 0 0 0 1px color-mix(in srgb, var(--k-ring-line) 45%, transparent), 0 0 6px 1px color-mix(in srgb, var(--k-ring-line) 35%, transparent), var(--k-fx-glow);
 }
-[data-skin="wire"] .k-btn:is(.k-btn-primary, .k-btn-success, .k-btn-warn, .k-btn-danger, .k-btn-info, .k-btn-neutral):hover:not(:disabled, [aria-disabled="true"]) {
-  background: color-mix(in srgb, var(--k-c) 8%, transparent); color: var(--k-c-text, var(--k-c))
-}
-[data-skin="wire"] .k-btn:hover:not(:disabled, [aria-disabled="true"]) { background: color-mix(in srgb, var(--k-ink) 4%, transparent) }
 /* check, radio, switch: outline marks */
 [data-skin="wire"] :is(.k-check, .k-radio):checked { background: transparent; border-color: var(--k-c) }
 [data-skin="wire"] .k-check::before { border-color: var(--k-c) }

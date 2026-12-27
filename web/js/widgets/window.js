@@ -71,15 +71,20 @@ export function win({ title = "", body = "", modal = true, flush = false, onClos
   return { el: box, body: bodyEl, close, toggleMax };
 }
 
-// settingsRow(title, desc, control) -> row: text left, control right
+// settingsRow(title, desc, control) -> k-field row: label + hint on the left, control on the right.
+// A lone input/select/textarea control gets an id and the label points at it, so a click on the title focuses it.
+let setId = 0;
 export function settingsRow(title, desc, control) {
-  return el("div", { className: "k-set-row" },
-    el("div", { className: "k-set-text" }, el("div", { className: "k-set-title", textContent: title }), desc ? el("div", { className: "k-set-desc", textContent: desc }) : null),
+  const input = control instanceof HTMLElement && control.matches("input, select, textarea") ? control : null;
+  if (input && !input.id) input.id = "k-set-" + ++setId;
+  return el("div", { className: "k-field k-set-row" },
+    el(input ? "label" : "div", { className: "k-field-label k-set-title", textContent: title, ...(input && { htmlFor: input.id }) }),
+    desc ? el("div", { className: "k-field-hint k-set-desc", textContent: desc }) : null,
     control ? el("div", { className: "k-set-control" }, control) : null);
 }
-// settingsGroup(title, ...rows) -> heading + card of rows
+// settingsGroup(title, ...rows) -> k-group fieldset: legend + rows
 export function settingsGroup(title, ...rows) {
-  return el("section", { className: "k-set-group" }, el("div", { className: "k-h3", textContent: title }), el("div", { className: "k-card k-set-card" }, ...rows));
+  return el("fieldset", { className: "k-group k-set-group" }, el("legend", { textContent: title }), ...rows);
 }
 
 // settings({ title, sections: [{ id, label, group, title, desc, render }], user: { name, email, src, section }, active, onUser, ...winOpts })

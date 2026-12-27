@@ -73,7 +73,7 @@
 [data-k-custom~="depth"][data-skin="geo"] .k-meter:not(:hover) { box-shadow: inset 0 0 var(--k-u-gg) color-mix(in srgb, var(--k-geo-i) 20%, transparent), var(--k-shadow-inset) }
 [data-k-custom~="depth"][data-skin="geo"] .k-alert { box-shadow: inset 0 0 var(--k-u-gg) color-mix(in srgb, currentColor 25%, transparent), var(--k-shadow-inset) }
 [data-k-custom~="depth"][data-skin="geo"] :is(.k-seg, .k-tabs-boxed) { box-shadow: var(--k-glow), var(--k-shadow-inset) }
-[data-k-custom~="depth"][data-skin="geo"] :is(.k-btn:not(.k-btn-flat, .k-btn-link, .k-btn-soft, :disabled, [aria-disabled="true"], [aria-pressed="true"], [aria-current="page"], :hover, :focus-visible, :active),
+[data-k-custom~="depth"][data-skin="geo"] :is(.k-btn:not(.k-btn-flat, .k-btn-link, .k-btn-soft, .k-btn-outline, .k-btn-primary, .k-btn-success, .k-btn-warn, .k-btn-danger, .k-btn-info, .k-btn-neutral, :disabled, [aria-disabled="true"], [aria-pressed="true"], [aria-current="page"], :hover, :focus-visible, :active),
   :is(.k-input, .k-select, .k-textarea, .k-input-addon):not(:focus, :focus-within, :hover, :disabled, .k-input-flat),
   :is(.k-check, .k-radio, .k-switch):not(:checked, :hover, :focus-visible, :disabled)) { box-shadow: var(--k-shadow-inset) }
 [data-k-custom~="depth"][data-skin="soft"] :is(.k-input, .k-select, .k-textarea):not(:focus, :hover, :disabled, .k-input-flat) { box-shadow: var(--k-shadow-xs) } /* soft fields rest flat; depth still lifts them */
