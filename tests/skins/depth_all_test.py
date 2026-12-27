@@ -18,7 +18,7 @@ UNSHADOWED = ", ".join((
     ".k-card-flat", ".k-set-card", ".k-sidebar-flush",
     ".k-btn-flat", ".k-btn-link", ".k-btn-soft", ".k-input-flat",
     ".k-spinner", ".k-chip", ".k-status", ".k-badge", ".k-num", ".k-dot", ".k-avatar", ".k-meter-h",
-    ".k-calendar-day", ".k-sidenav-item", ".k-tab", ".k-seg-item", ".k-tree-item", ".k-menu-item",
+    ".k-calendar-day", ".k-sidenav-item", ".k-tab", ".k-tabbar-tab", ".k-seg-item", ".k-tree-item", ".k-menu-item",
     "[class*='k-hud']",
 ))
 

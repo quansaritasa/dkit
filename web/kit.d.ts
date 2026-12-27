@@ -264,6 +264,38 @@ export interface VTableElement<R = Record<string, unknown>> extends HTMLDivEleme
 }
 export function vtable<R extends object = Record<string, unknown>>(columns: VTableColumn<R>[], rows: R[], opts?: { sortable?: boolean; resize?: boolean; pin?: number; select?: "single" | "multi"; checkbox?: boolean; rowKey?: (row: R) => unknown; onRow?: (row: R, el: HTMLElement | null) => void; onSelect?: (rows: R[]) => void; onEdit?: (row: R, key: string, value: unknown, old: unknown) => boolean | void; overscan?: number; children?: (row: R) => R[] | undefined; expanded?: unknown[]; pinTop?: R[]; pinBottom?: R[] }): VTableElement<R>;
 
+export interface TabbarItem {
+  id: string;
+  label: string;
+  icon?: string;
+  tip?: string;
+  pinned?: boolean;
+  closable?: boolean;
+  dirty?: boolean;
+  badge?: string | number | null;
+}
+export interface TabbarMove {
+  id: string;
+  bar?: string;
+  from?: string;
+  index: number;
+  order: string[];
+}
+export interface TabbarHandle {
+  el: HTMLElement;
+  readonly name?: string;
+  readonly vertical: boolean;
+  set(items: TabbarItem[], active?: string | null): void;
+  setVertical(vertical: boolean): void;
+  scrollToActive(): void;
+  overflowing(): boolean;
+  active(): string | null;
+  items(): TabbarItem[];
+  focus(id?: string): void;
+  move(info: TabbarMove): void;
+  destroy(): void;
+}
+export function tabbar(host: HTMLElement, opts?: { vertical?: boolean; group?: string; name?: string; compact?: boolean; onSelect?: (id: string) => void; onClose?: (id: string) => void; onContext?: (e: MouseEvent, id: string) => void; onMove?: (info: TabbarMove) => void; onOverflow?: (overflowing: boolean) => void; decorate?: (tab: HTMLElement, item: TabbarItem) => void }): TabbarHandle;
 export function sidebar(root: Element, collapsed?: boolean): boolean;
 /** Fold (true) or unfold (false) the side of a .k-split; omit to toggle. Returns the folded state. */
 export function split(root: Element, collapsed?: boolean): boolean;
