@@ -22,7 +22,7 @@ import (
 )
 
 func main() {
-	addr := flag.String("addr", "127.0.0.1:8765", "listen address")
+	addr := flag.String("addr", "127.0.0.1:8790", "listen address")
 	live := flag.Bool("live", true, "serve web files from the source folders on disk, when they exist")
 	flag.Parse()
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt)

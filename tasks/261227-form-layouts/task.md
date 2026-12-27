@@ -22,3 +22,5 @@ Decided alone by `north-star.md` → "Deciding alone" unless the owner chose.
 | 10 | `--k-form-row-gap` overrides the gap; it is clamped to at least a message line + `--k-s-0` either side, and the message is centred in whatever gap results | Rule 2: an outside user can retune it with one variable without breaking messages |
 | 11 | Empty `[role=status]` / `[aria-live]` direct children of a form are visually hidden, not `display: none` | Rule 3: takes no row yet stays a live region for screen readers |
 | 12 | Demo Sign-in status moved under its button as a `k-field-hint` | Rule 2: the card no longer grows on submit |
+| 13 | Dev reload polls `/dev-stamp.txt` every 5s (was 1s), one named constant `EVERY_MS` in `dev-reload.js`; the `create-dkit` copy changed too | Owner asked for a longer period; 5s cuts requests 5× and still picks up a save quickly. Rule 4: keep both template copies in sync |
+| 14 | Dev server default port 8765 → 8790 (`cmd/web` in both template copies, docs example); test and demo fake URLs keep 8765 | Owner: 8765 belongs to sprints-planner. 8790 was free; fake addresses in tests never bind, so leaving them avoids churn (rule 3) |

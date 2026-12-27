@@ -5,6 +5,7 @@
 // Same host check as kit.js, not kit.transportName(): a page (the gallery) may swap in its own transport.
 const desktop = window.dkit?.call || window.__TAURI__?.core; // Electron preload, Tauri: never ask for the Go file
 const go = desktop ? null : await import("/kit/transport.js").catch(() => null);
+const EVERY_MS = 5000; // how often to ask for /dev-stamp.txt: long enough to stay quiet in the network panel
 if (go?.mode === "http") watch();
 
 async function watch() {
@@ -30,7 +31,7 @@ async function watch() {
     }
   };
   for (;;) {
-    await new Promise((r) => setTimeout(r, 1000));
+    await new Promise((r) => setTimeout(r, EVERY_MS));
     if (document.hidden) continue;
     const now = await read();
     if (!now) continue;

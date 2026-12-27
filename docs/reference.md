@@ -144,7 +144,7 @@ kit.Bind(app.Router, "items/add", func(ctx context.Context, in struct{ Text stri
 })
 app.Router.Handle("raw", func(ctx context.Context, args json.RawMessage) (any, error) { … })
 
-kit.Serve(ctx, app, "127.0.0.1:8765", "", os.Stdout) // browser dev server; token is printed in the URL #fragment
+kit.Serve(ctx, app, "127.0.0.1:8790", "", os.Stdout) // browser dev server; token is printed in the URL #fragment
 kitwails.Run(app, kitwails.Options{Tray: true})    // desktop
 ```
 
