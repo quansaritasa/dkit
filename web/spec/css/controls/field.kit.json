@@ -3,7 +3,7 @@
   "control": "field",
   "level": "core",
   "source": "html",
-  "about": "A label, a control and a hint or error, stacked. k-choice is the inline form: a checkbox, radio or switch with its text.",
+  "about": "A label, a control and a hint or error, stacked. k-form stacks rows with one equal gap, k-form-h lines fields up as two columns, labels left; k-float puts the label inside the control. k-choice is the inline form: a checkbox, radio or switch with its text.",
   "uses": ["input", "check"],
   "anatomy": [
     {"part": "k-field", "required": true},
@@ -11,14 +11,23 @@
     {"part": "k-req", "in": "k-field-label", "doc": "the required mark, a star"},
     {"part": "k-field-hint", "in": "k-field", "order": 2, "when": "help text is needed"},
     {"part": "k-field-error", "in": "k-field", "order": 2, "when": "the value is invalid"},
-    {"part": "k-choice", "doc": "inline label around a k-check, k-radio or k-switch"}
+    {"part": "k-choice", "doc": "inline label around a k-check, k-radio or k-switch"},
+    {"part": "k-form", "doc": "stacked form: every row the same gap apart; a field's hint or error is drawn inside that gap, one line, so messages never move rows"},
+    {"part": "k-form-h", "doc": "form that lays its k-field rows out as two columns: every label in the first, every control lined up in the second. Stacks below 40em"},
+    {"part": "k-float", "doc": "label around a k-input, k-select or k-textarea with placeholder=\" \"; the label sits inside and moves up once there is a value or focus"},
+    {"part": "k-float-label", "in": "k-float", "order": 2, "doc": "the label text, after the control"}
   ],
+  "variants": {
+    "k-form-h-end": "on k-form-h: labels right-aligned against the controls"
+  },
   "states": {
     "k-choice": {":has(:disabled)": {"doc": "its control is off: dimmed"}}
   },
   "examples": [
     {"title": "Field with a hint", "html": "<label class=\"k-field\"><span class=\"k-field-label\">Name <span class=\"k-req\">*</span></span><input class=\"k-input\"><span class=\"k-field-hint\">As on your ID</span></label>"},
     {"title": "Field with an error", "html": "<label class=\"k-field\"><span class=\"k-field-label\">Email</span><input class=\"k-input\" aria-invalid=\"true\" aria-describedby=\"e1\"><span class=\"k-field-error\" id=\"e1\">Enter a valid email</span></label>"},
-    {"title": "Labelled choice", "html": "<div class=\"k-field\"><span class=\"k-field-label\">Updates</span><label class=\"k-choice\"><input type=\"checkbox\" class=\"k-check\"> Send me news</label><label class=\"k-choice\"><input type=\"checkbox\" class=\"k-check\" disabled> Later</label></div>"}
+    {"title": "Labelled choice", "html": "<div class=\"k-field\"><span class=\"k-field-label\">Updates</span><label class=\"k-choice\"><input type=\"checkbox\" class=\"k-check\"> Send me news</label><label class=\"k-choice\"><input type=\"checkbox\" class=\"k-check\" disabled> Later</label></div>"},
+    {"title": "Horizontal form", "html": "<form class=\"k-form-h\"><label class=\"k-field\"><span class=\"k-field-label\">Email</span><input class=\"k-input\" placeholder=\"you@example.com\"></label><label class=\"k-field\"><span class=\"k-field-label\">Display name</span><input class=\"k-input\"><span class=\"k-field-hint\">Shown to others</span></label><label class=\"k-choice\"><input type=\"checkbox\" class=\"k-check\"> Remember me</label></form>"},
+    {"title": "Floating label", "html": "<div class=\"k-stack k-gap-3\"><label class=\"k-float\"><input class=\"k-input\" placeholder=\" \"><span class=\"k-float-label\">Email</span></label><label class=\"k-float\"><input class=\"k-input\" placeholder=\" \" value=\"Ada\"><span class=\"k-float-label\">Name</span></label></div>"}
   ]
 }

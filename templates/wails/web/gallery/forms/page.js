@@ -20,10 +20,11 @@ document.addEventListener("click", (e) => {
 });
 open(new URLSearchParams(location.search).get("tab") || "signin");
 
-for (const name of ["signin", "register", "settings"]) {
+const saved = { signin: "Signed in (demo)", register: "Account created (demo)", settings: "Settings saved", horizontal: "Saved (demo)", float: "Saved (demo)" };
+for (const name of Object.keys(saved)) {
   const form = $(`${name}-form`);
   validate(form, $(`${name}-status`));
-  form.addEventListener("valid", () => kit.toast(name === "settings" ? "Settings saved" : name === "signin" ? "Signed in (demo)" : "Account created (demo)", "success"));
+  form.addEventListener("valid", () => kit.toast(saved[name], "success"));
 }
 
 // Settings: the section nav marks the group it jumped to.

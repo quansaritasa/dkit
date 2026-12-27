@@ -9,7 +9,7 @@ export function validate(form, status) {
     const ok = input.checkValidity();
     if (ok) input.removeAttribute("aria-invalid"); else input.setAttribute("aria-invalid", "true");
     const err = input.closest(".k-field")?.querySelector(".k-field-error");
-    if (err) { err.hidden = ok; if (!ok && !("text" in err.dataset)) err.textContent = input.validationMessage; }
+    if (err) { err.hidden = ok; if (!ok && !("text" in err.dataset)) err.textContent = input.validationMessage; err.title = ok ? "" : err.textContent; }
     return ok;
   };
   const say = (text) => { if (status) status.textContent = text; };

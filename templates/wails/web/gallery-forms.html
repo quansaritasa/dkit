@@ -14,7 +14,6 @@
   .f-page { flex: 1; padding: var(--k-s-5) }
   .f-auth { width: min(100%, 24rem); margin: 0 auto }
   .f-auth-wide { width: min(100%, 34rem) }
-  .f-auth .k-card-body { display: flex; flex-direction: column; gap: var(--k-s-4) }
   .f-auth .k-card-foot { padding: var(--k-s-3) var(--k-s-4); text-align: center }
   .f-or { display: flex; align-items: center; gap: var(--k-s-3); color: var(--k-muted); font-size: var(--k-fs-sm) }
   .f-or::before, .f-or::after { content: ""; flex: 1; border-top: var(--k-bw) solid var(--k-line) }
@@ -24,17 +23,19 @@
   .f-set-row:first-child { border-top: 0; padding-top: 0 }
   .f-set-row > .k-stack { min-width: 0 }
   .f-set-row > .k-select, .f-set-row > .k-input { width: 14rem; flex: none }
+  .f-layouts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: var(--k-s-5); max-width: 60rem; margin: 0 auto; align-items: start }
   .f-save { position: sticky; bottom: 0; padding: var(--k-s-3) 0; background: var(--k-bg) }
   @media (max-width: 48rem) { .f-settings { grid-template-columns: minmax(0, 1fr) } .f-settings > nav { position: static } .f-auth .k-cols-2 { grid-template-columns: minmax(0, 1fr) } }
 </style>
 </head>
 <body>
 <header class="k-navbar k-navbar-flush f-top">
-  <button type="button" class="k-sidebar-brand" id="page-switch" aria-haspopup="menu" title="Switch demo page"><span class="k-sidebar-mark" aria-hidden="true">dk</span><span class="k-sidebar-text"><strong>dkit Forms</strong><small>Sign in, register, settings</small></span><span data-icon="upDown"></span></button>
+  <button type="button" class="k-sidebar-brand" id="page-switch" aria-haspopup="menu" title="Switch demo page"><span class="k-sidebar-mark" aria-hidden="true">dk</span><span class="k-sidebar-text"><strong>dkit Forms</strong><small>Sign in, register, settings, layouts</small></span><span data-icon="upDown"></span></button>
   <div class="k-tabs k-tabs-pills" role="tablist" aria-label="Form demos" id="form-tabs">
     <button type="button" class="k-tab" role="tab" aria-selected="true" aria-controls="p-signin" data-value="signin">Sign in</button>
     <button type="button" class="k-tab" role="tab" aria-selected="false" aria-controls="p-register" data-value="register" tabindex="-1">Register</button>
     <button type="button" class="k-tab" role="tab" aria-selected="false" aria-controls="p-settings" data-value="settings" tabindex="-1">Settings</button>
+    <button type="button" class="k-tab" role="tab" aria-selected="false" aria-controls="p-layouts" data-value="layouts" tabindex="-1">Layouts</button>
   </div>
   <span class="k-navbar-end"><label class="k-row"><span class="k-label">Skin</span><select id="skin-select" class="k-select k-select-sm"><option value="">classic</option><option value="geo">geo</option><option value="soft">soft</option><option value="dense">dense</option><option value="ink">ink</option><option value="wire">wire</option></select></label><label class="k-row"><span class="k-label">Theme</span><select id="theme-select" class="k-select k-select-sm"></select></label><button type="button" class="k-btn k-btn-sm k-btn-soft k-btn-primary" id="demo-inspect" data-inspect-toggle aria-pressed="false" data-tip="Toggle UI Inspector (Ctrl/Cmd + Shift + , or Ctrl/Cmd + \)" data-tip-pos="bottom"><span data-icon="search"></span>Inspect</button><button type="button" class="k-btn k-btn-flat k-btn-square" id="theme-toggle" aria-label="Switch light or dark"><span data-icon="moon"></span></button></span>
 </header>
@@ -44,14 +45,13 @@
   <section id="p-signin" role="tabpanel" aria-label="Sign in">
     <form class="k-card f-auth" id="signin-form" novalidate>
       <div class="k-card-head"><h1 class="k-card-title">Sign in</h1></div>
-      <div class="k-card-body">
+      <div class="k-card-body k-form">
         <label class="k-field"><span class="k-field-label">Email</span><input class="k-input" name="email" type="email" required autocomplete="username" placeholder="you@example.com"><span class="k-field-error" hidden></span></label>
         <label class="k-field"><span class="k-field-label">Password</span><input class="k-input" name="password" type="password" required minlength="8" autocomplete="current-password"><span class="k-field-error" hidden></span></label>
         <div class="k-row k-between"><label class="k-choice"><input type="checkbox" class="k-check" name="remember" checked> Remember me</label><a class="k-link k-small" href="#">Forgot password?</a></div>
-        <button type="submit" class="k-btn k-btn-primary k-btn-block">Sign in</button>
+        <div class="k-field"><button type="submit" class="k-btn k-btn-primary k-btn-block">Sign in</button><span class="k-field-hint" role="status" id="signin-status"></span></div>
         <div class="f-or">or</div>
         <div class="k-grid k-cols-2"><button type="button" class="k-btn">Google</button><button type="button" class="k-btn">GitHub</button></div>
-        <p class="k-small k-muted" role="status" id="signin-status"></p>
       </div>
       <div class="k-card-foot k-small">No account? <a class="k-link" href="?tab=register" data-tab="register">Create one</a></div>
     </form>
@@ -61,7 +61,7 @@
   <section id="p-register" role="tabpanel" aria-label="Register" hidden>
     <form class="k-card f-auth f-auth-wide" id="register-form" novalidate>
       <div class="k-card-head"><h1 class="k-card-title">Create your account</h1></div>
-      <div class="k-card-body">
+      <div class="k-card-body k-form">
         <div class="k-grid k-cols-2">
           <label class="k-field"><span class="k-field-label">First name <span class="k-req">*</span></span><input class="k-input" name="first" required autocomplete="given-name"><span class="k-field-error" hidden></span></label>
           <label class="k-field"><span class="k-field-label">Last name <span class="k-req">*</span></span><input class="k-input" name="last" required autocomplete="family-name"><span class="k-field-error" hidden></span></label>
@@ -115,6 +115,36 @@
         <div class="k-row f-save"><span class="k-small k-muted" role="status" id="settings-status"></span><span class="k-end k-row"><button type="reset" class="k-btn">Discard</button><button type="submit" class="k-btn k-btn-primary">Save changes</button></span></div>
       </div>
     </form>
+  </section>
+  <!-- Layouts: the same fields two other ways. k-form-h puts labels in a left column; k-float puts each label inside its control -->
+  <section id="p-layouts" role="tabpanel" aria-label="Layouts" hidden>
+    <div class="f-layouts">
+      <form class="k-card" id="horizontal-form" novalidate>
+        <div class="k-card-head"><h2 class="k-card-title">Labels on the left</h2><span class="k-small k-muted">k-form-h k-form-h-end</span></div>
+        <div class="k-card-body">
+          <div class="k-form-h k-form-h-end">
+            <label class="k-field"><span class="k-field-label">Full name <span class="k-req">*</span></span><input class="k-input" name="name" required autocomplete="name"><span class="k-field-error" hidden></span></label>
+            <label class="k-field"><span class="k-field-label">Email <span class="k-req">*</span></span><input class="k-input" name="email" type="email" required autocomplete="email" placeholder="you@example.com"><span class="k-field-error" hidden></span></label>
+            <label class="k-field"><span class="k-field-label">Phone</span><input class="k-input" name="phone" type="tel" autocomplete="tel"><span class="k-field-hint">Only for delivery questions</span></label>
+            <label class="k-field"><span class="k-field-label">Country</span><select class="k-select" name="country"><option>Vietnam</option><option>Japan</option><option>United States</option></select></label>
+            <label class="k-field"><span class="k-field-label">Notes</span><textarea class="k-textarea" name="notes"></textarea></label>
+            <label class="k-choice"><input type="checkbox" class="k-check" name="terms" required> I agree to the terms</label>
+            <div class="k-row"><button type="submit" class="k-btn k-btn-primary">Save</button><span class="k-small k-muted" role="status" id="horizontal-status"></span></div>
+          </div>
+        </div>
+      </form>
+      <form class="k-card" id="float-form" novalidate>
+        <div class="k-card-head"><h2 class="k-card-title">Floating labels</h2><span class="k-small k-muted">k-float</span></div>
+        <div class="k-card-body k-form">
+          <div class="k-field"><label class="k-float"><input class="k-input" name="email" type="email" required autocomplete="username" placeholder=" "><span class="k-float-label">Email <span class="k-req">*</span></span></label><span class="k-field-error" hidden></span></div>
+          <div class="k-field"><label class="k-float"><input class="k-input" name="password" type="password" required minlength="8" autocomplete="current-password" placeholder=" "><span class="k-float-label">Password <span class="k-req">*</span></span></label><span class="k-field-error" hidden></span></div>
+          <div class="k-field"><label class="k-float"><input class="k-input" name="company" value="Acme Inc." placeholder=" "><span class="k-float-label">Company</span></label><span class="k-field-hint">Starts filled, so its label starts up</span></div>
+          <label class="k-float"><select class="k-select" name="role"><option>Developer</option><option>Designer</option><option>Manager</option></select><span class="k-float-label">Role</span></label>
+          <label class="k-float"><textarea class="k-textarea" name="about" placeholder=" "></textarea><span class="k-float-label">About you</span></label>
+          <div class="k-row"><button type="submit" class="k-btn k-btn-primary">Continue</button><span class="k-small k-muted" role="status" id="float-status"></span></div>
+        </div>
+      </form>
+    </div>
   </section>
 </main>
 <script src="/kit/inspector/ui-inspector.js"></script>

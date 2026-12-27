@@ -182,7 +182,11 @@ input.k-input[type="search"]::-webkit-search-cancel-button { cursor: pointer }
 .k-rating-sm { --k-star-size: 1rem } .k-rating-lg { --k-star-size: 1.875rem }
 
 /* ---------- Field: label + control + hint/error ---------- */
-.k-field { display: flex; flex-direction: column; gap: var(--k-s-1); min-width: 0 }
+/* Spacing sits on the known parts, not in gap: a node a browser extension slips in (a password manager's icon host
+   next to the focused input) would otherwise add a gap and grow the field each time focus moves */
+.k-field { display: flex; flex-direction: column; min-width: 0 }
+.k-field > .k-field-label { margin-bottom: var(--k-s-1) }
+.k-field > :is(.k-field-hint, .k-field-error), .k-field > .k-choice + .k-choice { margin-top: var(--k-s-1) }
 .k-field-label { font-size: var(--k-fs-md); font-weight: 600; color: var(--k-ink) }
 .k-field-label .k-req { color: var(--k-danger-text); margin-left: var(--k-s-0) }
 .k-field-hint { font-size: var(--k-fs-sm); color: var(--k-faint) }

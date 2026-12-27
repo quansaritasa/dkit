@@ -24,6 +24,11 @@
 [data-skin="geo"] .k-join > .k-btn:nth-child(1 of .k-btn) { clip-path: polygon(var(--k-cut) 0, 100% 0, 100% 100%, 0 100%, 0 var(--k-cut)) }
 [data-skin="geo"] .k-join > .k-btn:nth-last-child(1 of .k-btn) { clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--k-cut)), calc(100% - var(--k-cut)) 100%, 0 100%) }
 [data-skin="geo"] .k-join > .k-btn:nth-child(1 of .k-btn):nth-last-child(1 of .k-btn) { clip-path: var(--k-clip) }
+/* fields at rest: the same faint inset glow as a resting button, never bare. Neutral (geo cyan) unless --k-geo-glow or an intent's --k-c picks a colour; invalid and success follow their line */
+[data-skin="geo"] :is(.k-input, .k-select, .k-textarea, .k-combobox, .k-combochip, .k-datepicker):not(.k-input-flat) { box-shadow: inset 0 0 .5rem color-mix(in srgb, var(--k-geo-glow, var(--k-c, var(--k-geo-c))) 20%, transparent) }
+[data-skin="geo"] :is(.k-input, .k-select, .k-textarea):not(.k-input-flat):hover { box-shadow: inset 0 0 .5rem color-mix(in srgb, var(--k-geo-glow, var(--k-c, var(--k-geo-c))) 30%, transparent) }
+[data-skin="geo"] :is(.k-input, .k-select, .k-textarea):is([aria-invalid="true"], .k-input-error) { --k-geo-glow: var(--k-danger); --k-focus-color: var(--k-danger) }
+[data-skin="geo"] .k-input.k-input-success { --k-geo-glow: var(--k-success); --k-focus-color: var(--k-success) }
 [data-skin="geo"] .k-btn:focus-visible, [data-skin="geo"] :is(.k-input, .k-select, .k-textarea):focus { border-color: var(--k-focus-color); box-shadow: inset 0 0 0 2px var(--k-focus-color), inset 0 0 .5rem color-mix(in srgb, var(--k-focus-color) 35%, transparent); outline: 2px solid transparent }
 /* intents recolour border and glow through currentColor */
 [data-skin="geo"] :is(.k-btn, .k-badge, .k-alert, .k-toast)[class*="-primary"], [data-skin="geo"] :is(.k-btn, .k-badge, .k-alert, .k-toast)[class*="-success"],

@@ -1,0 +1,64 @@
+/* ---------- Horizontal form: labels in one column, controls in the next ---------- */
+/* <form class="k-form-h"> holding .k-field rows. Every label shares the width of the widest one,
+   every control starts on the same line. Anything that is not a .k-field (buttons, a k-choice) sits under the controls. */
+.k-form-h { display: grid; grid-template-columns: max-content minmax(0, 1fr); column-gap: var(--k-form-gap, var(--k-s-4)); align-items: start }
+.k-form-h > * { grid-column: 2; justify-self: start }
+.k-form-h > .k-field { grid-column: 1 / -1; justify-self: stretch; display: grid; grid-template-columns: subgrid; column-gap: inherit; row-gap: 0 } /* row spacing comes from the parts' margins (controls.css), so injected nodes add none */
+.k-form-h > .k-field > * { grid-column: 2 }
+.k-form-h > .k-field > .k-field-label { grid-column: 1; grid-row: 1; margin-bottom: 0; display: flex; align-items: center; align-self: start; min-height: var(--k-input-h, var(--k-h)) }
+.k-form-h-end > .k-field > .k-field-label { justify-content: flex-end; text-align: end }
+@media (max-width: 40em) {
+  .k-form-h { grid-template-columns: minmax(0, 1fr) }
+  .k-form-h > *, .k-form-h > .k-field > *, .k-form-h > .k-field > .k-field-label { grid-column: 1; grid-row: auto }
+  .k-form-h > .k-field > .k-field-label { min-height: 0; margin-bottom: var(--k-s-1); justify-content: flex-start; text-align: start }
+  .k-form-h .k-field > :is(.k-field-hint, .k-field-error) { grid-row: auto }
+}
+
+/* ---------- Floating label: the label sits inside the control and moves up once it has a value ---------- */
+/* <label class="k-float"><input class="k-input" placeholder=" "><span class="k-float-label">Email</span></label>
+   placeholder=" " is required: :placeholder-shown is how CSS knows the box is empty. Put hints and errors outside .k-float. */
+.k-float { position: relative; display: block; min-width: 0; --k-input-h: var(--k-float-h, 3.25rem); --k-float-lh: 1.5 }
+.k-float > :is(.k-input, .k-select) { padding-top: 1.125rem }
+/* a textarea's text starts below the floated label: its top + its line + a small gap, so the two never touch */
+.k-float > .k-textarea, .k-float > textarea.k-input { padding-top: calc(var(--k-s-2) + var(--k-fs-xs) * var(--k-float-lh) + var(--k-s-1)) }
+.k-float-label {
+  position: absolute; inset-inline-start: calc(var(--k-s-3) + var(--k-bw)); inset-inline-end: var(--k-s-3); top: var(--k-float-rest, calc(var(--k-input-h) / 2)); translate: 0 var(--k-float-shift, -50%);
+  font-size: var(--k-fs-md); color: var(--k-faint); pointer-events: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  transition: top var(--k-fx-speed) var(--k-ease-ctl), translate var(--k-fx-speed) var(--k-ease-ctl), font-size var(--k-fx-speed) var(--k-ease-ctl), color var(--k-fx-speed) var(--k-ease-ctl);
+}
+.k-float > :is(.k-textarea, textarea.k-input) + .k-float-label { --k-float-rest: var(--k-s-3); --k-float-shift: 0 } /* resting place only, as variables: the floated rule below still wins */
+.k-float:focus-within > .k-float-label, .k-float > :not(:placeholder-shown) + .k-float-label, .k-float > .k-select + .k-float-label {
+  top: var(--k-s-2); translate: 0 0; font-size: var(--k-fs-xs); line-height: var(--k-float-lh); font-weight: 600; color: var(--k-muted)
+}
+.k-float:focus-within > .k-float-label { color: var(--k-accent-text) }
+.k-float > [aria-invalid="true"] + .k-float-label { color: var(--k-danger-text) }
+.k-float > :disabled + .k-float-label { opacity: .55 }
+.k-float > :not(:focus)::placeholder { color: transparent }
+.k-float-label .k-req { color: var(--k-danger-text); margin-inline-start: var(--k-s-0) }
+
+/* ---------- Form rows: one equal gap between every row, messages live inside it ---------- */
+/* .k-form stacks its rows; .k-form-h (above) lines them up in two columns. Every row, field or not, is the same gap apart.
+   A field's hint or error is drawn in the gap under its control instead of in the flow, so a message coming or going
+   moves nothing; the gap is one message line plus a small margin either side. Messages stay on one line (ellipsis);
+   put the full text in title. An error that shows hides the hint it shares the line with. */
+.k-form { display: flex; flex-direction: column }
+.k-form, .k-form-h { --k-msg-lh: 1.4; --k-msg-h: calc(var(--k-fs-sm) * var(--k-msg-lh)); --k-form-rg: max(var(--k-form-row-gap, calc(var(--k-msg-h) + var(--k-s-1) * 2)), calc(var(--k-msg-h) + var(--k-s-0) * 2)); row-gap: var(--k-form-rg) }
+/* --k-form-row-gap sets the gap (default: a message line + --k-s-1 either side, so it follows the font and density skins).
+   It never goes below a message line + --k-s-0 either side, so a tight value cannot make a hint or error touch the next row. */
+:is(.k-form, .k-form-h) > * { margin-block: 0 } /* the gap is the only spacing: no stray p or h margins */
+:is(.k-form, .k-form-h) .k-grid { row-gap: var(--k-form-rg) } /* a row of side-by-side fields that wraps keeps the same gap */
+:is(.k-form, .k-form-h) > :is([role="status"], [aria-live]):empty { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) } /* an empty live region takes no row, and stays live */
+:is(.k-form, .k-form-h) .k-field { position: relative }
+:is(.k-form, .k-form-h) .k-field > :is(.k-field-hint, .k-field-error) {
+  position: absolute; top: 100%; inset-inline: 0; margin-top: calc((var(--k-form-rg) - var(--k-msg-h)) / 2); /* centred in the gap, whatever its size */ height: var(--k-msg-h); line-height: var(--k-msg-lh);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis
+}
+.k-form-h > .k-field > :is(.k-field-hint, .k-field-error) { grid-row: 1 } /* the gap under the control's row, in the control's column */
+:is(.k-form, .k-form-h) .k-field:has(> .k-field-error:not([hidden])) > .k-field-hint { visibility: hidden }
+
+/* ---------- Loose fields: errors still never move the layout ---------- */
+/* Outside a form, a field that has a .k-field-error keeps one line for it, shown or not.
+   The line is sized from its own font size and line-height, never from its content, so it is the same height empty or full in every engine. */
+.k-field > .k-field-error { --k-msg-lh: 1.4; line-height: var(--k-msg-lh); height: calc(var(--k-fs-sm) * var(--k-msg-lh)); white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.k-field > .k-field-error[hidden] { display: block !important; visibility: hidden }
+:is(.k-form, .k-form-h) .k-field > .k-field-error[hidden] { display: none !important }

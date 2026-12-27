@@ -9,6 +9,7 @@
 @import url("css/layout.css") layer(dkit.kit);
 @import url("css/fx.css") layer(dkit.kit);
 @import url("css/controls.css") layer(dkit.kit);
+@import url("css/form.css") layer(dkit.kit);
 @import url("css/display.css") layer(dkit.kit);
 @import url("css/lists.css") layer(dkit.kit);
 @import url("css/widgets/dtree.css") layer(dkit.kit);
