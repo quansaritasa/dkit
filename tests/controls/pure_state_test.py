@@ -45,3 +45,6 @@ class SliderMath(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+    def test_settle(self):
+        self.assertEqual(run("accordion.js", "[m.settle(1,1,true,true), m.settle(1,0,false,true,false), m.settle(3,0,false,true,false), m.settle(1,0,false,true,true), m.settle(1,1,true,false)]"), [2, 1, 2, 0, 3])

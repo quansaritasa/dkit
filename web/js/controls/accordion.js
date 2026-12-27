@@ -7,3 +7,9 @@ export const close = (mask, n) => mask & ~bit(n);
 export const toggle = (mask, n, single = false) => (isOpen(mask, n) ? close(mask, n) : open(mask, n, single));
 export const collapseAll = () => 0;
 export const count = (mask) => { let c = 0; for (let m = mask >>> 0; m; m &= m - 1) c++; return c; };
+// settle: the mask after panel n changed to `opened`. single closes the rest; collapsible=false keeps one open.
+export const settle = (mask, n, opened, single = false, collapsible = true) => {
+  if (opened) return open(mask, n, single);
+  const next = close(mask, n);
+  return !collapsible && single && next === 0 ? bit(n) : next;
+};
