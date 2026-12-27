@@ -17,6 +17,7 @@ export function dialog({ title = "", body = "", buttons = [{ label: t("ok"), val
     const done = (v) => {
       if (settled) return;
       settled = true;
+      document.removeEventListener("keydown", onEnter, true);
       d.close();
       d.remove();
       if (prev && prev.isConnected && prev.focus) prev.focus({ preventScroll: true });
@@ -36,6 +37,17 @@ export function dialog({ title = "", body = "", buttons = [{ label: t("ok"), val
     d.append(...(head ? [head] : []), el("div", { className: "k-dialog-body" }, main),
       el("div", { className: "k-dialog-foot" }, ...btns));
     d.oncancel = (e) => { e.preventDefault(); done(null); };
+    // Enter presses the last (primary) button, unless focus sits on a control that owns Enter.
+    // On document: nothing is focused on open, so keys reach the body, not the dialog.
+    const onEnter = (e) => {
+      if (e.key !== "Enter" || e.isComposing || e.shiftKey || e.altKey || e.ctrlKey || e.metaKey || !btns.length) return;
+      if ([...document.querySelectorAll("dialog[open]")].pop() !== d) return; // a dialog opened over this one
+      if (e.target.closest?.("button, a[href], textarea, select, [contenteditable='true'], [contenteditable='']")) return;
+      e.preventDefault();
+      e.stopPropagation();
+      btns[btns.length - 1].click();
+    };
+    document.addEventListener("keydown", onEnter, true); // capture: page shortcuts never see this Enter
     closeOutside(d, () => done(null));
     document.body.append(d);
     d.showModal();
