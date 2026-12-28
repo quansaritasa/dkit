@@ -38,8 +38,9 @@ class Odometer(KitPage):
         self.assertEqual(self.page.evaluate(DIGITS), "0007")
 
     def test_rolls_by_spring_in_trend_direction(self):
-        self.page.evaluate("o.set(200)")  # 199 -> 200: every changed column climbs, 9 wraps into the second run
-        n = self.page.evaluate("document.getAnimations().length")
+        # 199 -> 200: every changed column climbs, 9 wraps into the second run.
+        # Set, count and pause in one task: a slow machine must not let the springs finish before they are read.
+        n = self.page.evaluate("(o.set(200), document.getAnimations().forEach(a => a.pause()), document.getAnimations().length)")
         self.assertEqual(n, 3)
         frames = "() => [...document.querySelectorAll('.k-odo-strip')].filter(s => s.getAnimations().length).map(s => s.getAnimations()[0].effect.getKeyframes().map(k => k.transform))"
         for kf in self.page.evaluate(frames):

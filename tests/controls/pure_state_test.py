@@ -12,8 +12,13 @@ ROOT = Path(__file__).resolve().parents[2] / "web/js/controls"
 
 def run(mod, body):
     code = f'import * as m from "{(ROOT / mod).as_uri()}"; console.log(JSON.stringify({body}));'
-    out = subprocess.run(["node", "--input-type=module", "-e", code], capture_output=True, text=True, check=True)
-    return json.loads(out.stdout)
+    for attempt in range(3):  # node start-up can stall or fail under a loaded full run; the pure code itself cannot flake
+        try:
+            out = subprocess.run(["node", "--input-type=module", "-e", code], capture_output=True, text=True, check=True, timeout=60)
+            return json.loads(out.stdout)
+        except (subprocess.TimeoutExpired, subprocess.CalledProcessError):
+            if attempt == 2:
+                raise
 
 
 ROWS = '[{title:"T"},{label:"Apple"},{sep:true},{label:"Avocado",disabled:true},{label:"Berry"},{label:"Apricot"}]'
