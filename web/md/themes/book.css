@@ -15,8 +15,8 @@
     --heading-ink: #003C97;
     --strong-ink: #094299;
     --link-ink: var(--accent);
-    --code-bg: #ECE5D3;
-    --code-text: #8F3A12;
+    --code-bg: #EFE2D2;
+    --code-text: #5C2E14;
     --radius: .1875rem;
     --max-w: 56.25rem;
     --note-amber: #85560F;
@@ -42,8 +42,8 @@ html.dark .md-editor {
     --table-even-row: #2A251E;
     --heading-ink: #8ADBA8;
     --strong-ink: #A1DEB4;
-    --code-bg: #2A251E;
-    --code-text: #E8A87C;
+    --code-bg: #3A2A1C;
+    --code-text: #E8C39A;
     --note-amber: #E0B060;
     --note-amber-lt: #352D1F;
     --note-amber-border: #C9962E;

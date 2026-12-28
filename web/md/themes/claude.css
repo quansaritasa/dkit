@@ -39,8 +39,8 @@
     --table-border: #D8D6D0;
     --pre-bg: #ECEAE4;
     --pre-text: #1C2333;
-    --code-bg: #FBF6AE;
-    --code-text: #1C2333;
+    --code-bg: #F9E4D8;
+    --code-text: #7C2D12;
     --block-card-bg: #EDECEA;
     --header-bg-start: #F5F4F0;
     --header-bg-end: #EDECEA;
@@ -87,8 +87,8 @@ html.dark .md-editor .hljs-attr { color: #d97706; }html.dark .md-editor {
     --table-border: #453F3A;
     --pre-bg: #1E1C1A;
     --pre-text: #EDE8E3;
-    --code-bg: #1E1C1A;
-    --code-text: #EDE8E3;
+    --code-bg: #3D2A20;
+    --code-text: #F2B396;
     --block-card-bg: #211F1C;
     --header-bg-start: #211F1C;
     --header-bg-end: #2A2724;

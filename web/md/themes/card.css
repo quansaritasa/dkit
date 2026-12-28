@@ -37,8 +37,8 @@
        rather than by a dark fill; --pre-text goes dark to match. */
     --pre-bg: #eef3f7;
     --pre-text: #1e293b;
-    --code-bg: #FAF7C9;
-    --code-text: #AC3B43;
+    --code-bg: #F3F6FA;
+    --code-text: #173B6B;
     --block-card-bg: #fbfcfd;
     --header-bg-start: #ffffff;
     --header-bg-end: #f7fbfb;
@@ -82,8 +82,8 @@ html.dark .md-editor {
     --table-border: #475569;
     --pre-bg: #0f172a;
     --pre-text: #e5eefc;
-    --code-bg: #22303f;
-    --code-text: #e695b0;
+    --code-bg: #22324A;
+    --code-text: #A9C7F0;
     --block-card-bg: #1e293b;
     --header-bg-start: #1e293b;
     --header-bg-end: #162032;

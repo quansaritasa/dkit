@@ -32,8 +32,8 @@
        read as body-size text while still being the right colour for h1, borders
        and the eyebrow chip. */
     --link-ink: var(--accent);
-    --code-bg: #FAF7C9;
-    --code-text: #AC3B43;
+    --code-bg: #EFF3F8;
+    --code-text: #173B6B;
     --radius: .375rem;
     --max-w: 56.25rem;
     --note-amber: #7c5c00;
@@ -54,8 +54,8 @@ html.dark .md-editor .hljs-attr { color: #d97706; }html.dark .md-editor {
     --border: #30363d;
     --accent: #58a6ff;
     --accent-soft: #0c2d6b;
-    --code-bg: #161b22;
-    --code-text: #f778ba;
+    --code-bg: #1E2A3D;
+    --code-text: #A9C7F0;
     --note-amber: #fde68a;
     --note-amber-lt: #3d2e0a;
     --note-amber-border: #ca8a04;

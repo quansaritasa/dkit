@@ -27,8 +27,8 @@
        so links take one stop darker while the accent keeps painting h1, the
        eyebrow and the glow. Dark mode's accent already clears AA. */
     --link-ink: #4f46e5;
-    --code-bg: #FAF7C9;
-    --code-text: #AC3B43;
+    --code-bg: #DDE7F3;
+    --code-text: #173B6B;
     --radius: .875rem;
     --max-w: 56.25rem;
     --blur: 1.625rem;
@@ -56,8 +56,8 @@ html.dark .md-editor .hljs-attr { color: #d97706; }html.dark .md-editor {
     --accent: #a78bfa;
     --accent-soft: rgba(167, 139, 250, 0.15);
     --link-ink: var(--accent);
-    --code-bg: rgba(167, 139, 250, 0.1);
-    --code-text: #f9a8d4;
+    --code-bg: #1E2A3D;
+    --code-text: #A9C7F0;
     --note-amber: #fde68a;
     --note-amber-lt: #3d2e0a;
     --note-amber-border: #ca8a04;

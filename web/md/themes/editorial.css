@@ -15,8 +15,8 @@
     --heading-ink: color-mix(in srgb, var(--accent) 60%, var(--text));
     --strong-ink: color-mix(in srgb, var(--accent) 42%, var(--text));
     --link-ink: var(--accent);
-    --code-bg: #F0ECE4;
-    --code-text: #1A1A1A;
+    --code-bg: #F9E6E7;
+    --code-text: #7A1019;
     --radius: .125rem;
     --max-w: 56.25rem;
     --note-amber: #6B4E00;
@@ -40,8 +40,8 @@ html.dark .md-editor {
     --accent-soft: #3A2224;
     --table-head-bg: #283d59;
     --table-even-row: #1c2330;
-    --code-bg: #24221F;
-    --code-text: #ECE7DD;
+    --code-bg: #33191B;
+    --code-text: #F2A7AD;
     --note-amber: #F0D27A;
     --note-amber-lt: #2B2619;
     --note-amber-border: #B58900;
