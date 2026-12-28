@@ -1,6 +1,7 @@
 // Gallery: every kit control, its variants, states and effects, plus charts. Open /gallery.html.
 import * as kit from "/kit/kit.js";
 import { shellDemo } from "./shell.js";
+import { tabbarDemo } from "./tabbar.js";
 import { filterDemo } from "./filter.js";
 import { themePicker } from "./theme.js";
 import { hudDemo } from "./hud.js";
@@ -139,6 +140,7 @@ pop.onclick = () => { const close = kit.popover(pop, el("div", { className: "k-s
 $("sections").append(section("Filter panel (kit.filter)", filterDemo()));
 $("sections").append(section("App shell: navbar + sidebar", row("Collapsible sidebar|kit.sidebar · k-sidebar-end · k-navbar", el("span", { className: "g-name", textContent: "The menu icon folds the start sidebar to a rail; the sidebar icon in the bar folds the end one" })), shellDemo(),
   row("Full-page app|k-shell-page · k-sidebar-flush · k-sidenav-group", el("a", { className: "k-btn", id: "demo-full-page", href: "gallery-app.html", textContent: "Open the full page" }))));
+$("sections").append(section("Document tabs", row("Tab bar|kit.tabbar · k-tabbar · k-tabbar-v", el("span", { className: "g-name", textContent: "Drag a tab along a bar or onto the other; arrows, Enter, Delete, Shift+F10 and Mod+Shift+arrow work on a focused tab" })), tabbarDemo()));
 $("sections").append(section("Overlays",
   row("Dialog popup (modal)|kit.dialog", btn("", null, "Dialog", { id: "demo-dialog", onclick: async () => { const v = await kit.dialog({ title: "Export", body: "Choose a format.", buttons: [{ label: "Cancel", value: null }, { label: "CSV", value: "csv" }, { label: "Excel", value: "xlsx", variants: "primary" }] }); if (v) kit.toast("Export " + v, "success"); } })),
   row("Confirm popup|kit.confirm", btn("danger outline", "trash", "Confirm delete", { onclick: async () => kit.toast((await kit.confirm("Delete 3 items?", { ok: "Delete", danger: true })) ? "Deleted" : "Kept", "warn") })),

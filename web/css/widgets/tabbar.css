@@ -1,0 +1,33 @@
+/* tabbar.css — kit.tabbar: document tabs as a top strip (.k-tabbar) or a vertical rail (.k-tabbar-v).
+   Pinned tabs, badge, dirty dot, close button; while a tab is dragged the bars of its group open as drop zones. */
+.k-tabbar { --k-tabbar-h: var(--k-h); --k-tabbar-tab-min: 5.75rem; --k-tabbar-tab-max: 12.5rem;
+  display: flex; align-items: stretch; gap: var(--k-s-0); min-width: 0; overflow-x: auto; overflow-y: hidden; overscroll-behavior: contain; scrollbar-width: none }
+.k-tabbar::-webkit-scrollbar { display: none }
+.k-tabbar-v { flex-direction: column; overflow-x: hidden; overflow-y: auto; scrollbar-width: thin }
+
+.k-tabbar-tab, .k-tabbar-ghost { position: relative; flex: none; display: flex; align-items: center; gap: var(--k-s-1); min-width: var(--k-tabbar-tab-min); max-width: var(--k-tabbar-tab-max);
+  height: var(--k-tabbar-h); padding: 0 var(--k-s-3); border: var(--k-bw) solid transparent; border-radius: var(--k-r-sm) var(--k-r-sm) 0 0;
+  color: var(--k-muted); font-size: var(--k-fs-sm); font-weight: 550; white-space: nowrap; cursor: pointer; user-select: none; -webkit-user-select: none; touch-action: none;
+  transition: color var(--k-fx-speed) var(--k-ease-ctl), background var(--k-fx-speed) var(--k-ease-ctl) }
+.k-tabbar-v > .k-tabbar-tab { min-width: 0; max-width: none; border-radius: var(--k-r-sm) }
+.k-tabbar-tab:hover { color: var(--k-ink); background: var(--k-soft) }
+.k-tabbar-tab[aria-selected="true"] { color: var(--k-accent-text); background: var(--k-surface); border-color: var(--k-border); font-weight: 600 }
+.k-tabbar:not(.k-tabbar-v) > .k-tabbar-tab[aria-selected="true"] { border-bottom-color: var(--k-surface) }
+.k-tabbar-tab:focus-visible { outline: var(--k-focus-w) solid var(--k-focus-color); outline-offset: -2px }
+.k-tabbar-tab[data-pinned] { min-width: 0 }
+.k-tabbar-tab .k-icon { flex: none }
+.k-tabbar-label { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis }
+.k-tabbar-tab[aria-label] > .k-tabbar-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+.k-tabbar-badge { flex: none; min-width: 1.125rem; padding: 0 var(--k-s-1); border-radius: var(--k-r-pill); background: var(--k-soft); color: var(--k-muted); font-size: var(--k-fs-xs); text-align: center; line-height: 1.5 }
+.k-tabbar-tab[data-dirty] > .k-tabbar-label::after { content: " \2022"; color: var(--k-accent) }
+.k-tabbar-x { flex: none; display: grid; place-items: center; width: 1.125rem; height: 1.125rem; margin-inline-end: calc(-1 * var(--k-s-1)); padding: 0; border: 0; border-radius: var(--k-r-pill); background: none; color: inherit; opacity: .55; cursor: pointer }
+.k-tabbar-x .k-icon { --k-icon-size: .75rem }
+.k-tabbar-x:hover { opacity: 1; background: var(--k-soft) }
+
+/* drag (drag.js): the source stays ghosted, a dashed slot marks the landing place, a copy follows the pointer */
+.k-tabbar-tab[data-dragging] { opacity: .35 }
+.k-tabbar-slot { flex: none; height: var(--k-tabbar-h); border: var(--k-bw) dashed var(--k-accent); border-radius: var(--k-r-sm); background: var(--k-soft) }
+.k-tabbar-ghost { position: fixed; left: 0; top: 0; z-index: 1000; pointer-events: none; opacity: .9; color: var(--k-ink); background: var(--k-surface); border-color: var(--k-border); box-shadow: var(--k-shadow-pop) }
+.k-tabbar[data-drop-ready] { min-width: var(--k-tabbar-h); min-height: var(--k-tabbar-h); outline: var(--k-bw) dashed var(--k-border); outline-offset: -1px }
+.k-tabbar[data-drop] { outline-color: var(--k-accent); background: var(--k-soft) }
+:root[data-k-tabdrag], :root[data-k-tabdrag] * { cursor: grabbing !important }

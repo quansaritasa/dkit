@@ -27,7 +27,7 @@ go run ./cmd/web        # then open the address it prints
 | Area | What you get |
 |---|---|
 | Controls | Buttons, inputs, menus, tabs, tables and virtual tables, trees, steps, timeline, calendar, date and range pickers, command palette, shortcuts, dropzone, folder picker, decision tree |
-| Surfaces | Dialogs (movable, maximizable), drawers, popovers, toasts, collapsible sidebar with icon rail |
+| Surfaces | Dialogs (movable, maximizable), drawers, popovers, toasts, collapsible sidebar with icon rail, document tab bar (strip or rail, drag between bars) |
 | Theming | Light and dark, plus presets: sage, mint, mist, lavender, blush, midnight, charcoal. Colours are CSS variables, so charts recolour without a redraw. Skins reshape every control: `data-skin="geo"` gives a wireframe hologram look |
 | Charts | Line, area, bar, donut, pie and more as SVG, with draw-in animation (off under reduced motion) |
 | Hosts | One transport contract (`kit.call`, `kit.on`) for Go, Electron and Tauri; the page never changes between them |

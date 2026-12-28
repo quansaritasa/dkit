@@ -10,6 +10,7 @@
 // calendar: calendar (month grid, optional range), datepicker, daterange (select-style trigger + popover calendar); all take min / max / disabled; ISO "YYYY-MM-DD" values
 // window:   win (floating window: centered, movable, resizable, maximize, close), settings (search box + nav + pane + user button), settingsGroup, settingsRow
 // vtable:   vtable (virtualized table, 100k+ rows)
+// tabbar:   tabbar (document tabs: top strip or vertical rail, pinned tabs, keys, drag between bars of a group)
 // sidebar:  sidebar (collapsible left nav: .k-sidebar, [data-k-sidebar-toggle], [data-collapsed] icon rail)
 // split:    split(root, collapsed?), splitRestore(root) (.k-split two panes: optional .k-split-grip drag/fold, data-side="end", data-rail, [data-k-split-toggle], data-k-split-key saves width + fold)
 // tiles:    tiles(el, { layout, minSize, onChange }) -> { split, close, setLayout, layout, pane, destroy } (tiling panes from nested row/col splits, draggable grips; layout is JSON)
@@ -64,6 +65,7 @@ export * from "./js/widgets/window.js";
 export * from "./js/widgets/vtable/index.js";
 export * from "./js/widgets/sidebar.js";
 export * from "./js/widgets/split.js";
+export * from "./js/widgets/tabbar/index.js";
 export { tiles } from "./js/widgets/tiles/index.js";
 export * from "./js/widgets/tree/index.js";
 export * from "./js/widgets/tree/fileglyph.js";

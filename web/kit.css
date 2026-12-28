@@ -19,6 +19,7 @@
 @import url("css/widgets/calendar.css") layer(dkit.kit);
 @import url("css/filter.css") layer(dkit.kit);
 @import url("css/widgets/window.css") layer(dkit.kit);
+@import url("css/widgets/tabbar.css") layer(dkit.kit);
 @import url("css/widgets/chart.css") layer(dkit.kit);
 @import url("css/color.css");
 @import url("css/md.css");
