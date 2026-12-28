@@ -21,11 +21,12 @@ class SkinSoft(Server):
         finally:
             page.close()
 
-    def test_tasks_and_flat_button_take_panel_shadow(self):
+    def test_tasks_take_panel_shadow_and_flat_button_none(self):
         card, tasks, flat = self.shadows("soft")
         self.assertNotIn(card, ("", "none"))
         self.assertEqual(tasks, card, ".k-tasks shadow differs from .k-card")
-        self.assertTrue(flat.startswith(card), f"flat button shadow {flat!r} does not open with the panel shadow {card!r}")
+        # flat buttons: no frame and no shadow, as in classic (every layer is transparent)
+        self.assertNotRegex(flat, r"rgba?\((?!0, 0, 0, 0\))|color\(", f"flat button shadow {flat!r} is visible")
 
     def test_classic_keeps_its_look(self):
         card, tasks, flat = self.shadows("classic")

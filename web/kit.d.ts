@@ -41,7 +41,7 @@ export function busy<T>(button: HTMLElement, promise: Promise<T>): Promise<T>;
 export function copyBtn(label: string, getText: string | (() => string), props?: ElProps): HTMLButtonElement;
 
 // ---------- Words ----------
-export type TextKey = "ok" | "cancel" | "close" | "done" | "open" | "previous" | "next" | "remove" | "maximize" | "restore" | "copied" | "copyFailed" | "switchTheme" | "search" | "searchName" | "noMatch" | "select" | "clearAll" | "more" | "pages" | "rating" | "stars" | "pickDate" | "pickRange" | "today" | "shortcuts" | "showShortcuts" | "general" | "thenKey" | "command" | "openPalette" | "recent" | "typing" | "resizeDrawer" | "settings" | "searchSettings" | "resizeColumn" | "selectRow" | "selectAllRows" | "table" | "series" | "value" | "total" | "chart" | "trend" | "noTrend" | "when" | "then" | "toggleBranches" | "addBelow" | "addBranch" | "removeBranch" | "fileType" | "fileSize" | "fileCount" | "fileCountOne";
+export type TextKey = "ok" | "cancel" | "close" | "done" | "open" | "previous" | "next" | "remove" | "maximize" | "restore" | "copied" | "copyFailed" | "switchTheme" | "search" | "searchName" | "noMatch" | "select" | "clearAll" | "more" | "pages" | "rating" | "stars" | "pickDate" | "pickRange" | "today" | "shortcuts" | "showShortcuts" | "general" | "thenKey" | "command" | "openPalette" | "recent" | "typing" | "resizeDrawer" | "settings" | "searchSettings" | "resizeColumn" | "resizePane" | "selectRow" | "selectAllRows" | "table" | "series" | "value" | "total" | "chart" | "trend" | "noTrend" | "when" | "then" | "toggleBranches" | "addBelow" | "addBranch" | "removeBranch" | "fileType" | "fileSize" | "fileCount" | "fileCountOne";
 /** Reword or translate what the controls show and read out; call it before building them. Returns every word. */
 export function text(words?: Partial<Record<TextKey, string>>): Record<TextKey, string>;
 
@@ -109,7 +109,7 @@ export function confirm(message: string, opts?: { title?: string; ok?: string; c
 export type ToastPosition = "top-left" | "top-center" | "top-right" | "bottom-left" | "bottom-center" | "bottom-right";
 export interface ToastFn {
   (msg: string, intent?: string, ms?: number): HTMLDivElement;
-  config(opts?: { position?: ToastPosition; ms?: number }): { position: ToastPosition; ms: number };
+  config(opts?: { position?: ToastPosition; ms?: number; max?: number }): { position: ToastPosition; ms: number; max: number };
 }
 export const toast: ToastFn;
 
@@ -301,6 +301,34 @@ export function sidebar(root: Element, collapsed?: boolean): boolean;
 export function split(root: Element, collapsed?: boolean): boolean;
 /** Put back the width and fold saved under the .k-split's data-k-split-key. */
 export function splitRestore(root: Element): void;
+/** A pane in a tiles layout. */
+export interface TileLeaf { id: string }
+/** Panes side by side (dir "row") or stacked ("col"); sizes are fractions that sum to 1 (omit for equal). */
+export interface TileNode { dir: "row" | "col"; sizes?: number[]; children: TileLayout[] }
+export type TileLayout = TileLeaf | TileNode;
+export interface TilesOptions {
+  /** The starting layout. Default: one pane, { id: "main" }. */
+  layout?: TileLayout;
+  /** Least size of a pane in rem when resizing with a grip. Default 6. */
+  minSize?: number;
+  /** Called with the layout after split, close or a grip resize. */
+  onChange?: (layout: TileLayout) => void;
+}
+export interface Tiles {
+  /** Split pane `id` and put the new pane `newId` right of or below it. False when refused (unknown id, duplicate newId). */
+  split(id: string, side: "right" | "down", newId: string): boolean;
+  /** Remove pane `id`; its siblings fill the gap. False when refused (unknown id, the only pane). */
+  close(id: string): boolean;
+  /** Replace the layout. Throws on an invalid tree. Fires nothing. */
+  setLayout(layout: TileLayout): void;
+  /** A JSON-serialisable copy of the layout. */
+  layout(): TileLayout;
+  /** The empty host element of pane `id`, or null. */
+  pane(id: string): Element | null;
+  destroy(): void;
+}
+/** Turn `el` into a tiling layout of panes with draggable grips. Fires a bubbling "change" on `el`, detail = layout. */
+export function tiles(el: Element, opts?: TilesOptions): Tiles;
 
 export interface TreeNode {
   id: string;
@@ -369,6 +397,9 @@ export interface ChartSpec {
 }
 export function chart(target: string | Element, spec: ChartSpec): { el: Element; update(next: Partial<ChartSpec>): void; destroy(): void };
 export function sparkline(data: (number | null | undefined)[], opts?: { slot?: number; width?: number; height?: number; area?: boolean }): SVGSVGElement;
+export function skeleton(target: string | Element, opts?: { variant?: "block" | "lines"; width?: number | string; height?: number | string; radius?: number | string; count?: number; lineHeight?: number | string; gap?: number | string; busy?: boolean }): { el: Element; destroy(): void };
+export function emptyState(target: string | Element, opts?: { icon?: string; symbol?: string; title?: string; detail?: string; action?: { label: string; icon?: string; variant?: string; onClick?: (e: MouseEvent) => void } }): { el: Element; destroy(): void };
+export function odometer(target: string | Element, opts?: { value?: number; columns?: number; ms?: number }): { el: Element; readonly current: number; set(value: number): void; setColumns(columns: number): void; destroy(): void };
 
 export interface PaletteItem {
   id?: string;
@@ -404,3 +435,5 @@ export function replyChart(block: ReplyBlock, onChoice?: (value: string) => void
 export function reply(blocks: ReplyBlock[], opts?: { key?: string; onChoice?: (value: string) => void }): HTMLDivElement;
 
 export function hudFrame(panel: Element): { destroy(): void };
+
+export function meter(target: string | Element, opts?: { value?: number; min?: number; max?: number; warn?: number; danger?: number; low?: number; high?: number; optimum?: number }): "success" | "warn" | "danger" | null;

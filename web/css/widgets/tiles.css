@@ -1,0 +1,17 @@
+/* tiles.css — kit.tiles: nested row/col splits of empty panes the app fills. Sizes come from --k-tiles-size (a fraction) as flex-grow. */
+.k-tiles, .k-tiles-node { display: flex; min-width: 0; min-height: 0 }
+.k-tiles { position: relative }
+.k-tiles-node { flex: var(--k-tiles-size, 1) 1 0 }
+.k-tiles-node[data-dir="row"] { flex-direction: row }
+.k-tiles-node[data-dir="col"] { flex-direction: column }
+.k-tiles-pane { flex: var(--k-tiles-size, 1) 1 0; min-width: 0; min-height: 0; overflow: auto }
+.k-tiles-grip { flex: none; position: relative; z-index: 1; touch-action: none; outline: none; background: transparent }
+.k-tiles-node[data-dir="row"] > .k-tiles-grip { inline-size: var(--k-s-2); cursor: col-resize; margin-inline: calc(var(--k-s-1) * -1) }
+.k-tiles-node[data-dir="col"] > .k-tiles-grip { block-size: var(--k-s-2); cursor: row-resize; margin-block: calc(var(--k-s-1) * -1) }
+.k-tiles-grip::after { content: ""; position: absolute; border-radius: 1px; background: var(--k-border); transition: background var(--k-fast) }
+.k-tiles-node[data-dir="row"] > .k-tiles-grip::after { inset-block: 0; inset-inline-start: calc(50% - 0.5px); inline-size: 1px }
+.k-tiles-node[data-dir="col"] > .k-tiles-grip::after { inset-inline: 0; inset-block-start: calc(50% - 0.5px); block-size: 1px }
+.k-tiles-grip:hover::after, .k-tiles-grip:focus-visible::after, .k-tiles[data-resizing] .k-tiles-grip[data-active]::after { background: var(--k-accent) }
+.k-tiles-node[data-dir="row"] > .k-tiles-grip:is(:hover, :focus-visible, [data-active])::after { inline-size: 2px; inset-inline-start: calc(50% - 1px) }
+.k-tiles-node[data-dir="col"] > .k-tiles-grip:is(:hover, :focus-visible, [data-active])::after { block-size: 2px; inset-block-start: calc(50% - 1px) }
+.k-tiles[data-resizing] { user-select: none }

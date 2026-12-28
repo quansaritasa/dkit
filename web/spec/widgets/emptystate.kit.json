@@ -1,0 +1,46 @@
+{
+  "format": 1,
+  "control": "emptystate",
+  "api": "kit.emptyState",
+  "level": "core",
+  "source": "builder",
+  "about": "A centred 'nothing here' block: a symbol, a title, a detail line and an optional action button. It fills its container and centres its content; colours and sizes come from tokens.",
+  "functions": [
+    {"name": "emptyState", "ts": "export function emptyState(target: string | Element, opts?: { icon?: string; symbol?: string; title?: string; detail?: string; action?: { label: string; icon?: string; variant?: string; onClick?: (e: MouseEvent) => void } }): { el: Element; destroy(): void };", "args": [{"name": "target", "type": {"union": ["string", "element"]}}, {"name": "opts", "type": {"object": {"icon": {"type": "string", "optional": true}, "symbol": {"type": "string", "optional": true}, "title": {"type": "string", "optional": true}, "detail": {"type": "string", "optional": true}, "action": {"type": {"object": {"label": {"type": "string"}, "icon": {"type": "string", "optional": true}, "variant": {"type": "string", "optional": true}, "onClick": {"type": {"function": {"args": [{"name": "e", "type": "event"}], "returns": "none"}}, "optional": true}}}, "optional": true}}}, "optional": true}], "returns": {"object": {"el": {"type": "element"}, "destroy": {"type": {"function": {"args": [], "returns": "none"}}}}}, "doc": "appends the empty state to target"}
+  ],
+  "uses": ["btn"],
+  "anatomy": [
+    {"part": "k-empty-state", "required": true},
+    {"part": "k-empty-state-symbol", "in": "k-empty-state", "doc": "aria-hidden icon or text symbol"},
+    {"part": "k-empty-state-title", "in": "k-empty-state"},
+    {"part": "k-empty-state-detail", "in": "k-empty-state"},
+    {"part": "k-empty-state-action", "in": "k-empty-state", "doc": "a k-btn"}
+  ],
+  "props": {
+    "icon": {"type": "string", "doc": "icon name for the symbol; wins over symbol"},
+    "symbol": {"type": "string", "doc": "text symbol, such as an emoji"},
+    "title": {"type": "string", "doc": "bold heading"},
+    "detail": {"type": "string", "doc": "one explanatory line under the title"},
+    "action": {"type": {"object": {"label": {"type": "string"}, "icon": {"type": "string", "optional": true}, "variant": {"type": "string", "optional": true}, "onClick": {"type": {"function": {"args": [{"name": "e", "type": "event"}], "returns": "none"}}, "optional": true}}}, "doc": "{ label, icon, variant (default primary), onClick }; no label, no button"}
+  },
+  "methods": {
+    "destroy": {"args": [], "returns": "none", "doc": "remove it"}
+  },
+  "tokens": {
+    "--k-empty-ink": {"doc": "detail colour, default --k-muted"},
+    "--k-empty-symbol": {"doc": "symbol size, default 2.5rem"},
+    "--k-empty-symbol-ink": {"doc": "symbol colour, default --k-muted"},
+    "--k-empty-detail-w": {"doc": "widest the detail line grows, default 36ch"}
+  },
+  "examples": [
+    {"title": "Icon, title, detail", "js": "kit.emptyState(box, { icon: 'search', title: 'No results', detail: 'Try a different search term.' })"},
+    {"title": "With action", "js": "kit.emptyState(box, { symbol: '📭', title: 'Inbox zero', action: { label: 'Compose', onClick() {} } })"}
+  ],
+  "checks": [
+    {"title": "parts render", "js": "kit.emptyState(box, { icon: 'search', title: 'T', detail: 'D', action: { label: 'Go' } })", "expect": {".k-empty-state-title": 1, ".k-empty-state-detail": 1, ".k-empty-state-symbol@aria-hidden": "true", ".k-empty-state-action": 1}},
+    {"title": "text symbol", "js": "kit.emptyState(box, { symbol: 'X', title: 'T' })", "expect": {".k-empty-state-symbol": 1, ".k-empty-state-symbol .k-icon": 0}},
+    {"title": "no action, no button", "js": "kit.emptyState(box, { title: 'T' })", "expect": {".k-btn": 0}},
+    {"title": "destroy removes it", "js": "kit.emptyState(box, { title: 'T' }).destroy()", "expect": {".k-empty-state": 0}}
+  ],
+  "testedBy": ["tests/widgets/emptystate_test.py"]
+}

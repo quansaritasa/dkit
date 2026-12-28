@@ -5,6 +5,9 @@ import { tabbarDemo } from "./tabbar.js";
 import { filterDemo } from "./filter.js";
 import { themePicker } from "./theme.js";
 import { hudDemo } from "./hud.js";
+import { odometerDemo } from "./odometer.js";
+import { skeletonDemo } from "./skeleton.js";
+import { emptyStateDemo } from "./emptystate.js";
 import { layoutDemo } from "./forms/layout.js";
 import { customPanel } from "./custom.js";
 import { composerDemos, popupDemos } from "./popups.js";
@@ -69,7 +72,8 @@ $("sections").append(section("Buttons",
 $("sections").append(section("Effects (k-fx-*)",
   el("p", { className: "k-muted k-small", textContent: "Effects only set --k-fx-* tokens, so they combine. A theme sets defaults the same way: [data-theme=x] .k-btn { --k-fx-ripple: 1 }." }),
   row("Default effect|k-btn", btn("primary", null, "Press me")),
-  row("Toast position|kit.toast.config", ...["top-left", "top-center", "top-right", "bottom-left", "bottom-center", "bottom-right"].map((p) => btn("outline sm", null, p, { onclick: () => { kit.toast.config({ position: p }); kit.toast(p, "info", 2000); } }))),
+  row("Toast position, stack limit|kit.toast.config({ position, max })", ...["top-left", "top-center", "top-right", "bottom-left", "bottom-center", "bottom-right"].map((p) => btn("outline sm", null, p, { onclick: () => { kit.toast.config({ position: p }); kit.toast(p, "info", 2000); } })),
+    ...[2, 5].map((n) => btn("outline sm", null, "max " + n + " x7", { onclick: () => { kit.toast.config({ max: n }); for (let i = 1; i <= 7; i++) kit.toast("Toast " + i, "info", 6000); } }))),
   row("Lift effect|k-fx-lift", btn("primary k-fx-lift", null, "Lift"), el("div", { className: "k-card k-pad k-fx-lift", textContent: "Card lift" })),
   row("List item hover|k-item · k-item-raise · k-item-slide · k-item-raise-left", ...[["", "Colour only (default)"], ["k-item-raise", "Raise"], ["k-item-slide", "Slide right"], ["k-item-raise-left", "Raise + left"]].map(([c, t]) => el("button", { className: ("k-item " + c).trim(), style: "width:12rem", textContent: t }))),
   row("Press effect|k-fx-press", btn("k-fx-press", null, "Deep press")),
@@ -180,6 +184,9 @@ kit.chart("#c-donut", { type: "donut", series: [{ name: "Done", value: 64 }, { n
 kit.chart("#c-pie", { type: "pie", series: [{ name: "Desktop", value: 58 }, { name: "Web", value: 31 }, { name: "Mobile", value: 11 }], format: (v) => v + "%" });
 const rnd = (n, s) => Array.from({ length: n }, (_, i) => ({ x: +(i * 1.7 + Math.sin(i * s) * 3).toFixed(1), y: +(i * 2.1 + Math.cos(i * s) * 6 + 10).toFixed(1) }));
 kit.chart("#c-scatter", { type: "scatter", series: [{ name: "Team A", data: rnd(18, 1.3) }, { name: "Team B", data: rnd(18, 2.1).map((p) => ({ x: p.x + 2, y: p.y * 0.8 })) }], xLabel: "Hours", yLabel: "Tasks" });
+$("sections").append(odometerDemo());
+$("sections").append(skeletonDemo());
+$("sections").append(emptyStateDemo());
 $("sections").append(hudDemo());
 await import("./data.js"); // appended last, after the sections above
 await import("./toc.js"); // the left nav lists every section, so it runs once they are all in

@@ -46,7 +46,8 @@
 .k-fx-spin { animation: k-spin 1s linear infinite }
 .k-fx-shake { animation: k-shake .4s ease-in-out }
 .k-enter { animation: k-in var(--k-med) var(--k-ease) }
-.k-skeleton { background: linear-gradient(90deg, var(--k-soft), var(--k-line), var(--k-soft)); background-size: 200% 100%; animation: k-shimmer 1.2s linear infinite; border-radius: var(--k-r-sm); min-height: .75rem }
+.k-skeleton { width: var(--k-skel-w, auto); height: var(--k-skel-h, auto); background: linear-gradient(90deg, var(--k-skel-bg, var(--k-soft)), var(--k-skel-hi, var(--k-line)), var(--k-skel-bg, var(--k-soft))); background-size: 200% 100%; animation: k-shimmer 1.2s linear infinite; border-radius: var(--k-skel-r, var(--k-r-sm)); min-height: .75rem }
+@media (prefers-reduced-motion: reduce) { .k-skeleton { animation: none; background: var(--k-skel-bg, var(--k-line)) } }
 
 /* Ripple element added by kit.js (clipped inside its own inset box so [data-tip] on the button is never clipped) */
 .k-ripple-clip { position: absolute; inset: 0; border-radius: inherit; overflow: hidden; pointer-events: none }

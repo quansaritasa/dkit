@@ -139,7 +139,8 @@ class AuditFixes(KitPage):
           const bs = getComputedStyle(b);
           const cs = getComputedStyle(cur);
           const geoC = getComputedStyle(sp).getPropertyValue('--k-c').trim();
-          return [bs.color !== 'rgb(18, 22, 32)', cs.color !== 'rgb(11, 17, 32)', geoC !== ''];
+          /* geo intent buttons keep the classic solid look: text must differ from its own fill, not from one fixed colour */
+          return [bs.color !== bs.backgroundColor, cs.color !== 'rgb(11, 17, 32)', geoC !== ''];
         }""")
         self.assertEqual(res, [True, True, True])
 

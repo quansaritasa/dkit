@@ -4,16 +4,16 @@
   "api": "kit.settings",
   "level": "core",
   "source": "builder",
-  "about": "Settings window: a search box over all settings, a list of sections, and the open section. Rows put text left and the control right.",
+  "about": "Settings window: a search box over all settings, a list of sections, and the open section. Groups are k-group fieldsets; rows are k-fields with the label and hint left and the control right.",
   "functions": [
     {"name": "settings", "ts": "export function settings(opts?: { title?: string; sections?: SettingsSection[]; user?: { name: string; email?: string; src?: string; section?: string }; active?: string; onUser?: (e: MouseEvent) => void; modal?: boolean; onClose?: () => void; focusInput?: boolean }): WinHandle & { show(id: string): void };", "args": [{"name": "opts", "type": {"object": {"title": {"type": "string", "optional": true}, "sections": {"type": {"list": {"ref": "SettingsSection"}}, "optional": true}, "user": {"type": {"object": {"name": {"type": "string"}, "email": {"type": "string", "optional": true}, "src": {"type": "string", "optional": true}, "section": {"type": "string", "optional": true}}}, "optional": true}, "active": {"type": "string", "optional": true}, "onUser": {"type": {"function": {"args": [{"name": "e", "type": "event"}], "returns": "none"}}, "optional": true}, "modal": {"type": "boolean", "optional": true}, "onClose": {"type": {"function": {"args": [], "returns": "none"}}, "optional": true}, "focusInput": {"type": "boolean", "optional": true}}}, "optional": true}], "returns": {"all": [{"ref": "WinHandle"}, {"object": {"show": {"type": {"function": {"args": [{"name": "id", "type": "string"}], "returns": "none"}}}}}]}, "doc": "opens the window; returns the kit.win handle plus show(id)"},
-    {"name": "settingsGroup", "ts": "export function settingsGroup(title: string, ...rows: Child[]): HTMLElement;", "args": [{"name": "title", "type": "string"}, {"name": "rows", "type": {"list": "content"}, "rest": true}], "returns": "element", "doc": "a titled card of rows"},
-    {"name": "settingsRow", "ts": "export function settingsRow(title: string, desc?: string | null, control?: Child): HTMLDivElement;", "args": [{"name": "title", "type": "string"}, {"name": "desc", "type": {"union": ["string", "null"]}, "optional": true}, {"name": "control", "type": "content", "optional": true}], "returns": "element", "doc": "title, description, control"}
+    {"name": "settingsGroup", "ts": "export function settingsGroup(title: string, ...rows: Child[]): HTMLElement;", "args": [{"name": "title", "type": "string"}, {"name": "rows", "type": {"list": "content"}, "rest": true}], "returns": "element", "doc": "a k-group fieldset of rows, titled by its legend"},
+    {"name": "settingsRow", "ts": "export function settingsRow(title: string, desc?: string | null, control?: Child): HTMLDivElement;", "args": [{"name": "title", "type": "string"}, {"name": "desc", "type": {"union": ["string", "null"]}, "optional": true}, {"name": "control", "type": "content", "optional": true}], "returns": "element", "doc": "a k-field row: label, hint, control"}
   ],
   "types": [
     {"name": "SettingsSection", "ts": "export interface SettingsSection {\n  id: string;\n  label: string;\n  group?: string;\n  title?: string;\n  desc?: string;\n  render?: () => Child;\n  destroy?: () => void;\n}", "type": {"object": {"id": {"type": "string"}, "label": {"type": "string"}, "group": {"type": "string", "optional": true}, "title": {"type": "string", "optional": true}, "desc": {"type": "string", "optional": true}, "render": {"type": {"function": {"args": [], "returns": "content"}}, "optional": true}, "destroy": {"type": {"function": {"args": [], "returns": "none"}}, "optional": true}}}}
   ],
-  "uses": ["win", "sidenav", "card", "btn", "input", "avatar"],
+  "uses": ["win", "sidenav", "group", "field", "btn", "input", "avatar"],
   "anatomy": [
     {"part": "k-win-set", "with": ["k-win-body"], "required": true},
     {"part": "k-win-search", "in": "k-win-set", "order": 1, "required": true},
@@ -27,14 +27,14 @@
     {"part": "k-win-user-name", "in": "k-win-user-text"},
     {"part": "k-win-user-sub", "in": "k-win-user-text", "when": "email"},
     {"part": "k-win-pane", "in": "k-win-set-main", "order": 2, "required": true},
-    {"part": "k-set-group", "in": "k-win-pane", "many": true},
-    {"part": "k-set-card", "with": ["k-card"], "in": "k-set-group"},
-    {"part": "k-set-row", "in": "k-set-card", "many": true},
-    {"part": "k-set-text", "in": "k-set-row", "required": true},
-    {"part": "k-set-title", "in": "k-set-text", "required": true},
-    {"part": "k-set-desc", "in": "k-set-text", "when": "desc"},
+    {"part": "k-set-group", "with": ["k-group"], "in": "k-win-pane", "many": true, "doc": "a fieldset; its legend is the group title"},
+    {"part": "k-set-row", "with": ["k-field"], "in": "k-set-group", "many": true},
+    {"part": "k-set-title", "with": ["k-field-label"], "in": "k-set-row", "required": true, "doc": "a label for the control when the control is an input, select or textarea"},
+    {"part": "k-set-desc", "with": ["k-field-hint"], "in": "k-set-row", "when": "desc"},
     {"part": "k-set-control", "in": "k-set-row", "when": "control"},
-    {"part": "k-set-line", "in": "k-set-card", "many": true, "doc": "one-line row the app writes itself"},
+    {"part": "k-set-card", "with": ["k-card"], "in": "k-set-group", "doc": "older hand-written markup: a card of rows under a k-h3"},
+    {"part": "k-set-text", "in": "k-set-row", "doc": "older hand-written markup: wraps k-set-title and k-set-desc"},
+    {"part": "k-set-line", "in": "k-set-group", "many": true, "doc": "one-line row the app writes itself"},
     {"part": "k-set-hit", "in": "k-win-pane", "many": true, "when": "searching"},
     {"part": "k-set-hit-head", "in": "k-set-hit", "when": "searching"},
     {"part": "k-set-none", "in": "k-win-pane", "when": "searching"}
@@ -72,5 +72,8 @@
     {"title": "show opens a section, toggleMax fills the screen", "js": "((w) => { w.show(\"b\"); w.toggleMax(); })(kit.settings({ sections: [{ id: \"a\", label: \"A\" }, { id: \"b\", label: \"B\" }] }))", "expect": {".k-win-pane .k-h2@.textContent": "B", ".k-win[data-max]": 1}},
     {"title": "close", "js": "kit.settings({ sections: [{ id: \"a\", label: \"A\" }, { id: \"b\", label: \"B\" }] }).close()", "expect": {".k-win": 0}}
   ],
-  "testedBy": ["tests/widgets/dialogs/settingssearch_test.py"]
+  "testedBy": ["tests/widgets/dialogs/settingssearch_test.py", "tests/widgets/dialogs/settingsrows_test.py"],
+  "gaps": [
+    "k-set-card and k-set-text are the older hand-written markup; the helpers no longer emit them, settingsrows_test covers them"
+  ]
 }

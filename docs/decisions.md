@@ -5,6 +5,10 @@ dkit follows its own `north-star.md` (from 2026-12-25), **Deciding alone** rules
 
 | Date | Decision | Reason | Rule |
 |---|---|---|---|
+| 2026-12-28 | `kit.tiles` sizes are fractions that sum to 1; `split` in the parent's own direction flattens into it instead of nesting, halving the old size | JSON the app saves stays small and stable, and repeated splits do not build deep trees | 2, 3 |
+| 2026-12-28 | `kit.tiles` refuses to close the only pane (returns false); `minSize` (rem, default 6) clamps drag and keys and never refuses `split` | The control always has one pane to host content; a size limit is a resize rule, not a layout rule | 3 |
+| 2026-12-28 | `kit.tiles` has `pane(id)` and renders no pane bodies, titles or close buttons; there is no pane-count cap option | The app owns pane content and chrome and caps N by not calling `split`; one accessor keeps the control small | 2, 3 |
+| 2026-12-28 | `kit.tiles` draws its own grips and leaves `.k-split-grip` and `kit.split` unchanged | `kit.split` grips are document-level and fold-aware; sharing them would risk a pinned consumer | 3 |
 | 2026-12-27 | The forms demo keeps its open tab in `?tab=`, not the URL hash | The host passes its token in the hash (`#token=`); writing the hash could drop it before `transport.js` reads it | 2 |
 | 2026-12-27 | The page switcher and the skin and theme pickers sit on every demo page, the app demo too (its brand opens the switcher) | The owner asked for the switcher in the app demo and a way to change skin and theme on each demo page; one list in `pages.js`, one theme binding in `theme.js` | 1 |
 | 2026-12-27 | Gallery "Layout and forms" demo validates with the browser's own `checkValidity()` plus `aria-invalid`, in page code; no `kit.form` helper | Existing classes (`k-field`, `k-field-error`, `aria-invalid` styling) already cover forms; smaller API, a helper can come when two apps need the same code | 3 |

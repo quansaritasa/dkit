@@ -6,8 +6,8 @@
 /* buttons: pills that rise a little on hover and settle on press */
 [data-skin="soft"] .k-btn { border-radius: var(--k-r-pill); --k-btn-shadow: var(--k-shadow-xs); transition: transform var(--k-fx-speed) var(--k-ease-ctl), background var(--k-fx-speed) ease, box-shadow var(--k-fx-speed) ease }
 [data-skin="soft"] .k-btn:not(:is(.k-btn-primary, .k-btn-success, .k-btn-warn, .k-btn-danger, .k-btn-info, .k-btn-neutral, .k-btn-flat)) { background: var(--k-surface); --k-btn-shadow: var(--k-shadow-sm) }
-/* flat buttons keep their transparent fill but take the panel shadow: with no frame in soft, a flat button would otherwise vanish */
-[data-skin="soft"] .k-btn.k-btn-flat { --k-btn-shadow: var(--k-shadow-sm) }
+/* flat buttons: no frame and no shadow, as in classic */
+[data-skin="soft"] .k-btn.k-btn-flat { --k-btn-shadow: 0 0 0 0 transparent }
 [data-skin="soft"] .k-btn:hover:not(:disabled, [aria-disabled="true"]) { transform: translateY(-1px) }
 [data-skin="soft"] .k-btn:active:not(:disabled, [aria-disabled="true"]) { transform: translateY(0) scale(.97) }
 /* fields: filled, no frame; focus lifts the field to the surface with a soft ring */

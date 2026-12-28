@@ -14,7 +14,7 @@ const words = {
   // panels
   typing: "Typing", resizeDrawer: "Resize drawer", settings: "Settings", searchSettings: "Search settings",
   // data
-  resizeColumn: "Resize column", selectRow: "Select row", selectAllRows: "Select all rows",
+  resizeColumn: "Resize column", resizePane: "Resize pane", selectRow: "Select row", selectAllRows: "Select all rows",
   table: "Table", series: "Series", value: "Value", total: "Total", chart: "{type} chart", trend: "trend from {from} to {to}", noTrend: "empty trend",
   when: "When", then: "Then", toggleBranches: "Show or hide branches", addBelow: "Add branch below", addBranch: "Add branch", removeBranch: "Remove",
   // files

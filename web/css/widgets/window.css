@@ -35,12 +35,22 @@
   .k-win-nav { width: auto; max-height: 40%; border-right: 0; border-bottom: var(--k-bw) solid var(--k-border) }
 }
 
-/* Settings content: k-set-group (title + card) > k-set-row (text left, control right) */
+/* Settings content: k-group.k-set-group (legend + rows) > k-field.k-set-row (label + hint left, control right).
+   k-set-card / k-set-text are the older markup (card + text wrapper); still styled for apps that write it by hand. */
 .k-set-group { display: flex; flex-direction: column; gap: var(--k-s-2) }
+/* min-inline-size: a fieldset defaults to min-content, so a nowrap line or a long word would widen it past the pane */
+.k-group.k-set-group { padding: 0 var(--k-s-4) var(--k-s-1); gap: 0; min-inline-size: 0 }
+.k-group.k-set-group > :not(legend, .k-set-row, .k-set-line) { padding: var(--k-s-3) 0 }
+.k-group.k-set-group > :is(.k-set-row, .k-set-line) { padding-inline: 0 }
+.k-group.k-set-group > :not(legend, [hidden]) ~ :not(legend, [hidden]) { border-top: var(--k-bw) solid var(--k-border) }
 .k-set-card { box-shadow: none }
-.k-set-row { display: flex; align-items: center; gap: var(--k-s-4); padding: var(--k-s-3) var(--k-s-4) }
+.k-set-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--k-s-4); align-items: center; padding: var(--k-s-3) var(--k-s-4) }
+.k-set-row > :not(.k-set-control) { grid-column: 1 }
+.k-set-row > .k-set-control { grid-column: 2; grid-row: 1 / span 2 }
+.k-set-row.k-field > .k-field-label { margin-bottom: 0 }
+.k-set-row.k-field > .k-field-hint { margin-top: var(--k-s-0) }
 .k-set-row + .k-set-row { border-top: var(--k-bw) solid var(--k-border) }
-.k-set-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--k-s-0) }
+.k-set-text { display: flex; flex-direction: column; gap: var(--k-s-0) }
 .k-set-title { font-weight: 600; color: var(--k-ink) }
 .k-set-desc { font-size: var(--k-fs-md); color: var(--k-muted) }
 .k-set-control { flex: none }
@@ -54,7 +64,8 @@
 @media (max-width: 40em) {
   .k-win { min-width: 0 }
   .k-win-pane { padding: var(--k-s-4) var(--k-s-3) }
-  .k-set-row { flex-direction: column; align-items: stretch; gap: var(--k-s-2) }
+  .k-set-row { grid-template-columns: minmax(0, 1fr); align-items: stretch }
+  .k-set-row > .k-set-control { grid-column: 1; grid-row: auto; margin-top: var(--k-s-2) }
   .k-set-control { flex: initial; min-width: 0; max-width: 100% }
   .k-set-control > * { max-width: 100% }
   .k-set-control :is(.k-row, .k-seg) { flex-wrap: wrap }
