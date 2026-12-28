@@ -299,6 +299,7 @@ Copy the `[data-theme="dark"]` block in `css/tokens.css` and rename it, change t
 | `css/widgets/skeleton.css` | `kit.skeleton` lines variant: `k-skeleton-lines`, `--k-skel-lh`, `--k-skel-gap` |
 | `css/controls.css` | button (intents × styles × sizes × shapes, toggle, loading), swap, FAB, segmented, input / textarea / select / input group / icon input, checkbox, radio, switch, range, file, rating, field, group (`k-group`) |
 | `css/form.css` | stacked form (`k-form`: equal gap between rows, hints and errors drawn inside the gap; `--k-form-row-gap` retunes it, clamped so messages never touch the next row), horizontal form (`k-form-h`, `k-form-h-end`: labels in one column, controls aligned in the next, stacked below 40em), floating label (`k-float`, `k-float-label`; the control needs `placeholder=" "`), `k-field-error` keeps its line when hidden so rows never jump |
+| `js/controls/meter.js` | `kit.meter`: bar from value/min/max; fill switches to success/warn/danger from warn/danger or low/high/optimum |
 | `css/display.css` | card, doc, log, empty, badge, chip, status, dot, avatar (+group, presence), table, data grid (`k-vtable`), tree (`k-tree`) |
 | `css/widgets/dtree.css` | decision tree (`k-dtree`) |
 | `css/lists.css` | kbd, stat, list, item, timeline, accordion, fold, chat bubble (tip, typing, grow-in), markdown view |

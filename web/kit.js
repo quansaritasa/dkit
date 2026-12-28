@@ -47,6 +47,8 @@ export * from "./js/controls/popover.js";
 export * from "./js/controls/menu/picker.js";
 import "./js/controls/menu/select.js";
 export * from "./js/controls/filter.js";
+// meter: meter(el, { value, min, max, warn, danger | low, high, optimum }) -> level (sets --k-pct, switches k-meter-success|warn|danger; data-k-* attrs work too)
+export * from "./js/controls/meter.js";
 export * from "./js/controls/drawer.js";
 export { table } from "./js/controls/table.js";
 export * from "./js/controls/pagination.js";

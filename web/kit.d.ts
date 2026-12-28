@@ -366,3 +366,5 @@ export function replyChart(block: ReplyBlock, onChoice?: (value: string) => void
 export function reply(blocks: ReplyBlock[], opts?: { key?: string; onChoice?: (value: string) => void }): HTMLDivElement;
 
 export function hudFrame(panel: Element): { destroy(): void };
+
+export function meter(target: string | Element, opts?: { value?: number; min?: number; max?: number; warn?: number; danger?: number; low?: number; high?: number; optimum?: number }): "success" | "warn" | "danger" | null;
