@@ -148,6 +148,8 @@ export function tree(nodes, opts = {}) {
   root.pick = (ids) => { if (!opts.multi) return; S.picked = new Set((ids || []).filter((id) => meta.has(id))); P.render(true); }; // silent
   // reveal: open the ancestors and scroll the row into view; selection and focus stay where they are
   root.reveal = (id) => { const m = meta.get(id); if (!m) return false; let shut = false; for (let p = m.parent; p; p = p.parent) if (!open.has(p.n.id)) { open.add(p.n.id); shut = true; } if (shut) flatten(); P.reveal(m); return true; };
+  // setActive: move the keyboard's active row (ring and scroll) to a drawn row; picks, the selection and onActive stay as they are
+  root.setActive = (id) => { const m = shown(meta.get(id)); if (!m || m.n.id !== id) return false; S.go(m); return true; };
   root.expanded = () => [...open].filter((id) => meta.has(id));
   root.setExpanded = (ids) => { open.clear(); for (const id of ids || []) { const m = meta.get(id); if (m && isBranch(m.n)) m.n.lazy && !m.n.children ? later.push(m) : open.add(id); } flatten(); };
   root.setTiles = (on) => { if (g.tiles === !!on) return; g.tiles = !!on; root.toggleAttribute("data-tiles", g.tiles); g.width = 0; flatten(); P.measure(); };
