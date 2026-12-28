@@ -23,11 +23,24 @@
   "states": {
     "k-choice": {":has(:disabled)": {"doc": "its control is off: dimmed"}}
   },
+  "tokens": {
+    "--k-float-h": {"doc": "height of a floating-label control, default 3.25rem"},
+    "--k-float-lh": {"doc": "line height of the raised floating label, set by k-float"},
+    "--k-float-rest": {"doc": "top of the floating label at rest, set by k-float"},
+    "--k-float-shift": {"doc": "how far the floating label travels when it rises, set by k-float"},
+    "--k-form-gap": {"doc": "gap between the label and control columns of k-form-h"},
+    "--k-form-row-gap": {"doc": "gap between rows of k-form and k-form-h, default a message line plus --k-s-1 either side"},
+    "--k-form-rg": {"doc": "the row gap in use, derived from --k-form-row-gap; read it, do not set it"},
+    "--k-input-h": {"doc": "height of the control, set by k-float"},
+    "--k-msg-h": {"doc": "height of one hint or error line, derived from the small font size"},
+    "--k-msg-lh": {"doc": "line height of a hint or error line"}
+  },
   "examples": [
     {"title": "Field with a hint", "html": "<label class=\"k-field\"><span class=\"k-field-label\">Name <span class=\"k-req\">*</span></span><input class=\"k-input\"><span class=\"k-field-hint\">As on your ID</span></label>"},
     {"title": "Field with an error", "html": "<label class=\"k-field\"><span class=\"k-field-label\">Email</span><input class=\"k-input\" aria-invalid=\"true\" aria-describedby=\"e1\"><span class=\"k-field-error\" id=\"e1\">Enter a valid email</span></label>"},
     {"title": "Labelled choice", "html": "<div class=\"k-field\"><span class=\"k-field-label\">Updates</span><label class=\"k-choice\"><input type=\"checkbox\" class=\"k-check\"> Send me news</label><label class=\"k-choice\"><input type=\"checkbox\" class=\"k-check\" disabled> Later</label></div>"},
     {"title": "Horizontal form", "html": "<form class=\"k-form-h\"><label class=\"k-field\"><span class=\"k-field-label\">Email</span><input class=\"k-input\" placeholder=\"you@example.com\"></label><label class=\"k-field\"><span class=\"k-field-label\">Display name</span><input class=\"k-input\"><span class=\"k-field-hint\">Shown to others</span></label><label class=\"k-choice\"><input type=\"checkbox\" class=\"k-check\"> Remember me</label></form>"},
-    {"title": "Floating label", "html": "<div class=\"k-stack k-gap-3\"><label class=\"k-float\"><input class=\"k-input\" placeholder=\" \"><span class=\"k-float-label\">Email</span></label><label class=\"k-float\"><input class=\"k-input\" placeholder=\" \" value=\"Ada\"><span class=\"k-float-label\">Name</span></label></div>"}
+    {"title": "Floating label", "html": "<div class=\"k-field k-stack k-gap-3\"><label class=\"k-float\"><input class=\"k-input\" placeholder=\" \"><span class=\"k-float-label\">Email</span></label><label class=\"k-float\"><input class=\"k-input\" placeholder=\" \" value=\"Ada\"><span class=\"k-float-label\">Name</span></label></div>"},
+    {"title": "Stacked form", "html": "<form class=\"k-form\"><label class=\"k-field\"><span class=\"k-field-label\">Email</span><input class=\"k-input\"></label><label class=\"k-field\"><span class=\"k-field-label\">Name</span><input class=\"k-input\"><span class=\"k-field-hint\">Shown to others</span></label></form>"}
   ]
 }
