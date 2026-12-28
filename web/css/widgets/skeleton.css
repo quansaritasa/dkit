@@ -1,0 +1,4 @@
+/* skeleton.css — kit.skeleton lines variant. The block is the k-skeleton class in css/fx.css; colours come from tokens. */
+.k-skeleton-lines { display: flex; flex-direction: column; gap: var(--k-skel-gap, .5rem); width: var(--k-skel-w, 100%); }
+.k-skeleton-lines > .k-skeleton { width: 100%; height: var(--k-skel-lh, .9rem); }
+.k-skeleton-lines > .k-skeleton:last-child:not(:only-child) { width: 60%; }

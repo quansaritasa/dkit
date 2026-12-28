@@ -106,6 +106,15 @@
   </ul>
   <p class="k-small k-muted">Many rows, sorting or editing: use kit.table, or kit.vtable for 10k+ rows (see Data).</p>
 </template>
+<template id="skeleton-demo">
+  <h2 class="k-h2">Skeleton (kit.skeleton)</h2>
+  <p class="k-muted k-small">A loading placeholder: a block (width, height, radius) or lines (count, lineHeight, gap). It is aria-hidden and the container it fills carries aria-busy="true" until you call destroy(). The shimmer stops under reduced motion; colours come from --k-skel-bg and --k-skel-hi.</p>
+  <div class="k-row k-gap-4" style="align-items:flex-start;padding:1rem">
+    <div id="skel-avatar"></div>
+    <div id="skel-text" style="flex:1"></div>
+    <button type="button" class="k-btn" id="skel-toggle">Loaded</button>
+  </div>
+</template>
 <template id="odometer-demo">
   <h2 class="k-h2">Rolling number (kit.odometer)</h2>
   <p class="k-muted k-small">Each digit column springs to its new digit: up when the value rises, down when it falls. It snaps under reduced motion. Style it with --k-odo-size, --k-odo-ink and --k-odo-font.</p>

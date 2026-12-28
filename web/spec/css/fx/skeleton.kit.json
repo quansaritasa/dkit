@@ -1,13 +1,48 @@
 {
   "format": 1,
   "control": "skeleton",
+  "api": "kit.skeleton",
   "level": "core",
-  "source": "html",
-  "about": "A shimmering placeholder while content loads. Size it with width and height.",
-  "anatomy": [
-    {"part": "k-skeleton", "required": true}
+  "source": "builder",
+  "about": "A shimmering loading placeholder: a block, or a few text lines. It is aria-hidden; the region it stands in for carries aria-busy until the content lands. The shimmer stops under reduced motion.",
+  "functions": [
+    {"name": "skeleton", "ts": "export function skeleton(target: string | Element, opts?: { variant?: \"block\" | \"lines\"; width?: number | string; height?: number | string; radius?: number | string; count?: number; lineHeight?: number | string; gap?: number | string; busy?: boolean }): { el: Element; destroy(): void };", "args": [{"name": "target", "type": {"union": ["string", "element"]}}, {"name": "opts", "type": {"object": {"variant": {"type": {"union": ["block", "lines"]}, "optional": true}, "width": {"type": {"union": ["number", "string"]}, "optional": true}, "height": {"type": {"union": ["number", "string"]}, "optional": true}, "radius": {"type": {"union": ["number", "string"]}, "optional": true}, "count": {"type": "number", "optional": true}, "lineHeight": {"type": {"union": ["number", "string"]}, "optional": true}, "gap": {"type": {"union": ["number", "string"]}, "optional": true}, "busy": {"type": "boolean", "optional": true}}}, "optional": true}], "returns": {"object": {"el": {"type": "element"}, "destroy": {"type": {"function": {"args": [], "returns": "none"}}}}}, "doc": "appends the placeholder to target and sets aria-busy on it"}
   ],
+  "anatomy": [
+    {"part": "k-skeleton", "required": true, "doc": "one block, or one line inside k-skeleton-lines"},
+    {"part": "k-skeleton-lines", "doc": "column of k-skeleton lines; the last is shorter"}
+  ],
+  "props": {
+    "variant": {"type": {"union": ["block", "lines"]}, "default": "block"},
+    "width": {"type": {"union": ["number", "string"]}, "doc": "number is px; block default fills its content, lines default 100%"},
+    "height": {"type": {"union": ["number", "string"]}, "doc": "block only"},
+    "radius": {"type": {"union": ["number", "string"]}, "doc": "corner radius, default the skin's small radius"},
+    "count": {"type": "number", "default": 3, "doc": "lines only, 1 to 20"},
+    "lineHeight": {"type": {"union": ["number", "string"]}, "doc": "lines only, default .9rem"},
+    "gap": {"type": {"union": ["number", "string"]}, "doc": "lines only, default .5rem"},
+    "busy": {"type": "boolean", "default": true, "doc": "set aria-busy on the target; false leaves it to the page"}
+  },
+  "tokens": {
+    "--k-skel-w": {"doc": "width"},
+    "--k-skel-h": {"doc": "height of a block"},
+    "--k-skel-r": {"doc": "corner radius"},
+    "--k-skel-lh": {"doc": "height of one line"},
+    "--k-skel-gap": {"doc": "space between lines"},
+    "--k-skel-bg": {"doc": "base colour, default --k-soft"},
+    "--k-skel-hi": {"doc": "shimmer highlight, default --k-line"}
+  },
   "examples": [
-    {"title": "Basic", "html": "<div class=\"k-skeleton\" style=\"width:10rem;height:.875rem\" aria-hidden=\"true\"></div>"}
-  ]
+    {"title": "Block", "html": "<div class=\"k-skeleton\" style=\"width:10rem;height:.875rem\" aria-hidden=\"true\"></div>"},
+    {"title": "Block, rounded", "js": "kit.skeleton(box, { width: 64, height: 64, radius: 32 })"},
+    {"title": "Lines in a busy container", "js": "kit.skeleton(box, { variant: 'lines', count: 4, lineHeight: 12, gap: 8 })"}
+  ],
+  "checks": [
+    {"title": "block takes size and radius", "js": "kit.skeleton(box, { width: 80, height: 20, radius: 10 })", "expect": {".k-skeleton@aria-hidden": "true", ".k-skeleton@style": "--k-skel-w: 80px; --k-skel-h: 20px; --k-skel-r: 10px;"}},
+    {"title": "lines count", "js": "kit.skeleton(box, { variant: 'lines', count: 4 })", "expect": {".k-skeleton": 4, ".k-skeleton-lines@aria-hidden": "true"}},
+    {"title": "lines take lineHeight and gap", "js": "kit.skeleton(box, { variant: 'lines', lineHeight: 12, gap: 8 })", "expect": {".k-skeleton-lines@style": "--k-skel-lh: 12px; --k-skel-gap: 8px;"}},
+    {"title": "busy false leaves aria-busy alone", "js": "(() => { kit.skeleton(box, { busy: false }); box.dataset.b = String(box.hasAttribute('aria-busy')); })()", "expect": {"#box@data-b": "false"}},
+    {"title": "target is busy", "js": "kit.skeleton(box)", "expect": {"#box@aria-busy": "true"}},
+    {"title": "destroy clears busy", "js": "kit.skeleton(box).destroy()", "expect": {".k-skeleton": 0}}
+  ],
+  "testedBy": ["tests/widgets/skeleton_test.py"]
 }
