@@ -1,221 +1,47 @@
 {
   "format": 1,
   "control": "meter",
+  "api": "kit.meter",
   "level": "core",
   "source": "both",
   "about": "A usage chip: name on the left, value on the right, a bar along the bottom edge. Use a button or a link as the root to make it clickable. kit.meter(el, opts) sets the bar from value/min/max and switches the fill to success, warn or danger from thresholds (warn/danger, or low/high/optimum like the HTML meter), in every skin.",
+  "functions": [
+    {"name": "meter", "ts": "export function meter(target: string | Element, opts?: { value?: number; min?: number; max?: number; warn?: number; danger?: number; low?: number; high?: number; optimum?: number }): \"success\" | \"warn\" | \"danger\" | null;", "args": [{"name": "target", "type": {"union": ["string", "element"]}}, {"name": "opts", "type": {"object": {"value": {"type": "number", "optional": true}, "min": {"type": "number", "optional": true}, "max": {"type": "number", "optional": true}, "warn": {"type": "number", "optional": true}, "danger": {"type": "number", "optional": true}, "low": {"type": "number", "optional": true}, "high": {"type": "number", "optional": true}, "optimum": {"type": "number", "optional": true}}}, "optional": true}], "returns": {"union": [{"enum": ["success", "warn", "danger"]}, "null"]}, "doc": "sets --k-pct and the k-meter-success|warn|danger class; returns the level, or null when no threshold is set"}
+  ],
   "anatomy": [
-    {
-      "part": "k-meter",
-      "required": true
-    },
-    {
-      "part": "k-meter-h",
-      "in": "k-meter",
-      "order": 1,
-      "required": true,
-      "doc": "name"
-    },
-    {
-      "part": "k-meter-v",
-      "in": "k-meter",
-      "order": 2,
-      "required": true,
-      "doc": "value; b is strong, small is muted"
-    }
+    {"part": "k-meter", "required": true},
+    {"part": "k-meter-h", "in": "k-meter", "order": 1, "required": true, "doc": "name"},
+    {"part": "k-meter-v", "in": "k-meter", "order": 2, "required": true, "doc": "value; b is strong, small is muted"}
   ],
   "intents": "k-meter",
+  "props": {
+    "value": {"type": "number", "doc": "current value; data-k-value"},
+    "min": {"type": "number", "default": 0, "doc": "data-k-min"},
+    "max": {"type": "number", "default": 100, "doc": "data-k-max"},
+    "warn": {"type": "number", "doc": "warn cut-off; data-k-warn"},
+    "danger": {"type": "number", "doc": "danger cut-off; data-k-danger. Above warn: higher is worse. Below warn: lower is worse"},
+    "low": {"type": "number", "doc": "HTML meter low bound; data-k-low"},
+    "high": {"type": "number", "doc": "HTML meter high bound; data-k-high"},
+    "optimum": {"type": "number", "doc": "HTML meter optimum; at or under low means low is good, at or over high means high is good; data-k-optimum"}
+  },
+  "attrs": {
+    "k-meter": {"data-k-value": {"type": "number", "doc": "current value"}, "data-k-min": {"type": "number", "doc": "default 0"}, "data-k-max": {"type": "number", "doc": "default 100"}, "data-k-warn": {"type": "number", "doc": "warn cut-off"}, "data-k-danger": {"type": "number", "doc": "danger cut-off"}, "data-k-low": {"type": "number", "doc": "HTML meter low"}, "data-k-high": {"type": "number", "doc": "HTML meter high"}, "data-k-optimum": {"type": "number", "doc": "HTML meter optimum"}}
+  },
   "tokens": {
-    "--k-pct": {
-      "doc": "bar length, 0% to 100%"
-    }
+    "--k-pct": {"doc": "bar length, 0% to 100%"}
   },
   "examples": [
-    {
-      "title": "Basic",
-      "html": "<span class=\"k-meter k-meter-warn\" style=\"--k-pct:82%\"><span class=\"k-meter-h\">Opus</span><span class=\"k-meter-v\"><b>82%</b><small>resets 5h</small></span></span>"
-    },
-    {
-      "title": "Thresholds",
-      "js": "(() => { const m = document.createElement('span'); m.className = 'k-meter'; m.innerHTML = '<span class=\"k-meter-h\">CPU</span><span class=\"k-meter-v\"><b>91%</b></span>'; kit.meter(m, { value: 91, warn: 70, danger: 90 }); return m; })()"
-    },
-    {
-      "title": "Thresholds as attributes",
-      "html": "<span class=\"k-meter\" data-k-value=\"75\" data-k-warn=\"70\" data-k-danger=\"90\"><span class=\"k-meter-h\">CPU</span><span class=\"k-meter-v\"><b>75%</b></span></span>"
-    }
+    {"title": "Basic", "html": "<span class=\"k-meter k-meter-warn\" style=\"--k-pct:82%\"><span class=\"k-meter-h\">Opus</span><span class=\"k-meter-v\"><b>82%</b><small>resets 5h</small></span></span>"},
+    {"title": "Thresholds", "js": "(() => { const m = document.createElement('span'); m.className = 'k-meter'; m.innerHTML = '<span class=\"k-meter-h\">CPU</span><span class=\"k-meter-v\"><b>91%</b></span>'; kit.meter(m, { value: 91, warn: 70, danger: 90 }); return m; })()"},
+    {"title": "Thresholds as attributes", "html": "<span class=\"k-meter\" data-k-value=\"75\" data-k-warn=\"70\" data-k-danger=\"90\"><span class=\"k-meter-h\">CPU</span><span class=\"k-meter-v\"><b>75%</b></span></span>"}
   ],
-  "api": "kit.meter",
-  "functions": [
-    {
-      "name": "meter",
-      "ts": "export function meter(target: string | Element, opts?: { value?: number; min?: number; max?: number; warn?: number; danger?: number; low?: number; high?: number; optimum?: number }): \"success\" | \"warn\" | \"danger\" | null;",
-      "args": [
-        {
-          "name": "target",
-          "type": {
-            "union": [
-              "string",
-              "element"
-            ]
-          }
-        },
-        {
-          "name": "opts",
-          "type": {
-            "object": {
-              "value": {
-                "type": "number",
-                "optional": true
-              },
-              "min": {
-                "type": "number",
-                "optional": true
-              },
-              "max": {
-                "type": "number",
-                "optional": true
-              },
-              "warn": {
-                "type": "number",
-                "optional": true
-              },
-              "danger": {
-                "type": "number",
-                "optional": true
-              },
-              "low": {
-                "type": "number",
-                "optional": true
-              },
-              "high": {
-                "type": "number",
-                "optional": true
-              },
-              "optimum": {
-                "type": "number",
-                "optional": true
-              }
-            }
-          },
-          "optional": true
-        }
-      ],
-      "returns": {
-        "union": [
-          "success",
-          "warn",
-          "danger",
-          "null"
-        ]
-      },
-      "doc": "sets --k-pct and the k-meter-success|warn|danger class; returns the level, or null when no threshold is set"
-    }
-  ],
-  "props": {
-    "value": {
-      "type": "number",
-      "doc": "current value; data-k-value"
-    },
-    "min": {
-      "type": "number",
-      "default": 0,
-      "doc": "data-k-min"
-    },
-    "max": {
-      "type": "number",
-      "default": 100,
-      "doc": "data-k-max"
-    },
-    "warn": {
-      "type": "number",
-      "doc": "warn cut-off; data-k-warn"
-    },
-    "danger": {
-      "type": "number",
-      "doc": "danger cut-off; data-k-danger. Above warn: higher is worse. Below warn: lower is worse"
-    },
-    "low": {
-      "type": "number",
-      "doc": "HTML meter low bound; data-k-low"
-    },
-    "high": {
-      "type": "number",
-      "doc": "HTML meter high bound; data-k-high"
-    },
-    "optimum": {
-      "type": "number",
-      "doc": "HTML meter optimum; at or under low means low is good, at or over high means high is good; data-k-optimum"
-    }
-  },
   "checks": [
-    {
-      "title": "danger above cut-off",
-      "js": "(() => { box.innerHTML = '<span class=\"k-meter\"><span class=\"k-meter-h\">x</span><span class=\"k-meter-v\"><b>1</b></span></span>'; kit.meter(box.firstChild, { value: 95, warn: 70, danger: 90 }); })()",
-      "expect": {
-        ".k-meter-danger": 1,
-        ".k-meter@style": "--k-pct: 95%;"
-      }
-    },
-    {
-      "title": "warn between cut-offs",
-      "js": "(() => { box.innerHTML = '<span class=\"k-meter k-meter-danger\" data-k-value=\"80\" data-k-warn=\"70\" data-k-danger=\"90\"><span class=\"k-meter-h\">x</span><span class=\"k-meter-v\"><b>1</b></span></span>'; kit.meter(box.firstChild); })()",
-      "expect": {
-        ".k-meter-warn": 1,
-        ".k-meter-danger": 0
-      }
-    },
-    {
-      "title": "low is good with low optimum",
-      "js": "(() => { box.innerHTML = '<span class=\"k-meter\"><span class=\"k-meter-h\">x</span><span class=\"k-meter-v\"><b>1</b></span></span>'; kit.meter(box.firstChild, { value: 10, low: 30, high: 60, optimum: 0 }); })()",
-      "expect": {
-        ".k-meter-success": 1
-      }
-    },
-    {
-      "title": "lower is worse when danger is under warn",
-      "js": "(() => { box.innerHTML = '<span class=\"k-meter\"><span class=\"k-meter-h\">x</span><span class=\"k-meter-v\"><b>1</b></span></span>'; kit.meter(box.firstChild, { value: 5, warn: 30, danger: 10 }); })()",
-      "expect": {
-        ".k-meter-danger": 1
-      }
-    }
+    {"title": "danger above cut-off", "js": "(() => { box.innerHTML = '<span class=\"k-meter\"><span class=\"k-meter-h\">x</span><span class=\"k-meter-v\"><b>1</b></span></span>'; kit.meter(box.firstChild, { value: 95, warn: 70, danger: 90 }); })()", "expect": {".k-meter-danger": 1, ".k-meter@style": "--k-pct: 95%;"}},
+    {"title": "warn between cut-offs", "js": "(() => { box.innerHTML = '<span class=\"k-meter k-meter-danger\" data-k-value=\"80\" data-k-warn=\"70\" data-k-danger=\"90\"><span class=\"k-meter-h\">x</span><span class=\"k-meter-v\"><b>1</b></span></span>'; kit.meter(box.firstChild); })()", "expect": {".k-meter-warn": 1, ".k-meter-danger": 0}},
+    {"title": "low is good with low optimum", "js": "(() => { box.innerHTML = '<span class=\"k-meter\"><span class=\"k-meter-h\">x</span><span class=\"k-meter-v\"><b>1</b></span></span>'; kit.meter(box.firstChild, { value: 10, low: 30, high: 60, optimum: 0 }); })()", "expect": {".k-meter-success": 1}},
+    {"title": "lower is worse when danger is under warn", "js": "(() => { box.innerHTML = '<span class=\"k-meter\"><span class=\"k-meter-h\">x</span><span class=\"k-meter-v\"><b>1</b></span></span>'; kit.meter(box.firstChild, { value: 5, warn: 30, danger: 10 }); })()", "expect": {".k-meter-danger": 1}},
+    {"title": "between low and high is warn", "js": "(() => { box.innerHTML = '<span class=\"k-meter\"><span class=\"k-meter-h\">x</span><span class=\"k-meter-v\"><b>1</b></span></span>'; kit.meter(box.firstChild, { value: 45, low: 30, high: 60, optimum: 0 }); })()", "expect": {".k-meter-warn": 1}},
+    {"title": "min and max scale the bar", "js": "(() => { box.innerHTML = '<span class=\"k-meter\"><span class=\"k-meter-h\">x</span><span class=\"k-meter-v\"><b>1</b></span></span>'; kit.meter(box.firstChild, { value: 150, min: 100, max: 300 }); })()", "expect": {".k-meter@style": "--k-pct: 25%;"}}
   ],
-  "testedBy": [
-    "tests/controls/meter_test.py"
-  ],
-  "attrs": {
-    "k-meter": {
-      "data-k-value": {
-        "type": "number",
-        "doc": "current value"
-      },
-      "data-k-min": {
-        "type": "number",
-        "doc": "default 0"
-      },
-      "data-k-max": {
-        "type": "number",
-        "doc": "default 100"
-      },
-      "data-k-warn": {
-        "type": "number",
-        "doc": "warn cut-off"
-      },
-      "data-k-danger": {
-        "type": "number",
-        "doc": "danger cut-off"
-      },
-      "data-k-low": {
-        "type": "number",
-        "doc": "HTML meter low"
-      },
-      "data-k-high": {
-        "type": "number",
-        "doc": "HTML meter high"
-      },
-      "data-k-optimum": {
-        "type": "number",
-        "doc": "HTML meter optimum"
-      }
-    }
-  }
+  "testedBy": ["tests/controls/meter_test.py"]
 }
