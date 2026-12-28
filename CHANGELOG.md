@@ -4,6 +4,7 @@ All notable changes to `dkit` are documented in this file.
 
 ## [Unreleased]
 
+- Close dimpact blind spots so impact-based testing is safe. (1) 'dimpact -unreach #141
 - kit.tree: setActive moves the active row without changing the picks; kit.tree: reveal, expanded, setExpanded, onActive; clicks in an edit box stay in it; kit.tree: group header rows, tiles and a decor
 - kitwails native shims (file clipboard, image clipboard, Trash, PDF export, print #12
 
