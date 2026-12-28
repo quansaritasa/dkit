@@ -4,6 +4,7 @@ All notable changes to `dkit` are documented in this file.
 
 ## [Unreleased]
 
+- meter: make sure the meter control supports warn and danger thresholds (low/high #115; new control: empty state: symbol, title, detail and an optional action button, c #114; new control: skeleton load
 - kitwails native shims (file clipboard, image clipboard, Trash, PDF export, print #12
 
 ### Added
