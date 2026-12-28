@@ -1,4 +1,4 @@
-"""kit.odometer: digit columns, trend direction, 1-15 clamp, reduced-motion snap, tabular numerals, gallery entry.
+"""kit.odometer: digit columns, trend direction, 1-20 clamp, reduced-motion snap, tabular numerals, gallery entry.
 
 Run: cd tests && python3 -m unittest widgets.odometer_test   (needs playwright; no Go needed)
 """
@@ -22,9 +22,9 @@ class Odometer(KitPage):
         self.assertEqual(self.page.evaluate(DIGITS), "0199")
         self.assertEqual(self.page.get_attribute(".k-odo", "aria-label"), "199")
 
-    def test_columns_clamped_1_to_15(self):
+    def test_columns_clamped_1_to_20(self):
         self.page.evaluate("o.setColumns(99)")
-        self.assertEqual(self.page.locator(".k-odo-col").count(), 15)
+        self.assertEqual(self.page.locator(".k-odo-col").count(), 20)
         self.page.evaluate("o.setColumns(0)")
         self.assertEqual(self.page.locator(".k-odo-col").count(), 1)
         self.assertEqual(self.page.evaluate("o.current"), 9)  # 199 clamps to the one column's max
@@ -62,10 +62,10 @@ class Odometer(KitPage):
 
     def test_huge_values_stay_exact(self):
         self.page.evaluate("o.setColumns(99); o.set(1e21)")
-        self.assertEqual(self.page.get_attribute(".k-odo", "aria-label"), "999999999999999")
-        self.assertEqual(self.page.evaluate(DIGITS), "9" * 15)
+        self.assertEqual(self.page.get_attribute(".k-odo", "aria-label"), "9007199254740991")
+        self.assertEqual(self.page.evaluate(DIGITS), "0" * 4 + "9007199254740991")
         n = self.page.evaluate("(() => { document.body.insertAdjacentHTML('beforeend', '<div id=c></div>'); return kit.odometer('#c', { value: 1e21 }).el.children.length; })()")
-        self.assertEqual(n, 15)
+        self.assertEqual(n, 16)  # default columns fit the start value
 
     def test_reduced_motion_snaps(self):
         self.page.emulate_media(reduced_motion="reduce")

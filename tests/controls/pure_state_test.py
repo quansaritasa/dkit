@@ -46,10 +46,20 @@ class AccordionState(unittest.TestCase):
         # a bitmask aliased panel 32 with panel 0; the array keeps them apart
         self.assertEqual(run("accordion.js", "(()=>{const o=Array(40).fill(false); o[0]=true; const r=m.settle(o,32,true,false); return [r[0], r[32], r.filter(Boolean).length];})()"), [True, True, 2])
 
+    def test_open_close_toggle_collapse(self):
+        r = run("accordion.js", "[m.open([false,true],0,true), m.close([true,false],0,true,false), m.close([true,false],0), m.toggle([false,true],0), m.toggle([true],0), m.collapseAll([true,true]), m.collapseAll([false,true,true],true,false), m.collapseAll([false,false],true,false)]")
+        self.assertEqual(r, [[True, False], [True, False], [False, False], [True, True], [False], [False, False], [False, True, False], [False, False]])
+
+    def test_select_highlighted(self):
+        self.assertEqual(run("menu/state.js", f"(()=>{{const r={ROWS}; return [m.selectHighlighted(r,1), m.selectHighlighted(r,0), m.selectHighlighted(r,2), m.selectHighlighted(r,3), m.selectHighlighted(r,-1), m.selectHighlighted(r,9)];}})()"), [1, -1, -1, -1, -1, -1])
+
 
 class SliderMath(unittest.TestCase):
     def test_clamp_ratio(self):
         self.assertEqual(run("slider.js", "[m.clamp(5,0,3), m.clamp(-1,0,3), m.ratio(25,0,100), m.ratio(5,5,5), m.ratio(150,0,100)]"), [3, 0, 0.25, 0, 1])
+
+    def test_snap_step_by(self):
+        self.assertEqual(run("slider.js", "[m.snap(7,0,100,5), m.snap(8,0,100,5), m.snap(103,0,100,5), m.snap(3,2,10,4), m.snap(9,0,10,0), m.stepBy(10,0,100,5,2), m.stepBy(95,0,100,5,3), m.stepBy(2,0,100,5,-1)]"), [5, 10, 100, 2, 9, 20, 100, 0])
 
 
 if __name__ == "__main__":

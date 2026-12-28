@@ -2,7 +2,7 @@
 // springs to its new digit (Web Animations API); the roll runs up when the value rises, down when it falls.
 // Under prefers-reduced-motion the strip snaps. The resting cell is the CSS variable --k-odo-i on the strip,
 // so a finished, cancelled or skipped animation always leaves the right digit showing.
-const MAX = 15, STAGGER = 30; // columns (10**15 - 1 is the widest exact double), ms between neighbouring columns
+const MAX = 20, STAGGER = 30; // columns (value is capped at Number.MAX_SAFE_INTEGER, padStart zero-fills), ms between neighbouring columns
 const OVER = 0.12;            // spring overshoot, in digit cells
 
 const calm = () => !Element.prototype.animate || !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);

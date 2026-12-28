@@ -109,7 +109,7 @@ export function confirm(message: string, opts?: { title?: string; ok?: string; c
 export type ToastPosition = "top-left" | "top-center" | "top-right" | "bottom-left" | "bottom-center" | "bottom-right";
 export interface ToastFn {
   (msg: string, intent?: string, ms?: number): HTMLDivElement;
-  config(opts?: { position?: ToastPosition; ms?: number }): { position: ToastPosition; ms: number };
+  config(opts?: { position?: ToastPosition; ms?: number; max?: number }): { position: ToastPosition; ms: number; max: number };
 }
 export const toast: ToastFn;
 

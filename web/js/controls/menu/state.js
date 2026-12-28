@@ -14,6 +14,8 @@ export function movePrev(rows, cur) {
   if (!xs.length) return -1;
   return [...xs].reverse().find((i) => i < cur && cur >= 0) ?? xs[xs.length - 1];
 }
+// selectHighlighted: the row index to activate for the highlighted index cur, or -1 when nothing selectable is highlighted.
+export const selectHighlighted = (rows, cur) => (selectable(rows[cur]) ? cur : -1);
 export const first = (rows) => idxs(rows)[0] ?? -1;
 export const last = (rows) => idxs(rows).pop() ?? -1;
 

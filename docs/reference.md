@@ -188,7 +188,7 @@ kit.copyBtn("Copy ID", text); kit.busy(button, promise);
 
 // Overlays
 kit.toast("Saved", "success" | "warn" | "danger" | "info", 5000);  // 3rd arg: ms, default 3500; 0 = stay until clicked
-kit.toast.config({ position: "top-center", ms: 6000 });          // defaults: top|bottom-left|center|right, bottom-right
+kit.toast.config({ position: "top-center", ms: 6000, max: 3 });  // defaults: top|bottom-left|center|right, bottom-right; max 5 visible (oldest dropped); a toast pauses its timer while hovered or focused
 await kit.confirm("Delete?", { ok: "Delete", danger: true });
 await kit.dialog({ title, body, buttons: [{ label, value, variants }], size: "sm"|"lg", movable: false, resizable: false, focusInput });  // popups focus nothing on open; focusInput: true focuses the first text field (same on popover, drawer, win). A click on the dimmed background closes a dialog (resolves null), like Esc. Enter presses the last (primary) button unless focus is on a button, link, textarea, select or editable text. A title (or movable) adds the kit.win head: title, Maximize/Restore, Close (resolves null), a line across the full width. resizable adds a corner grip (k-dialog-grip) that sizes it
 kit.windowize(box, head, { resize });  // a page's own dialog markup (a <dialog>, or a box centred in an overlay) becomes movable by head and, with resize, sizable from the corner; returns head

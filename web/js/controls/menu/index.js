@@ -2,7 +2,7 @@
 import { el, icon, mods } from "../../base/dom.js";
 import { closeOn, place } from "../float.js";
 import { t } from "../../base/text.js";
-import { moveNext, movePrev, first, last, typeahead } from "./state.js";
+import { moveNext, movePrev, first, last, typeahead, selectHighlighted } from "./state.js";
 
 // ---------- Menu ----------
 // menu(anchor | {x, y}, items, opts) -> Promise<value | null>
@@ -72,6 +72,10 @@ export function menu(anchor, items, opts = {}) {
       const i = fn(rows, xs.indexOf(list.querySelector("[data-active]")), ...a);
       if (i >= 0) activate(xs[i]);
     };
+    const activeRow = () => {
+      const xs = itemsEls(), i = selectHighlighted(xs.map((x) => ({ label: x.textContent })), xs.indexOf(list.querySelector("[data-active]")));
+      return i >= 0 ? xs[i] : null;
+    };
     const move = (d) => go(d > 0 ? moveNext : movePrev);
     const pick = (it, b) => {
       if (it.disabled) return;
@@ -103,7 +107,7 @@ export function menu(anchor, items, opts = {}) {
       if (e.key === "ArrowDown") { e.preventDefault(); move(1); }
       else if (e.key === "ArrowUp") { e.preventDefault(); move(-1); }
       else if (e.key === "Home" || e.key === "End") { e.preventDefault(); go((rows) => (e.key === "Home" ? first : last)(rows)); }
-      else if (e.key === "Enter" || (e.key === " " && document.activeElement !== search)) { const a = list.querySelector("[data-active]"); if (a) { e.preventDefault(); a.click(); } }
+      else if (e.key === "Enter" || (e.key === " " && document.activeElement !== search)) { const a = activeRow(); if (a) { e.preventDefault(); a.click(); } }
       else if (e.key === "ArrowRight") { const a = list.querySelector("[data-active]"); if (a && a.getAttribute("aria-haspopup")) { e.preventDefault(); a.click(); } }
       else if (e.key === "ArrowLeft" && opts.nested) { e.preventDefault(); e.stopPropagation(); close(null, true); }
       else if (e.key === "Tab") close(null, false);
