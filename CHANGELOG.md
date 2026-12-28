@@ -4,6 +4,7 @@ All notable changes to `dkit` are documented in this file.
 
 ## [Unreleased]
 
+- Controls: new kit.tiles tiling layout of resizable panes with JSON layout, split/close, keyboard grips
 - kitwails native shims (file clipboard, image clipboard, Trash, PDF export, print #12
 
 ### Added
