@@ -16,6 +16,7 @@ kit.js finds its backend by itself, in this order:
 2. Electron preload (`window.dkit`)
 3. Tauri (`window.__TAURI__`)
 4. the Go host's `/kit/transport.js` (Wails or the HTTP dev server)
+5. `wasm`: `/kit/wasm/host.js`, the Go routes compiled to WebAssembly for static hosting such as GitHub Pages (`packages/wasm-host/`)
 
 Pages never change between hosts.
 
@@ -232,7 +233,7 @@ kit.bubble({ text, me, tip: "top"|"bottom"|"left"|"right", at: "30%"|"2rem"|"cen
 kit.chart(el, spec); kit.sparkline(data, { slot, area });
 
 // Backend
-await kit.transportName();                             // "electron" | "tauri" | "wails" | "http"
+await kit.transportName();                             // "electron" | "tauri" | "wails" | "http" | "wasm"
 kit.setTransport({ name, call: async (method, args) => result, listen(event, cb) {} });  // custom host or tests
 
 // Theme and utils
