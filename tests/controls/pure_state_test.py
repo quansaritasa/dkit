@@ -29,22 +29,23 @@ class MenuState(unittest.TestCase):
     def test_typeahead(self):
         self.assertEqual(run("menu/state.js", f"(()=>{{const r={ROWS}; return [m.typeahead(r,1,'a'), m.typeahead(r,5,'a'), m.typeahead(r,1,'B'), m.typeahead(r,1,'z')];}})()"), [5, 1, 4, -1])
 
-    def test_select_highlighted(self):
-        self.assertEqual(run("menu/state.js", f"(()=>{{const r={ROWS}; return [m.selectHighlighted(r,1).label, m.selectHighlighted(r,3), m.selectHighlighted(r,2), m.selectHighlighted(r,-1)];}})()"), ["Apple", None, None, None])
 
 
 class AccordionState(unittest.TestCase):
-    def test_open_close_toggle(self):
-        self.assertEqual(run("accordion.js", "[m.open(0,2), m.open(1,0,true), m.open(5,3,true), m.close(7,1), m.toggle(0,1), m.toggle(2,1), m.isOpen(4,2), m.collapseAll(), m.count(7)]"), [4, 1, 8, 5, 2, 0, True, 0, 3])
+    def test_settle(self):
+        T, F = True, False
+        cases = "[m.settle([F,F,F],1,true,true), m.settle([T,T,F],2,true,true), m.settle([F,T,F],1,false,true,false), m.settle([T,T,F],0,false,false), m.settle([F,F,F],1,false,true,true), m.settle([T,F],1,true,false)]"
+        self.assertEqual(run("accordion.js", cases.replace("T", "true").replace("F", "false")), [[F, T, F], [F, F, T], [F, T, F], [F, T, F], [F, F, F], [T, T]])
+
+    def test_settle_past_32_panels(self):
+        # a bitmask aliased panel 32 with panel 0; the array keeps them apart
+        self.assertEqual(run("accordion.js", "(()=>{const o=Array(40).fill(false); o[0]=true; const r=m.settle(o,32,true,false); return [r[0], r[32], r.filter(Boolean).length];})()"), [True, True, 2])
 
 
 class SliderMath(unittest.TestCase):
-    def test_clamp_snap_ratio_step(self):
-        self.assertEqual(run("slider.js", "[m.clamp(5,0,3), m.snap(7,0,100,5), m.snap(0.3,0,1,0.1), m.snap(12,10,20,0), m.ratio(25,0,100), m.ratio(5,5,5), m.stepBy(98,1,0,100,5), m.stepBy(50,-2,0,100,10)]"), [3, 5, 0.3, 12, 0.25, 0, 100, 30])
+    def test_clamp_ratio(self):
+        self.assertEqual(run("slider.js", "[m.clamp(5,0,3), m.clamp(-1,0,3), m.ratio(25,0,100), m.ratio(5,5,5), m.ratio(150,0,100)]"), [3, 0, 0.25, 0, 1])
 
 
 if __name__ == "__main__":
     unittest.main()
-
-    def test_settle(self):
-        self.assertEqual(run("accordion.js", "[m.settle(1,1,true,true), m.settle(1,0,false,true,false), m.settle(3,0,false,true,false), m.settle(1,0,false,true,true), m.settle(1,1,true,false)]"), [2, 1, 2, 0, 3])

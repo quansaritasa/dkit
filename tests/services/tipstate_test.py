@@ -33,4 +33,4 @@ class TipState(unittest.TestCase):
         self.assertEqual(run("(() => { t.enter(0); t.ready(250); t.leave(300); t.reset(310); return [t.state(310), t.enter(320)]; })()"), ["hidden", "wait"])
 
     def test_custom_timings(self):
-        self.assertEqual(run("(() => { const u = createTipState({ cooldown: 50 }); u.enter(0); u.ready(1); u.leave(2); return [u.enter(51), u.state(51)]; })()"), ["show", "visible"])
+        self.assertEqual(run("(() => { const u = createTipState({ cooldown: 50 }); u.enter(0); u.ready(1); u.leave(2); const inside = u.enter(51); u.leave(60); return [inside, u.enter(110), u.delay, createTipState({ delay: 80 }).delay]; })()"), ["show", "wait", 250, 80])

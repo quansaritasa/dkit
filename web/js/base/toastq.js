@@ -10,7 +10,13 @@ export function createToastQueue({ max = 5 } = {}) {
     setMax(n) { max = n > 0 ? n : max; return this.trim(); },
     trim() {
       const out = [];
-      while (items.length > max) out.push(items.shift().id);
+      // oldest first, skipping items the user holds (hover/focus); never the newest, so a fresh toast is
+      // not lost. The stack may run over max while items are held; call trim again on release.
+      while (items.length > max) {
+        const k = items.findIndex((i) => !i.holds);
+        if (k < 0 || k === items.length - 1) break;
+        out.push(items.splice(k, 1)[0].id);
+      }
       return out;
     },
     // ms <= 0 or Infinity: never expires on its own.

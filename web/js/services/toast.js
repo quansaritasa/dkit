@@ -61,6 +61,7 @@ export function toast(msg, intent = "info", ms = cfg.ms) {
     if (closing || hold[k] === on) return;
     hold[k] = on;
     on ? queue.pause(id, Date.now()) : queue.resume(id, Date.now());
+    if (!on) queue.trim().forEach((d) => nodes.get(d)?.()); // drop what the hold kept over max
     arm();
   };
   t.addEventListener("pointerenter", () => set("p", true));

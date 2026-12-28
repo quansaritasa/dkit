@@ -1,6 +1,6 @@
 """Pure toast queue (web/js/base/toastq.js): limit, pause/resume, tick. Runs under node, no browser.
 
-Run: cd tests && python3 -m unittest toastq_test
+Run: cd tests && python3 -m unittest services.toastq_test
 """
 import json
 import subprocess
@@ -19,6 +19,11 @@ def run(body):
 class ToastQueue(unittest.TestCase):
     def test_oldest_dropped_past_max(self):
         self.assertEqual(run("[q.push(1,0,0), q.push(2,0,0), q.push(3,0,0), q.push(4,0,0), q.ids()]"), [[], [], [], [1], [2, 3, 4]])
+
+    def test_held_item_not_evicted(self):
+        # hovered/focused 1 stays and the oldest unheld goes; a fresh toast is never the one dropped,
+        # so the stack runs over max while held and trim() catches up on release
+        self.assertEqual(run("(() => { q.push(1,0,0); q.push(2,0,0); q.push(3,0,0); q.pause(1,0); const a = q.push(4,0,0); q.pause(3,0); q.pause(4,0); const b = q.push(5,0,0); const over = q.ids(); q.resume(1,0); const c = q.trim(); return [a, b, over, c, q.ids()]; })()"), [[2], [], [1, 3, 4, 5], [1], [3, 4, 5]])
 
     def test_default_max_is_five(self):
         self.assertEqual(run("(() => { const q = createToastQueue(); for (let i = 1; i <= 7; i++) q.push(i, 0, 0); return q.ids(); })()"), [3, 4, 5, 6, 7])

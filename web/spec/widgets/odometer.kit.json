@@ -15,12 +15,12 @@
   ],
   "props": {
     "value": {"type": "number", "default": 0, "doc": "start value, a whole number from 0"},
-    "columns": {"type": "number", "doc": "digit columns, 1 to 20; default fits the start value"},
+    "columns": {"type": "number", "doc": "digit columns, 1 to 15; default fits the start value"},
     "ms": {"type": "number", "default": 520, "doc": "roll time in ms"}
   },
   "methods": {
     "set": {"args": [{"name": "value", "type": "number"}], "returns": "none", "doc": "roll to a new value; clamped to the columns"},
-    "setColumns": {"args": [{"name": "columns", "type": "number"}], "returns": "none", "doc": "rebuild with 1 to 20 columns, at rest"},
+    "setColumns": {"args": [{"name": "columns", "type": "number"}], "returns": "none", "doc": "rebuild with 1 to 15 columns, at rest"},
     "destroy": {"args": [], "returns": "none", "doc": "remove it"}
   },
   "tokens": {

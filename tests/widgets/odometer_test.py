@@ -1,6 +1,6 @@
-"""kit.odometer: digit columns, trend direction, 1-20 clamp, reduced-motion snap, tabular numerals, gallery entry.
+"""kit.odometer: digit columns, trend direction, 1-15 clamp, reduced-motion snap, tabular numerals, gallery entry.
 
-Run: cd tests && python3 -m unittest odometer_test   (needs playwright; no Go needed)
+Run: cd tests && python3 -m unittest widgets.odometer_test   (needs playwright; no Go needed)
 """
 import unittest
 
@@ -22,9 +22,9 @@ class Odometer(KitPage):
         self.assertEqual(self.page.evaluate(DIGITS), "0199")
         self.assertEqual(self.page.get_attribute(".k-odo", "aria-label"), "199")
 
-    def test_columns_clamped_1_to_20(self):
+    def test_columns_clamped_1_to_15(self):
         self.page.evaluate("o.setColumns(99)")
-        self.assertEqual(self.page.locator(".k-odo-col").count(), 20)
+        self.assertEqual(self.page.locator(".k-odo-col").count(), 15)
         self.page.evaluate("o.setColumns(0)")
         self.assertEqual(self.page.locator(".k-odo-col").count(), 1)
         self.assertEqual(self.page.evaluate("o.current"), 9)  # 199 clamps to the one column's max
@@ -44,9 +44,27 @@ class Odometer(KitPage):
         frames = "() => [...document.querySelectorAll('.k-odo-strip')].filter(s => s.getAnimations().length).map(s => s.getAnimations()[0].effect.getKeyframes().map(k => k.transform))"
         for kf in self.page.evaluate(frames):
             self.assertEqual(len(kf), 4)  # start, overshoot, settle, end
-        self.page.evaluate("o.set(199)")  # falling: starts in the second run and drops
+        self.page.evaluate("document.getAnimations().forEach(a => a.finish()); o.set(199)")  # falling: starts in the second run and drops
         first = self.page.evaluate("document.querySelector('.k-odo-col:last-child .k-odo-strip').getAnimations()[0].effect.getKeyframes()[0].transform")
         self.assertIn("-10", first.replace(" ", ""))
+
+    def test_stagger_holds_start_cell(self):
+        # higher columns wait STAGGER ms; fill backwards keeps the old digit showing until they roll
+        self.page.evaluate("o.set(200)")
+        fills = self.page.evaluate("document.getAnimations().map(a => a.effect.getTiming().fill)")
+        self.assertEqual(fills, ["backwards"] * 3)
+
+    def test_set_mid_roll_starts_where_shown(self):
+        self.page.evaluate("o.set(200); document.getAnimations().forEach(a => { a.pause(); a.currentTime = 200; })")
+        first = self.page.evaluate("(o.set(201), document.querySelector('.k-odo-col:last-child .k-odo-strip').getAnimations()[0].effect.getKeyframes()[0].transform)")
+        self.assertIn(".", first, "new roll restarted from a whole cell instead of the visible mid-roll one")
+
+    def test_huge_values_stay_exact(self):
+        self.page.evaluate("o.setColumns(99); o.set(1e21)")
+        self.assertEqual(self.page.get_attribute(".k-odo", "aria-label"), "999999999999999")
+        self.assertEqual(self.page.evaluate(DIGITS), "9" * 15)
+        n = self.page.evaluate("(() => { document.body.insertAdjacentHTML('beforeend', '<div id=c></div>'); return kit.odometer('#c', { value: 1e21 }).el.children.length; })()")
+        self.assertEqual(n, 15)
 
     def test_reduced_motion_snaps(self):
         self.page.emulate_media(reduced_motion="reduce")

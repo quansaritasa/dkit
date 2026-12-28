@@ -2,7 +2,7 @@
 // springs to its new digit (Web Animations API); the roll runs up when the value rises, down when it falls.
 // Under prefers-reduced-motion the strip snaps. The resting cell is the CSS variable --k-odo-i on the strip,
 // so a finished, cancelled or skipped animation always leaves the right digit showing.
-const MAX = 20, STAGGER = 30; // columns, ms between neighbouring columns (lowest digit first)
+const MAX = 15, STAGGER = 30; // columns (10**15 - 1 is the widest exact double), ms between neighbouring columns
 const OVER = 0.12;            // spring overshoot, in digit cells
 
 const calm = () => !Element.prototype.animate || !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
@@ -17,6 +17,12 @@ function column() {
   return col;
 }
 
+// The cell a strip shows right now, mid-roll or at rest (fractional while moving); null when unmeasurable.
+function shown(col) {
+  const strip = col.firstChild, h = strip.firstChild.getBoundingClientRect().height;
+  return h ? -new DOMMatrixReadOnly(getComputedStyle(strip).transform).m42 / h : null;
+}
+
 // Roll from cell a to cell b: overshoot b, then settle back.
 const spring = (a, b) => [a, b + Math.sign(b - a) * OVER, b - Math.sign(b - a) * OVER / 3, b]
   .map((i, n) => ({ transform: cell(i), offset: [0, 0.55, 0.78, 1][n] }));
@@ -28,7 +34,7 @@ export function odometer(target, opts = {}) {
   const el = document.createElement("span");
   el.className = "k-odo"; el.setAttribute("role", "img");
   host.append(el);
-  const int = (v) => Math.max(0, Math.round(Number(v)) || 0);
+  const int = (v) => Math.min(Number.MAX_SAFE_INTEGER, Math.max(0, Math.round(Number(v)) || 0));
   const first = int(opts.value);
   let cols = [], digits = [], value = 0, anims = [];
 
@@ -50,6 +56,8 @@ export function odometer(target, opts = {}) {
   }
   function set(next) {
     const prev = digits, was = value;
+    // a roll still running: start the next one where each strip visibly is, not at its old target
+    const live = anims.length ? cols.map(shown) : [];
     anims.forEach((a) => a.cancel()); anims = [];
     draw(next);
     if (value === was) return api;
@@ -57,11 +65,13 @@ export function odometer(target, opts = {}) {
     el.dataset.trend = up ? "up" : "down";
     if (calm()) return api;
     cols.forEach((c, i) => {
-      const from = prev[i], to = digits[i];
-      if (from === to) return;
-      // up: climb from `from`, wrapping past 9 into the second 0-9; down: start in the second 0-9 and fall
-      const a = up ? from : from + 10, b = up ? (to > from ? to : to + 10) : (to < from ? to + 10 : to);
-      anims.push(c.firstChild.animate(spring(a, b), { duration: ms, delay: (cols.length - 1 - i) * STAGGER, easing: "ease-out" }));
+      const from = live[i] ?? prev[i], to = digits[i];
+      // cells k and k+10 show the same digit. up: start in the first 0-9 and climb (wrapping into the second);
+      // down: start in the second 0-9 and fall.
+      const a = (((from % 10) + 10) % 10) + (up ? 0 : 10), b = up ? (to >= a ? to : to + 10) : (to + 10 <= a ? to + 10 : to);
+      if (Math.abs(a - b) < 0.01) return;
+      // fill backwards: hold the start cell through the stagger delay instead of flashing the new digit
+      anims.push(c.firstChild.animate(spring(a, b), { duration: ms, delay: (cols.length - 1 - i) * STAGGER, easing: "ease-out", fill: "backwards" }));
     });
     return api;
   }

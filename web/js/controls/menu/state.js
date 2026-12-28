@@ -29,6 +29,3 @@ export function typeahead(rows, cur, ch) {
   }
   return -1;
 }
-
-// selectHighlighted: the row to pick for Enter / Space, or null.
-export const selectHighlighted = (rows, cur) => (selectable(rows[cur]) ? rows[cur] : null);

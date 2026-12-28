@@ -12,7 +12,6 @@ export function onToggle(e) {
   const g = d.closest(".k-accordion-group");
   if (!g) return;
   const list = panels(g), n = list.indexOf(d);
-  const mask = list.reduce((m, p, i) => (p.open ? m | (1 << i) : m), 0);
-  const next = settle(mask, n, d.open, g.dataset.mode === "single", g.dataset.collapsible !== "false");
-  list.forEach((p, i) => { const on = (next & (1 << i)) !== 0; if (p.open !== on) p.open = on; });
+  const next = settle(list.map((p) => p.open), n, d.open, g.dataset.mode === "single", g.dataset.collapsible !== "false");
+  list.forEach((p, i) => { if (p.open !== next[i]) p.open = next[i]; });
 }
