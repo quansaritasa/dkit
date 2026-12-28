@@ -321,6 +321,7 @@ export interface TreeElement extends HTMLDivElement {
   pick(ids: string[]): void;
   setTiles(on: boolean): void;
   reveal(id: string): boolean;
+  setActive(id: string): boolean;
   expanded(): string[];
   setExpanded(ids: string[]): void;
   destroy(): void;

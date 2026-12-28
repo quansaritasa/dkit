@@ -28,7 +28,7 @@ let uid = 0;
 // tiles: leaves draw as tiles (.k-tree-tile, sized by --k-tree-tile-w/-h/-gap) side by side under their parent; branches and
 // headers stay rows. Up/Down keep the column, Left/Right step along. .setTiles(on) switches. decorate(rowEl, node): runs on every drawn row.
 // onActive(node): the keyboard moved the active row (arrows, Home/End, PageUp/Down), so an app can open what the reader lands on.
-// .reveal(id) opens the ancestors and scrolls to a row without selecting it; .expanded() and .setExpanded(ids) read and set the open branches.
+// .reveal(id) opens the ancestors and scrolls to a row without selecting it; .setActive(id) moves the active row, picks unchanged; .expanded() and .setExpanded(ids) read and set the open branches.
 // Keyboard: arrows, Home/End, PageUp/Down, Enter/Space. Height: grows to fit, capped by --k-tree-h (default 100dvh), or fill a flex parent. The element has .setNodes(nodes), .select(id, reveal), .expand(id), .collapse(id).
 export function tree(nodes, opts = {}) {
   const prefix = `k-tree-${++uid}-`;
