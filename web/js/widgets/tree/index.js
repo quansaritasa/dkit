@@ -11,7 +11,7 @@ import { isBranch, treeRow } from "./row.js";
 let uid = 0;
 
 // tree(nodes, { selected, expanded: [id], load(node) -> Promise<node[]>, onSelect(node, rowEl), actions(node) -> element[], toggleOnClick: true, icons: true, overscan,
-//              multi, onPick(ids), wrap, tiles, decorate(rowEl, node), drag: { canDrop(ids, target), onDrop(ids, target) } }) -> element
+//              multi, onPick(ids), onActive(node), wrap, tiles, decorate(rowEl, node), drag: { canDrop(ids, target), onDrop(ids, target) } }) -> element
 // node: { id, label, icon?, children?: node[], lazy?: true, header?: true }; ids must be unique.
 // header: a group heading row (.k-tree-head) such as a date or a file kind: never selected, picked, dragged or dropped on; arrows skip it.
 // children => branch. lazy => branch whose children come from opts.load on first open. Anything else is a leaf. Branches default to the folder icon, leaves to the file icon; icons: false hides them; icons: "emoji" draws 🗂/📂 and a per-kind file glyph. node.icon: a kit icon name, or any text (an emoji).
@@ -27,6 +27,8 @@ let uid = 0;
 // carries every picked row. canDrop(ids, target) -> boolean (default: not onto itself or inside itself); onDrop(ids, target) (drag.js).
 // tiles: leaves draw as tiles (.k-tree-tile, sized by --k-tree-tile-w/-h/-gap) side by side under their parent; branches and
 // headers stay rows. Up/Down keep the column, Left/Right step along. .setTiles(on) switches. decorate(rowEl, node): runs on every drawn row.
+// onActive(node): the keyboard moved the active row (arrows, Home/End, PageUp/Down), so an app can open what the reader lands on.
+// .reveal(id) opens the ancestors and scrolls to a row without selecting it; .expanded() and .setExpanded(ids) read and set the open branches.
 // Keyboard: arrows, Home/End, PageUp/Down, Enter/Space. Height: grows to fit, capped by --k-tree-h (default 100dvh), or fill a flex parent. The element has .setNodes(nodes), .select(id, reveal), .expand(id), .collapse(id).
 export function tree(nodes, opts = {}) {
   const prefix = `k-tree-${++uid}-`;
@@ -144,6 +146,10 @@ export function tree(nodes, opts = {}) {
   root.expand = (id) => meta.has(id) && setOpen(meta.get(id), true); root.collapse = (id) => meta.has(id) && setOpen(meta.get(id), false);
   root.picked = () => (opts.multi ? [...S.picked] : S.sel == null ? [] : [S.sel]);
   root.pick = (ids) => { if (!opts.multi) return; S.picked = new Set((ids || []).filter((id) => meta.has(id))); P.render(true); }; // silent
+  // reveal: open the ancestors and scroll the row into view; selection and focus stay where they are
+  root.reveal = (id) => { const m = meta.get(id); if (!m) return false; let shut = false; for (let p = m.parent; p; p = p.parent) if (!open.has(p.n.id)) { open.add(p.n.id); shut = true; } if (shut) flatten(); P.reveal(m); return true; };
+  root.expanded = () => [...open].filter((id) => meta.has(id));
+  root.setExpanded = (ids) => { open.clear(); for (const id of ids || []) { const m = meta.get(id); if (m && isBranch(m.n)) m.n.lazy && !m.n.children ? later.push(m) : open.add(id); } flatten(); };
   root.setTiles = (on) => { if (g.tiles === !!on) return; g.tiles = !!on; root.toggleAttribute("data-tiles", g.tiles); g.width = 0; flatten(); P.measure(); };
   root.destroy = () => { gen++; P.stop(); ro.disconnect(); unDrag(); };
   setNodes(nodes);

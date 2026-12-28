@@ -110,3 +110,9 @@ class TreeTiles(KitPage):
         self.page.wait_for_selector(ROW.format("n40001"))
         r, b = self.box("n40001"), self.page.locator(".k-tree").bounding_box()
         self.assertTrue(b["y"] - 1 <= r["y"] and r["y"] + r["height"] <= b["y"] + b["height"] + 1)
+
+    def test_a_click_in_an_edit_box_does_not_select_the_row(self):
+        self.open(tiles=False)
+        self.page.evaluate("t.querySelector('[data-id=t1] .k-tree-label').append(Object.assign(document.createElement('input'), { id: 'ed' }))")
+        self.page.click("#ed")
+        self.assertEqual(self.page.evaluate("t.value"), None)

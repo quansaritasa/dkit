@@ -37,7 +37,7 @@ export function bindInput(S) {
 
   sizer.addEventListener("click", (e) => {
     const t = e.target instanceof Element ? e.target : null;
-    if (!t || t.closest(".k-tree-actions") || root.hasAttribute("data-dragged")) return;
+    if (!t || t.closest(".k-tree-actions, input, textarea, select, [contenteditable]") || root.hasAttribute("data-dragged")) return; // an inline edit box owns its clicks
     const m = rowOf(t);
     if (!m) return;
     if (t.closest(".k-caret")) { S.act = m.n.id; S.toggle(m); return; }
@@ -51,7 +51,7 @@ export function bindInput(S) {
     if (m && opts.toggleOnClick === false && !t.closest(".k-caret, .k-tree-actions")) S.toggle(m);
   });
   root.addEventListener("keydown", (e) => {
-    const m = S.meta.get(S.act), g = S.g;
+    const m = S.meta.get(S.act), g = S.g, was = S.act;
     if (!m || !g.rowH || e.target !== root) return;
     const page = Math.max(1, Math.floor(root.clientHeight / g.rowH) - 1), expanded = isBranch(m.n) && S.isOpen(m);
     const rtl = getComputedStyle(root).direction === "rtl", tile = g.isTile(m.i);
@@ -75,5 +75,6 @@ export function bindInput(S) {
     else if (e.key === "Enter" || e.key === " ") S.activate(m);
     else return;
     e.preventDefault();
+    if (S.act !== was && opts.onActive) opts.onActive(S.meta.get(S.act).n);
   });
 }

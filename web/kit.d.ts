@@ -320,9 +320,12 @@ export interface TreeElement extends HTMLDivElement {
   picked(): string[];
   pick(ids: string[]): void;
   setTiles(on: boolean): void;
+  reveal(id: string): boolean;
+  expanded(): string[];
+  setExpanded(ids: string[]): void;
   destroy(): void;
 }
-export function tree(nodes: TreeNode[], opts?: { selected?: string | null; expanded?: string[]; load?: (node: TreeNode) => Promise<TreeNode[]>; onSelect?: (node: TreeNode, rowEl: Element | null) => void; onError?: (err: unknown, node: TreeNode) => void; actions?: (node: TreeNode) => Element[]; toggleOnClick?: boolean; icons?: boolean | "emoji"; reveal?: boolean; row?: HTMLTemplateElement; overscan?: number; label?: string; multi?: boolean; onPick?: (ids: string[]) => void; wrap?: boolean; tiles?: boolean; decorate?: (rowEl: HTMLElement, node: TreeNode) => void; drag?: { canDrop?: (ids: string[], target: TreeNode | null) => boolean; onDrop?: (ids: string[], target: TreeNode | null) => void } }): TreeElement;
+export function tree(nodes: TreeNode[], opts?: { selected?: string | null; expanded?: string[]; load?: (node: TreeNode) => Promise<TreeNode[]>; onSelect?: (node: TreeNode, rowEl: Element | null) => void; onError?: (err: unknown, node: TreeNode) => void; actions?: (node: TreeNode) => Element[]; toggleOnClick?: boolean; icons?: boolean | "emoji"; reveal?: boolean; row?: HTMLTemplateElement; overscan?: number; label?: string; multi?: boolean; onPick?: (ids: string[]) => void; onActive?: (node: TreeNode) => void; wrap?: boolean; tiles?: boolean; decorate?: (rowEl: HTMLElement, node: TreeNode) => void; drag?: { canDrop?: (ids: string[], target: TreeNode | null) => boolean; onDrop?: (ids: string[], target: TreeNode | null) => void } }): TreeElement;
 export type FileKind = "txt" | "md" | "code" | "csv" | "docx" | "pdf" | "epub" | "image" | "video" | "audio" | "zip" | "other";
 export const FILE_GLYPHS: Readonly<Record<FileKind, string>>;
 export function fileGlyphKind(name: string): FileKind;
