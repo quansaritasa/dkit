@@ -76,6 +76,8 @@
 [data-k-custom~="depth"][data-skin="geo"] :is(.k-btn:not(.k-btn-flat, .k-btn-link, .k-btn-soft, .k-btn-outline, .k-btn-primary, .k-btn-success, .k-btn-warn, .k-btn-danger, .k-btn-info, .k-btn-neutral, :disabled, [aria-disabled="true"], [aria-pressed="true"], [aria-current="page"], :hover, :focus-visible, :active),
   :is(.k-input, .k-select, .k-textarea, .k-input-addon):not(:focus, :focus-within, :hover, :disabled, .k-input-flat),
   :is(.k-check, .k-radio, .k-switch):not(:checked, :hover, :focus-visible, :disabled)) { box-shadow: var(--k-shadow-inset) }
+/* geo intent and outline buttons keep the classic look but are still chamfered, so depth gives them the inset shadow like the plain button */
+[data-k-custom~="depth"][data-skin="geo"] .k-btn:is(.k-btn-outline, .k-btn-primary, .k-btn-success, .k-btn-warn, .k-btn-danger, .k-btn-info, .k-btn-neutral):not(.k-btn-flat, .k-btn-link, .k-btn-soft, :disabled, [aria-disabled="true"], [aria-pressed="true"], [aria-current="page"], :hover, :focus-visible, :active) { box-shadow: var(--k-btn-shadow), var(--k-shadow-inset) }
 [data-k-custom~="depth"][data-skin="soft"] :is(.k-input, .k-select, .k-textarea):not(:focus, :hover, :disabled, .k-input-flat) { box-shadow: var(--k-shadow-xs) } /* soft fields rest flat; depth still lifts them */
 /* radius: a multiplier on the default scale (0 square, 1 classic, 2 soft-like); also the geo chamfer cut */
 [data-k-custom~="radius"] {

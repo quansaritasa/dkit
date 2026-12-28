@@ -109,7 +109,7 @@ export function confirm(message: string, opts?: { title?: string; ok?: string; c
 export type ToastPosition = "top-left" | "top-center" | "top-right" | "bottom-left" | "bottom-center" | "bottom-right";
 export interface ToastFn {
   (msg: string, intent?: string, ms?: number): HTMLDivElement;
-  config(opts?: { position?: ToastPosition; ms?: number }): { position: ToastPosition; ms: number };
+  config(opts?: { position?: ToastPosition; ms?: number; max?: number }): { position: ToastPosition; ms: number; max: number };
 }
 export const toast: ToastFn;
 
@@ -356,6 +356,9 @@ export interface ChartSpec {
 }
 export function chart(target: string | Element, spec: ChartSpec): { el: Element; update(next: Partial<ChartSpec>): void; destroy(): void };
 export function sparkline(data: (number | null | undefined)[], opts?: { slot?: number; width?: number; height?: number; area?: boolean }): SVGSVGElement;
+export function skeleton(target: string | Element, opts?: { variant?: "block" | "lines"; width?: number | string; height?: number | string; radius?: number | string; count?: number; lineHeight?: number | string; gap?: number | string; busy?: boolean }): { el: Element; destroy(): void };
+export function emptyState(target: string | Element, opts?: { icon?: string; symbol?: string; title?: string; detail?: string; action?: { label: string; icon?: string; variant?: string; onClick?: (e: MouseEvent) => void } }): { el: Element; destroy(): void };
+export function odometer(target: string | Element, opts?: { value?: number; columns?: number; ms?: number }): { el: Element; readonly current: number; set(value: number): void; setColumns(columns: number): void; destroy(): void };
 
 export interface PaletteItem {
   id?: string;
@@ -391,3 +394,5 @@ export function replyChart(block: ReplyBlock, onChoice?: (value: string) => void
 export function reply(blocks: ReplyBlock[], opts?: { key?: string; onChoice?: (value: string) => void }): HTMLDivElement;
 
 export function hudFrame(panel: Element): { destroy(): void };
+
+export function meter(target: string | Element, opts?: { value?: number; min?: number; max?: number; warn?: number; danger?: number; low?: number; high?: number; optimum?: number }): "success" | "warn" | "danger" | null;

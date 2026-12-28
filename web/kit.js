@@ -24,6 +24,9 @@
 // reply:    reply(blocks, { key, onChoice }) (agent reply drawn from typed blocks: header, md, table, code, plan, choice, end; Go side go/reply Parse)
 // remote:   remoteconnect (dialog: QR code, address, copy, rotate token; Go side kit.BindRemote), qrSvg(text)
 // hud:      hudFrame(panel) (draws the edge and corner dots of a .k-hud-panel; returns { destroy }; CSS: k-hud-panel / -tag / -lead / -link, recolour with --k-hud-c)
+// odometer: odometer(target, { value, columns (1-20), ms }) -> { el, current, set(n), setColumns(n), destroy } (rolling number: digit columns spring up or down with the trend, snap under reduced motion; CSS k-odo, --k-odo-font / -size / -ink)
+// skeleton: skeleton(target, { variant: "block"|"lines", width, height, radius, count, lineHeight, gap, busy }) -> { el, destroy } (loading placeholder: aria-hidden, sets aria-busy on the target; CSS k-skeleton, k-skeleton-lines; shimmer stops under reduced motion)
+// emptystate: emptyState(target, { icon | symbol, title, detail, action: { label, icon, variant, onClick } }) -> { el, destroy } (centred empty block; CSS k-empty-state, --k-empty-ink / -symbol / -detail-w)
 // inspector: inspector (optional kit/inspector pack; auto-bound to Ctrl/Cmd + Shift + , or Ctrl/Cmd + \ on load)
 export * from "./js/base/os.js";
 export * from "./js/base/transport.js";
@@ -45,6 +48,8 @@ export * from "./js/controls/popover.js";
 export * from "./js/controls/menu/picker.js";
 import "./js/controls/menu/select.js";
 export * from "./js/controls/filter.js";
+// meter: meter(el, { value, min, max, warn, danger | low, high, optimum }) -> level (sets --k-pct, switches k-meter-success|warn|danger; data-k-* attrs work too)
+export * from "./js/controls/meter.js";
 export * from "./js/controls/drawer.js";
 export { table } from "./js/controls/table.js";
 export * from "./js/controls/pagination.js";
@@ -73,3 +78,6 @@ export * from "./js/widgets/inspector.js";
 export * from "./js/widgets/chatbox/index.js";
 export * from "./reply/reply.js";
 export * from "./js/widgets/hud.js";
+export * from "./js/widgets/odometer.js";
+export * from "./js/widgets/skeleton.js";
+export * from "./js/widgets/emptystate.js";

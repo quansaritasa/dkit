@@ -28,7 +28,8 @@
   },
   "tokens": {
     "--k-input-h": {"doc": "height"},
-    "--k-input-radius": {"doc": "corner radius"}
+    "--k-input-radius": {"doc": "corner radius"},
+    "--k-float-lh": {"doc": "line height of the floating label inside k-float, set by k-float"}
   },
   "examples": [
     {"title": "Basic", "html": "<select class=\"k-select\" aria-label=\"Theme\"><option>Light</option><option>Dark</option></select>"},

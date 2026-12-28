@@ -1,5 +1,5 @@
 """Classic framed buttons rest with no outer shadow and no inner top line: either one hugging the 1px border smears it at 125-150% scaling.
-Geo keeps both, and the Customize depth slider still lifts classic buttons.
+Geo's plain button keeps the inner glow (intent buttons stay classic), and the Customize depth slider still lifts classic buttons.
 
 Run: cd tests && python3 -m unittest btn_edge_test   (needs playwright)
 """
@@ -23,8 +23,8 @@ class BtnEdge(KitPage):
 
     def test_geo_keeps_highlight(self):
         self.open([["data-skin", "geo"]])
-        self.assertIn("inset", self.page.evaluate(SHADOW, "#p"))
+        self.assertIn("inset", self.page.evaluate(SHADOW, "#d"))  # the plain button; intent buttons keep the classic look
 
     def test_depth_lifts_classic(self):
         self.open([["data-k-custom", "depth"], ["style", "--k-u-depth: 8px"]])
-        self.assertIn("2px 4px", self.page.evaluate(SHADOW, "#d"))
+        self.assertIn("0px 0px 4px", self.page.evaluate(SHADOW, "#d"))

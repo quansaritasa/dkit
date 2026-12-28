@@ -15,7 +15,8 @@
   },
   "tokens": {
     "--k-input-h": {"doc": "overridden by min-height; set height instead"},
-    "--k-input-radius": {"doc": "corner radius"}
+    "--k-input-radius": {"doc": "corner radius"},
+    "--k-float-lh": {"doc": "line height of the floating label inside k-float, set by k-float"}
   },
   "examples": [
     {"title": "Basic", "html": "<textarea class=\"k-textarea\" aria-label=\"Notes\"></textarea>"},
