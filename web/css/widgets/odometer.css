@@ -1,0 +1,11 @@
+/* odometer.css — kit.odometer: a row of digit columns, each a clipped window on a strip of 0-9,0-9. */
+.k-odo {
+  --k-odo-h: 1.2em;
+  display: inline-flex; vertical-align: bottom;
+  font-family: var(--k-odo-font, inherit); font-variant-numeric: tabular-nums; font-feature-settings: "tnum";
+  font-size: var(--k-odo-size, inherit); font-weight: var(--k-odo-weight, 750); color: var(--k-odo-ink, var(--k-ink));
+  line-height: var(--k-odo-h);
+}
+.k-odo-col { display: block; height: var(--k-odo-h); overflow: hidden; text-align: center; }
+.k-odo-strip { display: flex; flex-direction: column; transform: translateY(calc(var(--k-odo-h) * var(--k-odo-i, 0) * -1)); transition: none; } /* the roll is the Web Animations spring; a CSS transition would roll it under reduced motion too */
+.k-odo-strip > span { display: block; height: var(--k-odo-h); }

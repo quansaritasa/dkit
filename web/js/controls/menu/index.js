@@ -2,6 +2,7 @@
 import { el, icon, mods } from "../../base/dom.js";
 import { closeOn, place } from "../float.js";
 import { t } from "../../base/text.js";
+import { moveNext, movePrev, first, last, typeahead, selectHighlighted } from "./state.js";
 
 // ---------- Menu ----------
 // menu(anchor | {x, y}, items, opts) -> Promise<value | null>
@@ -64,7 +65,18 @@ export function menu(anchor, items, opts = {}) {
       if (b) { b.setAttribute("data-active", ""); owner.setAttribute("aria-activedescendant", b.id); b.scrollIntoView({ block: "nearest" }); }
       else owner.removeAttribute("aria-activedescendant");
     };
-    const move = (d) => { const xs = itemsEls(); if (!xs.length) return; const i = xs.indexOf(list.querySelector("[data-active]")); activate(xs[(i + d + xs.length) % xs.length]); };
+    // pure index logic lives in state.js; rows here are the enabled item buttons, so labels come from their text
+    const go = (fn, ...a) => {
+      const xs = itemsEls();
+      const rows = xs.map((x) => ({ label: x.textContent }));
+      const i = fn(rows, xs.indexOf(list.querySelector("[data-active]")), ...a);
+      if (i >= 0) activate(xs[i]);
+    };
+    const activeRow = () => {
+      const xs = itemsEls(), i = selectHighlighted(xs.map((x) => ({ label: x.textContent })), xs.indexOf(list.querySelector("[data-active]")));
+      return i >= 0 ? xs[i] : null;
+    };
+    const move = (d) => go(d > 0 ? moveNext : movePrev);
     const pick = (it, b) => {
       if (it.disabled) return;
       if (opts.keepOpen) {
@@ -94,20 +106,12 @@ export function menu(anchor, items, opts = {}) {
     box.onkeydown = (e) => {
       if (e.key === "ArrowDown") { e.preventDefault(); move(1); }
       else if (e.key === "ArrowUp") { e.preventDefault(); move(-1); }
-      else if (e.key === "Home" || e.key === "End") { e.preventDefault(); const xs = itemsEls(); activate(e.key === "Home" ? xs[0] : xs[xs.length - 1]); }
-      else if (e.key === "Enter" || (e.key === " " && document.activeElement !== search)) { const a = list.querySelector("[data-active]"); if (a) { e.preventDefault(); a.click(); } }
+      else if (e.key === "Home" || e.key === "End") { e.preventDefault(); go((rows) => (e.key === "Home" ? first : last)(rows)); }
+      else if (e.key === "Enter" || (e.key === " " && document.activeElement !== search)) { const a = activeRow(); if (a) { e.preventDefault(); a.click(); } }
       else if (e.key === "ArrowRight") { const a = list.querySelector("[data-active]"); if (a && a.getAttribute("aria-haspopup")) { e.preventDefault(); a.click(); } }
       else if (e.key === "ArrowLeft" && opts.nested) { e.preventDefault(); e.stopPropagation(); close(null, true); }
       else if (e.key === "Tab") close(null, false);
-      else if (!search && e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) {
-        const xs = itemsEls();
-        const cur = xs.indexOf(list.querySelector("[data-active]"));
-        const ch = e.key.toLowerCase();
-        for (let k = 1; k <= xs.length; k++) {
-          const hit = xs[(cur + k) % xs.length];
-          if (hit.textContent.trim().toLowerCase().startsWith(ch)) { activate(hit); break; }
-        }
-      }
+      else if (!search && e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) go(typeahead, e.key);
     };
     if (opts.title) box.append(el("div", { className: "k-menu-head" }, opts.title));
     if (search) { search.oninput = () => { query = search.value; render(); move(1); }; box.append(search); }

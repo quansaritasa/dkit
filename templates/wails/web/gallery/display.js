@@ -31,6 +31,7 @@ export function displaySection({ section, row, html, INTENTS }) {
     row("Badge|k-badge", ...INTENTS.map((i) => el("span", { className: "k-badge k-badge-" + i, textContent: i === "primary" ? "12" : i })), el("span", { className: "k-badge k-badge-soft k-badge-success", textContent: "soft" }), el("span", { className: "k-badge k-badge-outline k-badge-danger", textContent: "outline" })),
     row("Chip / tag|k-chip", el("span", { className: "k-chip", textContent: "design" }), el("span", { className: "k-chip" }, "removable", el("button", { className: "k-chip-remove", textContent: "×", ariaLabel: "Remove" }))),
     row("Usage meter|k-meter", ...[["5h", "6%", "2h", 6, "success"], ["7d", "48%", "3d", 48, "info"], ["Opus", "82%", "5h", 82, "warn"], ["5h", "97%", "20m", 97, "danger"]].map(([h, p, t, n, i]) => el("span", { className: `k-meter k-meter-${i}`, style: `--k-pct:${n}%` }, el("span", { className: "k-meter-h", textContent: h }), el("span", { className: "k-meter-v" }, el("b", { textContent: p }), "·", el("small", { textContent: `resets ${t}` }))))),
+    row("Meter thresholds|kit.meter · data-k-warn / data-k-danger", ...[20, 75, 95].map((n) => meterDemo(n, { warn: 70, danger: 90 })), ...[10, 45, 80].map((n) => meterDemo(n, { low: 30, high: 60, optimum: 0 }))),
     row("Clickable meter|k-meter (button)", el("button", { type: "button", className: "k-meter k-meter-warn", style: "--k-pct:82%", onclick: () => kit.toast("Opus usage: 82%") }, el("span", { className: "k-meter-h", textContent: "Opus" }), el("span", { className: "k-meter-v" }, el("b", { textContent: "82%" }), "·", el("small", { textContent: "resets 5h" })))),
     row("Status pill|kit.statusPill · k-status", ...["done", "running", "blocked", "failed", "new", "queued"].map(kit.statusPill)),
     row("Status dot|k-dot", el("span", { className: "k-dot" }), ...INTENTS.slice(0, 5).map((i) => el("span", { className: "k-dot k-dot-" + i })), el("span", { className: "k-dot k-dot-live" }), el("span", { className: "k-muted k-small", textContent: "k-dot-live" })),
@@ -62,6 +63,8 @@ export function displaySection({ section, row, html, INTENTS }) {
       el("div", { className: "k-stack" },
         el("span", { className: "k-label", textContent: "Accordion (k-accordion)" }),
         html('<details class="k-accordion" open><summary>What is the kit?</summary><div>Go routes + themed web controls for desktop apps.</div></details><details class="k-accordion"><summary>Does it need Node?</summary><div>No. Plain files embedded in the Go binary.</div></details>'),
+        el("span", { className: "k-label", textContent: "Accordion group (data-mode=single, data-collapsible=false)" }),
+        html('<div class="k-accordion-group" data-mode="single" data-collapsible="false"><details class="k-accordion" open><summary>One</summary><div>Opening another closes this.</div></details><details class="k-accordion"><summary>Two</summary><div>The last open section cannot be closed.</div></details></div>'),
         el("span", { className: "k-label", textContent: "Timeline (k-timeline)" }),
         html('<ol class="k-timeline"><li class="k-timeline-item k-timeline-item-success"><div class="k-timeline-time">09:12</div>Spec written</li><li class="k-timeline-item"><div class="k-timeline-time">09:20</div>Build started</li><li class="k-timeline-item k-timeline-item-danger"><div class="k-timeline-time">09:31</div>Gate failed</li></ol>'),
       ),
@@ -99,3 +102,10 @@ function bubbleThread(row) {
     el("div", { className: "k-row k-between" }, el("span", { className: "k-small k-muted", textContent: "Typing dots, then the text grows in from its tip" }), btn("sm", null, "Replay", { onclick: play })), box));
 }
 
+
+// A k-meter whose fill is chosen by kit.meter from thresholds, not by a hard-coded intent class.
+function meterDemo(value, th) {
+  const m = el("span", { className: "k-meter" }, el("span", { className: "k-meter-h", textContent: Object.keys(th).join("/") }), el("span", { className: "k-meter-v" }, el("b", { textContent: value + "%" })));
+  kit.meter(m, { value, ...th });
+  return m;
+}

@@ -24,6 +24,9 @@
 @import url("css/md.css");
 @import url("css/widgets/chatbox.css") layer(dkit.kit);
 @import url("reply/reply.css") layer(dkit.kit);
+@import url("css/widgets/odometer.css") layer(dkit.kit);
+@import url("css/widgets/skeleton.css") layer(dkit.kit);
+@import url("css/widgets/empty.css") layer(dkit.kit);
 @import url("css/widgets/hud.css") layer(dkit.kit);
 @import url("css/skins/geo/tokens.css") layer(dkit.skin);
 @import url("css/skins/geo/ctl.css") layer(dkit.skin);

@@ -4,9 +4,18 @@ All notable changes to `dkit` are documented in this file.
 
 ## [Unreleased]
 
+- meter: make sure the meter control supports warn and danger thresholds (low/high #115; new control: empty state: symbol, title, detail and an optional action button, c #114; new control: skeleton load
 - kitwails native shims (file clipboard, image clipboard, Trash, PDF export, print #12
 
 ### Added
+
+- `kit.toast.config({ max })`: stack limit (default 5, the oldest toast is dropped past it). A toast pauses its auto-dismiss timer while the pointer or focus is inside it and resumes with the time left. Gallery: "max N x7" buttons in the toast row.
+- Tooltip: a tooltip entered within 300ms of another hiding shows with no delay (Hidden, HoverDelay, Visible, Cooldown state machine).
+- Accordion group: `data-mode="single|multiple"` and `data-collapsible="true|false"` on `.k-accordion-group`, with `aria-expanded` kept in sync.
+
+- `kit.meter(el, { value, min, max, warn, danger | low, high, optimum })` and `data-k-*` attributes (read when you call `kit.meter(el)`; nothing runs on load): a `k-meter` switches its fill to the success, warn or danger colour from thresholds, in every skin. Spec `web/spec/css/display/meter.kit.json`, gallery row, guarded by `tests/controls/meter_test.py`.- `kit.emptyState(target, { icon | symbol, title, detail, action })`: a "nothing here" block centred in its container: symbol, title, detail and an optional action button. Tokens only (`--k-empty-ink`, `--k-empty-symbol`, `--k-empty-detail-w`), so every skin fits. Spec `web/spec/widgets/emptystate.kit.json`, gallery section, guarded by `tests/widgets/emptystate_test.py`.
+- `kit.skeleton(target, { variant: "block" | "lines", width, height, radius, count, lineHeight, gap })`: loading placeholders on the existing `k-skeleton`. `aria-hidden`, and the target gets `aria-busy="true"` until `destroy()`; the shimmer stops under `prefers-reduced-motion`; colours come from `--k-soft` and `--k-line` (override `--k-skel-bg`, `--k-skel-hi`) so every skin fits. Spec `web/spec/css/fx/skeleton.kit.json`, gallery section, guarded by `tests/widgets/skeleton_test.py`.
+- `kit.odometer(target, { value, columns, ms })`: a rolling number. Each digit column (1 to 20) springs to its new digit, rolling up when the value rises and down when it falls, and snaps under `prefers-reduced-motion`. Tabular numerals, styled by `--k-odo-font`, `--k-odo-size`, `--k-odo-ink`; works in every skin. Spec `web/spec/widgets/odometer.kit.json`, gallery section, guarded by `tests/widgets/odometer_test.py`.
 - `kit.dialog` / `kit.confirm`: Enter presses the last (primary) button, unless focus is on a control that owns Enter; caught in the capture phase so page shortcuts do not also see it. Guarded by `tests/services/dialogenter_test.py`.
 - Icons `collapse wrap eye eyeOff target save palette layout scroll book print speak diff fullscreen fit fitWidth pan globe files branch tag letters scale list gridBig gridSmall text code image media`, from Qview, with measured leads.
 - Card head band: `k-card-head` now fills with the table header tint (`--k-thead-bg`) in every skin and theme, with rounded top corners matching the card. Override with `--k-card-head-bg` and `--k-card-head-ink`. New `k-head-text` class puts header-like text (a fieldset legend, a record name) in the header ink `--k-head-ink` (default `--k-ink`; the `head` custom colour sets it); legends read `--k-legend-ink`.

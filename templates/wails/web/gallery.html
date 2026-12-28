@@ -106,6 +106,33 @@
   </ul>
   <p class="k-small k-muted">Many rows, sorting or editing: use kit.table, or kit.vtable for 10k+ rows (see Data).</p>
 </template>
+<template id="skeleton-demo">
+  <h2 class="k-h2">Skeleton (kit.skeleton)</h2>
+  <p class="k-muted k-small">A loading placeholder: a block (width, height, radius) or lines (count, lineHeight, gap). It is aria-hidden and the container it fills carries aria-busy="true" until you call destroy(). The shimmer stops under reduced motion; colours come from --k-skel-bg and --k-skel-hi.</p>
+  <div class="k-row k-gap-4" style="align-items:flex-start;padding:1rem">
+    <div id="skel-avatar"></div>
+    <div id="skel-text" style="flex:1"></div>
+    <button type="button" class="k-btn" id="skel-toggle">Loaded</button>
+  </div>
+</template>
+<template id="emptystate-demo">
+  <h2 class="k-h2">Empty state (kit.emptyState)</h2>
+  <p class="k-muted k-small">A symbol, title, detail and an optional action button, centred in whatever container holds it. Colours and sizes come from tokens (--k-empty-ink, --k-empty-symbol).</p>
+  <div class="k-grid k-cols-2 k-gap-4">
+    <div id="es-plain" style="height:14rem;border:1px dashed var(--k-line)"></div>
+    <div id="es-action" style="height:14rem;border:1px dashed var(--k-line)"></div>
+  </div>
+</template>
+<template id="odometer-demo">
+  <h2 class="k-h2">Rolling number (kit.odometer)</h2>
+  <p class="k-muted k-small">Each digit column springs to its new digit: up when the value rises, down when it falls. It snaps under reduced motion. Style it with --k-odo-size, --k-odo-ink and --k-odo-font.</p>
+  <div class="k-row k-gap-4 k-wrap" style="align-items:center;padding:1rem">
+    <span id="odo-big" style="--k-odo-size:var(--k-fs-3xl)"></span>
+    <span id="odo-small" style="--k-odo-ink:var(--k-accent)"></span>
+    <button type="button" class="k-btn k-btn-primary" id="odo-up">Raise</button>
+    <button type="button" class="k-btn" id="odo-down">Lower</button>
+  </div>
+</template>
 <template id="hud-demo">
   <h2 class="k-h2">HUD (k-hud-*)</h2>
   <p class="k-muted k-small">Each piece draws with currentColor; set --k-hud-c on any ancestor to recolour. kit.hudFrame draws the panel edge.</p>

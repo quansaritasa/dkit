@@ -5,9 +5,14 @@
   "source": "html",
   "about": "A native details element: one title row that opens its content.",
   "anatomy": [
+    {"part": "k-accordion-group", "doc": "optional wrapper that links several accordions"},
     {"part": "k-accordion", "required": true},
     {"part": "summary", "in": "k-accordion", "required": true}
   ],
+  "attrs": {
+    "k-accordion-group": {"data-mode": {"type": "enum", "values": ["single", "multiple"], "doc": "single closes the other sections when one opens; multiple (default) leaves them alone"}, "data-collapsible": {"type": "enum", "values": ["true", "false"], "doc": "false keeps at least one section open in single mode; true (default) lets all close"}},
+    "summary": {"aria-expanded": {"type": "boolean", "doc": "kept in sync with open by the kit"}}
+  },
   "states": {
     "k-accordion": {"open": {"type": "flag", "doc": "content shown"}}
   },
@@ -21,7 +26,8 @@
     "--k-acc-v": {"internal": true, "doc": "chevron offset, set by the CSS"}
   },
   "examples": [
-    {"title": "Basic", "html": "<details class=\"k-accordion\"><summary>What is dkit?</summary><div>A desktop UI kit.</div></details>"}
+    {"title": "Basic", "html": "<details class=\"k-accordion\"><summary>What is dkit?</summary><div>A desktop UI kit.</div></details>"},
+    {"title": "Single, one always open", "html": "<div class=\"k-accordion-group\" data-mode=\"single\" data-collapsible=\"false\"><details class=\"k-accordion\" open><summary>One</summary><div>First.</div></details><details class=\"k-accordion\"><summary>Two</summary><div>Second.</div></details></div>"}
   ],
   "checks": [
     {"title": "Enter opens", "steps": [["press", "summary", "Enter"]], "expect": {".k-accordion[open]": 1}, "fires": {"event": "toggle"}},

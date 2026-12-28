@@ -8,7 +8,7 @@
 [data-skin="wire"] .k-btn:hover:not(:disabled, [aria-disabled="true"], .k-btn-primary, .k-btn-success, .k-btn-warn, .k-btn-danger, .k-btn-info, .k-btn-neutral, .k-btn-outline, .k-btn-soft) { background: color-mix(in srgb, var(--k-ink) 4%, transparent) }
 /* flat hover: the classic halo (1px edge plus a soft 6px glow), the same on every intent */
 [data-skin="wire"] .k-btn.k-btn-flat:hover:not(:disabled, [aria-disabled="true"], [data-fx~="no-ring"] *) {
-  box-shadow: var(--k-btn-shadow), var(--k-fx-shadow), 0 0 0 1px color-mix(in srgb, var(--k-ring-line) 45%, transparent), 0 0 6px 1px color-mix(in srgb, var(--k-ring-line) 35%, transparent), var(--k-fx-glow);
+  box-shadow: var(--k-btn-shadow), var(--k-fx-shadow), 0 0 0 1px color-mix(in srgb, var(--k-ring-line) 45%, transparent), 0 0 .375rem 1px color-mix(in srgb, var(--k-ring-line) 35%, transparent), var(--k-fx-glow);
 }
 /* check, radio, switch: outline marks */
 [data-skin="wire"] :is(.k-check, .k-radio):checked { background: transparent; border-color: var(--k-c) }

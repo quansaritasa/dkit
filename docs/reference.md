@@ -188,7 +188,7 @@ kit.copyBtn("Copy ID", text); kit.busy(button, promise);
 
 // Overlays
 kit.toast("Saved", "success" | "warn" | "danger" | "info", 5000);  // 3rd arg: ms, default 3500; 0 = stay until clicked
-kit.toast.config({ position: "top-center", ms: 6000 });          // defaults: top|bottom-left|center|right, bottom-right
+kit.toast.config({ position: "top-center", ms: 6000, max: 3 });  // defaults: top|bottom-left|center|right, bottom-right; max 5 visible (oldest dropped); a toast pauses its timer while hovered or focused
 await kit.confirm("Delete?", { ok: "Delete", danger: true });
 await kit.dialog({ title, body, buttons: [{ label, value, variants }], size: "sm"|"lg", movable: false, resizable: false, focusInput });  // popups focus nothing on open; focusInput: true focuses the first text field (same on popover, drawer, win). A click on the dimmed background closes a dialog (resolves null), like Esc. Enter presses the last (primary) button unless focus is on a button, link, textarea, select or editable text. A title (or movable) adds the kit.win head: title, Maximize/Restore, Close (resolves null), a line across the full width. resizable adds a corner grip (k-dialog-grip) that sizes it
 kit.windowize(box, head, { resize });  // a page's own dialog markup (a <dialog>, or a box centred in an overlay) becomes movable by head and, with resize, sizable from the corner; returns head
@@ -294,9 +294,12 @@ Copy the `[data-theme="dark"]` block in `css/tokens.css` and rename it, change t
 | `css/tokens.css` | themes (light, dark), shared sizes/radii/speeds, effect tokens, chart palette |
 | `css/base.css` | reset, focus ring, typography (`k-h1..3 k-label k-link k-mono k-muted k-small k-truncate k-clamp-2 k-sr-only`), icons |
 | `css/layout.css` | `k-screen k-stack k-row k-wrap k-gap-0..6 k-grow k-fill k-scroll k-grid k-cols-2..4/auto k-split k-pad*`, navbar, side nav, drawer, divider, indicator, join |
-| `css/fx.css` | effect classes, skeleton, ripple, keyframes, reduced motion |
+| `css/fx.css` | effect classes, skeleton (`k-skeleton`, tokens `--k-skel-w/-h/-r/-bg/-hi`), ripple, keyframes, reduced motion |
+| `css/widgets/empty.css` | `kit.emptyState`: `k-empty-state`, `-symbol`, `-title`, `-detail`, `-action` |
+| `css/widgets/skeleton.css` | `kit.skeleton` lines variant: `k-skeleton-lines`, `--k-skel-lh`, `--k-skel-gap` |
 | `css/controls.css` | button (intents × styles × sizes × shapes, toggle, loading), swap, FAB, segmented, input / textarea / select / input group / icon input, checkbox, radio, switch, range, file, rating, field, group (`k-group`) |
 | `css/form.css` | stacked form (`k-form`: equal gap between rows, hints and errors drawn inside the gap; `--k-form-row-gap` retunes it, clamped so messages never touch the next row), horizontal form (`k-form-h`, `k-form-h-end`: labels in one column, controls aligned in the next, stacked below 40em), floating label (`k-float`, `k-float-label`; the control needs `placeholder=" "`), `k-field-error` keeps its line when hidden so rows never jump |
+| `js/controls/meter.js` | `kit.meter`: bar from value/min/max; fill switches to success/warn/danger from warn/danger or low/high/optimum |
 | `css/display.css` | card, doc, log, empty, badge, chip, status, dot, avatar (+group, presence), table, data grid (`k-vtable`), tree (`k-tree`) |
 | `css/widgets/dtree.css` | decision tree (`k-dtree`) |
 | `css/lists.css` | kbd, stat, list, item, timeline, accordion, fold, chat bubble (tip, typing, grow-in), markdown view |
@@ -311,6 +314,7 @@ Copy the `[data-theme="dark"]` block in `css/tokens.css` and rename it, change t
 | `css/md.css` | resets the optional markdown pack's `.md-view.md-editor` box inside `.k-doc` and `.k-chat-bot` (unlayered) |
 | `css/widgets/chatbox.css` | `kit.chatbox`: head, message list, approval card, composer (`k-chat*`) |
 | `reply/reply.css` | `kit.reply`: an agent reply drawn as typed blocks (`k-reply*`); a self-contained pack with `reply/reply.js`, see `go/reply/README.md` |
+| `css/widgets/odometer.css` | rolling number: `k-odo`, `k-odo-col`, `k-odo-strip` |
 | `css/widgets/hud.css` | HUD pieces: `k-hud-panel` (+`k-hud-frame`, `k-hud-edge`), `k-hud-tag`, `k-hud-lead`, `k-hud-link` |
 | `css/skins/geo/tokens.css`, `css/skins/geo/ctl.css`, `css/skins/geo/more.css` | `[data-skin="geo"]` skin: tokens, then outline surfaces, cyan focus, mono caps labels, glow pulse, and extended control styling (imported last) |
 | `css/skins/soft/tokens.css`, `css/skins/soft/ctl.css` | `[data-skin="soft"]`: rounded, filled fields with no frame, pill buttons and tabs, layered shadows, spring easing, tinted table header band |

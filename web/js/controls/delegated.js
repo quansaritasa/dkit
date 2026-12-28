@@ -3,10 +3,12 @@ import { el, fire } from "../base/dom.js";
 import { centerItem, installSegDrag } from "./segscroll.js";
 import { sortBy } from "./table.js";
 import { toolbarKey } from "./toolbar.js";
+import { ratio } from "./slider.js";
+import { onToggle, syncAria } from "./accordion-dom.js";
 
 function rangeFill(r) {
   const min = Number(r.min || 0), max = Number(r.max || 100), v = Number(r.value);
-  r.style.setProperty("--k-range-pct", ((v - min) / (max - min || 1)) * 100 + "%");
+  r.style.setProperty("--k-range-pct", ratio(v, min, max) * 100 + "%");
 }
 function ripple(e) {
   const t = e.target instanceof Element ? e.target.closest(".k-btn, .k-fx-ripple, .k-menu-item, .k-seg-item, .k-tab") : null;
@@ -68,6 +70,8 @@ export function install(root = typeof document !== "undefined" ? document : null
     const th = hit(e, ".k-table th[aria-sort]");
     if (th) sortBy(th);
   }, opt);
+  root.addEventListener("toggle", onToggle, { ...opt, capture: true });
+  root.querySelectorAll?.("details.k-accordion").forEach(syncAria); // closed panels never fire toggle
   root.addEventListener("keydown", toolbarKey, opt);
   root.addEventListener("keydown", (e) => {
     const tab = hit(e, ".k-tabs .k-tab");
