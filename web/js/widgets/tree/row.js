@@ -18,10 +18,12 @@ function rowIcon(m, branch, opts) {
 }
 const glyph = (text) => el("span", { className: "k-icon k-icon-glyph", textContent: text, attrs: { "aria-hidden": "true" } });
 
-// treeRow(m, { active, selected, expanded, dragging, drop }, opts) -> element. m is the tree's record for one node.
-export function treeRow(m, { active, selected, expanded, dragging, drop }, opts) {
+// treeRow(m, { active, selected, expanded, dragging, drop, tile }, opts) -> element. m is the tree's record for one node.
+// A header node draws as a plain heading row; a tile drops the caret gap and stacks its icon over its name (CSS).
+export function treeRow(m, { active, selected, expanded, dragging, drop, tile }, opts) {
   const { n } = m, branch = isBranch(n);
-  const row = el("div", { className: "k-tree-item" + (active ? " k-tree-active" : ""), attrs: {
+  if (n.header) return headRow(m);
+  const row = el("div", { className: "k-tree-item" + (tile ? " k-tree-tile" : "") + (active ? " k-tree-active" : ""), attrs: {
     role: "treeitem", id: m.dom, "aria-level": m.level, "aria-setsize": m.size, "aria-posinset": m.pos,
     "aria-selected": String(selected), "aria-expanded": branch ? String(expanded) : null, "aria-busy": m.busy ? "true" : null, "data-dragging": !!dragging, "data-drop": !!drop } });
   row.dataset.i = m.i; row.dataset.id = n.id;
@@ -31,10 +33,20 @@ export function treeRow(m, { active, selected, expanded, dragging, drop }, opts)
   const glyph = () => rowIcon(m, branch, opts);
   const acts = opts.actions?.(n);
   if (opts.row) return layoutRow(row, n, acts, opts, twisty, glyph);
-  row.append(twisty());
+  if (!tile) row.append(twisty());
   if (opts.icons !== false) row.append(glyph());
   row.append(el("span", { className: "k-tree-label", textContent: n.label }));
   if (acts?.length) row.append(el("span", { className: "k-tree-actions" }, ...acts));
+  return row;
+}
+
+function headRow(m) {
+  const { n } = m, row = el("div", { className: "k-tree-head", attrs: { role: "presentation", id: m.dom } });
+  row.dataset.i = m.i; row.dataset.id = n.id;
+  row.style.setProperty("--lvl", m.level - 1);
+  row.style.setProperty("--k-tree-i", m.i);
+  if (n.icon) row.append(svgName.has(n.icon) ? icon(n.icon) : glyph(n.icon));
+  row.append(n.label);
   return row;
 }
 

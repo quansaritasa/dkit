@@ -21,6 +21,7 @@ export function bindDrag(S) {
     const row = t && t.closest(".k-tree-item");
     if (e.button !== 0 || !row || t.closest(".k-caret, .k-tree-actions, input, textarea, select, [contenteditable]")) return;
     const m = S.flat[+row.dataset.i];
+    if (m.n.header) return;
     const x0 = e.clientX, y0 = e.clientY;
     let d = null;
     const move = (ev) => {
@@ -68,7 +69,7 @@ export function bindDrag(S) {
   function over(d) {
     d.ghost.style.transform = `translate(${d.x + 12}px, ${d.y + 8}px)`;
     const under = document.elementFromPoint(d.x, d.y);
-    const row = under && root.contains(under) ? under.closest(".k-tree-item") : null;
+    const row = under && root.contains(under) ? under.closest(".k-tree-item, .k-tree-head") : null; // a header takes no drop
     const m = row ? S.flat[+row.dataset.i] : null;
     // a leaf row drops into nothing; space below the rows drops at the top level
     const target = row ? (allowed(d.ids, m) ? m : undefined) : under && root.contains(under) && allowed(d.ids, null) ? null : undefined;
