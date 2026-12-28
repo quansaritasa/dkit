@@ -12,6 +12,7 @@
 // vtable:   vtable (virtualized table, 100k+ rows)
 // sidebar:  sidebar (collapsible left nav: .k-sidebar, [data-k-sidebar-toggle], [data-collapsed] icon rail)
 // split:    split(root, collapsed?), splitRestore(root) (.k-split two panes: optional .k-split-grip drag/fold, data-side="end", data-rail, [data-k-split-toggle], data-k-split-key saves width + fold)
+// tiles:    tiles(el, { layout, minSize, onChange }) -> { split, close, setLayout, layout, pane, destroy } (tiling panes from nested row/col splits, draggable grips; layout is JSON)
 // tree:     tree (nav menu / folder view, keyboard, lazy children; icons: "emoji" for Qview-style file glyphs)
 // fileglyph: fileGlyph(name), kindGlyph(kind), folderGlyph(empty), fileGlyphKind(name), FILE_GLYPHS, hasFiles(node)
 // decisiontree: decisiontree(nodes, { whenLabel, thenLabel, maxDepth, onChange }) (editable if-this-then-that tree; .value, .setNodes())
@@ -63,6 +64,7 @@ export * from "./js/widgets/window.js";
 export * from "./js/widgets/vtable/index.js";
 export * from "./js/widgets/sidebar.js";
 export * from "./js/widgets/split.js";
+export { tiles } from "./js/widgets/tiles/index.js";
 export * from "./js/widgets/tree/index.js";
 export * from "./js/widgets/tree/fileglyph.js";
 export * from "./js/widgets/decisiontree.js";

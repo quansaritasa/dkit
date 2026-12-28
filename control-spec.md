@@ -60,7 +60,7 @@ the CSS class without `k-`; the builder's name can differ (`dtree` is `kit.decis
 | `controls/` | 10 | `avatar`, `btn`, `bubble`, `drawer`, `menu`, `pagination`, `popover`, `table`, `tabs`, `toolbar` |
 | `controls/input/` | 9 | `combobox`, `combochip`, `file`, `filter`, `range`, `rating`, `seg`, `select`, `swap` |
 | `services/` | 4 | `dialog`, `shortcuts`, `tip`, `toast` |
-| `widgets/` | 14 | `chart`, `chat`, `dropzone`, `dtree`, `hud`, `odometer`, `reply`, `set`, `sidebar`, `spark`, `split`, `tree`, `vtable`, `win` |
+| `widgets/` | 15 | `chart`, `chat`, `dropzone`, `dtree`, `hud`, `odometer`, `reply`, `set`, `sidebar`, `spark`, `split`, `tiles`, `tree`, `vtable`, `win` |
 | `widgets/date/` | 3 | `calendar`, `datepicker`, `daterange` |
 | `widgets/dialogs/` | 3 | `folderpicker`, `palette`, `remote` |
 
