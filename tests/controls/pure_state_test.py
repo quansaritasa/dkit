@@ -58,6 +58,9 @@ class SliderMath(unittest.TestCase):
     def test_clamp_ratio(self):
         self.assertEqual(run("slider.js", "[m.clamp(5,0,3), m.clamp(-1,0,3), m.ratio(25,0,100), m.ratio(5,5,5), m.ratio(150,0,100)]"), [3, 0, 0.25, 0, 1])
 
+    def test_snap_has_no_float_noise(self):
+        self.assertEqual(run("slider.js", "[m.snap(0.3,0,1,0.1), m.snap(0.35,0.05,1,0.1), m.snap(5e-7,0,1e-6,1e-7), m.stepBy(0.1,0,1,0.1,2)]"), [0.3, 0.35, 5e-7, 0.3])
+
     def test_snap_step_by(self):
         self.assertEqual(run("slider.js", "[m.snap(7,0,100,5), m.snap(8,0,100,5), m.snap(103,0,100,5), m.snap(3,2,10,4), m.snap(9,0,10,0), m.stepBy(10,0,100,5,2), m.stepBy(95,0,100,5,3), m.stepBy(2,0,100,5,-1)]"), [5, 10, 100, 2, 9, 20, 100, 0])
 
