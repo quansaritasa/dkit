@@ -1,0 +1,12 @@
+{
+  "rules": [
+    {"match": "web/js/(base|controls|services|widgets)/([\\w-]+)", "tests": ["tests/$1/$2*_test.py"]},
+    {"match": "web/spec/", "tests": ["tests/spec/*_test.py"]},
+    {"match": "web/spec/(controls|services|widgets)/([\\w-]+)", "tests": ["tests/$1/$2*_test.py"]},
+    {"match": "web/css/skins/", "tests": ["tests/skins/*_test.py"]},
+    {"match": "web/css/([\\w-]+)\\.css", "tests": ["tests/*/$1*_test.py"]},
+    {"match": "templates/wails/web/gallery", "tests": ["tests/kit/*_test.py"]},
+    {"match": "web/(kit\\.(js|css)|css/(base|tokens)\\.css)", "tests": ["tests/*/*_test.py"], "direct": true}
+  ],
+  "ignore": ["web/(md|inspector|color|qr)/"]
+}
