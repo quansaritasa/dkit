@@ -1,18 +1,17 @@
-/* tabbar.css — kit.tabbar: document tabs as a top strip (.k-tabbar) or a vertical rail (.k-tabbar-v).
+/* tabbar.css — kit.tabbar: document tabs as a top strip (.k-tabs.k-tabbar) or a vertical rail (.k-tabbar-v).
    Pinned tabs, badge, dirty dot, close button; while a tab is dragged the bars of its group open as drop zones. */
+/* The host is also .k-tabs and each tab .k-tab (nav.css), so the k-tabs look and every k-tabs-* variant apply.
+   Rules here only add what document tabs need; anything a variant may restyle sits in :where() so the variant wins. */
 .k-tabbar { --k-tabbar-h: var(--k-h); --k-tabbar-tab-min: 5.75rem; --k-tabbar-tab-max: 12.5rem;
-  display: flex; align-items: stretch; gap: var(--k-s-0); min-width: 0; overflow-x: auto; overflow-y: hidden; overscroll-behavior: contain; scrollbar-width: none }
-.k-tabbar::-webkit-scrollbar { display: none }
+  flex: 0 1 auto; align-items: stretch; min-width: 0; overflow-y: hidden; overscroll-behavior: contain }
 .k-tabbar-v { flex-direction: column; overflow-x: hidden; overflow-y: auto; scrollbar-width: thin }
+.k-tabbar-v:not(.k-tabs-pills, .k-tabs-boxed, .k-tabs-cards, .k-tabs-folder, .k-tabs-soft) { border-bottom: 0; border-inline-end: var(--k-bw) solid var(--k-border) }
 
-.k-tabbar-tab, .k-tabbar-ghost { position: relative; flex: none; display: flex; align-items: center; gap: var(--k-s-1); min-width: var(--k-tabbar-tab-min); max-width: var(--k-tabbar-tab-max);
-  height: var(--k-tabbar-h); padding: 0 var(--k-s-3); border: var(--k-bw) solid transparent; border-radius: var(--k-r-sm) var(--k-r-sm) 0 0;
-  color: var(--k-muted); font-size: var(--k-fs-sm); font-weight: 550; white-space: nowrap; cursor: pointer; user-select: none; -webkit-user-select: none; touch-action: none;
-  transition: color var(--k-fx-speed) var(--k-ease-ctl), background var(--k-fx-speed) var(--k-ease-ctl) }
-.k-tabbar-v > .k-tabbar-tab { min-width: 0; max-width: none; border-radius: var(--k-r-sm) }
-.k-tabbar-tab:hover { color: var(--k-ink); background: var(--k-soft) }
-.k-tabbar-tab[aria-selected="true"] { color: var(--k-accent-text); background: var(--k-surface); border-color: var(--k-border); font-weight: 600 }
-.k-tabbar:not(.k-tabbar-v) > .k-tabbar-tab[aria-selected="true"] { border-bottom-color: var(--k-surface) }
+.k-tabbar-tab { display: flex; align-items: center; gap: var(--k-s-1); min-width: var(--k-tabbar-tab-min); max-width: var(--k-tabbar-tab-max);
+  height: var(--k-tabbar-h); padding-block: 0; font-size: var(--k-fs-sm); user-select: none; -webkit-user-select: none; touch-action: none }
+:where(.k-tabbar-v) > .k-tabbar-tab { min-width: 0; max-width: none; border-radius: var(--k-r-sm) }
+/* rail: the plain underline becomes a bar on the start edge */
+:where(.k-tabbar-v) > .k-tab::after { left: 0; right: calc(100% - 2px); top: var(--k-s-2); bottom: var(--k-s-2); height: auto; transform: scaleY(0) }
 .k-tabbar-tab:focus-visible { outline: var(--k-focus-w) solid var(--k-focus-color); outline-offset: -2px }
 .k-tabbar-tab[data-pinned] { min-width: 0 }
 .k-tabbar-tab .k-icon { flex: none }
@@ -27,7 +26,9 @@
 /* drag (drag.js): the source stays ghosted, a dashed slot marks the landing place, a copy follows the pointer */
 .k-tabbar-tab[data-dragging] { opacity: .35 }
 .k-tabbar-slot { flex: none; height: var(--k-tabbar-h); border: var(--k-bw) dashed var(--k-accent); border-radius: var(--k-r-sm); background: var(--k-soft) }
-.k-tabbar-ghost { position: fixed; left: 0; top: 0; z-index: 1000; pointer-events: none; opacity: .9; color: var(--k-ink); background: var(--k-surface); border-color: var(--k-border); box-shadow: var(--k-shadow-pop) }
+.k-tabbar-ghost { display: flex; align-items: center; gap: var(--k-s-1); padding: 0 var(--k-s-3); border: var(--k-bw) solid var(--k-border); border-radius: var(--k-r-sm);
+  font-size: var(--k-fs-sm); font-weight: 600; white-space: nowrap;
+  position: fixed; left: 0; top: 0; z-index: 1000; pointer-events: none; opacity: .9; color: var(--k-ink); background: var(--k-surface); box-shadow: var(--k-shadow-pop) }
 .k-tabbar[data-drop-ready] { min-width: var(--k-tabbar-h); min-height: var(--k-tabbar-h); outline: var(--k-bw) dashed var(--k-border); outline-offset: -1px }
 .k-tabbar[data-drop] { outline-color: var(--k-accent); background: var(--k-soft) }
 :root[data-k-tabdrag], :root[data-k-tabdrag] * { cursor: grabbing !important }

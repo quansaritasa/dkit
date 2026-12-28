@@ -1,6 +1,7 @@
 // tabbar/index.js — a bar of document tabs: a top strip or a vertical rail. Pinned tabs, a close button,
 // a badge, a dirty dot, keys, wheel-scroll and drag (drag.js) to reorder and to move a tab to another bar of the same group.
-// tabbar(host, opts) -> TabbarHandle. host becomes .k-tabbar[role=tablist]; set(items, active) paints it.
+// tabbar(host, opts) -> TabbarHandle. host becomes .k-tabs.k-tabbar[role=tablist][data-manual]; set(items, active) paints it.
+// Tabs are .k-tab.k-tabbar-tab, so any k-tabs-* variant on the host (pills, cards, folder, edge...) styles them.
 // item: { id, label, icon?, tip?, pinned?, closable?, dirty?, badge? }. Pinned tabs cannot be closed.
 // A chosen tab also fires a bubbling "change" event with the id as detail.
 // opts: { vertical, group, name, compact, onSelect(id), onClose(id), onContext(event, id), onMove({ id, bar, index, order }),
@@ -14,7 +15,8 @@ const KEYS = { h: ["ArrowLeft", "ArrowRight"], v: ["ArrowUp", "ArrowDown"] };
 export function tabbar(host, opts = {}) {
   const o = { vertical: false, compact: false, ...opts };
   let items = [], active = null, over = null, ro = null;
-  host.classList.add("k-tabbar");
+  host.classList.add("k-tabs", "k-tabbar");
+  host.dataset.manual = ""; // the shared k-tabs click/arrow handler stays out: this bar selects by id
   host.setAttribute("role", "tablist");
   const tabs = () => [...host.querySelectorAll(":scope > .k-tabbar-tab")];
   const byId = (id) => tabs().find((n) => n.dataset.id === String(id));
@@ -22,7 +24,7 @@ export function tabbar(host, opts = {}) {
   function build(it) {
     const on = it.id === active;
     const label = el("span", { className: "k-tabbar-label", textContent: it.label || "" });
-    const tab = el("div", { className: "k-tabbar-tab", tabIndex: on ? 0 : -1,
+    const tab = el("div", { className: "k-tab k-tabbar-tab", tabIndex: on ? 0 : -1,
       attrs: { role: "tab", "aria-selected": String(on), "data-id": it.id, "data-pinned": !!it.pinned, "data-dirty": !!it.dirty, "data-tip": it.tip || null, "aria-label": o.compact && it.icon ? it.label : null } },
       it.icon ? icon(it.icon) : null, label);
     if (it.badge != null && it.badge !== "") tab.append(el("span", { className: "k-tabbar-badge", textContent: String(it.badge) }));

@@ -57,6 +57,26 @@ class Tabbar(KitPage):
         self.assertEqual(self.page.locator('[data-id="fav"] .k-tabbar-x').count(), 0)  # pinned: no close
         self.assertIsNotNone(self.page.get_attribute('[data-id="b"]', "data-dirty"))
 
+    def test_reuses_k_tabs_and_their_variants(self):
+        self.open()
+        self.assertEqual(self.page.evaluate("[...document.getElementById('strip').classList].slice(0, 2).join()"), "k-tabs,k-tabbar")
+        self.assertEqual(self.page.locator("#strip > .k-tab.k-tabbar-tab").count(), 3)
+        radius = "getComputedStyle(document.querySelector('#strip [data-id=\"a\"]')).borderTopRightRadius"
+        plain = self.page.evaluate(radius)
+        self.page.evaluate("document.getElementById('strip').classList.add('k-tabs-pills')")
+        self.assertNotEqual(self.page.evaluate(radius), plain)  # a k-tabs-* variant on the host styles the tabs
+        # data-manual keeps the shared k-tabs handler out: with no repaint, only the bar's own "change" (the id) fires
+        got = self.page.evaluate("""async () => {
+          const kit = await import('/kit/kit.js'), host = document.createElement('div'), got = [];
+          document.body.append(host);
+          const bar = kit.tabbar(host);
+          bar.set([{ id: 'x', label: 'Ex' }, { id: 'y', label: 'Why' }], 'x');
+          host.addEventListener('change', (e) => got.push(e.detail));
+          host.querySelector('[data-id="y"]').click();
+          return [got, host.querySelector('[data-id="y"]').getAttribute('aria-selected')];
+        }""")
+        self.assertEqual(got, [["y"], "false"])
+
     def test_click_selects_close_and_menu(self):
         self.open()
         self.page.click('[data-id="b"] .k-tabbar-label')
