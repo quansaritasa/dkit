@@ -10,6 +10,8 @@
     {"match": "web/kit\\.d\\.ts", "tests": ["tests/spec/spec_conformance_test.py", "tests/base/text_test.py"]},
     {"match": "tests/([\\w/]+)/__init__\\.py", "tests": ["tests/$1/*_test.py", "tests/$1/*/*_test.py"]},
     {"match": "examples/sprint-board/", "tests": ["tests/spec/use_dkit_test.py"]},
+    {"match": "hosts/electron/(index\\.d\\.ts|preload\\.cjs)", "tests": ["hosts/electron/test/*.test.cjs"]},
+    {"match": "packages/wasm-host/host\\.js", "tests": ["tests/kit/wasm_pages_test.py", "tests/base/wasm_transport_test.py"]},
     {"match": "templates/(electron|vite-react)/|templates/wails/([^w]|w[^e]|web/[^g])|packages/create-dkit/(index|pack)\\.js|(web|hosts/electron)/package\\.json", "tests": ["packages/create-dkit/test/create.test.mjs"]}
   ],
   "ignore": ["web/(md|inspector|color|qr)/", "bench/", "templates/tauri/web/", "docs/", "scripts/hero_gif\\.py"]
