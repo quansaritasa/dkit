@@ -6,6 +6,7 @@ import { themePicker } from "./theme.js";
 import { hudDemo } from "./hud.js";
 import { odometerDemo } from "./odometer.js";
 import { skeletonDemo } from "./skeleton.js";
+import { emptyStateDemo } from "./emptystate.js";
 import { layoutDemo } from "./forms/layout.js";
 import { customPanel } from "./custom.js";
 import { composerDemos, popupDemos } from "./popups.js";
@@ -182,6 +183,7 @@ const rnd = (n, s) => Array.from({ length: n }, (_, i) => ({ x: +(i * 1.7 + Math
 kit.chart("#c-scatter", { type: "scatter", series: [{ name: "Team A", data: rnd(18, 1.3) }, { name: "Team B", data: rnd(18, 2.1).map((p) => ({ x: p.x + 2, y: p.y * 0.8 })) }], xLabel: "Hours", yLabel: "Tasks" });
 $("sections").append(odometerDemo());
 $("sections").append(skeletonDemo());
+$("sections").append(emptyStateDemo());
 $("sections").append(hudDemo());
 await import("./data.js"); // appended last, after the sections above
 await import("./toc.js"); // the left nav lists every section, so it runs once they are all in

@@ -1,0 +1,7 @@
+/* empty.css — kit.emptyState: symbol, title, detail and an optional action, centred in its container. Tokens only. */
+.k-empty-state { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: var(--k-s-2); box-sizing: border-box; width: 100%; min-height: 100%; padding: var(--k-s-6) var(--k-s-5); color: var(--k-empty-ink, var(--k-muted)); }
+.k-empty-state-symbol { display: inline-flex; font-size: var(--k-empty-symbol, 2.5rem); line-height: 1; color: var(--k-empty-symbol-ink, var(--k-muted)); }
+.k-empty-state-symbol .k-icon { width: 1em; height: 1em; }
+.k-empty-state-title { font-size: var(--k-fs-xl); font-weight: 700; color: var(--k-ink); }
+.k-empty-state-detail { max-width: var(--k-empty-detail-w, 36ch); margin: 0; }
+.k-empty-state-action { margin-top: var(--k-s-2); }

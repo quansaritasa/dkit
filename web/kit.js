@@ -25,6 +25,7 @@
 // hud:      hudFrame(panel) (draws the edge and corner dots of a .k-hud-panel; returns { destroy }; CSS: k-hud-panel / -tag / -lead / -link, recolour with --k-hud-c)
 // odometer: odometer(target, { value, columns (1-20), ms }) -> { el, current, set(n), setColumns(n), destroy } (rolling number: digit columns spring up or down with the trend, snap under reduced motion; CSS k-odo, --k-odo-font / -size / -ink)
 // skeleton: skeleton(target, { variant: "block"|"lines", width, height, radius, count, lineHeight, gap, busy }) -> { el, destroy } (loading placeholder: aria-hidden, sets aria-busy on the target; CSS k-skeleton, k-skeleton-lines; shimmer stops under reduced motion)
+// emptystate: emptyState(target, { icon | symbol, title, detail, action: { label, icon, variant, onClick } }) -> { el, destroy } (centred empty block; CSS k-empty-state, --k-empty-ink / -symbol / -detail-w)
 // inspector: inspector (optional kit/inspector pack; auto-bound to Ctrl/Cmd + Shift + , or Ctrl/Cmd + \ on load)
 export * from "./js/base/os.js";
 export * from "./js/base/transport.js";
@@ -75,3 +76,4 @@ export * from "./reply/reply.js";
 export * from "./js/widgets/hud.js";
 export * from "./js/widgets/odometer.js";
 export * from "./js/widgets/skeleton.js";
+export * from "./js/widgets/emptystate.js";
