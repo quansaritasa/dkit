@@ -5,7 +5,11 @@
 
 Covers the http transport only; the Wails transport needs a real desktop build.
 """
+import sys
 import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "lib"))  # also runs with discover -s tests/kit alone
 
 from server import Server
 

@@ -1,5 +1,5 @@
 #!/bin/sh
-# Builds the GitHub Pages site (the gallery, with the kit under kit/) and, with "publish", force-pushes it to the
+# Builds the GitHub Pages site (the gallery, with the kit under kit/, plus app.html: the starter app on a wasm backend; needs Go) and, with "publish", force-pushes it to the
 # gh-pages branch that Pages serves. Usage: sh scripts/pages.sh build [dir] | sh scripts/pages.sh publish
 # The gallery assumes it is served at "/" with the kit at "/kit/"; Pages serves under /dkit/, so those paths go relative.
 set -eu
@@ -11,7 +11,9 @@ build() {
   cp -R "$root/templates/wails/web/." "$out/"
   cp -R "$root/web" "$out/kit"
   find "$out/kit" -type f \( -name '*.go' -o -name 'package.json' -o -name 'README.md' -o -name 'VERSION' \) -delete
+  cp "$out/index.html" "$out/app.html" # the starter app page, kept: its routes run as wasm below
   cp "$out/gallery.html" "$out/index.html"
+  sh "$root/packages/wasm-host/build.sh" "$out/kit/wasm" # the starter routes as wasm: kit.js picks it when no server exists
   perl -pi -e 's#(href|src)="/(kit/|gallery|app)#$1="./$2#g' "$out"/*.html
   perl -pi -e 's#^import (.*) from "/kit/#import $1 from "./kit/#' "$out"/*.js
   perl -pi -e 's#^import (.*) from "/kit/#import $1 from "../kit/#' "$out"/gallery/*.js

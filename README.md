@@ -30,7 +30,7 @@ go run ./cmd/web        # then open the address it prints
 | Surfaces | Dialogs (movable, maximizable), drawers, popovers, toasts, collapsible sidebar with icon rail |
 | Theming | Light and dark, plus presets: sage, mint, mist, lavender, blush, midnight, charcoal. Colours are CSS variables, so charts recolour without a redraw. Skins reshape every control: `data-skin="geo"` gives a wireframe hologram look |
 | Charts | Line, area, bar, donut, pie and more as SVG, with draw-in animation (off under reduced motion) |
-| Hosts | One transport contract (`kit.call`, `kit.on`) for Go, Electron and Tauri; the page never changes between them |
+| Hosts | One transport contract (`kit.call`, `kit.on`) for Go, Electron, Tauri and wasm (Go routes in the page, for static hosting); the page never changes between them |
 | Extras | Optional markdown pack, optional UI inspector, optional color picker, QR code dialog to open the app from a phone |
 | Accessibility | Reduced-motion support, rem-based type and spacing that follow the user's font size (macOS root scales to 87.5%, spacing tokens compensate so gaps keep their pixel size) |
 

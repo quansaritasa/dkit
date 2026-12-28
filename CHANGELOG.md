@@ -7,6 +7,7 @@ All notable changes to `dkit` are documented in this file.
 - kitwails native shims (file clipboard, image clipboard, Trash, PDF export, print #12
 
 ### Added
+- `wasm` transport and `packages/wasm-host/`: the starter app's Go routes (`items`, `items/add`, `items:changed`) compile to WebAssembly and run in the page, so the GitHub Pages site has a working app demo (`app.html`) with no server. `kit.js` picks it last, only when no Electron, Tauri, Wails or HTTP host exists. New `kit.ServeWasm` in `go/kit/wasmhost.go`; the template routes moved to `templates/wails/routes`. Guarded by `tests/base/wasm_transport_test.py` and `tests/kit/wasm_pages_test.py`.
 - `kit.dialog` / `kit.confirm`: Enter presses the last (primary) button, unless focus is on a control that owns Enter; caught in the capture phase so page shortcuts do not also see it. Guarded by `tests/services/dialogenter_test.py`.
 - Icons `collapse wrap eye eyeOff target save palette layout scroll book print speak diff fullscreen fit fitWidth pan globe files branch tag letters scale list gridBig gridSmall text code image media`, from Qview, with measured leads.
 - Card head band: `k-card-head` now fills with the table header tint (`--k-thead-bg`) in every skin and theme, with rounded top corners matching the card. Override with `--k-card-head-bg` and `--k-card-head-ink`. New `k-head-text` class puts header-like text (a fieldset legend, a record name) in the header ink `--k-head-ink` (default `--k-ink`; the `head` custom colour sets it); legends read `--k-legend-ink`.

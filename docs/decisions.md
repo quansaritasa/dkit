@@ -5,6 +5,7 @@ dkit follows its own `north-star.md` (from 2026-12-25), **Deciding alone** rules
 
 | Date | Decision | Reason | Rule |
 |---|---|---|---|
+| 2026-12-28 | A `wasm` host: the starter app's Go routes run in the browser so the Pages demo has a backend; see [adr/0001](adr/0001-wasm-host.md) | Static hosting has no server; the page contract stays the same | 2, 3 |
 | 2026-12-27 | The forms demo keeps its open tab in `?tab=`, not the URL hash | The host passes its token in the hash (`#token=`); writing the hash could drop it before `transport.js` reads it | 2 |
 | 2026-12-27 | The page switcher and the skin and theme pickers sit on every demo page, the app demo too (its brand opens the switcher) | The owner asked for the switcher in the app demo and a way to change skin and theme on each demo page; one list in `pages.js`, one theme binding in `theme.js` | 1 |
 | 2026-12-27 | Gallery "Layout and forms" demo validates with the browser's own `checkValidity()` plus `aria-invalid`, in page code; no `kit.form` helper | Existing classes (`k-field`, `k-field-error`, `aria-invalid` styling) already cover forms; smaller API, a helper can come when two apps need the same code | 3 |
