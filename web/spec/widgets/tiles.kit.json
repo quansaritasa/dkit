@@ -1,0 +1,76 @@
+{
+  "format": 1,
+  "control": "tiles",
+  "api": "kit.tiles",
+  "level": "core",
+  "source": "builder",
+  "about": "A tiling layout: panes made from nested row and column splits, each an empty host the app fills, with grips to resize. The layout is JSON the app can save and restore.",
+  "functions": [
+    {"name": "tiles", "ts": "export function tiles(el: Element, opts?: TilesOptions): Tiles;", "args": [{"name": "el", "type": "element"}, {"name": "opts", "type": {"ref": "TilesOptions"}, "optional": true}], "returns": {"ref": "Tiles"}, "doc": "turn an element into the layout"}
+  ],
+  "types": [
+    {"name": "TileLeaf", "ts": "export interface TileLeaf { id: string }", "type": {"object": {"id": {"type": "string"}}}},
+    {"name": "TileNode", "ts": "export interface TileNode { dir: \"row\" | \"col\"; sizes?: number[]; children: TileLayout[] }", "type": {"object": {"dir": {"type": {"enum": ["row", "col"]}}, "sizes": {"type": {"list": "number"}, "optional": true}, "children": {"type": {"list": {"ref": "TileLayout"}}}}}},
+    {"name": "TileLayout", "ts": "export type TileLayout = TileLeaf | TileNode;", "type": {"union": [{"ref": "TileLeaf"}, {"ref": "TileNode"}]}},
+    {"name": "Tiles", "ts": "export interface Tiles {\n  /** Split pane `id` and put the new pane `newId` right of or below it. False when refused (unknown id, duplicate newId). */\n  split(id: string, side: \"right\" | \"down\", newId: string): boolean;\n  /** Remove pane `id`; its siblings fill the gap. False when refused (unknown id, the only pane). */\n  close(id: string): boolean;\n  /** Replace the layout. Throws on an invalid tree. Fires nothing. */\n  setLayout(layout: TileLayout): void;\n  /** A JSON-serialisable copy of the layout. */\n  layout(): TileLayout;\n  /** The empty host element of pane `id`, or null. */\n  pane(id: string): Element | null;\n  destroy(): void;\n}", "type": {"object": {"split": {"type": {"function": {"args": [{"name": "id", "type": "string"}, {"name": "side", "type": {"enum": ["right", "down"]}}, {"name": "newId", "type": "string"}], "returns": "boolean"}}}, "close": {"type": {"function": {"args": [{"name": "id", "type": "string"}], "returns": "boolean"}}}, "setLayout": {"type": {"function": {"args": [{"name": "layout", "type": {"ref": "TileLayout"}}], "returns": "none"}}}, "layout": {"type": {"function": {"args": [], "returns": {"ref": "TileLayout"}}}}, "pane": {"type": {"function": {"args": [{"name": "id", "type": "string"}], "returns": {"union": ["element", "null"]}}}}, "destroy": {"type": {"function": {"args": [], "returns": "none"}}}}}},
+    {"name": "TilesOptions", "ts": "export interface TilesOptions {\n  /** The starting layout. Default: one pane, { id: \"main\" }. */\n  layout?: TileLayout;\n  /** Least size of a pane in rem when resizing with a grip. Default 6. */\n  minSize?: number;\n  /** Called with the layout after split, close or a grip resize. */\n  onChange?: (layout: TileLayout) => void;\n}", "type": {"object": {"layout": {"type": {"ref": "TileLayout"}, "optional": true}, "minSize": {"type": "number", "optional": true}, "onChange": {"type": {"function": {"args": [{"name": "layout", "type": {"ref": "TileLayout"}}], "returns": "none"}}, "optional": true}}}}
+  ],
+  "anatomy": [
+    {"part": "k-tiles", "required": true, "doc": "the element passed to kit.tiles"},
+    {"part": "k-tiles-node", "in": ["k-tiles", "k-tiles-node"], "many": true, "doc": "a row or column of panes; absent while there is one pane"},
+    {"part": "k-tiles-pane", "in": ["k-tiles", "k-tiles-node"], "many": true, "required": true, "doc": "empty host for app content"},
+    {"part": "k-tiles-grip", "role": "separator", "in": "k-tiles-node", "many": true, "doc": "between two siblings; needs tabindex=0"}
+  ],
+  "props": {
+    "layout": {"type": {"ref": "TileLayout"}, "default": {"id": "main"}, "doc": "starting tree"},
+    "minSize": {"type": "number", "default": 6, "doc": "least size of a pane in rem when resizing"},
+    "onChange": {"type": {"function": {"args": [{"name": "layout", "type": {"ref": "TileLayout"}}], "returns": "none"}}, "doc": "called with the layout after split, close or a grip resize"}
+  },
+  "methods": {
+    "split": {"args": [{"name": "id", "type": "string"}, {"name": "side", "type": {"enum": ["right", "down"]}}, {"name": "newId", "type": "string"}], "returns": "boolean", "doc": "split a pane right or down; false when the id is unknown or newId is taken"},
+    "close": {"args": [{"name": "id", "type": "string"}], "returns": "boolean", "doc": "remove a pane; false for an unknown id or the only pane"},
+    "setLayout": {"args": [{"name": "layout", "type": {"ref": "TileLayout"}}], "returns": "none", "doc": "replace the tree; throws when invalid, fires nothing"},
+    "layout": {"args": [], "returns": {"ref": "TileLayout"}, "doc": "a JSON copy of the tree, sizes rounded to 4 decimals"},
+    "pane": {"args": [{"name": "id", "type": "string"}], "returns": {"union": ["element", "null"]}, "doc": "the host element of a pane, or null"},
+    "destroy": {"args": [], "returns": "none", "doc": "remove the panes, grips, classes and listeners"}
+  },
+  "states": {
+    "k-tiles-node": {"data-dir": {"type": "enum", "doc": "row lays panes side by side, col stacks them", "values": ["row", "col"]}},
+    "k-tiles-pane": {"data-tile-id": {"type": "string", "doc": "the pane's id"}},
+    "k-tiles": {"data-resizing": {"type": "flag", "doc": "a grip is being dragged"}},
+    "k-tiles-grip": {"aria-valuenow": {"type": "number", "doc": "percent of the node the preceding pane takes"}, "aria-valuemin": {"type": "number", "doc": "least percent, from minSize"}, "aria-valuemax": {"type": "number", "doc": "most percent, from minSize"}, "aria-orientation": {"type": "enum", "doc": "vertical in a row node, horizontal in a col node", "values": ["vertical", "horizontal"]}, "data-active": {"type": "flag", "doc": "this grip is being dragged"}}
+  },
+  "events": {
+    "change": {"on": "k-tiles", "detail": {"ref": "TileLayout"}, "bubbles": true, "doc": "the layout, after split, close or a grip resize"}
+  },
+  "keys": {
+    "k-tiles-grip": {"ArrowLeft": "1rem left in a row (right in rtl)", "ArrowRight": "1rem right in a row (left in rtl)", "ArrowUp": "1rem up in a column", "ArrowDown": "1rem down in a column", "Home": "least size of the preceding pane", "End": "most size of the preceding pane"}
+  },
+  "tokens": {
+    "--k-tiles-size": {"internal": true, "doc": "a child's share of its node, set by the control"}
+  },
+  "examples": [
+    {"title": "Three panes", "js": "(() => { const t = kit.tiles(box); t.split('main', 'right', 'b'); t.split('b', 'down', 'c'); })()"}
+  ],
+  "checks": [
+    {"title": "ArrowRight moves 1rem in a row", "js": "(() => { box.style.cssText='width:800px;height:400px'; const t = kit.tiles(box, { layout: {dir:'row',children:[{id:'a'},{id:'b'}]} });  })()", "steps": [["press", ".k-tiles-grip", "ArrowRight"]], "expect": {".k-tiles-grip@aria-valuenow": "52"}, "fires": {"event": "change"}},
+    {"title": "ArrowLeft moves 1rem in a row", "js": "(() => { box.style.cssText='width:800px;height:400px'; const t = kit.tiles(box, { layout: {dir:'row',children:[{id:'a'},{id:'b'}]} });  })()", "steps": [["press", ".k-tiles-grip", "ArrowLeft"]], "expect": {".k-tiles-grip@aria-valuenow": "48"}, "fires": {"event": "change"}},
+    {"title": "Home is the least size", "js": "(() => { box.style.cssText='width:800px;height:400px'; const t = kit.tiles(box, { layout: {dir:'row',children:[{id:'a'},{id:'b'}]} });  })()", "steps": [["press", ".k-tiles-grip", "Home"]], "expect": {".k-tiles-grip@aria-valuenow": "12"}, "fires": {"event": "change"}},
+    {"title": "End is the most size", "js": "(() => { box.style.cssText='width:800px;height:400px'; const t = kit.tiles(box, { layout: {dir:'row',children:[{id:'a'},{id:'b'}]} });  })()", "steps": [["press", ".k-tiles-grip", "End"]], "expect": {".k-tiles-grip@aria-valuenow": "88"}, "fires": {"event": "change"}},
+    {"title": "ArrowDown moves 1rem in a column", "js": "(() => { box.style.cssText='width:800px;height:400px'; const t = kit.tiles(box, { layout: {dir:'col',children:[{id:'a'},{id:'b'}]} });  })()", "steps": [["press", ".k-tiles-grip", "ArrowDown"]], "expect": {".k-tiles-grip@aria-valuenow": "54"}, "fires": {"event": "change"}},
+    {"title": "ArrowUp moves 1rem in a column", "js": "(() => { box.style.cssText='width:800px;height:400px'; const t = kit.tiles(box, { layout: {dir:'col',children:[{id:'a'},{id:'b'}]} });  })()", "steps": [["press", ".k-tiles-grip", "ArrowUp"]], "expect": {".k-tiles-grip@aria-valuenow": "46"}, "fires": {"event": "change"}},
+    {"title": "a grip drag moves the boundary", "js": "(() => { box.style.cssText='width:800px;height:400px'; const t = kit.tiles(box, { layout: {dir:'row',children:[{id:'a'},{id:'b'}]} });  })()", "steps": [["drag", ".k-tiles-grip", 80, 0]], "expect": {".k-tiles-grip@aria-valuenow": "60"}, "fires": {"event": "change"}},
+    {"title": "minSize clamps Home", "js": "(() => { box.style.cssText='width:800px;height:400px'; const t = kit.tiles(box, { layout: {dir:'row',children:[{id:'a'},{id:'b'}]}, minSize: 10 });  })()", "steps": [["press", ".k-tiles-grip", "Home"]], "expect": {".k-tiles-grip@aria-valuenow": "20"}},
+    {"title": "split right and layout", "js": "(() => { box.style.cssText='width:800px;height:400px'; const t = kit.tiles(box, { layout: {id:'a'} }); t.split('a','right','b'); box.dataset.l = JSON.stringify(t.layout()); })()", "expect": {"#box@data-l": "{\"dir\":\"row\",\"sizes\":[0.5,0.5],\"children\":[{\"id\":\"a\"},{\"id\":\"b\"}]}", ".k-tiles-pane": 2, ".k-tiles-grip": 1}},
+    {"title": "split down makes a column", "js": "(() => { box.style.cssText='width:800px;height:400px'; const t = kit.tiles(box, { layout: {id:'a'} }); t.split('a','down','b'); })()", "expect": {".k-tiles-node[data-dir=\"col\"]": 1, ".k-tiles-grip[aria-orientation=\"horizontal\"]": 1}},
+    {"title": "split refuses an unknown or taken id", "js": "(() => { box.style.cssText='width:800px;height:400px'; const t = kit.tiles(box, { layout: {id:'a'} }); box.dataset.r = [t.split('x','right','b'), t.split('a','right','a')].join(); })()", "expect": {"#box@data-r": "false,false", ".k-tiles-pane": 1}},
+    {"title": "close removes the pane and its grip", "js": "(() => { box.style.cssText='width:800px;height:400px'; const t = kit.tiles(box, { layout: {dir:'row',children:[{id:'a'},{id:'b'}]} }); t.close('b'); })()", "expect": {".k-tiles-pane": 1, ".k-tiles-grip": 0, "[data-tile-id=\"b\"]": 0}},
+    {"title": "close refuses the only pane", "js": "(() => { box.style.cssText='width:800px;height:400px'; const t = kit.tiles(box, { layout: {id:'a'} }); box.dataset.r = t.close('a'); })()", "expect": {"#box@data-r": "false", ".k-tiles-pane": 1}},
+    {"title": "a pane keeps its content through a split", "js": "(() => { box.style.cssText='width:800px;height:400px'; const t = kit.tiles(box, { layout: {id:'a'} }); t.pane('a').textContent = 'hi'; t.split('a','right','b'); })()", "expect": {"[data-tile-id=\"a\"]@.textContent": "hi"}},
+    {"title": "pane finds the host or null", "js": "(() => { box.style.cssText='width:800px;height:400px'; const t = kit.tiles(box, { layout: {dir:'row',children:[{id:'a'},{id:'b'}]} }); box.dataset.r = [t.pane('a')?.dataset.tileId, t.pane('x')].join(); })()", "expect": {"#box@data-r": "a,"}},
+    {"title": "setLayout redraws and fires nothing", "js": "(() => { box.style.cssText='width:800px;height:400px'; const t = kit.tiles(box, { layout: {dir:'row',children:[{id:'a'},{id:'b'}]} }); box.addEventListener('change', () => { box.dataset.fired = 'yes'; }); t.setLayout({dir:'col',children:[{id:'x'},{id:'y'},{id:'z'}]}); })()", "expect": {".k-tiles-pane": 3, ".k-tiles-node[data-dir=\"col\"]": 1, "#box@data-fired": null}},
+    {"title": "onChange gets the layout", "js": "(() => { box.style.cssText='width:800px;height:400px'; const t = kit.tiles(box, { layout: {id:'a'}, onChange: (l) => { box.dataset.n = l.children.length; } }); t.split('a','right','b'); })()", "expect": {"#box@data-n": "2"}},
+    {"title": "destroy removes everything", "js": "(() => { box.style.cssText='width:800px;height:400px'; const t = kit.tiles(box, { layout: {dir:'row',children:[{id:'a'},{id:'b'}]} }); t.destroy(); })()", "expect": {".k-tiles": 0, ".k-tiles-pane": 0, ".k-tiles-grip": 0}}
+  ],
+  "testedBy": ["tests/widgets/tiles/ops_test.py", "tests/widgets/tiles/grip_test.py"]
+}

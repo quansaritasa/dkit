@@ -1,6 +1,6 @@
 # Control spec: one proven contract per control
 
-Status: **all 79 contracts are written and tested.** Not built yet: generated types and docs, `dkit lint`, the
+Status: **all 80 contracts are written and tested.** Not built yet: generated types and docs, `dkit lint`, the
 gallery page. Write or change a contract with the `control-spec` skill.
 
 ## Problem
@@ -44,7 +44,7 @@ and agents outside this repo can read them.
 
 ## Control list
 
-79 controls, counted from the kit's CSS and JS on 2026-12-25. Folders are under `web/spec/`. Names are
+80 controls, counted from the kit's CSS and JS on 2026-12-25. Folders are under `web/spec/`. Names are
 the CSS class without `k-`; the builder's name can differ (`dtree` is `kit.decisiontree`, `set` is
 `kit.settings`).
 
@@ -60,7 +60,7 @@ the CSS class without `k-`; the builder's name can differ (`dtree` is `kit.decis
 | `controls/` | 10 | `avatar`, `btn`, `bubble`, `drawer`, `menu`, `pagination`, `popover`, `table`, `tabs`, `toolbar` |
 | `controls/input/` | 9 | `combobox`, `combochip`, `file`, `filter`, `range`, `rating`, `seg`, `select`, `swap` |
 | `services/` | 4 | `dialog`, `shortcuts`, `tip`, `toast` |
-| `widgets/` | 13 | `chart`, `chat`, `dropzone`, `dtree`, `hud`, `reply`, `set`, `sidebar`, `spark`, `split`, `tree`, `vtable`, `win` |
+| `widgets/` | 14 | `chart`, `chat`, `dropzone`, `dtree`, `hud`, `reply`, `set`, `sidebar`, `spark`, `split`, `tiles`, `tree`, `vtable`, `win` |
 | `widgets/date/` | 3 | `calendar`, `datepicker`, `daterange` |
 | `widgets/dialogs/` | 3 | `folderpicker`, `palette`, `remote` |
 

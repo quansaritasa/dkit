@@ -1,4 +1,5 @@
 // Gallery: AI chat panels (kit.chatbox, kit.reply, chat in a drawer) and the smaller controls the other sections skip.
+import { tilesDemo } from "./tiles.js";
 import * as kit from "/kit/kit.js";
 
 const { el, btn, iconBtn, icon } = kit;
@@ -120,7 +121,8 @@ function moreDemo() {
       el("div", { className: "k-stack" }, label("Log / output (k-log)"),
         el("pre", { className: "k-log", style: "margin:0;max-height:10rem", textContent: "$ go test ./...\nok   dkit/web     0.42s\nok   dkit/reply   0.08s\nFAIL dkit/chat    1.20s" }))),
     el("div", { className: "k-stack", style: "margin-top:10px" }, label("Split layout (k-split + k-split-grip: drag the line, double-click or Enter folds; data-k-split-key keeps it)"), splitDemo(),
-      label("Side on the right with a rail (data-side=\"end\" data-rail)"), splitDemo(true)));
+      label("Side on the right with a rail (data-side=\"end\" data-rail)"), splitDemo(true),
+      label("Tiling panes (kit.tiles: split right / down, close, drag the lines; layout() is JSON)"), tilesDemo()));
 }
 
 function splitDemo(end) {

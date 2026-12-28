@@ -41,7 +41,7 @@ export function busy<T>(button: HTMLElement, promise: Promise<T>): Promise<T>;
 export function copyBtn(label: string, getText: string | (() => string), props?: ElProps): HTMLButtonElement;
 
 // ---------- Words ----------
-export type TextKey = "ok" | "cancel" | "close" | "done" | "open" | "previous" | "next" | "remove" | "maximize" | "restore" | "copied" | "copyFailed" | "switchTheme" | "search" | "searchName" | "noMatch" | "select" | "clearAll" | "more" | "pages" | "rating" | "stars" | "pickDate" | "pickRange" | "today" | "shortcuts" | "showShortcuts" | "general" | "thenKey" | "command" | "openPalette" | "recent" | "typing" | "resizeDrawer" | "settings" | "searchSettings" | "resizeColumn" | "selectRow" | "selectAllRows" | "table" | "series" | "value" | "total" | "chart" | "trend" | "noTrend" | "when" | "then" | "toggleBranches" | "addBelow" | "addBranch" | "removeBranch" | "fileType" | "fileSize" | "fileCount" | "fileCountOne";
+export type TextKey = "ok" | "cancel" | "close" | "done" | "open" | "previous" | "next" | "remove" | "maximize" | "restore" | "copied" | "copyFailed" | "switchTheme" | "search" | "searchName" | "noMatch" | "select" | "clearAll" | "more" | "pages" | "rating" | "stars" | "pickDate" | "pickRange" | "today" | "shortcuts" | "showShortcuts" | "general" | "thenKey" | "command" | "openPalette" | "recent" | "typing" | "resizeDrawer" | "settings" | "searchSettings" | "resizeColumn" | "resizePane" | "selectRow" | "selectAllRows" | "table" | "series" | "value" | "total" | "chart" | "trend" | "noTrend" | "when" | "then" | "toggleBranches" | "addBelow" | "addBranch" | "removeBranch" | "fileType" | "fileSize" | "fileCount" | "fileCountOne";
 /** Reword or translate what the controls show and read out; call it before building them. Returns every word. */
 export function text(words?: Partial<Record<TextKey, string>>): Record<TextKey, string>;
 
@@ -269,6 +269,34 @@ export function sidebar(root: Element, collapsed?: boolean): boolean;
 export function split(root: Element, collapsed?: boolean): boolean;
 /** Put back the width and fold saved under the .k-split's data-k-split-key. */
 export function splitRestore(root: Element): void;
+/** A pane in a tiles layout. */
+export interface TileLeaf { id: string }
+/** Panes side by side (dir "row") or stacked ("col"); sizes are fractions that sum to 1 (omit for equal). */
+export interface TileNode { dir: "row" | "col"; sizes?: number[]; children: TileLayout[] }
+export type TileLayout = TileLeaf | TileNode;
+export interface TilesOptions {
+  /** The starting layout. Default: one pane, { id: "main" }. */
+  layout?: TileLayout;
+  /** Least size of a pane in rem when resizing with a grip. Default 6. */
+  minSize?: number;
+  /** Called with the layout after split, close or a grip resize. */
+  onChange?: (layout: TileLayout) => void;
+}
+export interface Tiles {
+  /** Split pane `id` and put the new pane `newId` right of or below it. False when refused (unknown id, duplicate newId). */
+  split(id: string, side: "right" | "down", newId: string): boolean;
+  /** Remove pane `id`; its siblings fill the gap. False when refused (unknown id, the only pane). */
+  close(id: string): boolean;
+  /** Replace the layout. Throws on an invalid tree. Fires nothing. */
+  setLayout(layout: TileLayout): void;
+  /** A JSON-serialisable copy of the layout. */
+  layout(): TileLayout;
+  /** The empty host element of pane `id`, or null. */
+  pane(id: string): Element | null;
+  destroy(): void;
+}
+/** Turn `el` into a tiling layout of panes with draggable grips. Fires a bubbling "change" on `el`, detail = layout. */
+export function tiles(el: Element, opts?: TilesOptions): Tiles;
 
 export interface TreeNode {
   id: string;
