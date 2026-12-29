@@ -36,6 +36,22 @@ class Bubble(KitPage):
         self.page.evaluate("document.documentElement.style.setProperty('--k-bubble-fs', '20px')")
         self.assertEqual(self.page.evaluate("() => getComputedStyle(add({})).fontSize"), "20px")
 
+    def test_chat_bg_recolours_reply_tables(self):
+        """A kit.reply table follows --k-chat-bg in every skin; a table outside a reply keeps its skin's fill."""
+        fills = """([skin, bg]) => {
+          const root = document.documentElement;
+          root.dataset.theme = 'light';
+          skin ? root.dataset.skin = skin : delete root.dataset.skin;
+          bg ? root.style.setProperty('--k-chat-bg', bg) : root.style.removeProperty('--k-chat-bg');
+          box.innerHTML = '<div class="k-reply"><div class="k-table-wrap"></div></div><div class="k-table-wrap"></div>';
+          return [...box.querySelectorAll('.k-table-wrap')].map((n) => getComputedStyle(n).backgroundColor);
+        }"""
+        for skin in ["", "geo", "soft", "dense", "ink", "wire"]:
+            with self.subTest(skin=skin):
+                plain = self.page.evaluate(fills, [skin, ""])
+                self.assertEqual(plain[0], "rgba(0, 0, 0, 0)" if skin == "wire" else "rgb(255, 255, 255)")
+                self.assertEqual(self.page.evaluate(fills, [skin, "rgb(1, 2, 3)"]), ["rgb(1, 2, 3)", plain[1]])
+
     def test_chat_bg_recolours_every_ai_panel(self):
         """--k-chat-bg reaches the bubble, the markdown bubble and the reply plan in every skin; by default they are white (the surface on a dark theme), but Wire keeps its own fill."""
         fills = """([skin, bg, theme]) => {
