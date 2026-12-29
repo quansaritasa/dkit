@@ -60,6 +60,10 @@ class Chatbox(KitPage):
         self.say("add it")
         self.emit(kind="approval", request="r1", name="Bash", text="dgo add <b>x</b>")
         self.assertEqual(self.page.locator(".k-chat-cmd").inner_text(), "dgo add <b>x</b>")
+        card = self.page.locator(".k-chat-approval")
+        self.assertEqual(card.locator("button").all_inner_texts(), ["Deny", "Allow"])
+        gap = card.evaluate("(c) => c.getBoundingClientRect().right - c.querySelector('.k-btn-primary').getBoundingClientRect().right")
+        self.assertLess(gap, 20)  # the buttons sit at the card's right edge
         self.page.click("button:has-text('Allow')")
         self.page.wait_for_selector("text=Allowed")
         self.assertEqual(self.page.evaluate("answers"), [["a:x", "r1", True]])

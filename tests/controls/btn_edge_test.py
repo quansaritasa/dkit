@@ -28,3 +28,28 @@ class BtnEdge(KitPage):
     def test_depth_lifts_classic(self):
         self.open([["data-k-custom", "depth"], ["style", "--k-u-depth: 8px"]])
         self.assertIn("0px 0px 4px", self.page.evaluate(SHADOW, "#d"))
+
+    def test_geo_flat_hover_matches_plain(self):
+        """Geo's flat button has no frame at rest and takes the plain button's hover look, in both themes."""
+        look = """s => { const e = document.querySelector(s); e.getAnimations().forEach(a => a.finish());
+          const c = getComputedStyle(e); return [c.borderTopColor, c.borderTopWidth, c.backgroundColor, c.boxShadow, c.color, c.clipPath]; }"""
+        for theme in ("light", "dark"):
+            with self.subTest(theme=theme):
+                self.open([["data-skin", "geo"], ["data-theme", theme]])
+                self.page.evaluate("document.body.insertAdjacentHTML('beforeend', '<button id=\"f\" class=\"k-btn k-btn-flat\">Flat</button>')")
+                self.assertEqual(self.page.evaluate(look, "#f")[0], "rgba(0, 0, 0, 0)")
+                self.page.hover("#d")
+                plain = self.page.evaluate(look, "#d")
+                self.page.hover("#f")
+                self.assertEqual(self.page.evaluate(look, "#f"), plain)
+
+    def test_geo_hover_has_no_outer_ring(self):
+        """The chamfer clip cut the outer ring to slivers at the top right and bottom left, so geo draws none."""
+        self.open([["data-skin", "geo"]])
+        for style in ("k-btn-outline", "k-btn-soft", "k-btn-primary", "k-btn-outline k-btn-danger", "k-btn-soft k-btn-danger"):
+            with self.subTest(style=style):
+                self.page.evaluate("c => { document.querySelector('#d').className = 'k-btn ' + c; }", style)
+                self.page.hover("#d")
+                self.page.evaluate("document.querySelector('#d').getAnimations().forEach(a => a.finish())")
+                for part in self.page.evaluate(SHADOW, "#d").split("px, "):
+                    self.assertTrue("inset" in part or "0px 0px 0px 0" in part, part)

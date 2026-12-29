@@ -1,5 +1,5 @@
 /* reply.css — kit.reply: an agent reply drawn as typed blocks (k-reply*). Uses only --k-* tokens and the kit
-   classes k-row, k-chip, k-table, k-tasks, k-badge, k-log, k-btn (see README.md). */
+   classes k-row, k-chip, k-table, k-tasks, k-badge, k-log, k-btn, k-kbd (see README.md). */
 .k-reply { display: flex; flex-direction: column; gap: var(--k-s-3); align-items: flex-start; min-width: 0 }
 .k-reply > .k-reply-md, .k-reply > .k-reply-chart, .k-reply > .k-table-wrap, .k-reply > .k-reply-code, .k-reply > .k-reply-plan { align-self: stretch }
 .k-reply-md > :first-child { margin-top: 0 }
@@ -17,6 +17,10 @@
 .k-reply-plan { padding: var(--k-s-3) var(--k-s-4); gap: var(--k-s-2) }
 .k-reply-choice { display: flex; flex-direction: column; gap: var(--k-s-2) }
 .k-reply-options { flex-wrap: wrap }
+.k-reply-option { gap: var(--k-s-2); padding-left: max(4px, var(--k-s-1)) }
+.k-reply-option.k-chip { height: auto; padding-block: var(--k-s-0) }
+/* filled key: the option's chart colour, lightness capped so the white letter keeps AA contrast on orange and yellow too */
+.k-reply-key { flex: none; min-width: 1.25rem; height: 1.25rem; color: #fff; background: oklch(from var(--c) min(l, .54) c h); border-color: rgb(0 0 0 / .2) }
 /* chart: options weighed on two measures (chart.js); dots take --k-reply-c1..8 in order, labels stay in text inks.
    The reply palette is the kit's chart palette reordered so a (the pick, listed first) is always green, and a host's
    choice keys can use the same tokens. Neighbours stay far apart in hue; teal, close to green, comes last. */

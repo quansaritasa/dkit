@@ -8,6 +8,12 @@ All notable changes to `dkit` are documented in this file.
 - kit.tree: setActive moves the active row without changing the picks; kit.tree: reveal, expanded, setExpanded, onActive; clicks in an edit box stay in it; kit.tree: group header rows, tiles and a decor
 - kitwails native shims (file clipboard, image clipboard, Trash, PDF export, print #12
 
+### Changed
+- `kit.chatbox` approval card: the buttons sit on the right, Deny then Allow, as in the dialogs.
+- Geo skin: a hovered `k-btn-flat` takes the same frame, fill and inner glow as a plain `k-btn` (in the intent colour on an intent flat button). At rest it still has no frame.
+- Geo skin: hovered outline, soft and solid buttons no longer show slivers of the hover ring at their top right and bottom left corners.
+- `kit.reply` choice options show their letter as a filled key (`k-reply-key`) in the colour of the matching chart dot, instead of an "a." prefix. The recommended option keeps its ★ but is no longer a primary button, so the key colours stay readable.
+
 ### Added
 - `kit.tree` multi-select, drag and wrapped names. `multi`: Mod+click adds or drops a row, Shift+click and Shift+arrows pick a range, Mod+A picks every shown row, Mod+Space flips the active row; the picked ids fire `pick` and `onPick(ids)`, `.picked()` reads them and `.pick(ids)` sets them. `drag: { canDrop, onDrop }`: rows drag with the pointer onto a branch or onto the empty space below the rows (target `null`); a picked row carries every picked row, the tree scrolls near its edges, a closed branch held under the pointer opens, Esc cancels. `wrap`: long names wrap instead of being cut, and rows are measured so the tree stays virtualized. Guarded by `tests/widgets/tree_more_test.py`.
 - `kit.tree` group headers, tiles and `decorate`. A node with `header: true` draws as a heading row (`k-tree-head`, such as a date or a file kind) that is never selected, picked, dragged or dropped on; the arrows step over it. `tiles: true` draws leaves as tiles (`k-tree-tile`) side by side under their parent, sized by `--k-tree-tile-w`, `--k-tree-tile-h` and `--k-tree-tile-gap`; folders and headers stay rows, Up/Down keep the column, and `.setTiles(on)` switches. Still virtualized. `decorate(rowEl, node)` runs on every drawn row (attributes, a thumbnail). Guarded by `tests/widgets/tree_tiles_test.py`.

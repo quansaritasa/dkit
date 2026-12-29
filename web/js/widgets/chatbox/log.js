@@ -62,14 +62,14 @@ export function chatLog(node, { onApprove, onLink, empty }) {
     const card = el("div", { className: "k-card k-chat-approval", attrs: { role: "group", "aria-label": `Allow ${m.name}?` } });
     const answer = (allow) => async () => {
       for (const b of card.querySelectorAll("button")) b.disabled = true;
-      if (await onApprove(m.request, allow)) card.querySelector(".k-row").replaceWith(el("div", { className: "k-muted k-small", textContent: allow ? "Allowed" : "Denied" }));
+      if (await onApprove(m.request, allow)) card.querySelector(".k-row").replaceWith(el("div", { className: "k-muted k-small k-end", textContent: allow ? "Allowed" : "Denied" }));
       else for (const b of card.querySelectorAll("button")) b.disabled = false;
     };
     const allow = btn("primary sm", null, "Allow"), deny = btn("sm", null, "Deny");
     allow.onclick = answer(true);
     deny.onclick = answer(false);
     card.append(el("strong", { textContent: `Allow ${m.name}?` }), el("pre", { className: "k-chat-cmd", textContent: m.text }),
-      el("div", { className: "k-row k-gap-2" }, allow, deny));
+      el("div", { className: "k-row k-gap-2 k-end" }, deny, allow));
     push(card);
   }
 

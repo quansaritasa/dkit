@@ -12,7 +12,7 @@
   "types": [
     {"name": "ReplyBlock", "ts": "export interface ReplyBlock { t: \"header\" | \"md\" | \"table\" | \"code\" | \"plan\" | \"choice\" | \"chart\" | \"end\"; text?: string; model?: string; repo?: string; skill?: string; task?: string; lang?: string; cols?: string[]; rows?: string[][]; status?: string; options?: { label: string; value?: string; pick?: boolean }[]; steps?: { text: string; status?: string }[]; stale?: boolean; x?: string; y?: string; max?: number; points?: { label: string; x: number; y: number; note?: string; value?: string; pick?: boolean }[] }", "type": {"object": {"t": {"type": {"enum": ["header", "md", "table", "code", "plan", "choice", "chart", "end"]}}, "text": {"type": "string", "optional": true}, "model": {"type": "string", "optional": true}, "repo": {"type": "string", "optional": true}, "skill": {"type": "string", "optional": true}, "task": {"type": "string", "optional": true}, "lang": {"type": "string", "optional": true}, "cols": {"type": {"list": "string"}, "optional": true}, "rows": {"type": {"list": {"list": "string"}}, "optional": true}, "status": {"type": "string", "optional": true}, "options": {"type": {"list": {"object": {"label": {"type": "string"}, "value": {"type": "string", "optional": true}, "pick": {"type": "boolean", "optional": true}}}}, "optional": true}, "steps": {"type": {"list": {"object": {"text": {"type": "string"}, "status": {"type": "string", "optional": true}}}}, "optional": true}, "stale": {"type": "boolean", "optional": true}, "x": {"type": "string", "optional": true}, "y": {"type": "string", "optional": true}, "max": {"type": "number", "optional": true}, "points": {"type": {"list": {"object": {"label": {"type": "string"}, "x": {"type": "number"}, "y": {"type": "number"}, "note": {"type": "string", "optional": true}, "value": {"type": "string", "optional": true}, "pick": {"type": "boolean", "optional": true}}}}, "optional": true}}}}
   ],
-  "uses": ["chip", "badge", "table", "log", "tasks", "btn"],
+  "uses": ["chip", "badge", "table", "log", "tasks", "btn", "kbd"],
   "anatomy": [
     {"part": "k-reply", "required": true},
     {"part": "k-reply-head", "in": "k-reply"},
@@ -25,6 +25,8 @@
     {"part": "k-reply-choice", "in": "k-reply", "many": true},
     {"part": "k-reply-question", "in": "k-reply", "many": true},
     {"part": "k-reply-options", "in": "k-reply-choice", "required": true},
+    {"part": "k-reply-option", "in": "k-reply-options", "many": true},
+    {"part": "k-reply-key", "with": ["k-kbd"], "in": "k-reply-option", "required": true},
     {"part": "k-reply-chart", "in": "k-reply", "many": true},
     {"part": "k-reply-chart-legend", "in": "k-reply-chart", "order": 1, "required": true},
     {"part": "k-reply-chart-swatch", "in": "k-reply-chart-legend", "many": true},

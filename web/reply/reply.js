@@ -1,7 +1,7 @@
 // reply.js — kit.reply: draws an agent reply parsed into typed blocks (Go side: go/reply Parse). Data in, k-reply markup out.
 // Self-contained pack: see README.md. Every dkit dependency comes through deps.js.
 import { el, markdown, copyBtn } from "./deps.js";
-import { chart } from "./chart.js";
+import { chart, colour } from "./chart.js";
 
 export { chart as replyChart }; // one chart block alone, for a page that draws the other blocks itself
 
@@ -25,13 +25,20 @@ const code = (b) => el("div", { className: "k-reply-code" },
 const plan = (b) => el("ul", { className: "k-tasks k-reply-plan", ariaLabel: "Plan" },
   ...(b.steps || []).map((s) => el("li", { className: "k-task" + (s.status === "done" ? " k-task-done" : s.status === "doing" && !b.stale ? " k-task-active" : ""), textContent: s.text })));
 
+// The option's letter as a filled key, in the colour of the same option's chart dot. The host owns the real hotkeys.
+const optionKey = (i) => {
+  const k = el("kbd", { className: "k-kbd k-reply-key", textContent: String.fromCharCode(65 + i) });
+  k.style.setProperty("--c", colour(i));
+  return k;
+};
+
 // A choice is shown, not answered: opts.onChoice(value) makes the options buttons; without it they are a static list.
 const choice = (b, onChoice) => el("div", { className: "k-reply-choice" },
   b.text ? el("div", { className: "k-reply-question", textContent: b.text }) : null,
   el("div", { className: "k-row k-gap-1 k-reply-options" }, ...(b.options || []).map((o, i) => {
-    const label = String.fromCharCode(97 + i) + ". " + o.label + (o.pick ? " ★" : "");
-    return onChoice ? el("button", { type: "button", className: "k-btn k-btn-sm" + (o.pick ? " k-btn-primary" : ""), textContent: label, onclick: () => onChoice(o.value || o.label) })
-      : el("span", { className: "k-chip", textContent: label });
+    const kids = [optionKey(i), el("span", { textContent: o.label + (o.pick ? " ★" : "") })];
+    return onChoice ? el("button", { type: "button", className: "k-btn k-btn-sm k-reply-option", onclick: () => onChoice(o.value || o.label) }, ...kids)
+      : el("span", { className: "k-chip k-reply-option" }, ...kids);
   })));
 
 const end = (b) => el("span", { className: `k-badge k-badge-soft k-badge-${TONE[b.status] || "success"} k-reply-end`, textContent: b.status || "done" });

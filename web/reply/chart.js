@@ -14,7 +14,7 @@ function svg(name, attrs = {}, parent) {
   return n;
 }
 
-const colour = (i) => (i < MAXC ? `var(--k-reply-c${i + 1})` : "var(--k-faint)"); // reply.css: a is green
+export const colour = (i) => (i < MAXC ? `var(--k-reply-c${i + 1})` : "var(--k-faint)"); // reply.css: a is green
 const name = (p) => p.label + (p.pick ? " ★" : "");
 
 // ticks are five even steps from 0 to max, rounded for the axis text.

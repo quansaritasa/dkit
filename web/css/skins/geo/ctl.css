@@ -18,11 +18,11 @@
 [data-skin="geo"] .k-btn:not(.k-btn-flat, .k-btn-link, .k-btn-soft, .k-btn-outline, .k-btn-primary, .k-btn-success, .k-btn-warn, .k-btn-danger, .k-btn-info, .k-btn-neutral, [aria-pressed="true"], [aria-current="page"]) { background: transparent; box-shadow: inset 0 0 .5rem color-mix(in srgb, var(--k-geo-c) 20%, transparent); --k-rest-line: var(--k-border) }
 [data-skin="geo"] .k-btn:is([aria-pressed="true"], [aria-current="page"]) { background: color-mix(in srgb, var(--k-geo-c) 18%, transparent); --k-rest-line: var(--k-geo-c); border-color: var(--k-geo-c); color: var(--k-geo-c); box-shadow: inset 0 0 .5rem color-mix(in srgb, var(--k-geo-c) 35%, transparent) }
 [data-skin="geo"] .k-btn:hover:not(:disabled, [aria-disabled="true"], .k-btn-primary, .k-btn-success, .k-btn-warn, .k-btn-danger, .k-btn-info, .k-btn-neutral, .k-btn-outline, .k-btn-soft, .k-btn-flat) { background: color-mix(in srgb, var(--k-geo-c) 14%, transparent); border-color: var(--k-border-strong); color: var(--k-geo-c); box-shadow: inset 0 0 .5rem color-mix(in srgb, var(--k-geo-c) 30%, transparent) }
-/* flat: no frame at rest or on hover. The kit's fx hover would paint an accent border (off-palette on geo) and an outer ring the chamfer clip cuts,
-   so hover is only a faint fill and a soft inner glow, cyan on the plain button and the intent colour on an intent flat button */
+/* flat: no frame at rest; hover takes the plain button's frame, fill and inner glow, cyan or the intent colour on an intent flat button.
+   Set here because the kit's fx hover would paint an accent border (off-palette on geo) and an outer ring the chamfer clip cuts */
 [data-skin="geo"] .k-btn.k-btn-flat { --k-geo-fl: var(--k-geo-c); --k-geo-fl-text: var(--k-geo-c) }
 [data-skin="geo"] .k-btn.k-btn-flat:is(.k-btn-primary, .k-btn-success, .k-btn-warn, .k-btn-danger, .k-btn-info, .k-btn-neutral) { --k-geo-fl: var(--k-c); --k-geo-fl-text: var(--k-c-text) }
-[data-skin="geo"] .k-btn.k-btn-flat:hover:not(:disabled, [aria-disabled="true"], :focus-visible) { background: color-mix(in srgb, var(--k-geo-fl) 10%, transparent); border-color: transparent; color: var(--k-geo-fl-text); box-shadow: inset 0 0 .375rem color-mix(in srgb, var(--k-geo-fl) 22%, transparent) }
+[data-skin="geo"] .k-btn.k-btn-flat:hover:not(:disabled, [aria-disabled="true"], :focus-visible) { background: color-mix(in srgb, var(--k-geo-fl) 14%, transparent); border-color: color-mix(in srgb, var(--k-geo-fl) 90%, transparent); color: var(--k-geo-fl-text); box-shadow: inset 0 0 .5rem color-mix(in srgb, var(--k-geo-fl) 30%, transparent) }
 /* outline: classic frame and fill plus the geo inner glow, in the button's intent colour */
 [data-skin="geo"] .k-btn.k-btn-outline { --k-btn-shadow: inset 0 0 .5rem color-mix(in srgb, var(--k-c) 25%, transparent) }
 [data-skin="geo"] .k-btn.k-btn-outline:hover:not(:disabled, [aria-disabled="true"]) { --k-btn-shadow: inset 0 0 .5rem color-mix(in srgb, var(--k-c) 35%, transparent) }

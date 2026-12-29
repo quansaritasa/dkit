@@ -397,7 +397,7 @@ plain := reply.PlainText(finalText)       // the same reply as plain text
 ```
 
 ```js
-node.append(kit.reply(blocks, { key: "run-7", onChoice: (v) => send(v) })); // onChoice optional: static options without it
+node.append(kit.reply(blocks, { key: "run-7", onChoice: (v) => send(v) })); // onChoice optional: static options without it; each option shows its letter as a filled key, the page binds the hotkeys
 ```
 
 Decision: the format and the parser live here, not in each app, so every agent UI draws replies the same way. `reply.Parse` is the one source of truth; the page never parses JSON Lines itself. The feature is kept separable: `go/reply/` is stdlib-only, and `web/reply/` reaches the rest of dkit only through `deps.js`. Both are guarded by boundary tests, and `go/reply/README.md` lists the steps to move it to its own repo.
