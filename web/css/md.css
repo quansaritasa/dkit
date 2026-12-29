@@ -9,6 +9,9 @@
 .md-view.md-editor.k-bubble:not(.k-bubble-me) { background: var(--k-chat-bg, transparent) }
 /* The md themes read the host's fonts from these two: the kit's bundled ones, the same on Windows, macOS and Linux. */
 .md-editor, .md-editor-source { --md-font: var(--k-font); --md-mono: var(--k-mono) }
+/* Inline code is .88em, so on the shared baseline its chip centres .12 of the way below the prose's capitals (about half a pixel at
+   12.5px, in WebKit and Chromium alike). .05em of the code's own size lifts the chip back onto the middle of the words around it. */
+.md-view.md-editor :not(pre) > code { vertical-align: .05em }
 /* Under a skin, the rendered markdown's panels (code, tables, example and block cards, diagrams) take the skin's shape like a .k-card:
    its corner radius, border colour and small shadow (Soft: round, borderless, soft lift; Geo: square and chamfered). --radius is the
    md theme's own small radius (inline code, copy buttons, quote ends). A table keeps the theme's clip trick, since Chrome ignores
