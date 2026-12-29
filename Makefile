@@ -30,7 +30,7 @@ sync-color:
 test:
 	@dimpact -green; rc=$$?; if [ $$rc -eq 3 ]; then $(MAKE) test-full; else exit $$rc; fi
 
-# Everything. On a clean tree a pass moves the green snapshot.
+# Everything. On a clean tree (no untracked files either) a pass moves the green snapshot.
 test-full:
 	go test -race ./...
 	cd go/kitwails && go test -race ./...
@@ -38,7 +38,7 @@ test-full:
 	node --test packages/create-dkit/test/*.test.mjs
 	cd hosts/tauri && cargo test
 	python3 -m unittest discover -s tests -p "*_test.py"
-	@if git diff --quiet HEAD; then dimpact -mark-green; fi
+	@if [ -z "$$(git status --porcelain)" ]; then dimpact -mark-green; fi
 
 # Serve the gallery on a fixed port no other local app uses, and open it. Usage: make gallery [GALLERY_PORT=47821]
 # It serves web files live from disk; the page applies CSS edits in place and reloads on JS/HTML edits. Windows: pwsh scripts/gallery.ps1
