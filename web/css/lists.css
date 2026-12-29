@@ -49,7 +49,7 @@ button.k-fold { border: 0; padding: 0; background: none; color: inherit; font: i
 
 /* ---------- Chat bubble: k-bubble [k-bubble-me] [k-bubble-tip-top|bottom|left|right [k-bubble-tip-center|end]] [k-bubble-in] [k-bubble-typing]
    Text size: --k-bubble-fs, else --k-ctl-fs, the size a .k-task row uses, so a chat reads at one size.
-   Fill: --k-chat-bg, unset by default, recolours every AI chat panel at once (bubbles, markdown bubbles, the kit.reply plan); k-bubble-me keeps the accent.
+   Fill: --k-chat-bg (white, the surface on dark themes, unset in Wire) recolours every AI chat panel at once (bubbles, markdown bubbles, the kit.reply plan); k-bubble-me keeps the accent.
    Tip spot: --k-bubble-at = center of the tip along its edge, from the top/left (k-bubble-tip-end: from the bottom/right). Any length or %. ---------- */
 .k-bubble { --k-bubble-r: var(--k-r-lg); --k-bubble-line: var(--k-border); --k-bubble-tip: var(--k-s-3); --k-bubble-at: 0px; --k-bubble-pos: var(--k-bubble-at);
   --k-bubble-edge: calc(var(--k-bubble-r) + var(--k-bubble-tip) * .7072); --k-bubble-spot: clamp(var(--k-bubble-edge), var(--k-bubble-pos), 100% - var(--k-bubble-edge)); --k-bubble-from: 0 100%;

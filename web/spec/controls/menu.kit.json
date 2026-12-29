@@ -50,7 +50,8 @@
     "--k-menu-fs": {"doc": "text size"},
     "--k-menu-item-h": {"doc": "row height"},
     "--k-menu-icon": {"doc": "icon size"},
-    "--k-menu-min-w": {"doc": "smallest width"}
+    "--k-menu-min-w": {"doc": "smallest width"},
+    "--k-menu-title-ink": {"doc": "colour of the group names, the accent text tone by default"}
   },
   "examples": [
     {"title": "Dropdown", "js": "(box.append(kit.dropdown(kit.btn(\"\", null, \"File\"), [{ title: \"File\" }, { label: \"Open\", value: \"open\", icon: \"folder\", hint: \"Ctrl+O\" }, { sep: true }, { label: \"Plan\", badge: \"New\", feature: true, sub: [{ label: \"Pro\", value: \"pro\" }] }, { label: \"Delete\", value: \"del\", danger: true }, { label: \"Locked\", disabled: true }])), box.firstChild.click())"},

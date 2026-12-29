@@ -9,6 +9,7 @@ All notable changes to `dkit` are documented in this file.
 - kitwails native shims (file clipboard, image clipboard, Trash, PDF export, print #12
 
 ### Changed
+- AI chat panels (`--k-chat-bg`) are white by default in every skin except Wire, which stays clear; dark themes use `--k-surface`. Set `--k-chat-bg: initial` for a skin's own fill.
 - Code font: the kit ships JetBrains Mono (`--k-mono`, no ligatures) next to Inter, so code reads the same on Windows, macOS and Linux. Markdown (`.md-view`) now uses both kit fonts instead of each system's own; the `editorial`, `eink` and `block` md themes keep their text font.
 - `kit.chatbox` approval card: the buttons sit on the right, Deny then Allow, as in the dialogs.
 - Geo skin: a hovered `k-btn-flat` takes the same frame, fill and inner glow as a plain `k-btn` (in the intent colour on an intent flat button). At rest it still has no frame.
@@ -16,7 +17,7 @@ All notable changes to `dkit` are documented in this file.
 - `kit.reply` choice options show their letter as a filled key (`k-reply-key`) in the colour of the matching chart dot, instead of an "a." prefix. The recommended option keeps its ★ but is no longer a primary button, so the key colours stay readable.
 
 ### Added
-- `--k-chat-bg`: one variable for the background of every AI chat panel (`k-bubble`, markdown bubbles, the `kit.reply` plan), in every skin. Unset by default, so nothing changes until an app sets it.
+- `--k-chat-bg`: one variable for the background of every AI chat panel (`k-bubble`, markdown bubbles, the `kit.reply` plan), in every skin.
 - `kit.tree` multi-select, drag and wrapped names. `multi`: Mod+click adds or drops a row, Shift+click and Shift+arrows pick a range, Mod+A picks every shown row, Mod+Space flips the active row; the picked ids fire `pick` and `onPick(ids)`, `.picked()` reads them and `.pick(ids)` sets them. `drag: { canDrop, onDrop }`: rows drag with the pointer onto a branch or onto the empty space below the rows (target `null`); a picked row carries every picked row, the tree scrolls near its edges, a closed branch held under the pointer opens, Esc cancels. `wrap`: long names wrap instead of being cut, and rows are measured so the tree stays virtualized. Guarded by `tests/widgets/tree_more_test.py`.
 - `kit.tree` group headers, tiles and `decorate`. A node with `header: true` draws as a heading row (`k-tree-head`, such as a date or a file kind) that is never selected, picked, dragged or dropped on; the arrows step over it. `tiles: true` draws leaves as tiles (`k-tree-tile`) side by side under their parent, sized by `--k-tree-tile-w`, `--k-tree-tile-h` and `--k-tree-tile-gap`; folders and headers stay rows, Up/Down keep the column, and `.setTiles(on)` switches. Still virtualized. `decorate(rowEl, node)` runs on every drawn row (attributes, a thumbnail). Guarded by `tests/widgets/tree_tiles_test.py`.
 - `kit.tree` `.reveal(id)` (open the ancestors and scroll to a row without selecting it), `.setActive(id)` (move the active row without changing the picks or calling `onActive`), `.expanded()` and `.setExpanded(ids)` (read and set the open branches in one pass), and `onActive(node)` (the keyboard moved the active row, so an app can open what the reader lands on). A click inside an inline edit box in a row (input, textarea, select, contenteditable) no longer selects the row.
@@ -72,6 +73,7 @@ All notable changes to `dkit` are documented in this file.
 - Skins `soft`, `dense`, `ink` and `wire` (`web/css/skin-<name>.css` and `skin-<name>-ctl.css`), listed in the gallery skin switch. Each one sets `--k-thead-bg`, so table headers keep a tinted band. `dense` changes size only through the type, spacing and height tokens.
 
 ### Changed
+- Menu and command palette group names (`k-menu-title`) use the accent text colour, so they stand apart from the items under them. `--k-menu-title-ink` sets another colour (`var(--k-faint)` is the old grey).
 - `web/md`: md-editor synced to 3762ebd (v0.11.6): inline code chips in every theme take a same-hue swatch (tinted fill, darker text of the theme's accent) instead of the old yellow highlight. `md-editor.js` and `base.css` are unchanged.
 - Geo skin: `k-btn-flat` stays frameless on hover — no accent border and no clipped outer ring — and shows only a faint fill and a soft inner glow, cyan on the plain button and the intent colour on an intent flat button.
 - Settings popup on the form system: `kit.settingsGroup` now builds a `fieldset.k-group.k-set-group` titled by its `legend`, and `kit.settingsRow` builds a `k-field.k-set-row` whose title is a `k-field-label` (a real `<label for>` when the control is an input, select or textarea) and whose description is a `k-field-hint`. The signatures are unchanged. The old `k-set-card` / `k-set-text` markup is still styled for apps that write it by hand. Search reads the legend as the group title.

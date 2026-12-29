@@ -3,7 +3,7 @@
 [data-skin="wire"] {
   --k-wire-c: light-dark(var(--k-accent), var(--k-accent-text)); /* accent: the theme's, lighter text tone on dark themes */
   --k-corner: round; --k-cut: .25rem; --k-clip: none;
-  --k-surface-style: outline; --k-ctl-bg: transparent;
+  --k-surface-style: outline; --k-ctl-bg: transparent; --k-chat-bg: initial; /* AI chat panels stay clear */
   --k-bw: 1px; --k-bw-strong: 1px;
   --k-border: color-mix(in srgb, var(--k-ink) 22%, transparent); --k-border-strong: color-mix(in srgb, var(--k-ink) 45%, transparent);
   --k-line: color-mix(in srgb, var(--k-ink) 12%, transparent); --k-line-strong: color-mix(in srgb, var(--k-ink) 35%, transparent);

@@ -193,7 +193,7 @@ kit.toast.config({ position: "top-center", ms: 6000, max: 3 });  // defaults: to
 await kit.confirm("Delete?", { ok: "Delete", danger: true });
 await kit.dialog({ title, body, buttons: [{ label, value, variants }], size: "sm"|"lg", movable: false, resizable: false, focusInput });  // popups focus nothing on open; focusInput: true focuses the first text field (same on popover, drawer, win). A click on the dimmed background closes a dialog (resolves null), like Esc. Enter presses the last (primary) button unless focus is on a button, link, textarea, select or editable text. A title (or movable) adds the kit.win head: title, Maximize/Restore, Close (resolves null), a line across the full width. resizable adds a corner grip (k-dialog-grip) that sizes it
 kit.windowize(box, head, { resize });  // a page's own dialog markup (a <dialog>, or a box centred in an overlay) becomes movable by head and, with resize, sizable from the corner; returns head
-await kit.menu(anchorOrPoint, items, { search, align, title });  // title: string | Node, read-only header on top. items: { label, value, icon, hint, danger, disabled, checked } | { sep } | { title }
+await kit.menu(anchorOrPoint, items, { search, align, title });  // title: string | Node, read-only header on top. items: { label, value, icon, hint, danger, disabled, checked } | { sep } | { title } (group name, coloured by --k-menu-title-ink)
 kit.dropdown(button, items, onSelect); kit.contextMenu(el, items, onSelect, { title: string | Node | (event) => string | Node });
 kit.popover(anchor, content); kit.drawer({ title, body, side: "left" | "right" | "top" | "bottom", width, height, resize, onresize });  // kit.win head on top (Maximize fills the screen, Close); body scrolls in .k-drawer-body
 kit.shortcuts.register({ keys: "mod+k", label, group, run, when, allowInInput });  // returns unregister; "mod" = Cmd on macOS, Ctrl elsewhere; chords like "g t"; skipped while typing unless allowInInput
@@ -261,7 +261,7 @@ Some behaviour needs no JS call at all. kit.js handles it by event delegation: t
 
 ### AI chat panels: one background
 
-`--k-chat-bg` sets the background of every AI chat panel: `k-bubble`, a markdown bubble (`.md-view.k-bubble`) and the `kit.reply` plan. It is unset by default, so each skin keeps its own fill. Set it on `:root` or on one chat; the user's own bubble (`k-bubble-me`), the reply head and code blocks keep theirs. An app's own chat panel joins in with `background: var(--k-chat-bg, <its default>)`.
+`--k-chat-bg` sets the background of every AI chat panel: `k-bubble`, a markdown bubble (`.md-view.k-bubble`) and the `kit.reply` plan. It is white by default, or `--k-surface` on a dark theme, where white would hide the text. Wire leaves it unset and stays clear; set it to `initial` to get a skin's own fill. Set it on `:root` or on one chat; the user's own bubble (`k-bubble-me`), the reply head and code blocks keep theirs. An app's own chat panel joins in with `background: var(--k-chat-bg, <its default>)`.
 
 ```css
 :root { --k-chat-bg: #ecfdf5 }
