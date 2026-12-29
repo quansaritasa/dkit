@@ -80,7 +80,7 @@ Folders over the limit today (2026-12-25):
 ## Definition of done (every task)
 
 - The behaviour works in the gallery (`make gallery`) or, for host logic, through a host test.
-- `make test` passes.
+- `make test` passes (it runs only what changed, via dimpact, and falls back to the full suite itself). Before a PR or merge run `make test-full` once; never run it unasked.
 - No code file over 200 lines.
 - `README.md`, `docs/reference.md` and any control spec still match what the code does.
 - Each decision that passes the log test below is logged: a line in `docs/decisions.md`, or an ADR in `docs/adr/`.

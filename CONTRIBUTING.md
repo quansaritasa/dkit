@@ -16,7 +16,8 @@ Before changing UI styles or component behavior, read:
 ## Running Tests
 
 ```sh
-make test
+make test        # only what changed since the last green full run (dimpact)
+make test-full   # everything; on a clean tree a pass moves the green snapshot
 ```
 
 Or individually:
