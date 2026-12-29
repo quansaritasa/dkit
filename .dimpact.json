@@ -7,7 +7,7 @@
     {"match": "web/css/([\\w-]+)\\.css", "tests": ["tests/*/$1*_test.py"]},
     {"match": "web/css/(widgets/)?[\\w-]+\\.css", "tests": ["tests/controls/*_test.py", "tests/base/*_test.py"]},
     {"match": "templates/wails/web/gallery", "tests": ["tests/kit/*_test.py"]},
-    {"match": "web/(kit\\.(js|css)|css/(base|tokens)\\.css)", "tests": ["tests/*/*_test.py"], "direct": true},
+    {"match": "web/(kit\\.(js|css)|css/(base|tokens)\\.css)", "tests": ["tests/*/*_test.py", "tests/*/*/*_test.py"], "direct": true},
     {"match": "web/kit\\.d\\.ts", "tests": ["tests/spec/spec_conformance_test.py", "tests/base/text_test.py"]},
     {"match": "tests/([\\w/]+)/__init__\\.py", "tests": ["tests/$1/*_test.py", "tests/$1/*/*_test.py"]},
     {"match": "examples/sprint-board/", "tests": ["tests/spec/use_dkit_test.py"]},

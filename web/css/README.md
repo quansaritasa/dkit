@@ -4,4 +4,4 @@ Kit styles, imported in order by `web/kit.css`: tokens, base, layout, controls a
 
 - `skins/<name>/` — one skin per folder: `tokens.css` (bare `[data-skin]` tokens), `ctl.css` and any extra parts.
 - `widgets/` — styles for one widget each (calendar, chart, chatbox, dtree, hud, window).
-- `fonts/` — the bundled Inter variable font.
+- `fonts/` — the bundled variable fonts: Inter (text) and JetBrains Mono (code), with their licences.

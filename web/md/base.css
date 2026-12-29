@@ -82,7 +82,7 @@
   outline: none;
   resize: none;
   padding: 1.5rem 1.75rem 2.5rem;
-  font-family: var(--mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
+  font-family: var(--mono, var(--md-mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace));
   font-size: .875rem;
   line-height: 1.7;
   color: #1f2937;

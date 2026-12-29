@@ -106,7 +106,7 @@ html.dark .md-editor .hljs-attr { color: #d97706; }html.dark .md-editor {
     --fields-key: #7DC4A0;
 }html.dark .md-editor .hljs-string { color: #98c379; }.md-editor *::before, .md-editor *::after { box-sizing: border-box; }.md-editor html { font-size: 1rem; }.md-editor {
     margin: 0;
-    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-family: var(--md-font, system-ui, -apple-system, "Segoe UI", sans-serif);
     font-size: 1rem;
     color: var(--text);
     background: var(--bg);
@@ -196,7 +196,7 @@ html.dark .md-editor .hljs-attr { color: #d97706; }html.dark .md-editor {
     letter-spacing: 0.08em;
     color: var(--muted);
 }.md-editor table.md-fields td { color: var(--text); }.md-editor table.md-fields td:first-child {
-    font-family: "Cascadia Code", "Fira Code", ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Courier New", monospace;
+    font-family: var(--md-mono, "Cascadia Code", "Fira Code", ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Courier New", monospace);
     font-size: 0.85em;
     color: var(--fields-key);
     white-space: nowrap;
@@ -302,7 +302,7 @@ html.dark .md-editor .hljs-attr { color: #d97706; }html.dark .md-editor {
     color: var(--code-text);
     border-radius: .375rem;
     font-size: 0.88em;
-    font-family: "Cascadia Code", "Fira Code", ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Courier New", monospace;
+    font-family: var(--md-mono, "Cascadia Code", "Fira Code", ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Courier New", monospace);
 }.md-editor pre code, .md-editor p pre code, .md-editor li pre code, .md-editor td pre code {
     color: inherit;
     background: transparent;

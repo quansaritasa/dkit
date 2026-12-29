@@ -55,7 +55,7 @@
     --info-blue-lt: #eaf1f9;
     --info-blue-border: #5b9bd5;
     --fields-key: #2d6a4f;
-  font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
+  font-family: var(--md-font, Inter, "Segoe UI", Roboto, Arial, sans-serif);
   font-size: 1rem;
   color: var(--text);
   line-height: 1.7;
@@ -283,7 +283,7 @@ html.dark .md-editor ::selection { background: #2dd4bf; color: #0f172a; }
     color: var(--text);
 }
 .md-editor table.md-fields td:first-child{
-    font-family: "Cascadia Code", "SFMono-Regular", Consolas, monospace;
+    font-family: var(--md-mono, "Cascadia Code", "SFMono-Regular", Consolas, monospace);
     font-size: 0.85em;
     color: var(--fields-key);
     white-space: nowrap;
@@ -415,8 +415,8 @@ html.dark .md-editor ::selection { background: #2dd4bf; color: #0f172a; }
     border-radius: var(--radius);
     font-size: 0.88em;
     font-family:
-        "Cascadia Code", "SFMono-Regular", Consolas, "Liberation Mono", Menlo,
-        monospace;
+        var(--md-mono, "Cascadia Code", "SFMono-Regular", Consolas, "Liberation Mono", Menlo,
+        monospace);
 }
 .md-editor pre code,
 .md-editor p li pre code,

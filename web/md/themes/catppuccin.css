@@ -55,8 +55,8 @@ html.dark .md-editor .hljs-string { color: #a6e3a1; }
 html.dark .md-editor .hljs-attr { color: #f9e2af; }
 .md-editor {
     font-family:
-        -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica,
-        Arial, sans-serif;
+        var(--md-font, -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica,
+        Arial, sans-serif);
     background: var(--bg);
     color: var(--text);
     line-height: 1.7;
@@ -188,7 +188,7 @@ html.dark .md-editor .hljs-attr { color: #f9e2af; }
     color: var(--text-secondary);
 }.md-editor table.md-fields td:first-child {
     font-family:
-        ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+        var(--md-mono, ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace);
     font-size: 0.85em;
     color: var(--fields-key);
     white-space: nowrap;
@@ -209,7 +209,7 @@ html.dark .md-editor .hljs-attr { color: #f9e2af; }
     border-radius: var(--radius);
     font-size: 0.88em;
     font-family:
-        ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+        var(--md-mono, ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace);
 }.md-editor pre {
     background: var(--surface);
     border: 1px solid var(--border);

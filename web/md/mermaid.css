@@ -353,7 +353,7 @@
 }
 .md-editor .mermaid-relations-tag.is-pk { background: color-mix(in srgb, #f59e0b 30%, transparent); }
 .md-editor .mermaid-relations-cols {
-  font-family: var(--font-mono, ui-monospace, monospace);
+  font-family: var(--font-mono, var(--md-mono, ui-monospace, monospace));
   overflow-wrap: anywhere;
 }
 .md-editor .mermaid-relations-none { opacity: 0.6; font-style: italic; }

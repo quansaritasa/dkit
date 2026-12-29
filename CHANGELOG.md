@@ -9,6 +9,7 @@ All notable changes to `dkit` are documented in this file.
 - kitwails native shims (file clipboard, image clipboard, Trash, PDF export, print #12
 
 ### Changed
+- Code font: the kit ships JetBrains Mono (`--k-mono`, no ligatures) next to Inter, so code reads the same on Windows, macOS and Linux. Markdown (`.md-view`) now uses both kit fonts instead of each system's own; the `editorial`, `eink` and `block` md themes keep their text font.
 - `kit.chatbox` approval card: the buttons sit on the right, Deny then Allow, as in the dialogs.
 - Geo skin: a hovered `k-btn-flat` takes the same frame, fill and inner glow as a plain `k-btn` (in the intent colour on an intent flat button). At rest it still has no frame.
 - Geo skin: hovered outline, soft and solid buttons no longer show slivers of the hover ring at their top right and bottom left corners.

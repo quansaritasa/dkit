@@ -54,8 +54,8 @@ html.dark .md-editor .hljs-string { color: #A3BE8C; }
 html.dark .md-editor .hljs-attr { color: #F0C674; }
 .md-editor {
     font-family:
-        -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica,
-        Arial, sans-serif;
+        var(--md-font, -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica,
+        Arial, sans-serif);
     background: var(--bg);
     color: var(--text);
     line-height: 1.7;
@@ -187,7 +187,7 @@ html.dark .md-editor .hljs-attr { color: #F0C674; }
     color: var(--text-secondary);
 }.md-editor table.md-fields td:first-child {
     font-family:
-        ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+        var(--md-mono, ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace);
     font-size: 0.85em;
     color: var(--fields-key);
     white-space: nowrap;
@@ -208,7 +208,7 @@ html.dark .md-editor .hljs-attr { color: #F0C674; }
     border-radius: var(--radius);
     font-size: 0.88em;
     font-family:
-        ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+        var(--md-mono, ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace);
 }.md-editor pre {
     background: var(--surface);
     border: 1px solid var(--border);
@@ -516,7 +516,7 @@ html.dark .md-editor pre {
 }
 /* ── terminal: typography and component reshaping ── */
 .md-editor {
-    font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+    font-family: var(--md-mono, ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace);
     font-size: .9375rem;
     line-height: 1.7;
 }
