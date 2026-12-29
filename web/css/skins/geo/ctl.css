@@ -7,6 +7,7 @@
 [data-skin="geo"] .k-card { --k-card-r: 0rem } /* card head band follows the square corner */
 /* popups (dialog, window, popover) float like the arcade window: the cyan glow plus the kit's pop shadow, so they lift off the page */
 [data-skin="geo"] :is(.k-dialog, .k-win, .k-popover) { box-shadow: var(--k-glow), var(--k-shadow-pop) }
+[data-skin="geo"] .k-reply > .k-table-wrap { background: var(--k-chat-bg, color-mix(in srgb, var(--k-surface) 90%, transparent)) } /* an AI chat panel */
 [data-skin="geo"] .k-table-wrap:has(.k-table-sticky), [data-skin="geo"] .k-table-wrap.k-table-sticky { background-color: var(--k-surface) }
 [data-skin="geo"] .k-seg { background: transparent; border-radius: 0 }
 [data-skin="geo"] .k-seg-item[aria-pressed="true"], [data-skin="geo"] .k-seg-item[aria-checked="true"] { background: color-mix(in srgb, var(--k-geo-c) 18%, transparent); color: var(--k-geo-c) }

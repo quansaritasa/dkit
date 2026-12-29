@@ -261,7 +261,7 @@ Some behaviour needs no JS call at all. kit.js handles it by event delegation: t
 
 ### AI chat panels: one background
 
-`--k-chat-bg` sets the background of every AI chat panel: `k-bubble`, a markdown bubble (`.md-view.k-bubble`) and the `kit.reply` plan. It is white by default, or `--k-surface` on a dark theme, where white would hide the text. Wire leaves it unset and stays clear; set it to `initial` to get a skin's own fill. Set it on `:root` or on one chat; the user's own bubble (`k-bubble-me`), the reply head and code blocks keep theirs. An app's own chat panel joins in with `background: var(--k-chat-bg, <its default>)`.
+`--k-chat-bg` sets the background of every AI chat panel: `k-bubble`, a markdown bubble (`.md-view.k-bubble`) and the `kit.reply` plan and tables. It is white by default, or `--k-surface` on a dark theme, where white would hide the text. Wire leaves it unset and stays clear; set it to `initial` to get a skin's own fill. Set it on `:root` or on one chat; the user's own bubble (`k-bubble-me`), the reply head and code blocks keep theirs. An app's own chat panel joins in with `background: var(--k-chat-bg, <its default>)`.
 
 ```css
 :root { --k-chat-bg: #ecfdf5 }

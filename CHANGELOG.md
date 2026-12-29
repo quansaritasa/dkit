@@ -9,6 +9,7 @@ All notable changes to `dkit` are documented in this file.
 - kitwails native shims (file clipboard, image clipboard, Trash, PDF export, print #12
 
 ### Changed
+- `kit.reply` tables take `--k-chat-bg` too, like the plan and the bubbles.
 - AI chat panels (`--k-chat-bg`) are white by default in every skin except Wire, which stays clear; dark themes use `--k-surface`. Set `--k-chat-bg: initial` for a skin's own fill.
 - Code font: the kit ships JetBrains Mono (`--k-mono`, no ligatures) next to Inter, so code reads the same on Windows, macOS and Linux. Markdown (`.md-view`) now uses both kit fonts instead of each system's own; the `editorial`, `eink` and `block` md themes keep their text font.
 - `kit.chatbox` approval card: the buttons sit on the right, Deny then Allow, as in the dialogs.
