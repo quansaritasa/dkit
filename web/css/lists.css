@@ -44,7 +44,7 @@
 .k-accordion > :not(summary) { padding: var(--k-s-3); animation: k-in var(--k-med) var(--k-ease) }
 .k-fold { display: flex; align-items: center; gap: var(--k-s-1); cursor: pointer; user-select: none }
 button.k-fold { border: 0; padding: 0; background: none; color: inherit; font: inherit; text-align: left }
-.k-caret { width: 0.875rem; height: 0.875rem; flex: none; color: var(--k-faint); transition: transform var(--k-med) var(--k-ease) }
+.k-caret { width: 0.875rem; height: 0.875rem; flex: none; align-items: center; justify-content: center; /* the svg is 1.05em, so in small text it is smaller than the box: keep it centred */ color: var(--k-faint); transition: transform var(--k-med) var(--k-ease) }
 .k-caret-closed { transform: rotate(-90deg) }
 
 /* ---------- Chat bubble: k-bubble [k-bubble-me] [k-bubble-tip-top|bottom|left|right [k-bubble-tip-center|end]] [k-bubble-in] [k-bubble-typing]
