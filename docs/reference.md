@@ -259,6 +259,14 @@ Some behaviour needs no JS call at all. kit.js handles it by event delegation: t
 | State | native / ARIA only | `:hover :active :focus-visible :disabled [aria-pressed] [aria-busy] [aria-invalid] [aria-selected] [aria-current] [aria-sort] [open]` |
 | Token | `--k-<group>-<name>` | `--k-accent`, `--k-danger-soft`, `--k-h-sm`, `--k-r-lg`, `--k-fx-press`, `--k-chart-3` |
 
+### AI chat panels: one background
+
+`--k-chat-bg` sets the background of every AI chat panel: `k-bubble`, a markdown bubble (`.md-view.k-bubble`) and the `kit.reply` plan. It is unset by default, so each skin keeps its own fill. Set it on `:root` or on one chat; the user's own bubble (`k-bubble-me`), the reply head and code blocks keep theirs. An app's own chat panel joins in with `background: var(--k-chat-bg, <its default>)`.
+
+```css
+:root { --k-chat-bg: #ecfdf5 }
+```
+
 ### Effects: defaults, per theme, per control, per element
 
 Every interactive control reads the same effect tokens:

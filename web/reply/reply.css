@@ -14,7 +14,7 @@
 .k-reply-code > pre { margin: 0 }
 .k-reply-copy { position: absolute; top: var(--k-s-1); right: var(--k-s-1); opacity: 0; background: var(--k-surface) }
 .k-reply-code:hover .k-reply-copy, .k-reply-copy:focus-visible { opacity: 1 }
-.k-reply-plan { padding: var(--k-s-3) var(--k-s-4); gap: var(--k-s-2) }
+.k-reply-plan { padding: var(--k-s-3) var(--k-s-4); gap: var(--k-s-2); background: var(--k-chat-bg, var(--k-surface)) }
 .k-reply-choice { display: flex; flex-direction: column; gap: var(--k-s-2) }
 .k-reply-options { flex-wrap: wrap }
 .k-reply-option { gap: var(--k-s-2); padding-left: max(4px, var(--k-s-1)) }

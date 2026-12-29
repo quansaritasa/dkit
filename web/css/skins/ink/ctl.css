@@ -5,6 +5,7 @@
 [data-skin="ink"] :is(.k-card, .k-stat, .k-accordion, .k-list, .k-menu, .k-dialog, .k-popover, .k-win, .k-toast, .k-tasks) {
   background: color-mix(in srgb, var(--k-ink-paper) 65%, var(--k-surface)); border-color: var(--k-ink-pen); border-radius: var(--k-ink-wob-lg)
 }
+[data-skin="ink"] .k-reply-plan { background: var(--k-chat-bg, color-mix(in srgb, var(--k-ink-paper) 65%, var(--k-surface))) }
 [data-skin="ink"] :is(.k-card, .k-stat) { border-width: var(--k-bw-strong) }
 [data-skin="ink"] :is(.k-card-head, .k-card-foot) { border-color: var(--k-line) }
 [data-skin="ink"] .k-card-title { font-weight: 700; letter-spacing: 0 }

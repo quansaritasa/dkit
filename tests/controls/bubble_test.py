@@ -36,6 +36,24 @@ class Bubble(KitPage):
         self.page.evaluate("document.documentElement.style.setProperty('--k-bubble-fs', '20px')")
         self.assertEqual(self.page.evaluate("() => getComputedStyle(add({})).fontSize"), "20px")
 
+    def test_chat_bg_recolours_every_ai_panel(self):
+        """--k-chat-bg reaches the bubble, the markdown bubble and the reply plan in every skin; unset, each keeps its own fill."""
+        fills = """([skin, bg]) => {
+          const root = document.documentElement;
+          skin ? root.dataset.skin = skin : delete root.dataset.skin;
+          bg ? root.style.setProperty('--k-chat-bg', bg) : root.style.removeProperty('--k-chat-bg');
+          box.innerHTML = '<div class="k-bubble"></div><div class="md-view md-editor k-bubble"></div><ul class="k-tasks k-reply-plan"></ul><div class="k-bubble k-bubble-me"></div><ul class="k-tasks"></ul>';
+          return [...box.children].map((n) => getComputedStyle(n).backgroundColor);
+        }"""
+        for skin in ["", "geo", "soft", "dense", "ink", "wire"]:
+            with self.subTest(skin=skin):
+                plain = self.page.evaluate(fills, [skin, ""])
+                self.assertEqual(plain[2], plain[4])  # unset: the plan looks like any task list
+                self.assertEqual(plain[1], "rgba(0, 0, 0, 0)")
+                own = self.page.evaluate(fills, [skin, "rgb(1, 2, 3)"])
+                self.assertEqual(own[:3], ["rgb(1, 2, 3)"] * 3)
+                self.assertEqual(own[3:], plain[3:])  # my bubble and other task lists stay
+
     def test_no_tip_by_default(self):
         self.assertEqual(self.tip({})["content"], "none")
 
