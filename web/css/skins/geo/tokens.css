@@ -13,7 +13,7 @@
   --k-line-strong: color-mix(in srgb, var(--k-geo-c) 45%, transparent);
   --k-glow: 0 0 .5rem color-mix(in srgb, var(--k-geo-c) 35%, transparent);
   --k-focus-w: 2px; --k-focus-color: var(--k-geo-c);
-  --k-ease-ctl: cubic-bezier(.2, .8, .2, 1); --k-fx-speed: .18s;
+  --k-ease-ctl: cubic-bezier(.2, .8, .2, 1); --k-fx-speed: .05s;
   --k-fx-ring-w: 0rem; /* no outer hover ring: the chamfer clip cuts it to two slivers, outside the rounded top right and bottom left corners */
   --k-hud-c: var(--k-geo-c); --k-hud-cut: var(--k-cut);
   --k-scroll-thumb: color-mix(in srgb, var(--k-geo-c) 45%, transparent); --k-scroll-thumb-hover: color-mix(in srgb, var(--k-geo-c) 85%, transparent);

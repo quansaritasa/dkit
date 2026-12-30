@@ -11,7 +11,7 @@
   --k-glow: 0 0 0 0 transparent;
   --k-focus-w: .25rem; --k-focus-color: color-mix(in srgb, var(--k-soft-c) 30%, transparent);
   --k-fx-focus: 0 0 0 var(--k-focus-w) var(--k-focus-color);
-  --k-ease-ctl: cubic-bezier(.34, 1.56, .64, 1); --k-fx-speed: .22s;
+  --k-ease-ctl: cubic-bezier(.34, 1.56, .64, 1); --k-fx-speed: .05s;
   --k-r-xs: .375rem; --k-r-sm: .625rem; --k-r: .875rem; --k-r-lg: 1.25rem;
   /* centred glows, no y offset: the halo is as wide on top as below, so a frameless panel or button reads evenly on all four sides */
   --k-shadow-xs: 0 0 .1875rem var(--k-soft-sh);

@@ -16,7 +16,7 @@ DEFAULTS = {
     "--k-glow": "0 0 0 0 transparent",
     "--k-focus-w": "3px", "--k-focus-color": "var(--k-accent-ring)",
     "--k-ease-ctl": "ease",
-    "--k-fx-speed": "var(--k-fast)", "--k-ease": "cubic-bezier(.2, .8, .2, 1)",
+    "--k-fx-speed": ".05s", "--k-ease": "cubic-bezier(.2, .8, .2, 1)",
     "--k-fx-focus": "0 0 0 var(--k-focus-w) var(--k-accent-ring)",
 }
 

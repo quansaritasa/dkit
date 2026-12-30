@@ -11,7 +11,7 @@
   --k-glow: 0 0 0 0 transparent;
   --k-focus-w: 2px; --k-focus-color: color-mix(in srgb, var(--k-dense-c) 40%, transparent);
   --k-fx-focus: 0 0 0 var(--k-focus-w) var(--k-focus-color); --k-fx-ring-w: 1px;
-  --k-ease-ctl: ease-out; --k-fx-speed: .06s;
+  --k-ease-ctl: ease-out; --k-fx-speed: .05s;
   --k-r-xs: .125rem; --k-r-sm: .1875rem; --k-r: .25rem; --k-r-lg: .3125rem;
   --k-fs-xs: .625rem; --k-fs-sm: .6875rem; --k-fs-md: .75rem; --k-fs-lg: .8125rem; --k-fs-xl: 1rem; --k-fs-2xl: 1.1875rem; --k-fs-3xl: 1.5rem;
   --k-s-1: .1875rem; --k-s-2: .375rem; --k-s-3: .5rem; --k-s-4: .75rem; --k-s-5: 1rem; --k-s-6: 1.5rem;

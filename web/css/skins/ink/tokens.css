@@ -16,7 +16,7 @@
   --k-glow: 0 0 0 0 transparent;
   --k-focus-w: 2px; --k-focus-color: var(--k-ink-c);
   --k-fx-focus: 0 0 0 var(--k-focus-w) color-mix(in srgb, var(--k-ink-c) 35%, transparent); --k-fx-ring-w: 0rem;
-  --k-ease-ctl: cubic-bezier(.3, 0, .2, 1); --k-fx-speed: .1s;
+  --k-ease-ctl: cubic-bezier(.3, 0, .2, 1); --k-fx-speed: .05s;
   --k-shadow-xs: 0 0 0 0 transparent; --k-shadow-sm: var(--k-ink-off); --k-shadow: var(--k-ink-off);
   --k-shadow-pop: .3125rem .3125rem 0 var(--k-ink-pen);
   --k-thead-bg: color-mix(in srgb, var(--k-ink-c) 10%, var(--k-ink-paper)); /* blue-washed header band */

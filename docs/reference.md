@@ -273,7 +273,7 @@ Every interactive control reads the same effect tokens:
 
 | Token | Default | Meaning |
 |---|---|---|
-| `--k-fx-speed` | `.12s` | transition duration |
+| `--k-fx-speed` | `.05s` | transition duration |
 | `--k-fx-press` | `1` | scale while pressed (`1` = off); only on elements with `k-fx-press` |
 | `--k-fx-lift` | `0px` | translateY on hover, only on elements with `k-fx-lift` |
 | `--k-fx-shadow` | none | shadow on hover |

@@ -155,7 +155,7 @@
 
   /* Effect tokens: every interactive control reads these. Override per theme, per control
      ([data-theme=x] .k-btn { --k-fx-press: 1 }) or per element with a k-fx-* class. */
-  --k-fx-speed: var(--k-fast);  /* transition duration */
+  --k-fx-speed: .05s;        /* transition duration */
   --k-fx-press: 1;              /* scale while pressed (1 = off; opt in with k-fx-press) */
   --k-fx-lift: 0px;             /* translateY on hover (0 = off; opt in with k-fx-lift) */
   --k-fx-shadow: 0 0 0 0 transparent; /* box-shadow on hover (a shadow list, never "none") */
