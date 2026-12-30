@@ -2,15 +2,17 @@
 import { btn, closeOutside, el } from "../../base/dom.js";
 import { call, transportName } from "../../base/transport.js";
 import { tree } from "../tree/index.js";
+import { winHead } from "../../base/winhead.js";
+import { chrome as paint } from "../../base/chrome.js";
 
 const DRIVES = "::drives"; // virtual folder above the Windows drive roots
 const join = (dir, name) => dir === DRIVES ? name : dir.replace(/[\\/]$/, "") + (dir.includes("\\") && !dir.includes("/") ? "\\" : "/") + name;
 const label = (name, git) => (name === DRIVES ? "This PC" : name) + (git ? " · git" : "");
 
-// await folderpicker({ title, exclude: [paths], git: true }) -> path, or null when cancelled.
+// await folderpicker({ title, exclude: [paths], git: true, chrome }) -> path, or null when cancelled. chrome styles the head and button strip, as on kit.dialog.
 // git: true (default) only accepts a git repo; false accepts any folder.
 let fpSeq = 0;
-export function folderpicker({ title = "Add a repo", exclude = [], git = true } = {}) {
+export function folderpicker({ title = "Add a repo", exclude = [], git = true, chrome = {} } = {}) {
   return new Promise((resolve) => {
     const prev = document.activeElement;
     let browsing = "", browseMode = false, picked = "", found = [], seq = 0;
@@ -31,9 +33,12 @@ export function folderpicker({ title = "Add a repo", exclude = [], git = true } 
     const browseView = el("div", { className: "k-stack k-gap-2", hidden: true },
       el("div", { className: "k-row k-gap-2" }, up, pathIn, btn("sm", null, "Go", { onclick: () => browse(pathIn.value) }), native), drives, treeBox);
     const tid = "k-fp-t-" + ++fpSeq;
-    const dlg = el("dialog", { className: "k-dialog k-folderpicker", attrs: { "aria-labelledby": tid } }, el("div", { className: "k-stack k-gap-3 k-pad-lg" },
-      el("div", { className: "k-row k-between" }, el("div", { id: tid, className: "k-h3", textContent: title }), mode), err, reposView, browseView,
-      el("div", { className: "k-row k-gap-2 k-end" }, btn("flat", null, "Cancel", { onclick: () => dlg.close() }), ok)));
+    const h = chrome.head === false ? null : winHead(title, { movable: false, onClose: () => dlg.close() });
+    if (h) { h.title.id = tid; h.title.after(mode); }
+    const foot = el("div", { className: "k-dialog-foot" }, btn("flat", null, "Cancel", { onclick: () => dlg.close() }), ok);
+    paint(h && h.head, foot, chrome);
+    const dlg = el("dialog", { className: "k-dialog k-folderpicker", attrs: h ? { "aria-labelledby": tid } : { "aria-label": title } }, ...(h ? [h.head] : []),
+      el("div", { className: "k-dialog-body k-stack k-gap-3" }, ...(h ? [] : [mode]), err, reposView, browseView), foot);
     document.body.append(dlg);
 
     const live = () => dlg.open;

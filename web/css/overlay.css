@@ -16,7 +16,7 @@
 .k-menu-badge { margin-left: auto; padding: var(--k-s-0) var(--k-s-3); border-radius: var(--k-r-pill); background: var(--k-accent-soft); color: var(--k-accent-text); font-size: var(--k-fs-md); white-space: nowrap }
 .k-menu-badge + .k-menu-hint { margin-left: 0 }
 .k-menu-more { flex: none; margin-left: auto; font-size: 1rem; color: var(--k-faint) } .k-menu-badge + .k-menu-more { margin-left: 0 }
-.k-menu-head { display: flex; align-items: center; box-sizing: border-box; min-height: var(--k-head-h); margin: calc(-1 * var(--k-s-2)) 0 var(--k-s-2); padding: var(--k-s-3) var(--k-s-4); border-bottom: var(--k-bw) solid var(--k-border); font-size: var(--k-fs-sm); font-weight: 600; color: var(--k-ink); overflow-wrap: anywhere }
+.k-menu-head { display: flex; align-items: center; box-sizing: border-box; min-height: var(--k-head-h); margin: calc(-1 * var(--k-s-2)) 0 var(--k-s-2); padding: var(--k-s-3) var(--k-s-4); border-bottom: var(--k-head-line, var(--k-bw) solid var(--k-border)); background: var(--k-head-bg, transparent); font-size: var(--k-fs-sm); font-weight: 600; color: var(--k-head-ink, var(--k-ink)); overflow-wrap: anywhere }
 .k-menu-sep { height: 1px; margin: var(--k-s-2) 0; background: var(--k-line) }
 .k-menu-title { padding: var(--k-s-2) var(--k-s-4) var(--k-s-1); font-size: var(--k-fs-xs); font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--k-menu-title-ink, var(--k-accent-text)) }
 .k-menu-search { display: block; margin: var(--k-s-0) var(--k-s-2) var(--k-s-2); width: calc(100% - var(--k-s-4)) }
@@ -29,6 +29,7 @@
 
 /* Popover: anchored panel with any content (kit.popover) */
 .k-popover { position: fixed; inset: auto; margin: 0; z-index: 1100; padding: var(--k-s-3) var(--k-s-4); background: var(--k-raised); border: var(--k-bw) solid var(--k-border); border-radius: var(--k-r); box-shadow: var(--k-shadow-pop); animation: k-drop var(--k-fast) var(--k-ease); max-width: 22.5rem; outline: 2px solid transparent }
+.k-popover:has(> .k-popover-body) { padding: 0 } .k-popover-body { padding: var(--k-s-3) var(--k-s-4) }
 
 /* ---------- Dialog (kit.confirm / kit.dialog / <dialog class="k-dialog">) ---------- */
 .k-dialog { height: var(--k-dialog-h, fit-content); border: var(--k-bw) solid var(--k-border); border-radius: var(--k-r-lg); padding: 0; width: min(var(--k-dialog-w, 28.75rem), 92vw); color: var(--k-text); background: var(--k-surface); box-shadow: var(--k-shadow-pop) }
@@ -50,6 +51,11 @@
 /* Title and detail must not read alike: the title is a larger heading over a hairline, the detail is smaller muted text */
 .k-dialog-text { color: var(--k-muted); font-size: var(--k-fs-md); line-height: 1.55 }
 .k-dialog-foot { display: flex; justify-content: flex-end; gap: var(--k-s-2); padding: var(--k-s-4) var(--k-s-5) var(--k-s-4) }
+.k-popover-foot { display: flex; justify-content: flex-end; gap: var(--k-s-2); padding: var(--k-s-2) var(--k-s-4) }
+/* Head and foot chrome (base/chrome.js): the foot strip takes --k-foot-line / -bg / -ink; a coloured head or foot follows the box's rounded corners */
+:is(.k-dialog-foot, .k-popover-foot, .k-drawer-foot) { border-top: var(--k-foot-line, 0 none); background: var(--k-foot-bg, transparent); color: var(--k-foot-ink, inherit) }
+:is(.k-dialog, .k-popover) > .k-win-head { border-start-start-radius: inherit; border-start-end-radius: inherit }
+:is(.k-dialog-foot, .k-popover-foot) { border-end-start-radius: inherit; border-end-end-radius: inherit }
 /* Phone width: small margin and padding, and the width cap leaves 4px each side, so a dialog (max included) uses the screen. */
 @media (max-width: 40em) {
   .k-dialog { width: min(var(--k-dialog-w, 28.75rem), calc(100dvw - var(--k-s-2))); max-width: none }
@@ -97,7 +103,7 @@
 .k-alert > button { margin-left: auto; background: none; border: 0; color: inherit; font-size: var(--k-fs-xl); line-height: 1; cursor: pointer }
 
 /* ---------- Remote connect (kit.remoteconnect): k-remote on the <dialog>. The QR stays black on white in every theme, or phones cannot scan it ---------- */
-.k-remote { --k-dialog-w: var(--k-remote-w, 24rem) }
+.k-remote { --k-dialog-w: var(--k-remote-w, 24rem) } .k-remote .k-dialog-foot { justify-content: space-between }
 .k-remote-qr { align-self: center; box-sizing: border-box; width: min(100%, var(--k-remote-qr, 16rem)); padding: var(--k-s-4); border-radius: var(--k-r); background: #fff; color: #000 }
 .k-remote-qr svg { display: block; width: 100%; height: auto }
 .k-remote-url { flex: 1; min-width: 0 }

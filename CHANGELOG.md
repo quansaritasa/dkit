@@ -4,11 +4,13 @@ All notable changes to `dkit` are documented in this file.
 
 ## [Unreleased]
 
+- Accordion group (`single`, `collapsible=false`): clicking the open panel closes it and opens the next one (wrapping to the first) instead of flickering shut and open again; a lone panel stays open.
 - Close dimpact blind spots so impact-based testing is safe. (1) 'dimpact -unreach #141
 - kit.tree: setActive moves the active row without changing the picks; kit.tree: reveal, expanded, setExpanded, onActive; clicks in an edit box stay in it; kit.tree: group header rows, tiles and a decor
 - kitwails native shims (file clipboard, image clipboard, Trash, PDF export, print #12
 
 ### Changed
+- Overlays (`dialog`, `confirm`, `drawer`, `popover`, `menu`, `folderpicker`, `remoteconnect`) take `chrome: { head, line, headBg, headInk, footLine, footBg, footInk }`; `drawer` and `popover` gain a `foot` button strip and `popover` a `title` head. The folder picker and remote connect dialogs now use the shared head and button strip. `--k-head-*` / `--k-foot-*` on `:root` restyle every overlay.
 - `kit.reply` tables take `--k-chat-bg` too, like the plan and the bubbles.
 - AI chat panels (`--k-chat-bg`) are white by default in every skin except Wire, which stays clear; dark themes use `--k-surface`. Set `--k-chat-bg: initial` for a skin's own fill.
 - Code font: the kit ships JetBrains Mono (`--k-mono`, no ligatures) next to Inter, so code reads the same on Windows, macOS and Linux. Markdown (`.md-view`) now uses both kit fonts instead of each system's own; the `editorial`, `eink` and `block` md themes keep their text font.

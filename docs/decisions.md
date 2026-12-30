@@ -5,6 +5,7 @@ dkit follows its own `north-star.md` (from 2026-12-25), **Deciding alone** rules
 
 | Date | Decision | Reason | Rule |
 |---|---|---|---|
+| 2026-12-30 | Overlay head and foot look is one `chrome` object on every overlay builder, applied as `--k-head-*` / `--k-foot-*` vars on the head and foot rows themselves, not on the overlay box | Vars on the box would leak into a popover or menu opened inside it; one object keeps the seven options alike across dialog, drawer, popover, menu and the pickers, and the same vars on `:root` restyle every overlay | 2 |
 | 2026-12-29 | `kit.reply` options show a filled letter key and the pick is no longer a primary button; the kit draws the key but binds no hotkey | An accent-filled button hides the key's own colour, which matches the option's chart dot; the ★ still marks the pick. Which keys are live depends on the host's composer focus, so the host binds them | 2 |
 | 2026-12-28 | `kit.tiles` sizes are fractions that sum to 1; `split` in the parent's own direction flattens into it instead of nesting, halving the old size | JSON the app saves stays small and stable, and repeated splits do not build deep trees | 2, 3 |
 | 2026-12-28 | `kit.tiles` refuses to close the only pane (returns false); `minSize` (rem, default 6) clamps drag and keys and never refuses `split` | The control always has one pane to host content; a size limit is a resize rule, not a layout rule | 3 |

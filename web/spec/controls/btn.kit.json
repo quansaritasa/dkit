@@ -49,7 +49,8 @@
     "--k-busy-color": {"doc": "spinner colour"},
     "--k-icon-lead": {"internal": true, "doc": "blank space left of the icon, set by kit.icon"},
     "--k-rest-line": {"doc": "frame colour at rest"},
-    "--k-ring-line": {"doc": "frame colour when focused"}
+    "--k-ring-line": {"doc": "frame colour when focused"},
+    "--k-head-ink": {"doc": "colour of a flat button in an overlay head (kit.win head of dialog, drawer, popover)"}
   },
   "examples": [
     {"title": "HTML", "html": "<button type=\"button\" class=\"k-btn k-btn-primary\">Save</button>"},

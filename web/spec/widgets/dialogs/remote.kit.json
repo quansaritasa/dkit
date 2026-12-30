@@ -6,18 +6,22 @@
   "source": "builder",
   "about": "Dialog that opens the app on a phone: a QR code, the address, Copy and New token. Needs kit.BindRemote in the backend.",
   "functions": [
-    {"name": "remoteconnect", "ts": "export function remoteconnect(opts?: { title?: string }): Promise<void>;", "args": [{"name": "opts", "type": {"object": {"title": {"type": "string", "optional": true}}}, "optional": true}], "returns": {"promise": "none"}, "doc": "resolves when it closes"},
+    {"name": "remoteconnect", "ts": "export function remoteconnect(opts?: { title?: string; chrome?: OverlayChrome }): Promise<void>;", "args": [{"name": "opts", "type": {"object": {"title": {"type": "string", "optional": true}, "chrome": {"type": {"ref": "OverlayChrome"}, "optional": true}}}, "optional": true}], "returns": {"promise": "none"}, "doc": "resolves when it closes"},
     {"name": "qrSvg", "ts": "export function qrSvg(text: string): string;", "args": [{"name": "text", "type": "string"}], "returns": "string", "doc": "QR code of a text as an SVG string"}
   ],
-  "uses": ["dialog", "input", "btn", "alert"],
+  "uses": ["dialog", "input", "btn", "alert", "win", "tip"],
   "anatomy": [
     {"part": "k-remote", "with": ["k-dialog"], "role": "dialog", "required": true},
     {"part": "k-remote-body", "in": "k-remote", "required": true},
     {"part": "k-remote-qr", "role": "img", "in": "k-remote-body", "order": 1, "required": true},
-    {"part": "k-remote-url", "with": ["k-input"], "in": "k-remote-body", "order": 2, "required": true}
+    {"part": "k-remote-url", "with": ["k-input"], "in": "k-remote-body", "order": 2, "required": true},
+    {"part": "k-win-head", "in": "k-remote", "when": "chrome.head is not false", "from": "win", "doc": "title, Close"},
+    {"part": "k-dialog-body", "in": "k-remote", "from": "dialog"},
+    {"part": "k-dialog-foot", "in": "k-remote", "from": "dialog", "doc": "the buttons"}
   ],
   "props": {
-    "title": {"type": "string", "default": "Open on your phone", "doc": "heading"}
+    "title": {"type": "string", "default": "Open on your phone", "doc": "heading"},
+    "chrome": {"type": {"ref": "OverlayChrome"}, "doc": "head and foot look: head, line, headBg, headInk, footLine, footBg, footInk"}
   },
   "keys": {
     "k-remote": {"Escape": "close"}
@@ -32,7 +36,7 @@
   "checks": [
     {"title": "shows the code and address", "steps": [["wait", ".k-remote-qr svg"]], "expect": {".k-remote-url@.value": "http://192.0.2.1/"}},
     {"title": "Escape closes", "steps": [["wait", ".k-remote-qr svg"], ["press", ".k-remote-url", "Escape"]], "expect": {".k-remote": 0}},
-    {"title": "title", "js": "(kit.setTransport({ name: \"spec\", call: async () => ({ url: \"\" }) }), kit.remoteconnect({ title: \"On your phone\" }))", "expect": {".k-remote .k-h3@.textContent": "On your phone"}}
+    {"title": "title", "js": "(kit.setTransport({ name: \"spec\", call: async () => ({ url: \"\" }) }), kit.remoteconnect({ title: \"On your phone\" }))", "expect": {".k-remote .k-win-title@.textContent": "On your phone"}}
   ],
   "testedBy": ["tests/widgets/dialogs/remoteconnect_test.py"]
 }

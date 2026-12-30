@@ -64,7 +64,7 @@ export function displaySection({ section, row, html, INTENTS }) {
         el("span", { className: "k-label", textContent: "Accordion (k-accordion)" }),
         html('<details class="k-accordion" open><summary>What is the kit?</summary><div>Go routes + themed web controls for desktop apps.</div></details><details class="k-accordion"><summary>Does it need Node?</summary><div>No. Plain files embedded in the Go binary.</div></details>'),
         el("span", { className: "k-label", textContent: "Accordion group (data-mode=single, data-collapsible=false)" }),
-        html('<div class="k-accordion-group" data-mode="single" data-collapsible="false"><details class="k-accordion" open><summary>One</summary><div>Opening another closes this.</div></details><details class="k-accordion"><summary>Two</summary><div>The last open section cannot be closed.</div></details></div>'),
+        html('<div class="k-accordion-group" data-mode="single" data-collapsible="false"><details class="k-accordion" open><summary>One</summary><div>Opening another closes this.</div></details><details class="k-accordion"><summary>Two</summary><div>Closing this opens the next one.</div></details></div>'),
         el("span", { className: "k-label", textContent: "Timeline (k-timeline)" }),
         html('<ol class="k-timeline"><li class="k-timeline-item k-timeline-item-success"><div class="k-timeline-time">09:12</div>Spec written</li><li class="k-timeline-item"><div class="k-timeline-time">09:20</div>Build started</li><li class="k-timeline-item k-timeline-item-danger"><div class="k-timeline-time">09:31</div>Gate failed</li></ol>'),
       ),

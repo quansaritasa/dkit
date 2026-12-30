@@ -6,6 +6,8 @@ import { copyBtn } from "../../services/clipboard.js";
 import { confirm } from "../../services/dialog.js";
 import { toast } from "../../services/toast.js";
 import { qrcode } from "../../../qr/qrcode.js";
+import { winHead } from "../../base/winhead.js";
+import { chrome as paint } from "../../base/chrome.js";
 
 // qrSvg renders text as an inline SVG string (error correction M, the smallest version that fits).
 export function qrSvg(text) {
@@ -17,9 +19,9 @@ export function qrSvg(text) {
 
 let rcSeq = 0;
 
-// await remoteconnect({ title }) -> resolves when the dialog closes.
+// await remoteconnect({ title, chrome }) -> resolves when the dialog closes. chrome styles the head and button strip, as on kit.dialog.
 // "remote/info" replies { url, note, canRotate }: url "" means remote access is off, and note says why.
-export function remoteconnect({ title = "Open on your phone" } = {}) {
+export function remoteconnect({ title = "Open on your phone", chrome = {} } = {}) {
   return new Promise((resolve) => {
     const prev = document.activeElement;
     let url = "", rotating = false;
@@ -31,9 +33,12 @@ export function remoteconnect({ title = "Open on your phone" } = {}) {
     const copy = copyBtn("Copy", () => url);
     const rotate = btn("sm flat", "refresh", "New token");
     const body = el("div", { className: "k-stack k-gap-2 k-remote-body" }, qr, el("div", { className: "k-row k-gap-2" }, input, copy));
-    const dlg = el("dialog", { className: "k-dialog k-remote", attrs: { "aria-labelledby": tid } }, el("div", { className: "k-stack k-gap-3 k-pad-lg" },
-      el("div", { id: tid, className: "k-h3", textContent: title }), err, body, note,
-      el("div", { className: "k-row k-gap-2 k-between" }, rotate, btn("primary", null, "Done", { onclick: () => dlg.close() }))));
+    const h = chrome.head === false ? null : winHead(title, { movable: false, onClose: () => dlg.close() });
+    if (h) h.title.id = tid;
+    const foot = el("div", { className: "k-dialog-foot" }, rotate, btn("primary", null, "Done", { onclick: () => dlg.close() }));
+    paint(h && h.head, foot, chrome);
+    const dlg = el("dialog", { className: "k-dialog k-remote", attrs: h ? { "aria-labelledby": tid } : { "aria-label": title } }, ...(h ? [h.head] : []),
+      el("div", { className: "k-dialog-body k-stack k-gap-3" }, err, body, note), foot);
     document.body.append(dlg);
 
     const show = (info) => {

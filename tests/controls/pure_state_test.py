@@ -39,8 +39,8 @@ class MenuState(unittest.TestCase):
 class AccordionState(unittest.TestCase):
     def test_settle(self):
         T, F = True, False
-        cases = "[m.settle([F,F,F],1,true,true), m.settle([T,T,F],2,true,true), m.settle([F,T,F],1,false,true,false), m.settle([T,T,F],0,false,false), m.settle([F,F,F],1,false,true,true), m.settle([T,F],1,true,false)]"
-        self.assertEqual(run("accordion.js", cases.replace("T", "true").replace("F", "false")), [[F, T, F], [F, F, T], [F, T, F], [F, T, F], [F, F, F], [T, T]])
+        cases = "[m.settle([F,F,F],1,true,true), m.settle([T,T,F],2,true,true), m.settle([F,T,F],1,false,true,false), m.settle([T,T,F],0,false,false), m.settle([F,F,F],1,false,true,true), m.settle([T,F],1,true,false), m.settle([F,F,T],2,false,true,false), m.settle([T],0,false,true,false)]"
+        self.assertEqual(run("accordion.js", cases.replace("T", "true").replace("F", "false")), [[F, T, F], [F, F, T], [F, F, T], [F, T, F], [F, F, F], [T, T], [T, F, F], [T]])
 
     def test_settle_past_32_panels(self):
         # a bitmask aliased panel 32 with panel 0; the array keeps them apart
@@ -48,7 +48,7 @@ class AccordionState(unittest.TestCase):
 
     def test_open_close_toggle_collapse(self):
         r = run("accordion.js", "[m.open([false,true],0,true), m.close([true,false],0,true,false), m.close([true,false],0), m.toggle([false,true],0), m.toggle([true],0), m.collapseAll([true,true]), m.collapseAll([false,true,true],true,false), m.collapseAll([false,false],true,false)]")
-        self.assertEqual(r, [[True, False], [True, False], [False, False], [True, True], [False], [False, False], [False, True, False], [False, False]])
+        self.assertEqual(r, [[True, False], [False, True], [False, False], [True, True], [False], [False, False], [False, True, False], [False, False]])
 
     def test_select_highlighted(self):
         self.assertEqual(run("menu/state.js", f"(()=>{{const r={ROWS}; return [m.selectHighlighted(r,1), m.selectHighlighted(r,0), m.selectHighlighted(r,2), m.selectHighlighted(r,3), m.selectHighlighted(r,-1), m.selectHighlighted(r,9)];}})()"), [1, -1, -1, -1, -1, -1])

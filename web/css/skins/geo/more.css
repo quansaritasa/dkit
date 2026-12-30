@@ -152,7 +152,7 @@
 [data-skin="geo"] :is(.k-dialog, .k-win, .k-popover, .k-drawer-panel, .k-toast)::before { top: 0; left: 0 }
 [data-skin="geo"] :is(.k-dialog, .k-win, .k-popover, .k-drawer-panel, .k-toast)::after { bottom: 0; right: 0 }
 [data-skin="geo"] .k-menu-item { border-radius: 0 }
-[data-skin="geo"] .k-menu-head { color: var(--k-geo-c); font-family: var(--k-mono); text-transform: uppercase; letter-spacing: .12em }
+[data-skin="geo"] .k-menu-head { color: var(--k-head-ink, var(--k-geo-c)); font-family: var(--k-mono); text-transform: uppercase; letter-spacing: .12em }
 /* chart card: the card that holds a chart gets the same frame; the chart tip, keys, bars and lines go square and glow */
 [data-skin="geo"] .k-card:has(.k-chart) { clip-path: var(--k-clip); position: relative; box-shadow: inset 0 0 .5rem color-mix(in srgb, var(--k-geo-c) 30%, transparent) }
 [data-skin="geo"] :is(.k-menu, .k-card:has(.k-chart))::before, [data-skin="geo"] :is(.k-menu, .k-card:has(.k-chart))::after {

@@ -100,11 +100,12 @@ export interface DialogOptions<T = unknown> {
   movable?: boolean;
   resizable?: boolean;
   focusInput?: boolean;
+  chrome?: OverlayChrome;
 }
 /** Makes a box movable by its head and, with resize, resizable by a corner grip. Works on a page's own markup. */
 export function windowize<H extends HTMLElement>(box: HTMLElement, head: H, opts?: { resize?: boolean }): H;
 export function dialog<T = unknown>(opts?: DialogOptions<T>): Promise<T | null>;
-export function confirm(message: string, opts?: { title?: string; ok?: string; cancel?: string; danger?: boolean }): Promise<boolean>;
+export function confirm(message: string, opts?: { title?: string; ok?: string; cancel?: string; danger?: boolean; chrome?: OverlayChrome }): Promise<boolean>;
 
 export type ToastPosition = "top-left" | "top-center" | "top-right" | "bottom-left" | "bottom-center" | "bottom-right";
 export interface ToastFn {
@@ -141,12 +142,13 @@ export interface MenuOptions<T = unknown> {
   minWidth?: number;
   title?: string | Node;
   onPick?: (value: T, item: MenuEntry<T>) => void;
+  chrome?: OverlayChrome;
 }
 export function menu<T = unknown>(anchor: Element | { x: number; y: number }, items: MenuEntry<T>[], opts?: MenuOptions<T>): Promise<T | null>;
 export function dropdown<T = unknown, E extends HTMLElement = HTMLElement>(button: E, items: MenuEntry<T>[] | (() => MenuEntry<T>[]), onSelect?: (value: T) => void, opts?: MenuOptions<T>): E & { destroy(): void };
 export function contextMenu<T = unknown, E extends HTMLElement = HTMLElement>(target: E, items: MenuEntry<T>[] | ((e: MouseEvent) => MenuEntry<T>[]), onSelect?: (value: T, e: MouseEvent) => void, opts?: Omit<MenuOptions<T>, "title"> & { title?: string | Node | ((e: MouseEvent) => string | Node) }): E & { destroy(): void };
 
-export function popover(anchor: Element, content: Child, opts?: { align?: "start" | "end"; onClose?: () => void; focusInput?: boolean; label?: string }): () => void;
+export function popover(anchor: Element, content: Child, opts?: { align?: "start" | "end"; onClose?: () => void; focusInput?: boolean; label?: string; title?: string; foot?: Child; chrome?: OverlayChrome }): () => void;
 
 export type PickerOption<T = string> = T | { label: string; value: T; disabled?: boolean };
 export interface PickerOptions<T = string> {
@@ -175,7 +177,7 @@ export interface DrawerHandle {
   close(): void;
   setSide(side: "left" | "right" | "top" | "bottom"): void;
 }
-export function drawer(opts?: { title?: string; body?: Child; side?: "left" | "right" | "top" | "bottom"; width?: string; height?: string; resize?: boolean | { min?: number; max?: number }; onresize?: (rem: number, side: string) => void; focusInput?: boolean }): DrawerHandle;
+export function drawer(opts?: { title?: string; body?: Child; foot?: Child; side?: "left" | "right" | "top" | "bottom"; width?: string; height?: string; resize?: boolean | { min?: number; max?: number }; onresize?: (rem: number, side: string) => void; focusInput?: boolean; chrome?: OverlayChrome }): DrawerHandle;
 
 export interface TableColumn<R = Record<string, unknown>> {
   key: string;
@@ -218,6 +220,16 @@ export function calendar(opts?: CalendarOptions): HTMLDivElement & { value: stri
 export function datepicker(opts?: Omit<CalendarOptions, "range" | "value" | "disabled" | "onChange"> & { disabled?: boolean | DateDisabledRule | DateDisabledRule[]; value?: string | null; placeholder?: string; label?: string; onChange?: (value: string | null) => void }): HTMLDivElement & { value: string | null; disabled: boolean };
 export function daterange(opts?: Omit<CalendarOptions, "range" | "value" | "disabled" | "onChange"> & { disabled?: boolean | DateDisabledRule | DateDisabledRule[]; value?: [string, string] | null; placeholder?: string; label?: string; onChange?: (value: [string, string] | null) => void }): HTMLDivElement & { value: [string, string] | null; disabled: boolean };
 
+/** Head and foot look of an overlay (dialog, drawer, popover, menu, folderpicker, remoteconnect). head: false leaves the head out; line (under the head) defaults to true, footLine (over the button strip) to false; colours are any CSS colour. The same look for every overlay: set --k-head-line / --k-head-bg / --k-head-ink / --k-foot-line / --k-foot-bg / --k-foot-ink on :root. */
+export interface OverlayChrome {
+  head?: boolean;
+  line?: boolean;
+  headBg?: string;
+  headInk?: string;
+  footLine?: boolean;
+  footBg?: string;
+  footInk?: string;
+}
 export interface WinHandle {
   el: HTMLDivElement;
   body: HTMLDivElement;
@@ -372,11 +384,11 @@ export interface DecisionNode {
 export interface DecisionField { key: string; label: string; hint?: string; grow?: number }
 export function decisiontree(nodes?: DecisionNode[], opts?: { whenLabel?: string; thenLabel?: string; fields?: DecisionField[]; maxDepth?: number; onChange?: (nodes: DecisionNode[]) => void }): HTMLDivElement & { value: DecisionNode[]; setNodes(nodes: DecisionNode[]): void };
 
-export function folderpicker(opts?: { title?: string; exclude?: string[]; git?: boolean }): Promise<string | null>;
+export function folderpicker(opts?: { title?: string; exclude?: string[]; git?: boolean; chrome?: OverlayChrome }): Promise<string | null>;
 export function pickFolder(opts?: { title?: string; path?: string }): Promise<string | null>;
 export function pickFile(opts?: { title?: string; path?: string }): Promise<string | null>;
 export function qrSvg(text: string): string;
-export function remoteconnect(opts?: { title?: string }): Promise<void>;
+export function remoteconnect(opts?: { title?: string; chrome?: OverlayChrome }): Promise<void>;
 
 export interface ChartSpec {
   type?: "line" | "area" | "bar" | "stacked" | "hbar" | "donut" | "pie" | "scatter";

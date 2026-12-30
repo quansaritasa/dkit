@@ -1,22 +1,27 @@
 // drawer.js — side panel with focus trap.
 import { closeOutside, el, focusInput } from "../base/dom.js";
 import { winHead } from "../base/winhead.js";
+import { chrome as paint } from "../base/chrome.js";
 import { t } from "../base/text.js";
 
 // ---------- Drawer ----------
-// drawer({ title, body, side: "left" | "right" | "top" | "bottom", width, height, resize, onresize, focusInput }) -> { el, close, setSide }
+// drawer({ title, body, foot, side: "left" | "right" | "top" | "bottom", width, height, resize, onresize, focusInput, chrome }) -> { el, close, setSide }
+// foot fills a button strip under the body; chrome ({ head, line, headBg, headInk, footLine, footBg, footInk }) styles head and strip, head: false drops the head.
 // Nothing is focused on open; focusInput: true focuses the first text field. The kit.win head (Maximize fills the screen, Close) sits above a scrolling body.
 // width sizes a left/right drawer, height a top/bottom one. resize adds a drag grip on the inner edge (arrows resize too, dblclick resets);
 // onresize(rem) fires when a drag or key press ends, so the app can remember the size. setSide moves an open drawer to another edge.
 const SIDES = ["left", "right", "top", "bottom"], RANGE = { min: 12, max: 90 }; // rem; CSS also caps the panel at 90vw / 90vh
 const FOCUSABLE = 'a[href], button:not(:disabled), input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex]:not([tabindex="-1"])';
 let drwSeq = 0;
-export function drawer({ title = "", body = "", side = "left", width, height, resize = false, onresize, focusInput: focusFirst = false } = {}) {
+export function drawer({ title = "", body = "", foot = null, side = "left", width, height, resize = false, onresize, focusInput: focusFirst = false, chrome = {} } = {}) {
   const tid = title ? "k-drw-t-" + ++drwSeq : "";
-  const h = winHead(title, { movable: false, onClose: () => close(), onMax: () => h.setMax(root.toggleAttribute("data-max")) });
-  if (tid) h.title.id = tid;
-  const panel = el("aside", { className: "k-drawer-panel", role: "dialog", ariaModal: "true", tabIndex: -1, attrs: { "aria-labelledby": tid || null } },
-    h.head, el("div", { className: "k-drawer-body" }, body));
+  const h = chrome.head === false ? null : winHead(title, { movable: false, onClose: () => close(), onMax: () => h.setMax(root.toggleAttribute("data-max")) });
+  if (h && tid) h.title.id = tid;
+  const strip = foot ? el("div", { className: "k-drawer-foot" }, foot) : null;
+  paint(h && h.head, strip, chrome);
+  const named = h ? { "aria-labelledby": tid || null } : { "aria-label": title || null };
+  const panel = el("aside", { className: "k-drawer-panel", role: "dialog", ariaModal: "true", tabIndex: -1, attrs: named },
+    ...(h ? [h.head] : []), el("div", { className: "k-drawer-body" }, body), ...(strip ? [strip] : []));
   const root = el("div", { className: "k-drawer" }, panel);
   if (width) root.style.setProperty("--k-drawer-w", width);
   if (height) root.style.setProperty("--k-drawer-h", height);

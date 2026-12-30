@@ -109,6 +109,7 @@
 .k-drawer::before { content: ""; position: absolute; inset: 0; background: var(--k-backdrop); -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); opacity: 0; transition: opacity var(--k-med) }
 .k-drawer-panel { position: absolute; top: 0; bottom: 0; left: 0; width: min(var(--k-drawer-w, 22.5rem), 90vw); background: var(--k-surface); border-right: var(--k-bw) solid var(--k-border); box-shadow: var(--k-shadow-pop); transform: translateX(-100%); transition: transform var(--k-med) var(--k-ease); display: flex; flex-direction: column; overflow: hidden }
 .k-drawer-body { flex: 1; min-height: 0; overflow: auto; padding: var(--k-s-4) }
+.k-drawer-foot { flex: none; display: flex; justify-content: flex-end; gap: var(--k-s-2); padding: var(--k-s-3) var(--k-s-4) }
 .k-drawer-left[data-max] .k-drawer-panel, .k-drawer-right[data-max] .k-drawer-panel { width: 100vw }
 .k-drawer-top[data-max] .k-drawer-panel, .k-drawer-bottom[data-max] .k-drawer-panel { height: 100dvh }
 .k-drawer[data-max] .k-drawer-grip { display: none }

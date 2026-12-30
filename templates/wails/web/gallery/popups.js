@@ -1,4 +1,4 @@
-// Gallery demos: palette, shortcuts help, folder picker, phone QR, movable dialog, dropzone, decision tree.
+// Gallery demos: palette, shortcuts help, folder picker, phone QR, movable dialog, overlay head and foot (chrome), dropzone, decision tree.
 import * as kit from "/kit/kit.js";
 
 const { el, btn } = kit;
@@ -31,6 +31,25 @@ export function popupDemos(row) {
     row("Keyboard shortcuts popup|kit.shortcuts.help", btn("", null, "Shortcuts (or press ?)", { id: "demo-shortcuts", onclick: () => kit.shortcuts.help() })),
     row("Folder picker popup|kit.folderpicker", btn("", "folder", "Pick a folder", { id: "demo-folderpicker", onclick: async () => { const path = await kit.folderpicker(); if (path) kit.toast("Picked " + path, "success"); } })),
     row("Phone QR popup|kit.remoteconnect", btn("", "link", "Open on your phone", { id: "demo-remote", onclick: () => kit.remoteconnect() })),
+  ];
+}
+
+// Overlay chrome: head with or without its line, head colours, and the button strip, on each overlay that takes it.
+const ACCENT = { headBg: "var(--k-accent)", headInk: "var(--k-on-accent)" };
+const STRIP = { footLine: true, footBg: "var(--k-soft)" };
+const SAVE = [{ label: "Cancel", value: null }, { label: "Save", value: true, variants: "primary" }];
+const strip = (close) => el("div", { className: "k-row k-gap-2" }, btn("flat", null, "Reset", { onclick: () => close() }), btn("primary", null, "Apply", { onclick: () => close() }));
+
+export function chromeDemos(row) {
+  const pop = (b) => { const close = kit.popover(b, "Any content, framed by a head and a button strip.", { title: "Details", foot: strip(() => close()), chrome: { ...ACCENT, ...STRIP } }); };
+  return [
+    row("Overlay head and foot|chrome",
+      btn("", null, "Coloured head + strip", { id: "demo-chrome-dialog", onclick: () => kit.dialog({ title: "Export", body: "Choose a format.", buttons: SAVE, chrome: { ...ACCENT, ...STRIP } }) }),
+      btn("", null, "Head without line", { id: "demo-chrome-noline", onclick: () => kit.dialog({ title: "No line under me", body: "The head blends into the body.", buttons: SAVE, chrome: { line: false, footLine: true } }) }),
+      btn("", null, "No head", { id: "demo-chrome-nohead", onclick: () => kit.confirm("Delete 3 items?", { title: "Delete", ok: "Delete", danger: true, chrome: { head: false, ...STRIP } }) }),
+      btn("", null, "Drawer with strip", { id: "demo-chrome-drawer", onclick: () => { const d = kit.drawer({ title: "Filters", side: "right", body: "Pick filters here.", foot: strip(() => d.close()), chrome: { headBg: "var(--k-soft)", ...STRIP } }); } }),
+      btn("", null, "Popover with head", { id: "demo-chrome-popover", onclick: (e) => pop(e.currentTarget) }),
+      btn("", "more", "Menu head", { id: "demo-chrome-menu", onclick: (e) => kit.menu(e.currentTarget, [{ label: "Rename" }, { label: "Delete", danger: true }], { title: "report.pdf", chrome: { line: false, ...ACCENT } }) })),
   ];
 }
 

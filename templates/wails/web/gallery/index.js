@@ -10,7 +10,7 @@ import { skeletonDemo } from "./skeleton.js";
 import { emptyStateDemo } from "./emptystate.js";
 import { layoutDemo } from "./forms/layout.js";
 import { customPanel } from "./custom.js";
-import { composerDemos, popupDemos } from "./popups.js";
+import { chromeDemos, composerDemos, popupDemos } from "./popups.js";
 import { chatSections } from "./chat.js";
 import { displaySection } from "./display.js";
 
@@ -158,6 +158,7 @@ $("sections").append(section("Overlays",
   row("Window popup|kit.win", btn("", "file", "Plain window", { onclick: () => kit.win({ title: "Plain window", body: "Drag the header, resize the corner, toggle maximize, close with X or Esc.", modal: false }) })),
   row("Popover popup|kit.popover", pop),
   ...popupDemos(row),
+  ...chromeDemos(row),
   row("Floating action button|k-fab", btn("primary k-fab", "plus", null, { ariaLabel: "New", style: "position:static" })),
 ));
 

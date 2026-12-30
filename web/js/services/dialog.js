@@ -2,14 +2,16 @@
 import { btn, closeOutside, el, focusInput, mods } from "../base/dom.js";
 import { windowize } from "./dialogwin.js";
 import { winHead } from "../base/winhead.js";
+import { chrome as paint } from "../base/chrome.js";
 import { t } from "../base/text.js";
 
 let dlgSeq = 0;
 
-// dialog({ title, body: Node|string, buttons: [{ label, value, variants }], size: "sm"|"lg", movable: bool, resizable: bool, focusInput: bool })
+// dialog({ title, body: Node|string, buttons: [{ label, value, variants }], size: "sm"|"lg", movable: bool, resizable: bool, focusInput: bool, chrome })
 // A title (or movable / resizable) adds the kit.win head; resizable also adds a corner grip that sizes it: title, Maximize/Restore, Close (resolves null), a full-width line under it.
+// chrome ({ head, line, headBg, headInk, footLine, footBg, footInk }) styles the head and the button strip; head: false leaves the head out (no drag then).
 // Nothing is focused on open; focusInput: true focuses the first text field. -> Promise<value | null>
-export function dialog({ title = "", body = "", buttons = [{ label: t("ok"), value: true, variants: "primary" }], size = "", movable = false, resizable = false, focusInput: focusFirst = false } = {}) {
+export function dialog({ title = "", body = "", buttons = [{ label: t("ok"), value: true, variants: "primary" }], size = "", movable = false, resizable = false, focusInput: focusFirst = false, chrome = {} } = {}) {
   return new Promise((resolve) => {
     const prev = document.activeElement;
     const d = el("dialog", { className: mods("k-dialog", size) });
@@ -27,15 +29,17 @@ export function dialog({ title = "", body = "", buttons = [{ label: t("ok"), val
     const titleId = title ? "k-dlg-t-" + ++dlgSeq : "";
     let head = null;
     if (resizable) movable = true;
-    if (title || movable) {
+    if (chrome.head === false) { movable = false; if (title) d.setAttribute("aria-label", title); }
+    else if (title || movable) {
       const h = winHead(title, { movable, onClose: () => done(null), onMax: () => h.setMax(d.classList.toggle("k-dialog-max")) });
       head = movable ? windowize(d, h.head, { resize: resizable }) : h.head;
       if (titleId) { h.title.id = titleId; d.setAttribute("aria-labelledby", titleId); }
     }
     // A string body is the detail under the title: its own block, so CSS can set it apart from the title.
     const main = typeof body === "string" ? (body ? el("div", { className: "k-dialog-text", textContent: body }) : null) : body;
-    d.append(...(head ? [head] : []), el("div", { className: "k-dialog-body" }, main),
-      el("div", { className: "k-dialog-foot" }, ...btns));
+    const foot = el("div", { className: "k-dialog-foot" }, ...btns);
+    paint(head, foot, chrome);
+    d.append(...(head ? [head] : []), el("div", { className: "k-dialog-body" }, main), foot);
     d.oncancel = (e) => { e.preventDefault(); done(null); };
     // Enter presses the last (primary) button, unless focus sits on a control that owns Enter.
     // On document: nothing is focused on open, so keys reach the body, not the dialog.
@@ -56,7 +60,7 @@ export function dialog({ title = "", body = "", buttons = [{ label: t("ok"), val
   });
 }
 export async function confirm(message, opts = {}) {
-  const { title = "", ok = t("ok"), cancel = t("cancel"), danger = false } = opts;
-  const v = await dialog({ title, body: message, buttons: [{ label: cancel, value: false }, { label: ok, value: true, variants: danger ? "danger" : "primary" }] });
+  const { title = "", ok = t("ok"), cancel = t("cancel"), danger = false, chrome } = opts;
+  const v = await dialog({ title, body: message, chrome, buttons: [{ label: cancel, value: false }, { label: ok, value: true, variants: danger ? "danger" : "primary" }] });
   return v === true;
 }

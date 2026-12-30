@@ -9,7 +9,8 @@
     {"name": "win", "ts": "export function win(opts?: { title?: string; body?: Child; modal?: boolean; flush?: boolean; onClose?: () => void; focusInput?: boolean }): WinHandle;", "args": [{"name": "opts", "type": {"object": {"title": {"type": "string", "optional": true}, "body": {"type": "content", "optional": true}, "modal": {"type": "boolean", "optional": true}, "flush": {"type": "boolean", "optional": true}, "onClose": {"type": {"function": {"args": [], "returns": "none"}}, "optional": true}, "focusInput": {"type": "boolean", "optional": true}}}, "optional": true}], "returns": {"ref": "WinHandle"}, "doc": "opens it; returns { el, body, close, toggleMax }"}
   ],
   "types": [
-    {"name": "WinHandle", "ts": "export interface WinHandle {\n  el: HTMLDivElement;\n  body: HTMLDivElement;\n  close(): void;\n  toggleMax(): void;\n}", "type": {"object": {"el": {"type": "element"}, "body": {"type": "element"}, "close": {"type": {"function": {"args": [], "returns": "none"}}}, "toggleMax": {"type": {"function": {"args": [], "returns": "none"}}}}}}
+    {"name": "WinHandle", "ts": "export interface WinHandle {\n  el: HTMLDivElement;\n  body: HTMLDivElement;\n  close(): void;\n  toggleMax(): void;\n}", "type": {"object": {"el": {"type": "element"}, "body": {"type": "element"}, "close": {"type": {"function": {"args": [], "returns": "none"}}}, "toggleMax": {"type": {"function": {"args": [], "returns": "none"}}}}}},
+    {"name": "OverlayChrome", "ts": "export interface OverlayChrome {\n  head?: boolean;\n  line?: boolean;\n  headBg?: string;\n  headInk?: string;\n  footLine?: boolean;\n  footBg?: string;\n  footInk?: string;\n}", "type": {"object": {"head": {"type": "boolean", "optional": true}, "line": {"type": "boolean", "optional": true}, "headBg": {"type": "string", "optional": true}, "headInk": {"type": "string", "optional": true}, "footLine": {"type": "boolean", "optional": true}, "footBg": {"type": "string", "optional": true}, "footInk": {"type": "string", "optional": true}}}}
   ],
   "uses": ["btn"],
   "anatomy": [
@@ -44,7 +45,10 @@
   },
   "tokens": {
     "--k-win-w": {"doc": "width"},
-    "--k-win-h": {"doc": "height"}
+    "--k-win-h": {"doc": "height"},
+    "--k-head-line": {"doc": "border under the head; none drops it"},
+    "--k-head-bg": {"doc": "head background"},
+    "--k-head-ink": {"doc": "head title and icon colour"}
   },
   "examples": [
     {"title": "Basic", "js": "kit.win({ title: \"Notes\", body: \"Text\" })"}

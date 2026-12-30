@@ -2,12 +2,13 @@
 import { el, icon, mods } from "../../base/dom.js";
 import { closeOn, place } from "../float.js";
 import { t } from "../../base/text.js";
+import { chrome as paint } from "../../base/chrome.js";
 import { moveNext, movePrev, first, last, typeahead, selectHighlighted } from "./state.js";
 
 // ---------- Menu ----------
 // menu(anchor | {x, y}, items, opts) -> Promise<value | null>
 // items: { label, value, icon, hint, badge, more, feature, danger, disabled, checked }  (more: trailing chevron; feature: highlighted row) | { sep: true } | { title: "Group" }
-// opts: { align: "start" | "end", search: bool, keepOpen: bool, minWidth: px, title: string | Node, onPick(value, item) }  (title: a read-only header on top, e.g. what was right-clicked)
+// opts: { align: "start" | "end", search: bool, keepOpen: bool, minWidth: px, title: string | Node, onPick(value, item), chrome }  (title: a read-only header on top, e.g. what was right-clicked; chrome: { head, line, headBg, headInk } styles it)
 // item.sub: [items] opens a second list beside the row (hover, click or ArrowRight; ArrowLeft goes back). Picking inside it resolves the whole menu.
 // opts.listbox: true | "multi" makes the popup a listbox of options for a combobox-style anchor (picker.js, select.js): checked becomes
 // aria-selected, and the focused search box (or the list) points at the active option.
@@ -113,7 +114,7 @@ export function menu(anchor, items, opts = {}) {
       else if (e.key === "Tab") close(null, false);
       else if (!search && e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) go(typeahead, e.key);
     };
-    if (opts.title) box.append(el("div", { className: "k-menu-head" }, opts.title));
+    if (opts.title && opts.chrome?.head !== false) { const mh = el("div", { className: "k-menu-head" }, opts.title); paint(mh, null, opts.chrome); box.append(mh); }
     if (search) { search.oninput = () => { query = search.value; render(); move(1); }; box.append(search); }
     box.append(list);
     render();

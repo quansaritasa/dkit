@@ -7,12 +7,12 @@
   "about": "Modal dialog that resolves to the pressed button. A title adds the window head; confirm is the yes/no form. Nothing is focused on open unless focusInput is set.",
   "functions": [
     {"name": "dialog", "ts": "export function dialog<T = unknown>(opts?: DialogOptions<T>): Promise<T | null>;", "args": [{"name": "opts", "type": {"ref": "DialogOptions"}, "optional": true}], "returns": {"promise": {"union": [{"param": "T"}, "null"]}}, "doc": "resolves to the button value, or null when dismissed"},
-    {"name": "confirm", "ts": "export function confirm(message: string, opts?: { title?: string; ok?: string; cancel?: string; danger?: boolean }): Promise<boolean>;", "args": [{"name": "message", "type": "string"}, {"name": "opts", "type": {"object": {"title": {"type": "string", "optional": true}, "ok": {"type": "string", "optional": true}, "cancel": {"type": "string", "optional": true}, "danger": {"type": "boolean", "optional": true}}}, "optional": true}], "returns": {"promise": "boolean"}, "doc": "resolves to true or false"},
+    {"name": "confirm", "ts": "export function confirm(message: string, opts?: { title?: string; ok?: string; cancel?: string; danger?: boolean; chrome?: OverlayChrome }): Promise<boolean>;", "args": [{"name": "message", "type": "string"}, {"name": "opts", "type": {"object": {"title": {"type": "string", "optional": true}, "ok": {"type": "string", "optional": true}, "cancel": {"type": "string", "optional": true}, "danger": {"type": "boolean", "optional": true}, "chrome": {"type": {"ref": "OverlayChrome"}, "optional": true}}}, "optional": true}], "returns": {"promise": "boolean"}, "doc": "resolves to true or false"},
     {"name": "windowize", "ts": "export function windowize<H extends HTMLElement>(box: HTMLElement, head: H, opts?: { resize?: boolean }): H;", "args": [{"name": "box", "type": "element"}, {"name": "head", "type": "element"}, {"name": "opts", "type": {"object": {"resize": {"type": "boolean", "optional": true}}}, "optional": true}], "returns": "element", "doc": "a page's own dialog box: drag by head, and with resize a corner grip sizes it"}
   ],
   "types": [
     {"name": "DialogButton", "ts": "export interface DialogButton<T = unknown> {\n  label: string;\n  value: T;\n  variants?: string;\n  icon?: string;\n}", "type": {"object": {"label": {"type": "string"}, "value": {"type": {"param": "T"}}, "variants": {"type": "string", "optional": true}, "icon": {"type": "string", "optional": true}}}},
-    {"name": "DialogOptions", "ts": "export interface DialogOptions<T = unknown> {\n  title?: string;\n  body?: Node | string;\n  buttons?: DialogButton<T>[];\n  size?: \"\" | \"sm\" | \"lg\";\n  movable?: boolean;\n  resizable?: boolean;\n  focusInput?: boolean;\n}", "type": {"object": {"title": {"type": "string", "optional": true}, "body": {"type": {"union": ["node", "string"]}, "optional": true}, "buttons": {"type": {"list": {"ref": "DialogButton"}}, "optional": true}, "size": {"type": {"enum": ["", "sm", "lg"]}, "optional": true}, "movable": {"type": "boolean", "optional": true}, "resizable": {"type": "boolean", "optional": true}, "focusInput": {"type": "boolean", "optional": true}}}}
+    {"name": "DialogOptions", "ts": "export interface DialogOptions<T = unknown> {\n  title?: string;\n  body?: Node | string;\n  buttons?: DialogButton<T>[];\n  size?: \"\" | \"sm\" | \"lg\";\n  movable?: boolean;\n  resizable?: boolean;\n  focusInput?: boolean;\n  chrome?: OverlayChrome;\n}", "type": {"object": {"title": {"type": "string", "optional": true}, "body": {"type": {"union": ["node", "string"]}, "optional": true}, "buttons": {"type": {"list": {"ref": "DialogButton"}}, "optional": true}, "size": {"type": {"enum": ["", "sm", "lg"]}, "optional": true}, "movable": {"type": "boolean", "optional": true}, "resizable": {"type": "boolean", "optional": true}, "focusInput": {"type": "boolean", "optional": true}, "chrome": {"type": {"ref": "OverlayChrome"}, "optional": true}}}}
   ],
   "uses": ["win", "btn"],
   "anatomy": [
@@ -39,7 +39,8 @@
     "size": {"type": {"enum": ["", "sm", "lg"]}, "default": "", "doc": "sm or lg"},
     "movable": {"type": "boolean", "default": false, "doc": "drag it by the head"},
     "resizable": {"type": "boolean", "default": false, "doc": "movable, plus a corner grip that sizes it"},
-    "focusInput": {"type": "boolean", "default": false, "doc": "focus the first text field"}
+    "focusInput": {"type": "boolean", "default": false, "doc": "focus the first text field"},
+    "chrome": {"type": {"ref": "OverlayChrome"}, "doc": "head and foot look: head, line, headBg, headInk, footLine, footBg, footInk"}
   },
   "states": {
     "k-dialog": {"open": {"type": "flag", "doc": "shown"}}
@@ -51,11 +52,15 @@
     "--k-dialog-w": {"doc": "width"},
     "--k-dialog-h": {"doc": "height"},
     "--k-dialog-min-w": {"doc": "smallest width a resizable dialog takes"},
-    "--k-dialog-min-h": {"doc": "smallest height a resizable dialog takes"}
+    "--k-dialog-min-h": {"doc": "smallest height a resizable dialog takes"},
+    "--k-foot-line": {"doc": "border over the button strip; off by default"},
+    "--k-foot-bg": {"doc": "button strip background"},
+    "--k-foot-ink": {"doc": "button strip text colour"}
   },
   "examples": [
     {"title": "Basic", "js": "kit.dialog({ title: \"Export\", body: \"Choose a format.\", movable: true })"},
-    {"title": "Confirm", "js": "kit.confirm(\"Delete 3 items?\", { ok: \"Delete\", danger: true })"}
+    {"title": "Confirm", "js": "kit.confirm(\"Delete 3 items?\", { ok: \"Delete\", danger: true })"},
+    {"title": "Coloured head, button strip", "js": "kit.dialog({ title: \"Export\", body: \"Choose a format.\", chrome: { headBg: \"var(--k-accent)\", headInk: \"var(--k-accent-ink, #fff)\", footLine: true, footBg: \"var(--k-soft)\" } })"}
   ],
   "checks": [
     {"title": "Escape dismisses", "steps": [["press", null, "Escape"]], "expect": {".k-dialog": 0}},
@@ -63,7 +68,9 @@
     {"title": "a button closes it", "example": 1, "steps": [["click", ".k-btn-danger"]], "expect": {".k-dialog": 0}},
     {"title": "title, body, buttons, size and focus", "js": "kit.dialog({ title: \"Name it\", body: kit.el(\"input\"), size: \"lg\", focusInput: true, buttons: [{ label: \"Keep\", value: 7 }] }).then((v) => { box.dataset.v = v; })", "steps": [["wait", ".k-dialog-lg .k-dialog-body input:focus"], ["wait", ".k-win-title:text-is(\"Name it\")"], ["click", ".k-dialog-foot .k-btn:has-text(\"Keep\")"]], "expect": {"#box@data-v": "7"}},
     {"title": "movable can be dragged", "js": "kit.dialog({ title: \"A\", movable: true })", "expect": {".k-dialog-win": 1}},
-    {"title": "resizable has a grip", "js": "kit.dialog({ title: \"A\", resizable: true })", "expect": {".k-dialog-resize .k-dialog-grip": 1}}
+    {"title": "resizable has a grip", "js": "kit.dialog({ title: \"A\", resizable: true })", "expect": {".k-dialog-resize .k-dialog-grip": 1}},
+    {"title": "chrome: no line, coloured head, strip over the buttons", "js": "kit.dialog({ title: \"A\", chrome: { line: false, headBg: \"rgb(1, 2, 3)\", footLine: true } })", "expect": {".k-win-head[style*=\"--k-head-line: none\"]": 1, ".k-win-head[style*=\"--k-head-bg: rgb(1, 2, 3)\"]": 1, ".k-dialog-foot[style*=\"--k-foot-line\"]": 1}},
+    {"title": "chrome.head: false drops the head", "js": "kit.dialog({ title: \"A\", chrome: { head: false } })", "expect": {".k-dialog .k-win-head": 0, ".k-dialog[aria-label=\"A\"]": 1}}
   ],
   "testedBy": ["tests/services/dialogtext_test.py", "tests/services/dialogwin_test.py", "tests/kit/backdrop_test.py", "tests/base/winhead_test.py"]
 }
