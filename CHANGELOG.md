@@ -4,6 +4,7 @@ All notable changes to `dkit` are documented in this file.
 
 ## [Unreleased]
 
+- ui-inspector pack updated to v0.20.4: pinning an element on a long page is about 10x faster (the panel's rule probes restyle the page once per pass, not once per field).
 - ui-inspector pack updated to v0.20.3: per-element Ask notes, and the code scan reads only on-screen candidates.
 - k-fab: the icon sits in the middle of the round button. The icon-plus-label rule pulled it about 3.5px to the left, because it did not exclude icon-only FABs.
 - kit.settings: the pane no longer repeats the open section's title and description above its content (the nav already names it). A section can carry an `icon` (shown before its nav label) and `sep: true` (a line above it in the nav, a section without a caption). `dense: true`, or `setDense(on)` on the returned handle, drops the group panels in the pane: each group is a plain heading over rows split by hairlines, like a flat preferences list. A row with no hint now centres its control on the title.

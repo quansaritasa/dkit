@@ -1,4 +1,4 @@
-// Package inspector is the optional ui-inspector pack: vendored ui-inspector (~365 KB).
+// Package inspector is the optional ui-inspector pack: vendored ui-inspector (~380 KB).
 // Mount it and load its script; kit.js then binds Ctrl/Cmd + Shift + , and Ctrl/Cmd + \ to toggle it:
 //
 //	app.Mount = map[string]fs.FS{"inspector": inspector.Files}
