@@ -1,5 +1,5 @@
 /* tabbar.css — kit.tabbar: document tabs as a top strip (.k-tabs.k-tabbar) or a vertical rail (.k-tabbar-v).
-   Pinned tabs, badge, dirty dot, close button; while a tab is dragged the bars of its group open as drop zones. */
+   Pinned tabs, badge, dirty dot, close button that shows on hover, edge fades on overflow; while a tab is dragged the bars of its group open as drop zones. */
 /* The host is also .k-tabs and each tab .k-tab (nav.css), so the k-tabs look and every k-tabs-* variant apply.
    Rules here only add what document tabs need; anything a variant may restyle sits in :where() so the variant wins. */
 .k-tabbar { --k-tabbar-h: var(--k-h); --k-tabbar-tab-min: 5.75rem; --k-tabbar-tab-max: 12.5rem;
@@ -17,11 +17,48 @@
 .k-tabbar-tab .k-icon { flex: none }
 .k-tabbar-label { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis }
 .k-tabbar-tab[aria-label] > .k-tabbar-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
-.k-tabbar-badge { flex: none; min-width: 1.125rem; padding: 0 var(--k-s-1); border-radius: var(--k-r-pill); background: var(--k-soft); color: var(--k-muted); font-size: var(--k-fs-xs); text-align: center; line-height: 1.5 }
-.k-tabbar-tab[data-dirty] > .k-tabbar-label::after { content: " \2022"; color: var(--k-accent) }
-.k-tabbar-x { flex: none; display: grid; place-items: center; width: 1.125rem; height: 1.125rem; margin-inline-end: calc(-1 * var(--k-s-1)); padding: 0; border: 0; border-radius: var(--k-r-pill); background: none; color: inherit; opacity: .55; cursor: pointer }
+/* dirty: a dot in the close slot that turns into the x on hover; a tab with no x carries .k-tabbar-dot instead.
+   The dot sits outside the label, so a long name cut with an ellipsis never hides it. */
+.k-tabbar-dot { flex: none; width: .5rem; height: .5rem; border-radius: var(--k-r-pill); background: var(--k-accent) }
+.k-tabbar-x { flex: none; display: grid; place-items: center; width: 1.125rem; height: 1.125rem; margin-inline-end: calc(-1 * var(--k-s-1)); padding: 0; border: 0; border-radius: var(--k-r-pill); background: none; color: inherit; opacity: 0; cursor: pointer;
+  transition: opacity var(--k-fx-speed) var(--k-ease-ctl), background var(--k-fx-speed) var(--k-ease-ctl) }
 .k-tabbar-x .k-icon { --k-icon-size: .75rem }
-.k-tabbar-x:hover { opacity: 1; background: var(--k-soft) }
+/* the x shows on the open tab and on the tab under the pointer or the keyboard; its slot stays, so widths never jump */
+.k-tabbar-tab:is([aria-selected="true"], :hover, :focus-visible, :focus-within) > .k-tabbar-x { opacity: .6 }
+.k-tabbar-tab > .k-tabbar-x:hover { opacity: 1; background: var(--k-soft) }
+.k-tabbar-tab[data-dirty] > .k-tabbar-x { opacity: 1 }
+.k-tabbar-tab[data-dirty]:not(:hover, :focus-visible) > .k-tabbar-x > .k-icon { visibility: hidden }
+.k-tabbar-tab[data-dirty]:not(:hover, :focus-visible) > .k-tabbar-x::before { content: ""; position: absolute; width: .5rem; height: .5rem; border-radius: var(--k-r-pill); background: var(--k-accent) }
+@media (hover: none) { .k-tabbar-tab > .k-tabbar-x { opacity: .6 } }
+
+/* badge: a count pill that reads on any variant */
+.k-tabbar-badge { flex: none; min-width: 1.125rem; padding: 0 var(--k-s-1); border-radius: var(--k-r-pill); background: var(--k-accent-soft); color: var(--k-accent-text);
+  font-size: var(--k-fs-xs); font-weight: 600; font-variant-numeric: tabular-nums; text-align: center; line-height: 1.5 }
+
+/* pinned: a hairline after the last pinned tab parts them from the rest */
+.k-tabbar-tab[data-pinned] + .k-tabbar-tab:not([data-pinned])::before { content: ""; position: absolute; inset-inline-start: calc(-.5 * var(--k-s-0) - var(--k-bw) / 2); top: 25%; bottom: 25%; width: var(--k-bw); background: var(--k-border); pointer-events: none }
+.k-tabbar-v > .k-tabbar-tab[data-pinned] + .k-tabbar-tab:not([data-pinned])::before { inset-inline: var(--k-s-2); top: calc(-.5 * var(--k-s-0) - var(--k-bw) / 2); bottom: auto; width: auto; height: var(--k-bw) }
+
+/* rail: the plain look tints the open tab as well as its start bar */
+:where(.k-tabbar-v:not(.k-tabs-pills, .k-tabs-boxed, .k-tabs-cards, .k-tabs-folder, .k-tabs-soft)) > .k-tabbar-tab[aria-selected="true"] { background: var(--k-accent-soft) }
+
+/* compact: the icon centres, the badge and the dot ride its corner, the x floats in on hover */
+.k-tabbar-tab[aria-label] { justify-content: center; min-width: 0; padding-inline: var(--k-s-3) }
+.k-tabbar-tab[aria-label] > :is(.k-tabbar-badge, .k-tabbar-dot) { position: absolute; top: var(--k-s-1); inset-inline-end: var(--k-s-1); pointer-events: none }
+.k-tabbar-tab[aria-label] > .k-tabbar-badge { min-width: .875rem; padding: 0 .1875rem; font-size: .625rem; line-height: .875rem }
+.k-tabbar-tab[aria-label] > .k-tabbar-x { position: absolute; top: 50%; inset-inline-end: var(--k-s-0); margin: 0; transform: translateY(-50%); background: var(--k-surface) }
+.k-tabbar-tab[aria-label]:not(:hover, :focus-visible) > .k-tabbar-x { opacity: 0; pointer-events: none }
+.k-tabbar-tab[aria-label][data-dirty]:not(:hover, :focus-visible) > .k-tabbar-x { opacity: 1; top: var(--k-s-1); transform: none; background: none }
+
+/* overflow (index.js marks data-more-start / data-more-end): the edge with hidden tabs fades out */
+.k-tabbar { --k-tabbar-fade: 1.5rem; --k-tabbar-fs: 0px; --k-tabbar-fe: 0px }
+.k-tabbar[data-more-start] { --k-tabbar-fs: var(--k-tabbar-fade) }
+.k-tabbar[data-more-end] { --k-tabbar-fe: var(--k-tabbar-fade) }
+.k-tabbar:is([data-more-start], [data-more-end]):not([data-drop-ready]) {
+  -webkit-mask-image: linear-gradient(var(--k-tabbar-dir, to right), transparent, #000 var(--k-tabbar-fs), #000 calc(100% - var(--k-tabbar-fe)), transparent);
+  mask-image: linear-gradient(var(--k-tabbar-dir, to right), transparent, #000 var(--k-tabbar-fs), #000 calc(100% - var(--k-tabbar-fe)), transparent) }
+.k-tabbar-v { --k-tabbar-dir: to bottom }
+.k-tabbar:dir(rtl):not(.k-tabbar-v) { --k-tabbar-dir: to left }
 
 /* drag (drag.js): the source stays ghosted, a dashed slot marks the landing place, a copy follows the pointer */
 .k-tabbar-tab[data-dragging] { opacity: .35 }

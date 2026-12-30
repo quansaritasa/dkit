@@ -167,6 +167,7 @@ export function combochip<T = string>(opts?: Omit<PickerOptions<T>, "value" | "o
 export interface FilterGroup {
   id: string;
   label: string;
+  icon?: string;
   options: (string | { label: string; value: string; color?: string })[];
   collapse?: number;
 }

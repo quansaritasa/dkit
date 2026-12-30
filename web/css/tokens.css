@@ -7,6 +7,7 @@
   --k-bg: #f6f7f9; --k-bg-grad: linear-gradient(180deg, #f8f9fb 0%, #f3f5f8 100%);
   --k-surface: #ffffff; --k-soft: #f5f7fa; --k-sunken: #eef1f5; --k-raised: #ffffff; --k-chat-bg: #ffffff; /* AI chat panels; Wire unsets it */
   --k-ink: #0f172a; --k-text: #334155; --k-muted: #526071; --k-faint: #57657a;
+  --k-head-ink: #113968; /* section and popup headers: window titles, nav captions, legends, menu group names */
   --k-line: #cdd3de; --k-line-strong: #9aa5b6;
   --k-accent: #2563eb; --k-accent-hover: #1d4ed8; --k-accent-text: #1e40af; --k-accent-soft: #eff4ff; --k-accent-ring: #2563eb2e; --k-on-accent: #ffffff;
   --k-success: #15803d; --k-success-hover: #166534; --k-success-text: #14532d; --k-success-soft: #ecfdf3; --k-success-line: #bbf7d0; --k-on-success: #ffffff;
@@ -36,6 +37,7 @@
   --k-bg: #0b0e14; --k-bg-grad: linear-gradient(180deg, #0d1118 0%, #090c12 100%);
   --k-surface: #121620; --k-soft: #181e2b; --k-sunken: #0e121a; --k-raised: #1a2130; --k-chat-bg: var(--k-surface);
   --k-ink: #f3f6fb; --k-text: #cbd5e1; --k-muted: #94a3b8; --k-faint: #8496ae;
+  --k-head-ink: #b4cdf0;
   --k-line: #232b3b; --k-line-strong: #4a5875;
   --k-accent: #3b82f6; --k-accent-hover: #b4d8ff; --k-accent-text: #8cc4ff; --k-accent-soft: #1e3a6e59; --k-accent-ring: #3b82f648; --k-on-accent: #0b1120;
   --k-success: #22c55e; --k-success-hover: #4ade80; --k-success-text: #4ade80; --k-success-soft: #14532d66; --k-success-line: #166534; --k-on-success: #0b1120;

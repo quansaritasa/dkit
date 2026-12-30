@@ -185,12 +185,12 @@ $("sections").append(hudDemo());
 await import("./data.js"); // appended last, after the sections above
 await import("./toc.js"); // the left nav lists every section, so it runs once they are all in
 
-// demoSettings(opts): the kit.settings demo — icons on every section, a line above Account, opts.dense for the tight layout
+// demoSettings(opts): the kit.settings demo — icons on every section, a "Preferences" caption over the first two, a line above Account, opts.dense for the tight layout
 function demoSettings(opts) {
   return kit.settings({
     sections: [
-      { id: "general", label: "General", icon: "settings", desc: "Basic preferences.", render: () => kit.settingsGroup("General", kit.settingsRow("Enable telemetry", "Share usage data to help improve the app.", el("input", { type: "checkbox", role: "switch", className: "k-switch" })), kit.settingsRow("Marketing emails", "Receive product updates and tips.", el("input", { type: "checkbox", role: "switch", className: "k-switch" }))) },
-      { id: "appearance", label: "Appearance", icon: "moon", render: () => kit.settingsGroup("Theme", kit.settingsRow("Dark mode", "Follow the kit theme.", btn("sm", "moon", "Toggle", { onclick: () => kit.theme && kit.theme() }))) },
+      { id: "general", label: "General", icon: "settings", group: "Preferences", desc: "Basic preferences.", render: () => kit.settingsGroup("General", kit.settingsRow("Enable telemetry", "Share usage data to help improve the app.", el("input", { type: "checkbox", role: "switch", className: "k-switch" })), kit.settingsRow("Marketing emails", "Receive product updates and tips.", el("input", { type: "checkbox", role: "switch", className: "k-switch" }))) },
+      { id: "appearance", label: "Appearance", icon: "moon", group: "Preferences", render: () => kit.settingsGroup("Theme", kit.settingsRow("Dark mode", "Follow the kit theme.", btn("sm", "moon", "Toggle", { onclick: () => kit.theme && kit.theme() }))) },
       { id: "account", label: "Account", icon: "user", sep: true, title: "Account", desc: "Manage your plan and credentials.", render: () => kit.settingsGroup("Account", kit.settingsRow("Email", "you@example.com", btn("sm", null, "Sign out"))) },
     ],
     user: { name: "Dao Minh Ngoc", email: "you@example.com", section: "account" },

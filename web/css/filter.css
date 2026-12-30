@@ -2,7 +2,8 @@
 .k-filter { display: flex; flex-direction: column; min-width: 0; background: var(--k-surface); color: var(--k-ink) }
 .k-filter-body { display: flex; flex-direction: column; overflow: auto; min-height: 0 }
 .k-filter-row { display: grid; grid-template-columns: minmax(6rem, 12%) 1fr; gap: var(--k-s-3); align-items: start; padding: var(--k-s-3) var(--k-s-4); border-bottom: var(--k-bw) solid var(--k-border) }
-.k-filter-label { font-size: var(--k-fs-md); font-weight: 600; color: var(--k-muted); padding-block: var(--k-s-1) }
+.k-filter-label { display: flex; align-items: center; gap: var(--k-s-2); font-size: var(--k-fs-md); font-weight: 600; color: var(--k-head-ink, var(--k-muted)); padding-block: var(--k-s-1) }
+.k-filter-label > .k-icon { flex: none; color: var(--k-head-icon, var(--k-accent)) }
 .k-filter-pills { display: flex; flex-wrap: wrap; gap: var(--k-s-2); min-width: 0 }
 .k-filter-more { border-style: dashed; color: var(--k-muted) }
 .k-filter-dot { width: .5em; height: .5em }

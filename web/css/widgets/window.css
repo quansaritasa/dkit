@@ -17,7 +17,8 @@
 /* Settings: nav (left, user button pinned at the bottom) + pane (right) */
 .k-win-nav { flex: none; display: flex; flex-direction: column; width: 15rem; background: var(--k-soft); border-right: var(--k-bw) solid var(--k-border) }
 .k-win-nav-list { flex: 1; min-height: 0; overflow: auto; padding: var(--k-s-2) }
-.k-win-nav-title { padding: var(--k-s-3) var(--k-s-3) var(--k-s-1); font-size: var(--k-fs-xs); font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--k-faint) }
+.k-win-nav-title { padding: var(--k-s-3) var(--k-s-3) var(--k-s-1); font-size: var(--k-fs-xs); font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--k-head-ink, var(--k-faint)) }
+.k-win-nav .k-sidenav-item > .k-icon { color: var(--k-head-icon, var(--k-accent)) }
 .k-win-nav-sep { margin: var(--k-s-2) var(--k-s-3); border: 0; border-top: var(--k-bw) solid var(--k-border) }
 .k-win-nav-foot { flex: none; padding: var(--k-s-2); border-top: var(--k-bw) solid var(--k-border) }
 .k-win-user { display: flex; align-items: center; gap: var(--k-s-3); width: 100%; padding: var(--k-s-2); border: 0; border-radius: var(--k-r); background: none; text-align: left; cursor: pointer; color: var(--k-text); transition: background var(--k-fx-speed) var(--k-ease-ctl) }
@@ -68,7 +69,7 @@
    hairlines only, and groups are split by space, like a flat preferences list. The nav is left as it is. */
 .k-win-set-dense .k-win-pane { padding: var(--k-s-4) var(--k-s-5) }
 .k-win-set-dense .k-win-pane :is(.k-group.k-set-group, .k-set-card) { border: 0; border-radius: 0; background: none; box-shadow: none !important; clip-path: none; padding: 0 }
-.k-win-set-dense .k-win-pane .k-group.k-set-group > legend { float: left; width: 100%; padding: 0 0 var(--k-s-1); font-size: var(--k-fs-lg); font-weight: 650; text-transform: none; letter-spacing: 0; color: var(--k-ink) }
+.k-win-set-dense .k-win-pane .k-group.k-set-group > legend { float: left; width: 100%; padding: 0 0 var(--k-s-1); font-size: var(--k-fs-lg); font-weight: 650; text-transform: none; letter-spacing: 0; color: var(--k-legend-ink, var(--k-head-ink, var(--k-ink))) }
 .k-win-set-dense .k-win-pane .k-set-group + .k-set-group, .k-win-set-dense .k-win-pane .k-set-card + .k-set-card { margin-top: var(--k-s-5) }
 .k-win-set-dense .k-win-pane :is(.k-set-row, .k-set-line, .k-set-card > :not(.k-set-row, .k-set-line)) { padding: var(--k-s-2) 0 }
 .k-win-set-dense .k-win-pane .k-group.k-set-group > :not(legend, .k-set-row, .k-set-line) { padding-block: var(--k-s-2) }

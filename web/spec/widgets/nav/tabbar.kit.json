@@ -21,6 +21,7 @@
     {"part": "k-tabbar-tab", "role": "tab", "in": "k-tabbar", "many": true},
     {"part": "k-tabbar-label", "in": ["k-tabbar-tab", "k-tabbar-ghost"], "required": true},
     {"part": "k-tabbar-badge", "in": ["k-tabbar-tab", "k-tabbar-ghost"], "doc": "item.badge"},
+    {"part": "k-tabbar-dot", "in": ["k-tabbar-tab", "k-tabbar-ghost"], "doc": "unsaved dot for a dirty tab with no close button; a closable dirty tab shows the dot in its close button until hovered"},
     {"part": "k-tabbar-x", "in": ["k-tabbar-tab", "k-tabbar-ghost"], "doc": "close button, for closable tabs that are not pinned"},
     {"part": "k-tabbar-slot", "in": "k-tabbar", "doc": "where a dragged tab will land"},
     {"part": "k-tabbar-ghost", "doc": "copy of the dragged tab that follows the pointer, in body"}
@@ -52,7 +53,7 @@
     "destroy": {"args": [], "returns": "none", "doc": "unbind and empty the bar"}
   },
   "states": {
-    "k-tabbar": {"data-overflow": {"type": "flag", "doc": "some tabs are scrolled out of view"}, "data-drop-ready": {"type": "flag", "doc": "a tab of its group is being dragged"}, "data-drop": {"type": "flag", "doc": "the dragged tab will land here"}},
+    "k-tabbar": {"data-overflow": {"type": "flag", "doc": "some tabs are scrolled out of view"}, "data-more-start": {"type": "flag", "doc": "tabs hide before the start edge, which fades"}, "data-more-end": {"type": "flag", "doc": "tabs hide past the end edge, which fades"}, "data-drop-ready": {"type": "flag", "doc": "a tab of its group is being dragged"}, "data-drop": {"type": "flag", "doc": "the dragged tab will land here"}},
     "k-tabbar-tab": {"aria-selected": {"type": "boolean", "doc": "the active tab"}, "data-pinned": {"type": "flag", "doc": "cannot be closed"}, "data-dirty": {"type": "flag", "doc": "unsaved changes dot"}, "data-dragging": {"type": "flag", "doc": "being dragged"}, "aria-label": {"type": "string", "doc": "compact: icon only, label kept for screen readers"}}
   },
   "events": {

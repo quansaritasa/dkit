@@ -59,7 +59,7 @@
 .k-sidenav-sub { display: flex; flex-direction: column; gap: var(--k-s-0); margin-block: var(--k-s-0) var(--k-s-1); margin-inline-start: calc(var(--k-s-3) + .59rem); padding-inline-start: calc(.59rem - var(--k-bw)); border-inline-start: var(--k-bw) solid var(--k-line) }
 .k-sidenav-sub > .k-sidenav-item { padding-block: var(--k-s-1); font-size: var(--k-fs-md); font-weight: 500 }
 .k-sidenav-label { min-width: 0; overflow: hidden; text-overflow: ellipsis }
-.k-sidenav-caption { margin-top: var(--k-s-1); padding: var(--k-s-1) var(--k-s-3); font-size: var(--k-fs-sm); font-weight: 550; color: var(--k-muted); white-space: nowrap; overflow: hidden }
+.k-sidenav-caption { margin-top: var(--k-s-1); padding: var(--k-s-1) var(--k-s-3); font-size: var(--k-fs-sm); font-weight: 550; color: var(--k-head-ink, var(--k-muted)); white-space: nowrap; overflow: hidden }
 
 /* Sidebar: collapsible left nav. [data-collapsed] shrinks it to an icon rail; kit.sidebar() / [data-k-sidebar-toggle] flips it */
 .k-shell { display: flex; gap: var(--k-gap, var(--k-s-2)); min-height: 0; min-width: 0 }

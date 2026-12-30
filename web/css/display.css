@@ -10,7 +10,7 @@
 .k-card-head { display: flex; align-items: center; gap: var(--k-s-3); box-sizing: border-box; min-height: var(--k-head-h); padding: 0 var(--k-s-4); border-bottom: var(--k-bw) solid var(--k-border);
   background: var(--k-card-head-bg, var(--k-thead-bg, color-mix(in srgb, var(--k-accent) 10%, var(--k-surface)))); color: var(--k-card-head-ink, var(--k-head-ink, var(--k-ink)));
   border-radius: max(0rem, calc(var(--k-card-r, var(--k-r-lg)) - var(--k-bw))) max(0rem, calc(var(--k-card-r, var(--k-r-lg)) - var(--k-bw))) 0 0 }
-.k-card-title { margin: 0; font-size: var(--k-fs-lg); font-weight: 650; letter-spacing: -.01em; color: var(--k-ink) }
+.k-card-title { margin: 0; font-size: var(--k-fs-lg); font-weight: 650; letter-spacing: -.01em; color: var(--k-head-ink, var(--k-ink)) }
 .k-card-head .k-card-title { color: var(--k-card-head-ink, var(--k-head-ink, var(--k-ink))) }
 .k-card-body { padding: var(--k-s-4) var(--k-s-4) }
 .k-card-foot { display: flex; justify-content: flex-end; gap: var(--k-s-2); padding: var(--k-s-3) var(--k-s-4); border-top: var(--k-bw) solid var(--k-border) }
@@ -151,7 +151,7 @@ button.k-meter:hover, a.k-meter:hover { border-color: var(--k-line-strong); box-
 .k-tree-ghost { position: fixed; left: 0; top: 0; z-index: 1000; pointer-events: none; padding: var(--k-s-1) var(--k-s-2); border: var(--k-bw) solid var(--k-border); border-radius: var(--k-r-sm); background: var(--k-surface); color: var(--k-ink); box-shadow: var(--k-shadow-pop); font-size: var(--k-fs-sm); white-space: nowrap }
 
 /* group header rows (node.header) and tiles (opts.tiles): tiles are placed in px by JS, sized by --k-tree-tile-w / -h / -gap */
-.k-tree-head { position: absolute; inset-inline: 0; top: calc(var(--k-tree-i) * var(--k-tree-row)); box-sizing: border-box; height: var(--k-tree-row); display: flex; align-items: center; gap: var(--k-s-2); padding: 0 var(--k-s-2); padding-inline-start: calc(var(--k-s-2) + var(--lvl, 0) * var(--k-s-4)); white-space: nowrap; overflow: hidden; cursor: default; font-size: var(--k-fs-sm); font-weight: 600; color: var(--k-muted); border-radius: 0; background: none }
+.k-tree-head { position: absolute; inset-inline: 0; top: calc(var(--k-tree-i) * var(--k-tree-row)); box-sizing: border-box; height: var(--k-tree-row); display: flex; align-items: center; gap: var(--k-s-2); padding: 0 var(--k-s-2); padding-inline-start: calc(var(--k-s-2) + var(--lvl, 0) * var(--k-s-4)); white-space: nowrap; overflow: hidden; cursor: default; font-size: var(--k-fs-sm); font-weight: 600; color: var(--k-head-ink, var(--k-muted)); border-radius: 0; background: none }
 .k-tree .k-tree-tile { inset-inline: auto; height: var(--k-tree-tile-h, 8.5rem); min-height: 0; flex-direction: column; justify-content: center; align-items: center; gap: var(--k-s-1); padding: var(--k-s-2); text-align: center }
 .k-tree .k-tree-tile > .k-icon { height: auto; font-size: 2em }
 .k-tree .k-tree-tile .k-tree-label { max-width: 100%; white-space: normal; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical }

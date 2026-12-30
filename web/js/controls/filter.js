@@ -1,9 +1,9 @@
 // filter.js — filter panel: rows of toggle pills, selected ones mirrored as removable chips in the footer.
-import { el, fire } from "../base/dom.js";
+import { el, fire, icon } from "../base/dom.js";
 import { t } from "../base/text.js";
 
-// filter({ groups: [{ id, label, options: [{ label, value, color? }] | string[], collapse }], value: { id: [values] }, onChange, onDone }) -> <div class="k-filter">
-// collapse = pills shown before a dashed "+N more" pill. The element has .value ({ id: [values] }, empty groups omitted) and fires "change" and "done" with that value in detail.
+// filter({ groups: [{ id, label, icon, options: [{ label, value, color? }] | string[], collapse }], value: { id: [values] }, onChange, onDone }) -> <div class="k-filter">
+// icon = kit icon name before the row label, as in kit.settings. collapse = pills shown before a dashed "+N more" pill. The element has .value ({ id: [values] }, empty groups omitted) and fires "change" and "done" with that value in detail.
 export function filter({ groups = [], value = {}, onChange, onDone, className = "" } = {}) {
   const gs = groups.map((g) => ({ ...g, options: g.options.map((o) => (typeof o === "object" ? o : { label: String(o), value: o })) }));
   const cur = Object.fromEntries(gs.map((g) => [g.id, [...(value[g.id] || [])]]));
@@ -45,7 +45,7 @@ export function filter({ groups = [], value = {}, onChange, onDone, className = 
       more.onclick = () => { open.add(g.id); paint(); };
       pills.push(more);
     }
-    return el("div", { className: "k-filter-row" }, el("div", { className: "k-filter-label", textContent: g.label }), el("div", { className: "k-filter-pills" }, pills));
+    return el("div", { className: "k-filter-row" }, el("div", { className: "k-filter-label" }, g.icon && icon(g.icon), el("span", { textContent: g.label })), el("div", { className: "k-filter-pills" }, pills));
   };
   const chip = (g, o) => {
     const x = el("button", { type: "button", className: "k-chip-remove", textContent: "×", ariaLabel: t("remove", { name: o.label }) });

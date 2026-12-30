@@ -28,6 +28,7 @@ export function tabbar(host, opts = {}) {
       attrs: { role: "tab", "aria-selected": String(on), "data-id": it.id, "data-pinned": !!it.pinned, "data-dirty": !!it.dirty, "data-tip": it.tip || null, "aria-label": o.compact && it.icon ? it.label : null } },
       it.icon ? icon(it.icon) : null, label);
     if (it.badge != null && it.badge !== "") tab.append(el("span", { className: "k-tabbar-badge", textContent: String(it.badge) }));
+    if (it.dirty && (!it.closable || it.pinned)) tab.append(el("span", { className: "k-tabbar-dot", attrs: { "aria-hidden": "true" } }));
     if (it.closable && !it.pinned) {
       tab.append(el("button", { type: "button", className: "k-tabbar-x", tabIndex: -1, ariaLabel: t("close") + " " + (it.label || ""),
         onclick: (e) => { e.stopPropagation(); if (o.onClose) o.onClose(it.id); } }, icon("x")));
@@ -64,9 +65,17 @@ export function tabbar(host, opts = {}) {
   function overflowing() {
     return o.vertical ? host.scrollHeight > host.clientHeight + 1 : host.scrollWidth > host.clientWidth + 1;
   }
+  // data-more-start / data-more-end: tabs hide past that edge, so the CSS fades it.
+  function edges() {
+    const pos = o.vertical ? host.scrollTop : Math.abs(host.scrollLeft);
+    const max = o.vertical ? host.scrollHeight - host.clientHeight : host.scrollWidth - host.clientWidth;
+    host.toggleAttribute("data-more-start", pos > 1);
+    host.toggleAttribute("data-more-end", pos < max - 1);
+  }
   function measure() {
     const now = overflowing();
     host.toggleAttribute("data-overflow", now);
+    edges();
     if (now !== over) { over = now; if (o.onOverflow) o.onOverflow(now); }
   }
 
@@ -138,6 +147,7 @@ export function tabbar(host, opts = {}) {
   host.addEventListener("auxclick", onAux);
   host.addEventListener("contextmenu", onMenu);
   host.addEventListener("wheel", onWheel, { passive: false });
+  host.addEventListener("scroll", edges, { passive: true });
   if (typeof ResizeObserver === "function") { ro = new ResizeObserver(measure); ro.observe(host); }
 
   const handle = {
@@ -157,6 +167,7 @@ export function tabbar(host, opts = {}) {
       host.removeEventListener("auxclick", onAux);
       host.removeEventListener("contextmenu", onMenu);
       host.removeEventListener("wheel", onWheel);
+      host.removeEventListener("scroll", edges);
       host.replaceChildren();
     },
   };
