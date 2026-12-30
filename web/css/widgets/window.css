@@ -18,6 +18,7 @@
 .k-win-nav { flex: none; display: flex; flex-direction: column; width: 15rem; background: var(--k-soft); border-right: var(--k-bw) solid var(--k-border) }
 .k-win-nav-list { flex: 1; min-height: 0; overflow: auto; padding: var(--k-s-2) }
 .k-win-nav-title { padding: var(--k-s-3) var(--k-s-3) var(--k-s-1); font-size: var(--k-fs-xs); font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--k-faint) }
+.k-win-nav-sep { margin: var(--k-s-2) var(--k-s-3); border: 0; border-top: var(--k-bw) solid var(--k-border) }
 .k-win-nav-foot { flex: none; padding: var(--k-s-2); border-top: var(--k-bw) solid var(--k-border) }
 .k-win-user { display: flex; align-items: center; gap: var(--k-s-3); width: 100%; padding: var(--k-s-2); border: 0; border-radius: var(--k-r); background: none; text-align: left; cursor: pointer; color: var(--k-text); transition: background var(--k-fx-speed) var(--k-ease-ctl) }
 .k-win-user:hover, .k-win-user[aria-current="page"] { background: var(--k-accent-soft) }
@@ -28,7 +29,7 @@
 /* Search bar across the top; nav + pane sit in k-win-set-main below it. Hits: one block per section, heading + Open */
 .k-win-set { flex-direction: column }
 .k-win-set-main { flex: 1; min-height: 0; display: flex }
-.k-win-search { flex: none; padding: var(--k-s-2) var(--k-s-3); border-bottom: var(--k-bw) solid var(--k-border); background: var(--k-soft) }
+.k-win-search { flex: none; padding: var(--k-s-2) var(--k-s-3); border-bottom: var(--k-bw) solid var(--k-border); background: var(--k-soft); --k-ctl-bg: var(--k-surface) } /* the search box has the fill of a text input in the pane, not the bar's grey, in outline skins too */
 .k-set-hit-head { display: flex; align-items: center; justify-content: space-between; gap: var(--k-s-2) }
 .k-set-hit-head > .k-h2 { margin: 0; min-width: 0; overflow-wrap: anywhere }
 ::highlight(k-set-find) { background: var(--k-accent-soft); color: var(--k-ink) }
@@ -49,6 +50,7 @@
 .k-set-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--k-s-4); align-items: center; padding: var(--k-s-3) var(--k-s-4) }
 .k-set-row > :not(.k-set-control) { grid-column: 1 }
 .k-set-row > .k-set-control { grid-column: 2; grid-row: 1 / span 2 }
+.k-set-row:not(:has(> .k-set-desc)) > .k-set-control { grid-row: 1 } /* no hint: the control centres on the title alone */
 .k-set-row.k-field > .k-field-label { margin-bottom: 0 }
 .k-set-row.k-field > .k-field-hint { margin-top: var(--k-s-0) }
 .k-set-row + .k-set-row { border-top: var(--k-bw) solid var(--k-border) }
@@ -62,6 +64,16 @@
 .k-set-line + .k-set-line { border-top: var(--k-bw) solid var(--k-border) }
 .k-set-line > :first-child { flex: none; white-space: nowrap }
 .k-set-line > :last-child:not(:first-child) { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+/* Dense (settings({ dense }) / setDense): no panels in the pane. A group is a plain heading over its rows, rows are split by
+   hairlines only, and groups are split by space, like a flat preferences list. The nav is left as it is. */
+.k-win-set-dense .k-win-pane { padding: var(--k-s-4) var(--k-s-5) }
+.k-win-set-dense .k-win-pane :is(.k-group.k-set-group, .k-set-card) { border: 0; border-radius: 0; background: none; box-shadow: none !important; clip-path: none; padding: 0 }
+.k-win-set-dense .k-win-pane .k-group.k-set-group > legend { float: left; width: 100%; padding: 0 0 var(--k-s-1); font-size: var(--k-fs-lg); font-weight: 650; text-transform: none; letter-spacing: 0; color: var(--k-ink) }
+.k-win-set-dense .k-win-pane .k-set-group + .k-set-group, .k-win-set-dense .k-win-pane .k-set-card + .k-set-card { margin-top: var(--k-s-5) }
+.k-win-set-dense .k-win-pane :is(.k-set-row, .k-set-line, .k-set-card > :not(.k-set-row, .k-set-line)) { padding: var(--k-s-2) 0 }
+.k-win-set-dense .k-win-pane .k-group.k-set-group > :not(legend, .k-set-row, .k-set-line) { padding-block: var(--k-s-2) }
+.k-win-set-dense .k-set-row.k-field > .k-field-hint { margin-top: 0 }
+.k-win-set-dense .k-win-pane .k-set-title { font-weight: 500 }
 /* Phone: one column — each row stacks its control under the text, fields fill the width, and long text wraps instead of being cut off */
 @media (max-width: 40em) {
   .k-win { min-width: 0 }

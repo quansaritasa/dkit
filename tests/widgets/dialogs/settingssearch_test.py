@@ -50,14 +50,14 @@ class SettingsSearch(KitPage):
         self.page.press(".k-win-search input", "Escape")
         self.page.wait_for_timeout(200)
         self.assertEqual(self.page.locator(".k-win").count(), 1)  # first Esc only clears
-        self.assertEqual(self.visible(".k-win-pane h2"), ["General"])
+        self.assertEqual(self.visible(".k-win-nav [aria-current=page]"), ["General"])
         self.page.press(".k-win-search input", "Escape")
         self.assertEqual(self.page.locator(".k-win").count(), 0)
 
     def test_open_button(self):
         self.type("chime")
         self.page.click(".k-set-hit:not([hidden]) .k-set-hit-head button")
-        self.assertEqual(self.visible(".k-win-pane h2"), ["Sound"])
+        self.assertEqual(self.visible(".k-win-nav [aria-current=page]"), ["Sound"])
         self.assertEqual(self.page.input_value(".k-win-search input"), "")
 
 

@@ -2,6 +2,7 @@
 // all sections render into the pane, rows that do not match hide, and the matched words are highlighted.
 import { el, icon } from "../../base/dom.js";
 import { t } from "../../base/text.js";
+import { setForm } from "./setform.js";
 
 const ROWS = ".k-set-row, .k-set-line, .k-set-card > :not(.k-set-row, .k-set-line), .k-set-group > :not(legend, .k-h3, .k-set-card)";
 const HL = "k-set-find";
@@ -20,7 +21,7 @@ export function settingsSearch({ sections, pane, list, items, show, current, onS
 
   function start() {
     if (onStart) onStart();
-    const root = el("div", { className: "k-stack k-gap-6" });
+    const root = setForm("k-gap-6");
     hits = sections.map((s) => {
       const open = el("button", { type: "button", className: "k-btn k-btn-sm k-btn-flat", textContent: t("open"), onclick: () => { clear(); show(s.id); } });
       const head = el("div", { className: "k-set-hit-head" }, el("h2", { className: "k-h2", textContent: s.title || s.label }), open);
@@ -69,10 +70,11 @@ export function settingsSearch({ sections, pane, list, items, show, current, onS
     mark();
   }
 
-  function navTitles() { // a nav group title hides when none of its sections are left
-    for (const t of list.querySelectorAll(".k-win-nav-title")) {
+  function navTitles() { // a nav group title or line hides when none of its sections are left
+    const head = ".k-win-nav-title, .k-win-nav-sep";
+    for (const t of list.querySelectorAll(head)) {
       let n = t.nextElementSibling, any = false;
-      while (n && !n.classList.contains("k-win-nav-title")) { any ||= !n.hidden; n = n.nextElementSibling; }
+      while (n && !n.matches(head)) { any ||= !n.hidden; n = n.nextElementSibling; }
       t.hidden = !any;
     }
   }

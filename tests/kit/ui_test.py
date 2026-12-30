@@ -352,9 +352,9 @@ class Gallery(Server):
         vw = self.page.viewport_size
         self.assertAlmostEqual(r["x"] + r["width"] / 2, vw["width"] / 2, delta=2)
         self.page.click(".k-win-nav .k-sidenav-item:has-text('Appearance')")
-        self.page.wait_for_selector(".k-win-pane h2:has-text('Appearance')")
+        self.page.wait_for_selector(".k-win-nav .k-sidenav-item[aria-current='page']:has-text('Appearance')")
         self.page.click(".k-win-user")
-        self.page.wait_for_selector(".k-win-pane h2:has-text('Account')")
+        self.page.wait_for_selector(".k-win-user[aria-current='page']")
         self.page.mouse.move(r["x"] + 40, r["y"] + 20)
         self.page.mouse.down()
         self.page.mouse.move(r["x"] + 140, r["y"] + 70)

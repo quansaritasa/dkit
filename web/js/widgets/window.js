@@ -1,8 +1,9 @@
 // window.js — floating window (win) and settings window (settings): centered, movable, resizable, maximizable.
-import { closeOutside, el, focusInput } from "../base/dom.js";
+import { closeOutside, el, focusInput, icon } from "../base/dom.js";
 import { winHead } from "../base/winhead.js";
 import { avatar } from "../controls/avatar.js";
 import { settingsSearch } from "./dialogs/settingssearch.js";
+import { setForm } from "./dialogs/setform.js";
 import { t } from "../base/text.js";
 
 const KEEP = 64; // px of the window that must stay on screen
@@ -87,17 +88,21 @@ export function settingsGroup(title, ...rows) {
   return el("fieldset", { className: "k-group k-set-group" }, el("legend", { textContent: title }), ...rows);
 }
 
-// settings({ title, sections: [{ id, label, group, title, desc, render }], user: { name, email, src, section }, active, onUser, ...winOpts })
+// settings({ title, sections: [{ id, label, icon, group, sep, title, desc, render }], user: { name, email, src, section }, active, onUser, dense, ...winOpts })
+// icon: kit icon name shown before the nav label. title heads the section in search results; desc is only searched. group: a caption over a run of sections; sep: a line
+// above this section in the nav (a section without a caption). dense: tighter rows and pane; setDense(on) switches it later.
 // render() -> Node | string. user.section opens that section; otherwise onUser(event) runs. Returns win's handle plus show(id).
 // A search box on top (Mod+F) searches every section's rows; clicking a tab while searching scrolls to that section's hits.
-export function settings({ title = t("settings"), sections = [], user, active, onUser, ...rest } = {}) {
+export function settings({ title = t("settings"), sections = [], user, active, onUser, dense, ...rest } = {}) {
   const items = new Map(), pane = el("div", { className: "k-win-pane" });
   const list = el("div", { className: "k-win-nav-list k-sidenav" });
   let group;
   for (const s of sections) {
     if (s.group && s.group !== group) list.append(el("div", { className: "k-win-nav-title", textContent: s.group }));
+    else if (s.sep && list.lastChild) list.append(el("hr", { className: "k-win-nav-sep" }));
     group = s.group;
-    const b = el("button", { type: "button", className: "k-sidenav-item", textContent: s.label, onclick: () => (find.searching() ? find.jump(s.id) : show(s.id)) });
+    const b = el("button", { type: "button", className: "k-sidenav-item", onclick: () => (find.searching() ? find.jump(s.id) : show(s.id)) });
+    b.append(...(s.icon ? [icon(s.icon)] : []), el("span", { className: "k-sidenav-label", textContent: s.label }));
     items.set(s.id, b); list.append(b);
   }
   const nav = el("nav", { className: "k-win-nav", ariaLabel: title }, list);
@@ -122,16 +127,16 @@ export function settings({ title = t("settings"), sections = [], user, active, o
     const out = s.render ? s.render() : "";
     if (typeof s.destroy === "function") cleanupSection = () => s.destroy();
     else if (out && typeof out.destroy === "function") cleanupSection = () => out.destroy();
-    pane.replaceChildren(el("div", { className: "k-stack k-gap-5" },
-      el("div", { className: "k-stack" }, el("h2", { className: "k-h2", textContent: s.title || s.label }), s.desc ? el("p", { className: "k-muted", textContent: s.desc, style: "margin:0" }) : null),
-      out));
+    pane.replaceChildren(setForm("k-gap-5", out)); // no title over the pane: the nav already names the open section
     pane.scrollTop = 0;
   }
   const modF = (e) => { if ((e.metaKey || e.ctrlKey) && !e.altKey && e.key.toLowerCase() === "f") { e.preventDefault(); find.input.focus(); find.input.select(); } }; // Mod+F jumps to the search box
   const onClose = () => { find.clear(); teardown(); document.removeEventListener("keydown", modF); if (rest.onClose) rest.onClose(); };
   const w = win({ title, body: [find.bar, el("div", { className: "k-win-set-main" }, nav, pane)], flush: true, ...rest, onClose });
   w.body.classList.add("k-win-set");
+  const setDense = (on) => w.body.classList.toggle("k-win-set-dense", !!on);
+  setDense(dense);
   document.addEventListener("keydown", modF);
   show(active || (sections[0] && sections[0].id));
-  return { ...w, show };
+  return { ...w, show, setDense };
 }

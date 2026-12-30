@@ -4,6 +4,7 @@ All notable changes to `dkit` are documented in this file.
 
 ## [Unreleased]
 
+- kit.settings: the pane no longer repeats the open section's title and description above its content (the nav already names it). A section can carry an `icon` (shown before its nav label) and `sep: true` (a line above it in the nav, a section without a caption). `dense: true`, or `setDense(on)` on the returned handle, drops the group panels in the pane: each group is a plain heading over rows split by hairlines, like a flat preferences list. A row with no hint now centres its control on the title.
 - Accordion group (`single`, `collapsible=false`): clicking the open panel closes it and opens the next one (wrapping to the first) instead of flickering shut and open again; a lone panel stays open.
 - Close dimpact blind spots so impact-based testing is safe. (1) 'dimpact -unreach #141
 - kit.tree: setActive moves the active row without changing the picks; kit.tree: reveal, expanded, setExpanded, onActive; clicks in an edit box stay in it; kit.tree: group header rows, tiles and a decor

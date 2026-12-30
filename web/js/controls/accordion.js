@@ -4,7 +4,7 @@
 // keeps one open in single mode: closing the last open panel opens the next one (wrapping), or keeps it if it is alone.
 export const settle = (open, n, opened, single = false, collapsible = true) => {
   const next = open.map((o, i) => (i === n ? opened : single && opened ? false : o));
-  return !collapsible && single && !next.some(Boolean) ? next.map((_, i) => i === n) : next;
+  return !collapsible && single && !next.some(Boolean) ? next.map((_, i) => i === (open.length > 1 ? (n + 1) % open.length : n)) : next;
 };
 export const open = (o, n, single = false, collapsible = true) => settle(o, n, true, single, collapsible);
 export const close = (o, n, single = false, collapsible = true) => settle(o, n, false, single, collapsible);

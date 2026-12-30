@@ -147,14 +147,7 @@ $("sections").append(section("Overlays",
   row("Toast popup|kit.toast", ...["info", "success", "warn", "danger"].map((i) => btn(i + " soft", null, i, { onclick: () => kit.toast("A " + i + " toast", i) }))),
   row("Drawer / side panel popup|kit.drawer", btn("", "menu", "Left drawer", { id: "demo-drawer", onclick: () => kit.drawer({ title: "Navigation", body: html('<nav class="k-sidenav"><a class="k-sidenav-item" aria-current="page">Dashboard</a><a class="k-sidenav-item">Runs</a><a class="k-sidenav-item">Settings</a></nav>') }) }),
     btn("", "settings", "Right drawer", { onclick: () => kit.drawer({ title: "Settings", side: "right", body: el("div", { className: "k-stack" }, el("label", { className: "k-choice" }, el("input", { type: "checkbox", role: "switch", className: "k-switch", checked: true }), "Auto refresh")) }) })),
-  row("Settings popup (window)|kit.settings", btn("", "settings", "Settings window", { id: "demo-settings", onclick: () => kit.settings({
-    sections: [
-      { id: "general", label: "General", desc: "Basic preferences.", render: () => kit.settingsGroup("General", kit.settingsRow("Enable telemetry", "Share usage data to help improve the app.", el("input", { type: "checkbox", role: "switch", className: "k-switch" })), kit.settingsRow("Marketing emails", "Receive product updates and tips.", el("input", { type: "checkbox", role: "switch", className: "k-switch" }))) },
-      { id: "appearance", label: "Appearance", render: () => kit.settingsGroup("Theme", kit.settingsRow("Dark mode", "Follow the kit theme.", btn("sm", "moon", "Toggle", { onclick: () => kit.theme && kit.theme() }))) },
-      { id: "account", label: "Account", title: "Account", desc: "Manage your plan and credentials.", render: () => kit.settingsGroup("Account", kit.settingsRow("Email", "you@example.com", btn("sm", null, "Sign out"))) },
-    ],
-    user: { name: "Dao Minh Ngoc", email: "you@example.com", section: "account" },
-  }) })),
+  row("Settings popup (window)|kit.settings", btn("", "settings", "Settings window", { id: "demo-settings", onclick: () => demoSettings() }), btn("", "settings", "Dense settings", { onclick: () => demoSettings({ dense: true }) })),
   row("Window popup|kit.win", btn("", "file", "Plain window", { onclick: () => kit.win({ title: "Plain window", body: "Drag the header, resize the corner, toggle maximize, close with X or Esc.", modal: false }) })),
   row("Popover popup|kit.popover", pop),
   ...popupDemos(row),
@@ -191,3 +184,16 @@ $("sections").append(emptyStateDemo());
 $("sections").append(hudDemo());
 await import("./data.js"); // appended last, after the sections above
 await import("./toc.js"); // the left nav lists every section, so it runs once they are all in
+
+// demoSettings(opts): the kit.settings demo — icons on every section, a line above Account, opts.dense for the tight layout
+function demoSettings(opts) {
+  return kit.settings({
+    sections: [
+      { id: "general", label: "General", icon: "settings", desc: "Basic preferences.", render: () => kit.settingsGroup("General", kit.settingsRow("Enable telemetry", "Share usage data to help improve the app.", el("input", { type: "checkbox", role: "switch", className: "k-switch" })), kit.settingsRow("Marketing emails", "Receive product updates and tips.", el("input", { type: "checkbox", role: "switch", className: "k-switch" }))) },
+      { id: "appearance", label: "Appearance", icon: "moon", render: () => kit.settingsGroup("Theme", kit.settingsRow("Dark mode", "Follow the kit theme.", btn("sm", "moon", "Toggle", { onclick: () => kit.theme && kit.theme() }))) },
+      { id: "account", label: "Account", icon: "user", sep: true, title: "Account", desc: "Manage your plan and credentials.", render: () => kit.settingsGroup("Account", kit.settingsRow("Email", "you@example.com", btn("sm", null, "Sign out"))) },
+    ],
+    user: { name: "Dao Minh Ngoc", email: "you@example.com", section: "account" },
+    ...opts,
+  });
+}
