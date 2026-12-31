@@ -2,7 +2,7 @@
 *, *::before, *::after { box-sizing: border-box }
 html, body { height: 100% }
 /* macOS native body is 13px; kit body is 15px (--k-fs-lg); set --k-fs-md or --k-fs-xs where a smaller size is wanted. html[data-os="mac"] scales the root to 87.5% and the spacing tokens --k-s-1..6 up by 1/.875, so fonts get denser but gaps keep their Windows pixel size; control heights --k-h-* get about 5% off, rounded so mac controls sit a bit smaller. Still follows the user's browser font size. */
-html[data-os="mac"] { font-size: 87.5%; --k-s-1: .285714rem; --k-s-2: .571429rem; --k-s-3: .857143rem; --k-s-4: 1.142857rem; --k-s-5: 1.714286rem; --k-s-6: 2.285714rem; --k-h-xs: max(24px, 1.4rem); --k-h-sm: max(24px, 1.65rem); --k-h: 2rem; --k-h-lg: 2.35rem; --k-h-xl: 2.7rem }
+html[data-os="mac"] { font-size: 87.5%; --k-unit: .285714rem; /* .25rem / .875: --k-s-1..6 derive from it (tokens.css) */ --k-h-xs: max(24px, 1.4rem); --k-h-sm: max(24px, 1.65rem); --k-h: 2rem; --k-h-lg: 2.35rem; --k-h-xl: 2.7rem }
 body {
   margin: 0; background: var(--k-bg-grad); background-attachment: fixed; color: var(--k-text);
   font: var(--k-fs-lg)/1.5 var(--k-font); font-feature-settings: "cv02", "cv03", "cv04", "cv11";

@@ -4,6 +4,7 @@ All notable changes to `dkit` are documented in this file.
 
 ## [Unreleased]
 
+- Density: `--k-density` and `--k-unit` now derive `--k-s-*`, `--k-fs-*` and `--k-h-*` (classic values unchanged); the dense skin is `--k-density: .8` and no longer retypes the sizes, and `--k-h-xs`/`--k-h-sm` keep a 24px floor.
 - Settings window: the body is one grid (search over nav and pane, one column on a phone) and `k-win-set-main` is `display: contents`, so the markup and `window.js` are unchanged.
 - Page shell: opt-in `.k-screen-grid` (rows head, main, foot) and `.k-shell-areas` (sidebar beside head over main) place children by named areas `.k-area-*`, so the scrolling page needs no `.k-fill` or wrapper column; the old classes work unchanged.
 - Cards and stats: `.k-card-align` on a grid (`.k-cols-N`) aligns card head, body and foot rows, and stat label, value and delta rows, across the cards through subgrid; opt-in
