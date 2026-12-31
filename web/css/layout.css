@@ -15,6 +15,13 @@
 .k-scroll { overflow: auto; min-height: 0 }
 .k-between { justify-content: space-between } .k-end { justify-content: flex-end; margin-inline-start: auto } .k-center { justify-content: center; align-items: center }
 .k-top { align-items: flex-start }
+/* Reel: a strip that scrolls sideways with no visible bar. .k-toolbar, .k-tabs, .k-seg and .k-pagination are reels. */
+.k-reel, .k-toolbar, .k-tabs, .k-seg, .k-pagination { max-width: 100%; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none }
+.k-reel::-webkit-scrollbar, .k-toolbar::-webkit-scrollbar, .k-tabs::-webkit-scrollbar, .k-seg::-webkit-scrollbar, .k-pagination::-webkit-scrollbar { display: none }
+.k-reel { display: flex; gap: var(--k-gap, var(--k-s-2)) }
+/* Frame: a box with a fixed aspect ratio (--k-ratio, default square); an image or video inside fills it and crops. .k-avatar is a frame. */
+.k-frame, .k-avatar { aspect-ratio: var(--k-ratio, 1) }
+.k-frame > :is(img, video, canvas), .k-avatar > img { width: 100%; height: 100%; object-fit: cover }
 .k-grid { display: grid; gap: var(--k-gap, var(--k-s-3)) }
 .k-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)) } .k-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)) }
 .k-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)) } .k-cols-auto { grid-template-columns: repeat(auto-fill, minmax(var(--k-col-min, 13.75rem), 1fr)) }

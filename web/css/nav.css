@@ -1,8 +1,7 @@
 /* nav.css — tabs, steps, breadcrumbs, pagination, progress, radial, spinner, dots, tooltip. All sizes follow the units rule in AGENTS.md. */
 
 /* ---------- Tabs: k-tabs [k-tabs-pills | -boxed | -cards | -folder | -soft] [k-tabs-edge | -edge-left | -ring] > k-tab[aria-selected] ---------- */
-.k-tabs { display: flex; gap: var(--k-s-0); border-bottom: var(--k-bw) solid var(--k-border); flex: none; max-width: 100%; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none }
-.k-tabs::-webkit-scrollbar { display: none }
+.k-tabs { display: flex; gap: var(--k-s-0); border-bottom: var(--k-bw) solid var(--k-border); flex: none }
 .k-tab { flex: none; white-space: nowrap; position: relative; border: 0; border-radius: var(--k-r-sm) var(--k-r-sm) 0 0; background: none; padding: var(--k-s-2) var(--k-s-3); font-size: var(--k-fs-md); font-weight: 550; color: var(--k-muted); cursor: pointer; transition: color var(--k-fx-speed) var(--k-ease-ctl), background var(--k-fx-speed) var(--k-ease-ctl) }
 .k-tab:hover { background: var(--k-soft); color: var(--k-ink) }
 .k-tab::after { content: ""; position: absolute; left: var(--k-s-2); right: var(--k-s-2); bottom: 0; height: 2px; border-radius: var(--k-r-pill); background: var(--k-accent); transform: scaleX(0); transition: transform var(--k-med) var(--k-ease) }
@@ -67,8 +66,7 @@
 .k-breadcrumbs > li + li::before { content: "/"; margin-inline-end: var(--k-s-1); color: var(--k-faint) }
 .k-breadcrumbs a { color: var(--k-muted); text-decoration: none } .k-breadcrumbs a:hover { color: var(--k-accent-text) }
 .k-breadcrumbs [aria-current="page"] { color: var(--k-ink); font-weight: 600 }
-.k-pagination { display: inline-flex; gap: var(--k-s-1); max-width: 100%; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none }
-.k-pagination::-webkit-scrollbar { display: none }
+.k-pagination { display: inline-flex; gap: var(--k-s-1) }
 .k-pagination > * { flex: none }
 .k-pagination > .k-btn { min-width: var(--k-h); padding: 0 var(--k-s-2) }
 .k-pagination > .k-btn[aria-current="page"] { background: var(--k-accent); border-color: var(--k-accent); color: var(--k-on-accent); font-weight: 700 }

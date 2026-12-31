@@ -71,8 +71,7 @@
 .k-fab { position: fixed; right: var(--k-s-5); bottom: var(--k-s-5); z-index: 800; --k-btn-h: 3.25rem; --k-btn-radius: 50%; width: 3.25rem; padding: 0; --k-btn-shadow: var(--k-shadow-pop); font-size: var(--k-fs-2xl) }
 
 /* Segmented control: .k-seg > .k-seg-item[aria-pressed] (kit.js keeps one pressed, fires "change") */
-.k-seg { display: inline-flex; gap: var(--k-s-0); padding: var(--k-s-0); background: var(--k-sunken); border: var(--k-bw) solid var(--k-border); border-radius: var(--k-r); box-shadow: var(--k-shadow-inset); max-width: 100%; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; user-select: none; touch-action: pan-x }
-.k-seg::-webkit-scrollbar { display: none }
+.k-seg { display: inline-flex; gap: var(--k-s-0); padding: var(--k-s-0); background: var(--k-sunken); border: var(--k-bw) solid var(--k-border); border-radius: var(--k-r); box-shadow: var(--k-shadow-inset); user-select: none; touch-action: pan-x }
 /* segscroll.js flags hidden items; fade that edge so it reads as "more this way" */
 .k-seg[data-more-l], .k-seg[data-more-r] { --k-seg-fl: 0rem; --k-seg-fr: 0rem; -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--k-seg-fl), #000 calc(100% - var(--k-seg-fr)), transparent); mask-image: linear-gradient(to right, transparent, #000 var(--k-seg-fl), #000 calc(100% - var(--k-seg-fr)), transparent) }
 .k-seg[data-more-l] { --k-seg-fl: var(--k-s-6) }

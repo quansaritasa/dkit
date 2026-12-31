@@ -266,8 +266,8 @@ Plain HTML and classes, no JS unless the row says so. Each row links to the CSS 
 | Labels and fields aligned across rows | `.k-form-h` (each `.k-field` is a subgrid) | [form.css](../web/css/form.css), [grid-page-shells](research/grid-page-shells.md) |
 | Icon, text and meta aligned across list rows | `.k-list-cols` (each item is a subgrid) | [lists.css](../web/css/lists.css), [grid-page-shells](research/grid-page-shells.md) |
 | Cards whose head, body and foot line up | `.k-card-align` (rows are a subgrid) | [display.css](../web/css/display.css), [grid-page-shells](research/grid-page-shells.md) |
-| A strip that scrolls sideways | `.k-reel`: proposed, not shipped. `.k-toolbar`, `.k-tabs` and `.k-seg` each carry the scroll rules today | [layout-primitives](research/layout-primitives.md) (Missing primitives) |
-| A fixed-ratio box that crops its image | `.k-frame`: proposed, not shipped. Use `aspect-ratio` + `object-fit: cover` for now | [layout-primitives](research/layout-primitives.md) (Missing primitives) |
+| A strip that scrolls sideways | `.k-reel` (`.k-toolbar`, `.k-tabs`, `.k-seg` and `.k-pagination` are reels already) | [layout-primitives](research/layout-primitives.md) (Missing primitives) |
+| A fixed-ratio box that crops its image | `.k-frame` (`--k-ratio`, default 1; `.k-avatar` is a frame) | [layout-primitives](research/layout-primitives.md) (Missing primitives) |
 
 Copyable versions of the shell, list-detail, settings window, aligned form and dashboard recipes: [gallery-recipes.html](../templates/wails/web/gallery-recipes.html) (Copy button on each).
 
