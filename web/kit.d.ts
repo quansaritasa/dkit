@@ -310,6 +310,14 @@ export interface TabbarHandle {
 }
 export function tabbar(host: HTMLElement, opts?: { vertical?: boolean; group?: string; name?: string; compact?: boolean; onSelect?: (id: string) => void; onClose?: (id: string) => void; onContext?: (e: MouseEvent, id: string) => void; onMove?: (info: TabbarMove) => void; onOverflow?: (overflowing: boolean) => void; decorate?: (tab: HTMLElement, item: TabbarItem) => void }): TabbarHandle;
 export function sidebar(root: Element, collapsed?: boolean): boolean;
+export interface ShellHandle {
+  /** The shell's size class from its own width: "compact" (< 37.5rem), "medium" (< 52.5rem), "expanded" (< 75rem) or "large". */
+  readonly size: "compact" | "medium" | "expanded" | "large";
+  /** Pin the nav form ("auto" follows the width again) and return the form now in force; omit the argument to only read it. */
+  nav(mode?: "auto" | "drawer" | "rail" | "full"): "drawer" | "rail" | "full";
+}
+/** Responsive nav for a .k-shell[data-nav]: its first-level .k-sidebar is a drawer, a rail or full by the shell's width. */
+export function shell(root: Element): ShellHandle;
 /** Fold (true) or unfold (false) the side of a .k-split; omit to toggle. Returns the folded state. */
 export function split(root: Element, collapsed?: boolean): boolean;
 /** Put back the width and fold saved under the .k-split's data-k-split-key. */

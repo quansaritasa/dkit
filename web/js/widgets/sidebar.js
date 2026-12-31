@@ -6,6 +6,12 @@
 // .k-sidebar-end docks it on the far side (right in LTR); drag, arrows and rail tips follow the side the content is on.
 // true when the page content is to the right of the sidebar: a start sidebar in LTR, an end one in RTL
 const facesRight = (root) => (getComputedStyle(root).direction === "rtl") === root.classList.contains("k-sidebar-end");
+// In a .k-shell[data-mode=drawer] the sidebar is a drawer: the toggle shows or hides it ([data-open]) instead of folding it to a rail.
+const drawerOf = (root) => (root.parentElement?.matches(".k-shell[data-mode=drawer]") ? root : null);
+const openDrawer = (root, open = !root.hasAttribute("data-open")) => {
+  root.toggleAttribute("data-open", open);
+  document.querySelectorAll("[data-k-sidebar-toggle]").forEach((b) => { if (target(b) === root) b.setAttribute("aria-expanded", String(open)); });
+};
 const target = (t) => (t.hasAttribute("aria-controls") ? document.getElementById(t.getAttribute("aria-controls")) : t.closest(".k-sidebar"));
 
 export function sidebar(root, collapsed = !root.hasAttribute("data-collapsed")) {
@@ -27,7 +33,9 @@ if (typeof document !== "undefined") {
   document.addEventListener("click", (e) => {
     const t = e.target instanceof Element ? e.target.closest("[data-k-sidebar-toggle]") : null;
     const root = t && target(t);
-    if (root) return sidebar(root);
+    if (root) return drawerOf(root) ? openDrawer(drawerOf(root)) : sidebar(root);
+    const open = e.target instanceof Element && (e.target.matches(".k-shell[data-mode=drawer]") || e.target.closest(".k-sidebar[data-open] a.k-sidenav-item[href]")) ? e.target.closest(".k-shell")?.querySelector(":scope > .k-sidebar[data-open]") : null;
+    if (open) return openDrawer(open, false); // a click on the scrim, or on a nav link
     const group = e.target instanceof Element ? e.target.closest(".k-sidebar[data-collapsed] .k-sidenav-group > summary")?.parentElement : null;
     if (!group) return;
     e.preventDefault(); // its own toggle would close an open group
@@ -59,6 +67,7 @@ if (typeof document !== "undefined") {
   });
 
   document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") document.querySelectorAll(".k-shell[data-mode=drawer] > .k-sidebar[data-open]").forEach((d) => openDrawer(d, false));
     const root = e.target instanceof Element ? e.target.closest(".k-sidebar-grip")?.closest(".k-sidebar") : null;
     if (!root) return;
     if (e.key === "Enter") return sidebar(root);

@@ -1,0 +1,15 @@
+/* Responsive nav: .k-shell[data-nav=auto|drawer|rail|full]. kit.shell() resolves it from the shell's own width and writes
+   data-mode on the shell (drawer | rail | full) and data-size. Rail is the sidebar's [data-collapsed], set by JS; only the drawer needs CSS.
+   The drawer sits inside the shell (a size container is the containing block for fixed descendants), so it slides over the shell, not the viewport. */
+.k-shell[data-mode="drawer"] { position: relative }
+.k-shell[data-mode="drawer"] > .k-sidebar { position: absolute; inset-block: 0; inset-inline-start: 0; z-index: 20; max-width: 85%; translate: -100% 0; visibility: hidden; transition: translate var(--k-med) var(--k-ease), visibility 0s var(--k-med) }
+.k-shell[data-mode="drawer"] > .k-sidebar.k-sidebar-end { inset-inline: auto 0; translate: 100% 0 }
+.k-shell[data-mode="drawer"] > .k-sidebar[data-open] { translate: 0; visibility: visible; transition: translate var(--k-med) var(--k-ease), visibility 0s; box-shadow: var(--k-shadow-sm) }
+.k-shell[data-mode="drawer"]:has(> .k-sidebar[data-open])::before { content: ""; position: absolute; inset: 0; z-index: 19; background: color-mix(in srgb, var(--k-ink) 40%, transparent) }
+[dir="rtl"] .k-shell[data-mode="drawer"] > .k-sidebar:not(.k-sidebar-end) { translate: 100% 0 }
+[dir="rtl"] .k-shell[data-mode="drawer"] > .k-sidebar.k-sidebar-end { translate: -100% 0 }
+[dir="rtl"] .k-shell[data-mode="drawer"] > .k-sidebar[data-open] { translate: 0 }
+/* .k-shell-areas: the drawer leaves the grid, so the page takes the whole row */
+.k-shell-areas[data-mode="drawer"] { grid-template-columns: minmax(0, 1fr); grid-template-areas: "head" "main" }
+.k-shell-areas[data-mode="drawer"] > .k-sidebar { grid-area: auto }
+@media (prefers-reduced-motion: reduce) { .k-shell[data-mode="drawer"] > .k-sidebar { transition: none } }

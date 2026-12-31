@@ -4,9 +4,13 @@
   "api": "kit.sidebar",
   "level": "core",
   "source": "html",
-  "about": "Collapsible side navigation, docked at the start (left) or, with k-sidebar-end, at the end (right). A [data-k-sidebar-toggle] inside it, or anywhere with aria-controls set to its id, flips it to an icon rail; the optional grip resizes it.",
+  "about": "Collapsible side navigation, docked at the start (left) or, with k-sidebar-end, at the end (right). A [data-k-sidebar-toggle] inside it, or anywhere with aria-controls set to its id, flips it to an icon rail; the optional grip resizes it. In a .k-shell[data-nav=auto] it is a drawer on compact (< 37.5rem), an icon rail on medium (< 52.5rem) and full above, by the shell width; data-nav=drawer, rail or full pins one form, and the toggle then opens the drawer. For navigation use this, not .k-tabbar-v: that rail is for open documents.",
   "functions": [
-    {"name": "sidebar", "ts": "export function sidebar(root: Element, collapsed?: boolean): boolean;", "args": [{"name": "root", "type": "element"}, {"name": "collapsed", "type": "boolean", "optional": true}], "returns": "boolean", "doc": "collapse, expand, or toggle when the second argument is left out"}
+    {"name": "sidebar", "ts": "export function sidebar(root: Element, collapsed?: boolean): boolean;", "args": [{"name": "root", "type": "element"}, {"name": "collapsed", "type": "boolean", "optional": true}], "returns": "boolean", "doc": "collapse, expand, or toggle when the second argument is left out"},
+    {"name": "shell", "ts": "export function shell(root: Element): ShellHandle;", "args": [{"name": "root", "type": "element"}], "returns": {"ref": "ShellHandle"}, "doc": "responsive nav of a .k-shell[data-nav]: .size is the size class from the shell width, .nav(mode) pins drawer, rail or full (auto follows the width) and returns the form in force"}
+  ],
+  "types": [
+    {"name": "ShellHandle", "ts": "export interface ShellHandle {\n  /** The shell's size class from its own width: \"compact\" (< 37.5rem), \"medium\" (< 52.5rem), \"expanded\" (< 75rem) or \"large\". */\n  readonly size: \"compact\" | \"medium\" | \"expanded\" | \"large\";\n  /** Pin the nav form (\"auto\" follows the width again) and return the form now in force; omit the argument to only read it. */\n  nav(mode?: \"auto\" | \"drawer\" | \"rail\" | \"full\"): \"drawer\" | \"rail\" | \"full\";\n}", "type": {"object": {"size": {"type": {"enum": ["compact", "medium", "expanded", "large"]}}, "nav": {"type": {"function": {"args": [{"name": "mode", "type": {"enum": ["auto", "drawer", "rail", "full"]}, "optional": true}], "returns": {"enum": ["drawer", "rail", "full"]}}}}}}}
   ],
   "uses": ["sidenav", "btn"],
   "anatomy": [
@@ -25,7 +29,7 @@
     "k-sidebar-end": "docked on the far side of the content (right in LTR, left in RTL); grip, line and rail tips move to its inner edge"
   },
   "states": {
-    "k-sidebar": {"data-collapsed": {"type": "flag", "doc": "icon rail"}, "data-resizing": {"type": "flag", "doc": "the grip is being dragged"}},
+    "k-sidebar": {"data-collapsed": {"type": "flag", "doc": "icon rail"}, "data-resizing": {"type": "flag", "doc": "the grip is being dragged"}, "data-open": {"type": "flag", "doc": "the drawer form is showing (set by the toggle in a shell whose nav is a drawer)"}},
     "k-sidebar-account": {"aria-expanded": {"type": "boolean", "doc": "its menu is open"}}
   },
   "keys": {
@@ -43,7 +47,8 @@
   },
   "examples": [
     {"title": "Basic", "html": "<aside class=\"k-sidebar\"><div class=\"k-sidebar-head\"><span class=\"k-sidebar-title\">dkit</span><button type=\"button\" class=\"k-btn\" data-k-sidebar-toggle aria-expanded=\"true\">Menu</button></div><nav class=\"k-sidenav\"><a class=\"k-sidenav-item\" href=\"#a\"><span class=\"k-icon\"></span><span class=\"k-sidenav-label\">Runs</span></a></nav><div class=\"k-sidebar-grip\" role=\"separator\" aria-orientation=\"vertical\" aria-label=\"Resize\" tabindex=\"0\"></div></aside>"},
-    {"title": "Flush, with groups and an outside toggle", "html": "<button type=\"button\" class=\"k-btn\" id=\"out\" data-k-sidebar-toggle aria-controls=\"nav\" aria-expanded=\"true\">Menu</button><aside class=\"k-sidebar k-sidebar-flush\" id=\"nav\"><a class=\"k-sidebar-brand\" href=\"#\"><span class=\"k-sidebar-mark\">FD</span><span class=\"k-sidebar-text\"><strong>Field desk</strong><small>Demo</small></span></a><nav class=\"k-sidenav\"><details class=\"k-sidenav-group\"><summary class=\"k-sidenav-item\"><span class=\"k-icon\"></span><span class=\"k-sidenav-label\">Lab</span></summary><div class=\"k-sidenav-sub\"><a class=\"k-sidenav-item\" href=\"#a\"><span class=\"k-sidenav-label\">Samples</span></a></div></details></nav><button type=\"button\" class=\"k-sidebar-account\" aria-expanded=\"false\"><span class=\"k-sidebar-text\"><strong>Ada</strong><small>Admin</small></span></button></aside>"}
+    {"title": "Flush, with groups and an outside toggle", "html": "<button type=\"button\" class=\"k-btn\" id=\"out\" data-k-sidebar-toggle aria-controls=\"nav\" aria-expanded=\"true\">Menu</button><aside class=\"k-sidebar k-sidebar-flush\" id=\"nav\"><a class=\"k-sidebar-brand\" href=\"#\"><span class=\"k-sidebar-mark\">FD</span><span class=\"k-sidebar-text\"><strong>Field desk</strong><small>Demo</small></span></a><nav class=\"k-sidenav\"><details class=\"k-sidenav-group\"><summary class=\"k-sidenav-item\"><span class=\"k-icon\"></span><span class=\"k-sidenav-label\">Lab</span></summary><div class=\"k-sidenav-sub\"><a class=\"k-sidenav-item\" href=\"#a\"><span class=\"k-sidenav-label\">Samples</span></a></div></details></nav><button type=\"button\" class=\"k-sidebar-account\" aria-expanded=\"false\"><span class=\"k-sidebar-text\"><strong>Ada</strong><small>Admin</small></span></button></aside>"},
+    {"title": "Responsive nav: a shell pinned to the drawer form", "html": "<div class=\"k-shell\" data-nav=\"drawer\" style=\"min-height: 12rem\"><aside class=\"k-sidebar\" id=\"dnav\"><nav class=\"k-sidenav\"><a class=\"k-sidenav-item\" href=\"#a\"><span class=\"k-icon\"></span><span class=\"k-sidenav-label\">Runs</span></a></nav></aside><main class=\"k-fill\"><button type=\"button\" class=\"k-btn\" id=\"dtog\" data-k-sidebar-toggle aria-controls=\"dnav\" aria-expanded=\"false\">Menu</button></main></div>"}
   ],
   "checks": [
     {"title": "the toggle collapses", "steps": [["click", "[data-k-sidebar-toggle]"]], "expect": {".k-sidebar[data-collapsed]": 1, "[data-k-sidebar-toggle]@aria-expanded": "false"}},
@@ -53,6 +58,8 @@
     {"title": "ArrowLeft by 1rem", "html": "<aside class=\"k-sidebar\" style=\"--k-sidebar-w: 15rem\"><div class=\"k-sidebar-head\"><span class=\"k-sidebar-title\">dkit</span><button type=\"button\" class=\"k-btn\" data-k-sidebar-toggle aria-expanded=\"true\">Menu</button></div><nav class=\"k-sidenav\"><a class=\"k-sidenav-item\" href=\"#a\"><span class=\"k-icon\"></span><span class=\"k-sidenav-label\">Runs</span></a></nav><div class=\"k-sidebar-grip\" role=\"separator\" aria-orientation=\"vertical\" aria-label=\"Resize\" tabindex=\"0\"></div></aside>", "steps": [["press", ".k-sidebar-grip", "ArrowLeft"]], "expect": {".k-sidebar[style*=\"--k-sidebar-w: 14rem\"], .k-sidebar[style*=\"--k-sidebar-w:14rem\"]": 1}},
     {"title": "ArrowLeft widens an end sidebar", "html": "<aside class=\"k-sidebar k-sidebar-end\" style=\"--k-sidebar-w: 15rem\"><nav class=\"k-sidenav\"><a class=\"k-sidenav-item\" href=\"#a\"><span class=\"k-icon\"></span><span class=\"k-sidenav-label\">Runs</span></a></nav><div class=\"k-sidebar-grip\" role=\"separator\" aria-orientation=\"vertical\" aria-label=\"Resize\" tabindex=\"0\"></div></aside>", "steps": [["press", ".k-sidebar-grip", "ArrowLeft"]], "expect": {".k-sidebar[style*=\"--k-sidebar-w: 16rem\"], .k-sidebar[style*=\"--k-sidebar-w:16rem\"]": 1}},
     {"title": "an outside toggle collapses", "example": 1, "steps": [["click", "#out"]], "expect": {"#nav[data-collapsed]": 1, "#out@aria-expanded": "false"}},
-    {"title": "a group on the rail opens the sidebar", "example": 1, "steps": [["click", "#out"], ["click", "summary"]], "expect": {"#nav[data-collapsed]": 0, ".k-sidenav-group[open]": 1}}
+    {"title": "a group on the rail opens the sidebar", "example": 1, "steps": [["click", "#out"], ["click", "summary"]], "expect": {"#nav[data-collapsed]": 0, ".k-sidenav-group[open]": 1}},
+    {"title": "a pinned drawer shows on the toggle", "example": 2, "steps": [["click", "#dtog"]], "expect": {"#dnav[data-open]": 1, "#dtog@aria-expanded": "true", ".k-shell@data-mode": "drawer"}},
+    {"title": "Escape closes the drawer", "example": 2, "steps": [["click", "#dtog"], ["press", "#dtog", "Escape"]], "expect": {"#dnav[data-open]": 0}}
   ]
 }
