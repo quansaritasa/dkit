@@ -49,7 +49,7 @@ export function toast(msg, intent = "info", ms = cfg.ms) {
     queue.dismiss(id);
     nodes.delete(id);
     t.classList.add("k-toast-out");
-    t.addEventListener("animationend", () => t.remove(), { once: true });
+    t.addEventListener("transitionend", () => t.remove(), { once: true });
     setTimeout(() => t.remove(), 400);
   };
   nodes.set(id, close);

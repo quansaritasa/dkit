@@ -25,6 +25,7 @@
     {"part": "k-dialog-handle", "in": "k-dialog", "when": "movable", "doc": "marker on the head that drags it"}
   ],
   "variants": {
+    "k-dialog-out": "leaving: dialog.js waits for the exit transition, then closes",
     "k-dialog-sm": "small",
     "k-dialog-lg": "large",
     "k-dialog-tall": "fills most of the height",

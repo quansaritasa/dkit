@@ -7,6 +7,13 @@ import { t } from "../base/text.js";
 
 let dlgSeq = 0;
 
+// exitDone resolves when the .k-dialog-out transition ends (timer as backstop); at once when nothing animates.
+function exitDone(d) {
+  const ms = typeof getComputedStyle === "function" ? parseFloat(getComputedStyle(d).transitionDuration) * 1000 : 0;
+  if (!(ms > 1)) return Promise.resolve();
+  return new Promise((r) => { d.addEventListener("transitionend", r, { once: true }); setTimeout(r, ms + 60); });
+}
+
 // dialog({ title, body: Node|string, buttons: [{ label, value, variants }], size: "sm"|"lg", movable: bool, resizable: bool, focusInput: bool, chrome })
 // A title (or movable / resizable) adds the kit.win head; resizable also adds a corner grip that sizes it: title, Maximize/Restore, Close (resolves null), a full-width line under it.
 // chrome ({ head, line, headBg, headInk, footLine, footBg, footInk }) styles the head and the button strip; head: false leaves the head out (no drag then).
@@ -20,10 +27,13 @@ export function dialog({ title = "", body = "", buttons = [{ label: t("ok"), val
       if (settled) return;
       settled = true;
       document.removeEventListener("keydown", onEnter, true);
-      d.close();
-      d.remove();
-      if (prev && prev.isConnected && prev.focus) prev.focus({ preventScroll: true });
-      resolve(v);
+      d.classList.add("k-dialog-out");
+      exitDone(d).then(() => {
+        d.close();
+        d.remove();
+        if (prev && prev.isConnected && prev.focus) prev.focus({ preventScroll: true });
+        resolve(v);
+      });
     };
     const btns = buttons.map((b) => { const x = btn(b.variants || "", b.icon, b.label); x.onclick = () => done(b.value); return x; });
     const titleId = title ? "k-dlg-t-" + ++dlgSeq : "";

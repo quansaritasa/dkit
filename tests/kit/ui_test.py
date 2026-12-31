@@ -40,7 +40,7 @@ class KitUI(Server):
         self.page.fill("#text", "one")
         self.page.click("#add button")
         self.page.click("dialog[open] .k-btn:not(.k-btn-primary)")
-        self.assertEqual(self.page.locator("dialog").count(), 0)
+        self.page.wait_for_selector("dialog", state="detached")  # exit transition runs before close()
         self.assertEqual(self.page.locator(".k-item").count(), 2)
         self.page.fill("#text", "two")
         self.page.click("#add button")

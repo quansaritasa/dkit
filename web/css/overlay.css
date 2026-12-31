@@ -33,8 +33,13 @@
 
 /* ---------- Dialog (kit.confirm / kit.dialog / <dialog class="k-dialog">) ---------- */
 .k-dialog { height: var(--k-dialog-h, fit-content); border: var(--k-bw) solid var(--k-border); border-radius: var(--k-r-lg); padding: 0; width: min(var(--k-dialog-w, 28.75rem), 92vw); color: var(--k-text); background: var(--k-surface); box-shadow: var(--k-shadow-pop) }
-.k-dialog[open] { animation: k-pop var(--k-med) var(--k-ease) }
-.k-dialog::backdrop { background: var(--k-backdrop); -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); animation: k-fade var(--k-med) }
+/* Enter by @starting-style, exit by .k-dialog-out (dialog.js waits for the transition, then close()). Reduced motion: fx.css shortens every transition. */
+.k-dialog[open] { opacity: 1; transform: none; transition: opacity var(--k-med) var(--k-ease), transform var(--k-med) var(--k-ease) }
+.k-dialog[open].k-dialog-out { opacity: 0; transform: scale(.96) }
+.k-dialog::backdrop { background: var(--k-backdrop); -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); opacity: 1; transition: opacity var(--k-med) var(--k-ease) }
+.k-dialog-out::backdrop { opacity: 0 }
+@starting-style { .k-dialog[open] { opacity: 0; transform: scale(.96) } .k-dialog[open]::backdrop { opacity: 0 } }
+body:has(dialog:modal) { overflow: hidden }
 .k-dialog-tall { --k-dialog-h: 80dvh } .k-dialog-tall[open] { display: flex; flex-direction: column }
 .k-dialog-lg { --k-dialog-w: 45rem } .k-dialog-sm { --k-dialog-w: 22.5rem }
 .k-dialog-max { --k-dialog-w: 96vw; translate: none !important; height: 94dvh; max-height: none }
@@ -94,8 +99,9 @@
 .k-toasts[data-pos^="top"] { top: var(--k-s-4); bottom: auto }
 .k-toasts[data-pos$="left"] { left: var(--k-s-4); right: auto }
 .k-toasts[data-pos$="center"] { left: 50%; right: auto; transform: translateX(-50%); align-items: center }
-.k-toast { pointer-events: auto; min-width: 13.75rem; max-width: 23.75rem; padding: var(--k-s-3) var(--k-s-4); border-radius: var(--k-r); background: var(--k-surface); border: var(--k-bw) solid var(--k-border); border-left: var(--k-s-1) solid var(--k-c); box-shadow: var(--k-shadow-pop); color: var(--k-ink); font-size: var(--k-fs-md); overflow-wrap: anywhere; cursor: pointer; animation: k-slide var(--k-med) var(--k-ease) }
-.k-toast-out { animation: k-out var(--k-med) var(--k-ease) forwards }
+.k-toast { pointer-events: auto; min-width: 13.75rem; max-width: 23.75rem; padding: var(--k-s-3) var(--k-s-4); border-radius: var(--k-r); background: var(--k-surface); border: var(--k-bw) solid var(--k-border); border-left: var(--k-s-1) solid var(--k-c); box-shadow: var(--k-shadow-pop); color: var(--k-ink); font-size: var(--k-fs-md); overflow-wrap: anywhere; cursor: pointer; opacity: 1; transform: none; transition: opacity var(--k-med) var(--k-ease), transform var(--k-med) var(--k-ease) }
+@starting-style { .k-toast { opacity: 0; transform: translateX(24px) } }
+.k-toast.k-toast-out { opacity: 0; transform: translateX(24px) }
 
 /* ---------- Alert: k-alert [k-alert-<intent>] (default danger, as an error banner) ---------- */
 .k-alert {
