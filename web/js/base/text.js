@@ -6,6 +6,7 @@ const words = {
   ok: "OK", cancel: "Cancel", close: "Close", done: "Done", open: "Open", previous: "Previous", next: "Next", remove: "Remove {name}",
   maximize: "Maximize", restore: "Restore", copied: "Copied", copyFailed: "Copy failed", switchTheme: "Switch theme",
   // choosing
+  fontSample: "The quick brown fox jumps over the lazy dog.\nSphinx of black quartz, judge my vow.\nABCDEFGHIJKLMNOPQRSTUVWXYZ\nabcdefghijklmnopqrstuvwxyz\n0123456789 ({[ ]}) &@?! => 0O 1lI",
   search: "Search…", searchName: "Search", noMatch: "No match", select: "Select…", clearAll: "Clear all", more: "+{n} more",
   pages: "Pagination", rating: "Rating", stars: "{n} of {max}", pickDate: "Pick a date…", pickRange: "Pick a range…", today: "Today",
   // shortcuts and palette

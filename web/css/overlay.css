@@ -21,6 +21,11 @@
 .k-menu-title { padding: var(--k-s-2) var(--k-s-4) var(--k-s-1); font-size: var(--k-fs-xs); font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--k-menu-title-ink, var(--k-head-ink, var(--k-accent-text))) }
 .k-menu-search { display: block; margin: var(--k-s-0) var(--k-s-2) var(--k-s-2); width: calc(100% - var(--k-s-4)) }
 .k-menu-empty { padding: var(--k-s-3); color: var(--k-faint); font-size: var(--k-fs-md); text-align: center }
+/* k-font-select: sample text in the active row's font, beside the menu. Clicks pass through so it never steals the pick. */
+.k-menu-preview { position: fixed; inset: auto; margin: 0; z-index: 1101; width: var(--k-menu-preview-w, 20rem); padding: var(--k-s-3) var(--k-s-4); background: var(--k-raised); border: var(--k-bw) solid var(--k-border); border-radius: var(--k-r-lg); box-shadow: var(--k-shadow-pop); color: var(--k-ink); pointer-events: none; overflow: hidden }
+.k-menu-preview[hidden] { display: none }
+.k-menu-preview-name { margin-bottom: var(--k-s-2); font-size: var(--k-fs-2xl); line-height: 1.2 }
+.k-menu-preview-text { color: var(--k-text); font-size: var(--k-fs-lg); line-height: 1.5; white-space: pre-line; overflow-wrap: anywhere }
 
 /* Combobox (kit.combobox) shows one value, combochip (kit.combochip) shows many as removable chips; both look like a select */
 .k-combobox, .k-combochip, .k-datepicker { display: flex; align-items: center; flex-wrap: wrap; gap: var(--k-s-1); min-height: var(--k-h); padding: var(--k-s-1) var(--k-s-6) var(--k-s-1) var(--k-s-2); text-align: left; cursor: pointer; height: auto }
