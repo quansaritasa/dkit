@@ -7,7 +7,8 @@
   "about": "Two panes: a side of a set width and a main that takes the rest. A grip or a [data-k-split-toggle] button resizes or folds the side.",
   "functions": [
     {"name": "split", "ts": "export function split(root: Element, collapsed?: boolean): boolean;", "args": [{"name": "root", "type": "element"}, {"name": "collapsed", "type": "boolean", "optional": true}], "returns": "boolean", "doc": "fold, unfold, or toggle when the second argument is left out"},
-    {"name": "splitRestore", "ts": "export function splitRestore(root: Element): void;", "args": [{"name": "root", "type": "element"}], "returns": "none", "doc": "put back what data-k-split-key saved, for a split added after load"}
+    {"name": "splitRestore", "ts": "export function splitRestore(root: Element): void;", "args": [{"name": "root", "type": "element"}], "returns": "none", "doc": "put back what data-k-split-key saved, for a split added after load"},
+    {"name": "splitShow", "ts": "export function splitShow(root: Element, pane: \"list\" | \"detail\"): \"list\" | \"detail\";", "args": [{"name": "root", "type": "element"}, {"name": "pane", "type": "enum", "values": ["list", "detail"]}], "returns": "string", "doc": "show one pane of a stacked split and move focus into it; on a data-side=end split with data-pane the end pane is a sheet that this opens or closes"}
   ],
   "anatomy": [
     {"part": "k-split-box", "doc": "optional parent of k-split: it becomes a container, so the split stacks to one column under 52.5rem of its own width (a .k-shell parent does the same)"},
@@ -15,14 +16,15 @@
     {"part": "k-split-grip", "role": "separator", "in": "k-split", "doc": "needs tabindex=0"}
   ],
   "attrs": {
-    "k-split": {"data-side": {"type": "enum", "values": ["end"], "doc": "the side is on the right"}, "data-rail": {"type": "flag", "doc": "fold to a rail instead of nothing"}, "data-min": {"type": "number", "doc": "smallest side, rem"}, "data-max": {"type": "number", "doc": "largest side, rem"}, "data-k-split-key": {"type": "string", "doc": "remember width and fold under this name"}}
+    "k-split": {"data-side": {"type": "enum", "values": ["end"], "doc": "the side is on the right"}, "data-rail": {"type": "flag", "doc": "fold to a rail instead of nothing"}, "data-min": {"type": "number", "doc": "smallest side, rem"}, "data-max": {"type": "number", "doc": "largest side, rem"}, "data-k-split-key": {"type": "string", "doc": "remember width and fold under this name"}, "data-pane": {"type": "enum", "values": ["list", "detail"], "doc": "the pane shown when stacked: list = first, detail = second; with data-side=end the end pane becomes a sheet that detail opens"}, "data-sheet": {"type": "enum", "values": ["bottom"], "doc": "the end-pane sheet comes up from the bottom, not the right"}}
   },
   "states": {
     "k-split": {"data-collapsed": {"type": "flag", "doc": "side folded"}, "data-resizing": {"type": "flag", "doc": "the grip is being dragged"}},
     "k-split-grip": {"aria-valuenow": {"type": "number", "doc": "side width in rem"}, "aria-valuemax": {"type": "number", "doc": "largest width"}, "aria-valuemin": {"type": "number", "doc": "always 0"}}
   },
   "events": {
-    "k-split": {"on": "k-split", "detail": {"object": {"width": {"type": "number"}, "collapsed": {"type": "boolean"}}}, "bubbles": true, "doc": "width in rem and fold, after a resize or fold"}
+    "k-split": {"on": "k-split", "detail": {"object": {"width": {"type": "number"}, "collapsed": {"type": "boolean"}}}, "bubbles": true, "doc": "width in rem and fold, after a resize or fold"},
+    "k-split-pane": {"on": "k-split", "detail": {"object": {"pane": {"type": "string"}}}, "bubbles": true, "doc": "the pane now shown, after splitShow or a [data-k-split-pane] button"}
   },
   "keys": {
     "k-split-grip": {"ArrowLeft": "1rem left", "ArrowRight": "1rem right", "Home": "smallest side", "End": "largest side", "Enter": "fold or unfold", "Space": "fold or unfold"}
@@ -44,7 +46,11 @@
     {"title": "drag resizes", "steps": [["drag", ".k-split-grip", -40, 0]], "expect": {".k-split[style*=\"--k-side\"]": 1}},
     {"title": "ArrowRight by 1rem", "html": "<div class=\"k-split\" style=\"--k-side: 15rem\"><aside>Side</aside><main>Main <button type=\"button\" data-k-split-toggle>Fold</button></main><div class=\"k-split-grip\" role=\"separator\" aria-orientation=\"vertical\" aria-label=\"Resize\" tabindex=\"0\"></div></div>", "steps": [["press", ".k-split-grip", "ArrowRight"]], "expect": {".k-split-grip@aria-valuenow": "16"}},
     {"title": "ArrowLeft by 1rem", "html": "<div class=\"k-split\" style=\"--k-side: 15rem\"><aside>Side</aside><main>Main <button type=\"button\" data-k-split-toggle>Fold</button></main><div class=\"k-split-grip\" role=\"separator\" aria-orientation=\"vertical\" aria-label=\"Resize\" tabindex=\"0\"></div></div>", "steps": [["press", ".k-split-grip", "ArrowLeft"]], "expect": {".k-split-grip@aria-valuenow": "14"}},
-    {"title": "End is the largest side", "html": "<div class=\"k-split\" data-max=\"18\" style=\"--k-side: 15rem\"><aside>Side</aside><main>Main <button type=\"button\" data-k-split-toggle>Fold</button></main><div class=\"k-split-grip\" role=\"separator\" aria-orientation=\"vertical\" aria-label=\"Resize\" tabindex=\"0\"></div></div>", "steps": [["press", ".k-split-grip", "End"]], "expect": {".k-split-grip@aria-valuenow": "18"}}
+    {"title": "End is the largest side", "html": "<div class=\"k-split\" data-max=\"18\" style=\"--k-side: 15rem\"><aside>Side</aside><main>Main <button type=\"button\" data-k-split-toggle>Fold</button></main><div class=\"k-split-grip\" role=\"separator\" aria-orientation=\"vertical\" aria-label=\"Resize\" tabindex=\"0\"></div></div>", "steps": [["press", ".k-split-grip", "End"]], "expect": {".k-split-grip@aria-valuenow": "18"}},
+    {"title": "stacked: a button shows the detail pane", "html": "<div class=\"k-split-box\" style=\"width:400px\"><div class=\"k-split\" data-pane=\"list\"><aside>List <button type=\"button\" data-k-split-pane=\"detail\">Open</button></aside><main>Detail <button type=\"button\" data-k-split-pane=\"list\">Back</button></main></div></div>", "steps": [["click", "[data-k-split-pane=detail]"]], "expect": {".k-split[data-pane=detail]": 1}, "fires": {"event": "k-split-pane"}},
+    {"title": "stacked: back shows the list pane", "html": "<div class=\"k-split-box\" style=\"width:400px\"><div class=\"k-split\" data-pane=\"list\"><aside>List <button type=\"button\" data-k-split-pane=\"detail\">Open</button></aside><main>Detail <button type=\"button\" data-k-split-pane=\"list\">Back</button></main></div></div>", "steps": [["click", "[data-k-split-pane=detail]"], ["click", "[data-k-split-pane=list]"]], "expect": {".k-split[data-pane=list]": 1}},
+    {"title": "end pane: a button opens the sheet", "html": "<div class=\"k-split-box\" style=\"width:400px\"><div class=\"k-split\" data-side=\"end\" data-pane=\"list\"><main>Main <button type=\"button\" data-k-split-pane=\"detail\">Open</button></main><aside>Sheet <button type=\"button\" data-k-split-pane=\"list\">Close</button></aside></div></div>", "steps": [["click", "[data-k-split-pane=detail]"]], "expect": {".k-split[data-pane=detail]": 1}},
+    {"title": "end pane: Escape closes the sheet", "html": "<div class=\"k-split-box\" style=\"width:400px\"><div class=\"k-split\" data-side=\"end\" data-pane=\"list\"><main>Main <button type=\"button\" data-k-split-pane=\"detail\">Open</button></main><aside>Sheet <button type=\"button\" data-k-split-pane=\"list\">Close</button></aside></div></div>", "steps": [["click", "[data-k-split-pane=detail]"], ["press", "aside button", "Escape"]], "expect": {".k-split[data-pane=list]": 1}}
   ],
   "testedBy": ["tests/widgets/split_test.py"]
 }

@@ -122,7 +122,16 @@ function moreDemo() {
         el("pre", { className: "k-log", style: "margin:0;max-height:10rem", textContent: "$ go test ./...\nok   dkit/web     0.42s\nok   dkit/reply   0.08s\nFAIL dkit/chat    1.20s" }))),
     el("div", { className: "k-stack", style: "margin-top:10px" }, label("Split layout (k-split + k-split-grip: drag the line, double-click or Enter folds; data-k-split-key keeps it)"), splitDemo(),
       label("Side on the right with a rail (data-side=\"end\" data-rail)"), splitDemo(true),
+      label("Stacked list/detail (narrow it under 52.5rem: data-pane shows one pane, [data-k-split-pane] buttons switch)"), paneDemo(),
       label("Tiling panes (kit.tiles: split right / down, close, drag the lines; layout() is JSON)"), tilesDemo()));
+}
+
+function paneDemo() {
+  const btn = (to, text) => { const b = el("button", { className: "k-btn flat sm", textContent: text }); b.setAttribute("data-k-split-pane", to); return b; };
+  const list = el("div", { className: "k-card k-pad k-row k-gap-2" }, el("span", { textContent: "List" }), btn("detail", "Open"));
+  const detail = el("div", { className: "k-card k-pad k-row k-gap-2" }, btn("list", "Back"), el("span", { textContent: "Detail" }));
+  return el("div", { className: "k-split-box", style: "resize:horizontal;overflow:auto;max-width:100%;width:26rem" },
+    el("div", { className: "k-split", style: "--k-side:10rem", attrs: { "data-pane": "list" } }, list, detail));
 }
 
 function splitDemo(end) {

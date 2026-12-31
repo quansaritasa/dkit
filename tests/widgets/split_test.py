@@ -92,3 +92,62 @@ class Split(KitPage):
         self.assertIsNotNone(self.page.get_attribute("#s", "data-collapsed"))
         self.page.click("#fold")
         self.assertAlmostEqual(self.w("#side"), 264, delta=2)
+
+
+PANES = """
+<div class="k-split-box" style="width:400px">
+  <div id="p" class="k-split" data-pane="list" style="height:200px">
+    <div id="l">List <button id="open" data-k-split-pane="detail">Open</button></div>
+    <div id="d"><button id="back" data-k-split-pane="list">Back</button></div>
+  </div>
+</div>
+<div class="k-split-box" style="width:600px;height:300px">
+  <div id="q" class="k-split" data-side="end" data-pane="list" style="height:300px">
+    <div id="qm"><button id="qopen" data-k-split-pane="detail">Open</button></div>
+    <div id="qs"><button id="qin">In</button></div>
+  </div>
+</div>"""
+
+
+class SplitPane(KitPage):
+    def open(self):
+        self.page.set_viewport_size({"width": 1100, "height": 700})
+        self.page.goto(self.url)
+        self.page.evaluate("html => { document.body.innerHTML = html; return import('/kit/kit.js'); }", PANES)
+        self.page.add_style_tag(content="* { transition: none !important }")
+
+    def vis(self, sel):
+        return self.page.locator(sel).is_visible()
+
+    def test_stacked_shows_one_pane(self):
+        self.open()
+        self.assertTrue(self.vis("#l")); self.assertFalse(self.vis("#d"))
+        self.page.click("#open")
+        self.assertFalse(self.vis("#l")); self.assertTrue(self.vis("#d"))
+        self.assertEqual(self.page.evaluate("document.activeElement.id"), "back")
+        self.page.click("#back")
+        self.assertTrue(self.vis("#l")); self.assertEqual(self.page.evaluate("document.activeElement.id"), "open")
+
+    def test_show_api_fires_event(self):
+        self.open()
+        got = self.page.evaluate("""async () => { const k = await import('/kit/kit.js'); const r = document.getElementById('p');
+          let d = null; r.addEventListener('k-split-pane', (e) => { d = e.detail.pane; }); k.splitShow(r, 'detail'); return [d, r.dataset.pane]; }""")
+        self.assertEqual(got, ["detail", "detail"])
+
+    def test_end_pane_is_a_sheet(self):
+        self.open()
+        self.assertFalse(self.vis("#qs"))
+        self.page.click("#qopen")
+        self.assertTrue(self.vis("#qs"))
+        b, box = self.page.locator("#qs").bounding_box(), self.page.locator("#q").bounding_box()
+        self.assertAlmostEqual(b["x"] + b["width"], box["x"] + box["width"], delta=1)  # docked right
+        self.assertTrue(self.vis("#qm"))  # main stays under it
+        self.assertEqual(self.page.evaluate("document.activeElement.id"), "qin")
+        self.page.keyboard.press("Escape")
+        self.assertFalse(self.vis("#qs"))
+        self.assertEqual(self.page.evaluate("document.activeElement.id"), "qopen")
+
+    def test_wide_split_ignores_pane(self):
+        self.open()
+        self.page.evaluate("document.querySelector('.k-split-box').style.width = '900px'")
+        self.assertTrue(self.vis("#l") and self.vis("#d"))

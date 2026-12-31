@@ -8,6 +8,7 @@
 @import url("css/base.css") layer(dkit.kit);
 @import url("css/layout.css") layer(dkit.kit);
 @import url("css/shell-nav.css") layer(dkit.kit);
+@import url("css/split-pane.css") layer(dkit.kit);
 @import url("css/fx.css") layer(dkit.kit);
 @import url("css/controls.css") layer(dkit.kit);
 @import url("css/form.css") layer(dkit.kit);

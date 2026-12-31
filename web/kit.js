@@ -14,6 +14,7 @@
 // sidebar:  sidebar (collapsible left nav: .k-sidebar, [data-k-sidebar-toggle], [data-collapsed] icon rail)
 // shell:    shell(root) -> { size, nav(mode) } (.k-shell[data-nav=auto/drawer/rail/full]: the sidebar is a drawer on compact, a rail on medium, full above; size from the shell width)
 // split:    split(root, collapsed?), splitRestore(root) (.k-split two panes: optional .k-split-grip drag/fold, data-side="end", data-rail, [data-k-split-toggle], data-k-split-key saves width + fold)
+// split-pane: splitShow(root, "list"|"detail") (a stacked .k-split shows one pane via data-pane; with data-side="end" the end pane is a sheet; [data-k-split-pane] buttons)
 // tiles:    tiles(el, { layout, minSize, onChange }) -> { split, close, setLayout, layout, pane, destroy } (tiling panes from nested row/col splits, draggable grips; layout is JSON)
 // tree:     tree (nav menu / folder view, keyboard, lazy children; icons: "emoji" for Qview-style file glyphs)
 // fileglyph: fileGlyph(name), kindGlyph(kind), folderGlyph(empty), fileGlyphKind(name), FILE_GLYPHS, hasFiles(node)
@@ -67,6 +68,7 @@ export * from "./js/widgets/vtable/index.js";
 export * from "./js/widgets/sidebar.js";
 export * from "./js/widgets/shell.js";
 export * from "./js/widgets/split.js";
+export * from "./js/widgets/split-pane.js";
 export * from "./js/widgets/tabbar/index.js";
 export { tiles } from "./js/widgets/tiles/index.js";
 export * from "./js/widgets/tree/index.js";

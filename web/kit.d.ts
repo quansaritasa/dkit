@@ -322,6 +322,8 @@ export function shell(root: Element): ShellHandle;
 export function split(root: Element, collapsed?: boolean): boolean;
 /** Put back the width and fold saved under the .k-split's data-k-split-key. */
 export function splitRestore(root: Element): void;
+/** Show one pane of a stacked .k-split ("list" = first, "detail" = second): sets data-pane, moves focus into it, fires "k-split-pane" { pane }. */
+export function splitShow(root: Element, pane: "list" | "detail"): "list" | "detail";
 /** A pane in a tiles layout. */
 export interface TileLeaf { id: string }
 /** Panes side by side (dir "row") or stacked ("col"); sizes are fractions that sum to 1 (omit for equal). */
