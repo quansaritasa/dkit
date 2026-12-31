@@ -4,6 +4,7 @@ All notable changes to `dkit` are documented in this file.
 
 ## [Unreleased]
 
+- Tooltip: `data-tip` tooltips are placed by CSS anchor positioning (`position-area`, `position-try-fallbacks`) where the engine supports it, with 8px gap and flip; older engines keep the measured `left/top` fallback.
 - Dialog and toast motion: `kit.dialog` enters by `@starting-style` and leaves with a `k-dialog-out` transition awaited before `close()`; the page behind no longer scrolls while a modal is open (`body:has(dialog:modal)`). Toasts use the same transition pattern. Reduced motion shortens both.
 - Breakpoints: one set of size classes (compact < 37.5rem, medium < 52.5rem, expanded < 75rem) replaces the 40em, 56.25em, 36em mix, with tokens `--k-bp-*` for reference. `.k-shell`, the new `.k-split-box` and `.k-win-set-main` are containers, so `.k-cols-*`, `.k-split`, `.k-form-h` and Settings rows collapse by their container width; the `@media` rules stay as fallback for one release.
 - Join and footer CSS: `.k-join` and `.k-input-group` now share one rule set with logical corner radii, so joined groups round correctly in RTL; the card, dialog, popover and drawer footers share one right-aligned flex rule. Both class names still work.

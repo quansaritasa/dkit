@@ -10,7 +10,7 @@
     {"part": "k-tip", "role": "tooltip", "when": "hover or focus", "portal": true}
   ],
   "attrs": {
-    "[data-tip]": {"data-tip": {"type": "string", "doc": "the text"}, "data-tip-pos": {"type": "enum", "values": ["top", "bottom", "left", "right"], "doc": "where it goes, top by default; flips when there is no room"}}
+    "[data-tip]": {"data-tip": {"type": "string", "doc": "the text"}, "data-tip-pos": {"type": "enum", "values": ["top", "bottom", "left", "right"], "doc": "where it goes, top by default; flips when there is no room. Browsers with CSS anchor positioning place it in CSS (position-area, position-try-fallbacks); older ones fall back to a measured left/top"}}
   },
   "states": {
     "[data-tip]": {"aria-describedby": {"type": "id", "doc": "the open tooltip"}}

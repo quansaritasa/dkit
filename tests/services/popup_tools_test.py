@@ -46,6 +46,20 @@ class Tooltips(KitPage):
         self.page.hover(".k-win-head [aria-label=Restore]")
         self.assertEqual(self.tip()[0].inner_text(), "Restore")
 
+    def test_tooltip_sits_above_its_owner_on_both_paths(self):
+        self.kit("document.body.append(Object.assign(document.createElement('button'), { id: 'b', textContent: 'B', style: 'position:fixed;left:200px;top:200px' }))")
+        self.page.evaluate("document.getElementById('b').dataset.tip = 'Hi'")
+        for forced in (False, True):
+            if forced:
+                self.page.evaluate("() => { const f = CSS.supports.bind(CSS); CSS.supports = (q) => /position-anchor/.test(q) ? false : f(q); }")
+            self.page.mouse.move(5, 5)
+            self.page.hover("#b")
+            tip, box = self.tip()
+            owner = self.page.locator("#b").bounding_box()
+            self.assertEqual(tip.get_attribute("data-side") is None, forced)
+            self.assertLess(box["y"] + box["height"], owner["y"])
+            self.assertAlmostEqual(box["x"] + box["width"] / 2, owner["x"] + owner["width"] / 2, delta=2)
+
 
 class Inspector(KitPage):
     def start(self):

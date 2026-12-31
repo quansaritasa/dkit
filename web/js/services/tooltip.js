@@ -1,10 +1,13 @@
 // tooltip.js — draws data-tip in the top layer, so no dialog, window or scroller can clip it.
+// Where CSS anchor positioning exists the browser places it (nav.css); place() is the fallback.
 // Without the popover API the CSS tooltip in nav.css stays.
 import { el } from "../base/dom.js";
 import { createTipState } from "../base/tipstate.js";
 
 const GAP = 8, EDGE = 4; // px, px
 const machine = createTipState({ delay: 250, cooldown: 300 }); // ms
+const ANCHOR = "--k-tip-anchor";
+const anchored = () => CSS.supports("position-anchor: --a"); // read per show, so a test can force the fallback
 let owner = null, tip = null, timer = 0, tipSeq = 0, prevDesc = null;
 
 function hide(hard) {
@@ -15,6 +18,7 @@ function hide(hard) {
     if (prevDesc) owner.setAttribute("aria-describedby", prevDesc);
     else owner.removeAttribute("aria-describedby");
   }
+  if (owner) owner.style.removeProperty("anchor-name");
   if (tip) tip.remove();
   owner = tip = prevDesc = null;
 }
@@ -39,8 +43,14 @@ function show() {
   prevDesc = owner.getAttribute("aria-describedby");
   owner.setAttribute("aria-describedby", prevDesc ? prevDesc + " " + id : id);
   (owner.closest("dialog") || document.body).append(tip); // inside a modal dialog, or it would be inert
-  tip.showPopover();
-  place(owner.getBoundingClientRect());
+  if (anchored()) {
+    owner.style.setProperty("anchor-name", ANCHOR);
+    tip.dataset.side = owner.dataset.tipPos || "top";
+    tip.showPopover();
+  } else {
+    tip.showPopover();
+    place(owner.getBoundingClientRect());
+  }
 }
 
 function enter(node) {
