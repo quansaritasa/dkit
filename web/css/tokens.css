@@ -133,6 +133,7 @@
 
 /* ---------- Shared (not per theme) ---------- */
 :root {
+  --k-bp-compact: 37.5rem; --k-bp-medium: 52.5rem; --k-bp-expanded: 75rem; /* size-class upper bounds; media and container queries cannot read them, layout.css repeats the numbers */
   --k-themes: "light sage mint mist lavender blush dark midnight charcoal"; /* every [data-theme] block above; kit.js reads this list */
   --k-font: "k-inter", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
   --k-mono: "k-jetbrains-mono", ui-monospace, SFMono-Regular, "SF Mono", Consolas, Menlo, monospace;

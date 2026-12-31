@@ -10,6 +10,7 @@
     {"name": "splitRestore", "ts": "export function splitRestore(root: Element): void;", "args": [{"name": "root", "type": "element"}], "returns": "none", "doc": "put back what data-k-split-key saved, for a split added after load"}
   ],
   "anatomy": [
+    {"part": "k-split-box", "doc": "optional parent of k-split: it becomes a container, so the split stacks to one column under 52.5rem of its own width (a .k-shell parent does the same)"},
     {"part": "k-split", "required": true},
     {"part": "k-split-grip", "role": "separator", "in": "k-split", "doc": "needs tabindex=0"}
   ],
