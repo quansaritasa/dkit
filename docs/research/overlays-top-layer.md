@@ -17,10 +17,10 @@ WKWebView (Wails/macOS) follows the OS Safari/WebKit, not an app-pinned engine. 
 | `popover="auto"` light dismiss | Safari 17.0 | Chrome 114 | auto closes sibling popovers, nested ones stay |
 | `@starting-style`, `transition-behavior: allow-discrete` | Safari 17.5 / 17.4 | Chrome 117 | enter and exit of `display`/top-layer |
 | `overlay` transition property | not in WebKit | Chrome 117 | exit animation of a top-layer node is Chromium-only without a JS wait |
-| CSS anchor positioning (`anchor-name`, `position-anchor`, `position-area`, `position-try-fallbacks`) | Safari 26 (macOS 26 only: WebKit follows the OS) | Chrome 125, `position-area` 129 | the gating feature |
+| CSS anchor positioning (`anchor-name`, `position-anchor`, `position-area`, `position-try-fallbacks`) | Safari 26 (version from memory, unverified) | Chrome 125, `position-area` 129 | the gating feature |
 | `dialog closedby`, invoker `command`/`commandfor` | Safari 26.x | Chrome 134 / 135 | newer; optional |
 
-macOS 14 and 15 users get no anchor positioning and no way to update WebKit. That sets the floor for any migration below.
+The floor is the WKWebView version in the user's installed system WebKit, not the OS release: Safari updates may reach macOS 14 and 15 (unverified, check Apple's Safari 26 compatibility list). Keep an `@supports (position-anchor: --a)` fallback for older WebKit. That sets the floor for any migration below.
 
 ## Per overlay
 
@@ -44,7 +44,7 @@ fab 800, drawer 900, tree drag ghost 1000, CSS tooltip fallback 1000, menu and p
 ## Constraints to carry into any migration
 
 1. **Inert behind a modal dialog.** A menu or popover opened from a dialog must be a child of it, as today (`anchor.closest("dialog")`). Anchor positioning does not change that.
-2. **No-support fallback.** Keep the measured `place()` as the fallback behind `@supports (position-area: top)`; WebKit on macOS 14/15 never gets it. Two code paths stay until the macOS floor moves.
+2. **No-support fallback.** Keep the measured `place()` as the fallback behind `@supports (position-area: top)`; older system WebKit does not get it. Two code paths stay until the WebKit floor moves.
 3. **`popover="auto"` is not `manual`.** Light dismiss closes other `auto` popovers; tooltip and toast must stay `manual`. A menu opened from a menu must nest in the DOM to survive.
 4. **Exit animation.** `@starting-style` covers enter only. Exit in WebKit needs `transition-behavior: allow-discrete` (17.4) and still hides `display` at the end; without `overlay`, a top-layer node can drop out early. Keep the JS wait (`animationend`, 400ms timer) for toast and dialog.
 5. **Hosts.** Electron and Tauri macOS run the same engine rules; only the engine version differs. Check each host's webview before enabling anchors.
@@ -60,5 +60,5 @@ fab 800, drawer 900, tree drag ghost 1000, CSS tooltip fallback 1000, menu and p
 
 ## Open questions for the owner
 
-- What is the lowest macOS version dkit must support? macOS 26 would make the fallback path unnecessary; macOS 14/15 keeps it.
+- What is the lowest WebKit (Safari) version dkit must support? Anchor-positioning WebKit only would make the fallback path unnecessary; older versions keep it.
 - Do the Electron and Tauri hosts need to match WKWebView behaviour, or only Wails?

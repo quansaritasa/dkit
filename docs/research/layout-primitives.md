@@ -51,11 +51,12 @@ Primitives compared:
 | `.k-popover`, `.k-menu`, `.k-float` | Imposter (JS placed) | Imposter via anchor positioning later. |
 | `.k-toasts` | Imposter + Stack | Imposter. |
 | `.k-empty` | Cover / Center | Center. |
-| `.k-avatar`, `.k-avatar-stack` | Frame-ish circle; overlap via negative margin | Frame. |
+| `.k-avatar`, `.k-avatar-group` | Frame-ish circle; overlap via negative margin | Frame. |
 | `.k-dropzone`, `.k-dropzone-thumb` | Center, Frame | Center, Frame. |
 | `.k-timeline`, `.k-bubble`, `.k-chat` | Stack / Cluster | Stack. |
-| `.k-shortcuts-row`, `.k-filter-row` | Grid rows | Grid. |
-| Templates (wails gallery, electron, tauri, vite-react) | `.k-screen > .k-shell > .k-sidebar + Stack`, `.k-row`, `.k-stack k-gap-0` | Already primitive-based. |
+| `.k-filter-row` | Grid row | Grid. |
+| `.k-shortcuts-row` | Flex row (`display: flex`, overlay.css:70) | Keep flex. |
+| Templates (wails gallery only) | `.k-screen > .k-shell > .k-sidebar + Stack`, `.k-row`, `.k-stack k-gap-0` | Already primitive-based. The electron, tauri and vite-react templates use no shell classes (bare page; see app-shell-layouts.md). |
 | JS widgets (`tree`, `vtable`, `chart`, `chatbox`, `tabbar`, `tiles`, `hud`, `window`) | Own CSS plus JS measuring | Frame / Reel / Imposter where CSS can do it. |
 
 ## Duplicated layout CSS
@@ -87,35 +88,34 @@ Margin used to space siblings, where `gap` on the parent would do:
 
 - `.k-field > .k-field-label { margin-bottom }` and `.k-field > .k-field-hint/-error { margin-top }` (controls.css:188-189). `.k-field` is a flex column; a `gap` replaces both.
 - `.k-field > .k-choice + .k-choice { margin-top }` (controls.css:189). Same fix.
-- `.k-divider { margin: var(--k-s-2) 0 }` and `.k-divider-vertical { margin: 0 var(--k-s-2) }` (layout.css:133).
+- `.k-divider { margin: var(--k-s-2) 0 }` and `.k-divider-vertical { margin: 0 var(--k-s-2) }` (layout.css:136).
 - `.k-sidenav-caption { margin-top }`, `.k-sidenav-sub { margin-block }` (layout.css:59-62). Sidenav is a flex column with `gap: var(--k-s-0)`.
-- `.k-menu-head`, `.k-menu-sep` margins (overlay.css:19-22), `.k-popover-foot` / `.k-dialog-foot` `margin-top` (overlay.css:69).
-- `.k-accordion > summary` / `.k-list` `margin-top` (lists.css:38).
-- `.k-tab` and `.k-step` / `.k-task` `margin-left/right` (nav.css:47, 67), `.k-req { margin-left }` (controls.css:191), `.k-card-title` icon `margin-left` (display.css:28).
-- `.k-card-head { margin-bottom }` (display.css:20).
+- `.k-menu-head`, `.k-menu-sep` margins (overlay.css:19-22), `.k-shortcuts-group { margin-top }` (overlay.css:69). `.k-dialog-foot` / `.k-popover-foot` have no margin.
+- `.k-accordion + .k-accordion { margin-top }` (lists.css:38).
+- `.k-step::after` margin (nav.css:47), `.k-breadcrumbs > li + li::before { margin-right }` (nav.css:67), `.k-req { margin-left }` (controls.css:191), `.k-chip-remove { margin-left }` (display.css:28).
 
 Physical (`left`/`right`) margins that break RTL; use `margin-inline-*`:
 
 - `margin-left: auto` in lists.css:41, 57; overlay.css:10, 15, 16, 18, 103; toolbar.css:14.
 - `margin-right: var(--k-s-3)` controls.css:168; nav.css:67.
-- `margin-left: -1px` in `.k-join`, `.k-input-group`, overlap in `.k-avatar-stack` (display.css:54).
+- `margin-left: -1px` in `.k-join`, `.k-input-group`, overlap in `.k-avatar-group` (display.css:54).
 
 Off-token values:
 
 - `.k-sidenav-sub` uses `calc(var(--k-s-3) + .59rem)` and `.59rem`. This is tied to the 1.18rem icon box; a `--k-icon-box` token would make it explicit.
-- `.k-dialog` and `.k-shortcuts` use `12dvh`. `.k-drawer-grip` uses `.25rem` instead of `--k-s-1`.
-- `margin: -1px` in base.css:37 (`.k-sr`). Intentional.
+- `.k-palette` (overlay.css:77) and `.k-folderpicker` (overlay.css:113) use `12dvh`. `.k-drawer-grip` uses `.25rem` instead of `--k-s-1`.
+- `margin: -1px` in base.css:37 (`.k-sr-only`). Intentional.
 - `.k-pad-lg { padding: var(--k-s-4) var(--k-s-4) }` repeats one value; same in `.k-card-body`.
 
 ## Where newer CSS replaces media queries or JS
 
 | Feature | Where | Replaces |
 |---|---|---|
-| Container queries (`container-type: inline-size`) | `.k-cols-*`, `.k-split`, `.k-form-h`, `.k-filter-row`, `.k-dialog` | Viewport `@media (max-width: 56.25em)` and `40em`. Components inside a narrow split or drawer collapse by their own width, not the window. |
+| Container queries (`container-type: inline-size`) | A wrapper or parent of `.k-cols-*`, `.k-split`, `.k-form-h` (e.g. `.k-shell` or a new wrapper); the query styles the descendants | Viewport `@media (max-width: 56.25em)` and `40em`. A size container cannot restyle itself (layout.css:151-153, form.css:10-13 set the columns on the element itself), so the container must be a parent. Components inside a narrow split or drawer then collapse by their own width, not the window. See app-shell-layouts.md. |
 | Container query units (`cqi`) | `.k-sidebar`, `.k-stat-value` | Fixed rem widths and size steps. |
 | `clamp()` | `.k-screen` padding, `.k-card-body`, `--k-fs-*` headings, `.k-dialog` width, `.k-drawer-panel` width (`min(w, 90vw)` becomes `clamp`) | The `.k-screen` mobile padding override. |
 | `:has()` | Already used for `.k-table-wrap:has(.k-table-sticky)`, rating, field error. Extend to `.k-card:has(.k-card-head)` for body radius, `.k-sidebar:has([data-collapsed])` | JS toggles on the table wrapper, state classes. |
-| Subgrid | `.k-form-h` rows (label and control align across fields), `.k-vtable-head` and `.k-vtable-row` (`--k-vtable-cols` repeated in each row), `.k-shortcuts-row` | The shared `--k-vtable-cols` variable and per-row `grid-template-columns`. |
+| Subgrid | `.k-form-h` rows (label and control align across fields), `.k-list-item` / `.k-set-line` rows (see grid-page-shells.md #9). Not `.k-vtable` (rows are absolute in a non-grid sizer, display.css:98-100; grid-page-shells.md #13) and not `.k-shortcuts-row` (flex) | Per-row `grid-template-columns`. |
 | `flex-basis` switcher trick | `.k-split` wrap and small `.k-cols-N` grids | `@media` collapse. |
 | Anchor positioning (`position-anchor`, `position-area`) | `.k-popover`, `.k-menu`, tooltip | `float.js`, `popover.js` `place()`, `tooltip.js` `getBoundingClientRect` and `innerWidth` clamps. |
 | `field-sizing`, `scrollbar-gutter`, scroll-driven `animation-timeline` | inputs, `.k-table-wrap` sticky | JS measuring in `segscroll.js` (edge fades from `scrollWidth - clientWidth`) could use scroll-driven animations or `mask` plus `animation-timeline: scroll()`. |
