@@ -78,7 +78,7 @@ flowchart TB
 | `web/qr/` | Go `…/dkit/web` (embedded); npm `@quansaritasa/dkit/qr/*` | — | Vendored qrcode-generator 2.0.4 (MIT, ~50 KB) used by `kit.remoteconnect`; fix upstream, never edit here |
 | `web/color/` | Go `…/dkit/web/color`; npm `@quansaritasa/dkit/color/*` | — | Optional color-picker pack (~73 KB) |
 | `web/spec/` | Go embed `…/dkit/web`; npm `@quansaritasa/dkit/spec/*` | — | One contract per control (parts, options, states, events, keys, tokens, examples); format in `control-spec.md` |
-| `web/inspector/` | Go `…/dkit/web/inspector`; npm `@quansaritasa/dkit/inspector/*` | — | Optional ui-inspector pack (~380 KB); `kit.js` binds Ctrl/Cmd + Shift + `,` or Ctrl/Cmd + `\` when its script is loaded |
+| `web/inspector/` | Go `…/dkit/web/inspector`; npm `@quansaritasa/dkit/inspector/*` | — | Optional ui-inspector pack (~390 KB); `kit.js` binds Ctrl/Cmd + Shift + `,` or Ctrl/Cmd + `\` when its script is loaded |
 | `go/kit/` | Go `github.com/quansaritasa/dkit/go/kit` | Go 1.24, stdlib | Router, events, asset overlay, browser dev server |
 | `go/filelist/` | Go `github.com/quansaritasa/dkit/go/filelist` | Go 1.24, stdlib | File browser arranging, no I/O: `Kind`/`TypeKey` of a name, 8 sort modes (`name`, `mtime`, `btime`, `size` × asc/desc, natural name order), the Types filter (`TypeOK`, `ToggleType`, `IsolateType`, `ToggleAll`) and `Arrange(entries, Opts{Group, Sort, Types}, nameMatch, contentHits)` grouping by folder, date, type or flat. Type keys match `kit.js` `FILE_GLYPHS` |
 | `go/kitwails/` | Go module `github.com/quansaritasa/dkit/go/kitwails` | Go 1.26, Wails v3.0.0 | `kitwails.Run(app, opts)`: window, tray, bound `Bridge`, events |
