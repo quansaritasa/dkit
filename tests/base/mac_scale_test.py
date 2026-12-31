@@ -1,4 +1,4 @@
-"""mac scale: html[data-os="mac"] keeps the 87.5% root and scales --k-unit (and so --k-s-1..6) by 1/.875.
+"""mac scale: html[data-os="mac"] keeps the 87.5% root and sets the spacing-only factor --k-sk (and so --k-s-1..6) to 1/.875.
 
 Run: cd tests && python3 -m unittest mac_scale_test   (reads CSS only; no browser needed)
 """
@@ -23,12 +23,11 @@ class MacScale(unittest.TestCase):
     def test_root_is_87_5_percent(self):
         self.assertIn("font-size: 87.5%", SPACING)
 
-    def test_spacing_unit_compensates_for_the_root_scale(self):
-        base = rem(TOKENS, "--k-unit")
-        mac = rem(SPACING, "--k-unit")
-        self.assertIsNotNone(mac, "--k-unit missing from the mac rule")
-        self.assertAlmostEqual(mac, base / 0.875, places=5, msg="--k-unit is not scaled")
-        self.assertAlmostEqual(mac * 0.875, base, places=5, msg="--k-unit pixel size differs")
+    def test_spacing_factor_compensates_for_the_root_scale(self):
+        m = re.search(r"--k-sk:\s*([\d.]+)", SPACING)
+        self.assertIsNotNone(m, "--k-sk missing from the mac rule")
+        self.assertAlmostEqual(float(m.group(1)) * 0.875, 1, places=5, msg="--k-sk does not offset the root")
+        self.assertNotIn("--k-unit", SPACING, "mac must not retype the grid unit")
 
 
 if __name__ == "__main__":

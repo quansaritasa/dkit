@@ -143,7 +143,7 @@
 
   /* Spacing scale (4px base, rem): padding, margin, gap. Odd values snap to the nearest step. */
   --k-s-0: .125rem; /* fixed hairline step; --k-s-1..6 derive from --k-unit and --k-density in the rule at the end of this file */
-  --k-density: 1; --k-unit: .25rem; /* density multiplier (dense skin: .8) and the 4px spacing grid */
+  --k-density: 1; --k-unit: .25rem; --k-sk: 1; /* density multiplier (dense skin: .8), the 4px spacing grid, and a spacing-only factor (mac: 1/.875 offsets its smaller root) */
 
   /* Type scale: --k-fs-lg is the body size (derived at the end of this file) */
   --k-fast: .12s; --k-med: .2s; --k-slow: .35s; --k-ease: cubic-bezier(.2, .8, .2, 1);
@@ -184,8 +184,8 @@
 /* Size scale derived from --k-density (1 = classic): space scales by it, type by a damped factor, control heights by it with a 24px floor on xs and sm (WCAG 2.5.8).
    Declared on [data-skin] too, so a skin on a nested element re-derives from its own density (var() resolves where it is declared). Public token names unchanged. */
 :root, [data-skin] {
-  --k-s-1: calc(var(--k-unit) * var(--k-density)); --k-s-2: calc(var(--k-unit) * 2 * var(--k-density)); --k-s-3: calc(var(--k-unit) * 3 * var(--k-density));
-  --k-s-4: calc(var(--k-unit) * 4 * var(--k-density)); --k-s-5: calc(var(--k-unit) * 6 * var(--k-density)); --k-s-6: calc(var(--k-unit) * 8 * var(--k-density));
+  --k-s-1: calc(var(--k-unit) * var(--k-density) * var(--k-sk)); --k-s-2: calc(var(--k-unit) * 2 * var(--k-density) * var(--k-sk)); --k-s-3: calc(var(--k-unit) * 3 * var(--k-density) * var(--k-sk));
+  --k-s-4: calc(var(--k-unit) * 4 * var(--k-density) * var(--k-sk)); --k-s-5: calc(var(--k-unit) * 6 * var(--k-density) * var(--k-sk)); --k-s-6: calc(var(--k-unit) * 8 * var(--k-density) * var(--k-sk));
   --k-fk: calc(.6 + .4 * var(--k-density)); /* type factor */
   --k-fs-xs: calc(.6875rem * var(--k-fk)); --k-fs-sm: calc(.75rem * var(--k-fk)); --k-fs-md: calc(.8125rem * var(--k-fk)); --k-fs-lg: calc(.9375rem * var(--k-fk));
   --k-fs-xl: calc(1.125rem * var(--k-fk)); --k-fs-2xl: calc(1.375rem * var(--k-fk)); --k-fs-3xl: calc(1.75rem * var(--k-fk));
