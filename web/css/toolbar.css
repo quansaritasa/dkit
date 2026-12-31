@@ -11,5 +11,5 @@
 .k-toolbar > * { flex: none }
 .k-toolbar > .k-toolbar-grow { flex: 1 1 auto; min-width: 0 }
 .k-toolbar-sep { flex: none; width: 1px; align-self: stretch; margin: var(--k-s-1) var(--k-s-1); background: var(--k-line, var(--k-border)) }
-.k-toolbar > .k-toolbar-end { margin-left: auto }
+.k-toolbar > .k-toolbar-end { margin-inline-start: auto }
 .k-toolbar > [hidden] { display: none }

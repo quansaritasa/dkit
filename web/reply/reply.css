@@ -18,7 +18,7 @@
 .k-reply > .k-table-wrap { background: var(--k-chat-bg, var(--k-surface)) }
 .k-reply-choice { display: flex; flex-direction: column; gap: var(--k-s-2) }
 .k-reply-options { flex-wrap: wrap }
-.k-reply-option { gap: var(--k-s-2); padding-left: max(4px, var(--k-s-1)) }
+.k-reply-option { gap: var(--k-s-2); padding-inline-start: max(4px, var(--k-s-1)) }
 .k-reply-option.k-chip { height: auto; padding-block: var(--k-s-0) }
 /* filled key: the option's chart colour, lightness capped so the white letter keeps AA contrast on orange and yellow too */
 .k-reply-key { flex: none; min-width: 1.25rem; height: 1.25rem; color: #fff; background: oklch(from var(--c) min(l, .54) c h); border-color: rgb(0 0 0 / .2) }
@@ -32,7 +32,7 @@
 .k-reply-chart { position: relative; display: flex; flex-direction: column; gap: var(--k-s-2); max-width: 100% } /* the host sets the width; the plot scales to it */
 .k-reply-chart-legend { flex-wrap: wrap }
 .k-reply-chart-key { display: inline-flex; align-items: center; gap: var(--k-s-1); font-size: var(--k-fs-sm); color: var(--k-muted) }
-.k-reply-chart-swatch { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: var(--k-s-1) }
+.k-reply-chart-swatch { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-inline-end: var(--k-s-1) }
 .k-reply-chart-plot { width: 100%; height: auto; overflow: visible }
 .k-reply-chart-plot text { fill: var(--k-chart-axis); font-size: 11px; font-variant-numeric: tabular-nums }
 .k-reply-chart-plot .k-reply-chart-axis { fill: var(--k-muted); font-size: 15px } /* viewBox units: the 760-wide plot is drawn ~550px, so 15 reads as ~11px */

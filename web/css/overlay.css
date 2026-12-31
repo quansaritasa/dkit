@@ -7,15 +7,15 @@
 .k-menu-item:hover, .k-menu-item[data-active] { background: var(--k-soft); color: var(--k-ink) }
 .k-menu-item:hover > .k-icon, .k-menu-item[data-active] > .k-icon { color: var(--k-ink) }
 .k-menu [role="listbox"] { outline: 0 }
-.k-menu-item[aria-checked="true"]::after, .k-menu .k-menu-item[aria-selected="true"]::after { content: "✓"; margin-left: auto; color: var(--k-accent-text); font-weight: 700 }
+.k-menu-item[aria-checked="true"]::after, .k-menu .k-menu-item[aria-selected="true"]::after { content: "✓"; margin-inline-start: auto; color: var(--k-accent-text); font-weight: 700 }
 .k-menu-item[aria-disabled="true"] { opacity: .45; cursor: not-allowed }
 .k-menu-item-feature { background: var(--k-accent-soft); color: var(--k-ink) } .k-menu-item-feature:hover, .k-menu-item-feature[data-active] { background: var(--k-accent-soft); box-shadow: inset 0 0 0 1px var(--k-accent-ring) }
 .k-menu-item-danger, .k-menu-item-danger > .k-icon { color: var(--k-danger-text) } .k-menu-item-danger:hover, .k-menu-item-danger[data-active] { background: var(--k-danger-soft); color: var(--k-danger-text) }
 .k-menu-item-danger:hover > .k-icon, .k-menu-item-danger[data-active] > .k-icon { color: var(--k-danger-text) }
-.k-menu-hint { margin-left: auto; padding-left: var(--k-s-4); color: var(--k-faint); font-size: var(--k-fs-md); letter-spacing: .06em; white-space: nowrap }
-.k-menu-badge { margin-left: auto; padding: var(--k-s-0) var(--k-s-3); border-radius: var(--k-r-pill); background: var(--k-accent-soft); color: var(--k-accent-text); font-size: var(--k-fs-md); white-space: nowrap }
-.k-menu-badge + .k-menu-hint { margin-left: 0 }
-.k-menu-more { flex: none; margin-left: auto; font-size: 1rem; color: var(--k-faint) } .k-menu-badge + .k-menu-more { margin-left: 0 }
+.k-menu-hint { margin-inline-start: auto; padding-inline-start: var(--k-s-4); color: var(--k-faint); font-size: var(--k-fs-md); letter-spacing: .06em; white-space: nowrap }
+.k-menu-badge { margin-inline-start: auto; padding: var(--k-s-0) var(--k-s-3); border-radius: var(--k-r-pill); background: var(--k-accent-soft); color: var(--k-accent-text); font-size: var(--k-fs-md); white-space: nowrap }
+.k-menu-badge + .k-menu-hint { margin-inline-start: 0 }
+.k-menu-more { flex: none; margin-inline-start: auto; font-size: 1rem; color: var(--k-faint) } .k-menu-badge + .k-menu-more { margin-inline-start: 0 }
 .k-menu-head { display: flex; align-items: center; box-sizing: border-box; min-height: var(--k-head-h); margin: calc(-1 * var(--k-s-2)) 0 var(--k-s-2); padding: var(--k-s-3) var(--k-s-4); border-bottom: var(--k-head-line, var(--k-bw) solid var(--k-border)); background: var(--k-head-bg, transparent); font-size: var(--k-fs-sm); font-weight: 600; color: var(--k-head-ink, var(--k-ink)); overflow-wrap: anywhere }
 .k-menu-sep { height: 1px; margin: var(--k-s-2) 0; background: var(--k-line) }
 .k-menu-title { padding: var(--k-s-2) var(--k-s-4) var(--k-s-1); font-size: var(--k-fs-xs); font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--k-menu-title-ink, var(--k-head-ink, var(--k-accent-text))) }
@@ -100,7 +100,7 @@
 /* ---------- Alert: k-alert [k-alert-<intent>] (default danger, as an error banner) ---------- */
 .k-alert {
   display: flex; align-items: center; gap: var(--k-s-2); color: var(--k-c-text); background: var(--k-c-soft); border: 1px solid var(--k-c-line); border-radius: var(--k-r); box-shadow: var(--k-shadow-xs); padding: var(--k-s-2) var(--k-s-3); font-size: var(--k-fs-md); overflow-wrap: anywhere; animation: k-in var(--k-med) var(--k-ease) }
-.k-alert > button { margin-left: auto; background: none; border: 0; color: inherit; font-size: var(--k-fs-xl); line-height: 1; cursor: pointer }
+.k-alert > button { margin-inline-start: auto; background: none; border: 0; color: inherit; font-size: var(--k-fs-xl); line-height: 1; cursor: pointer }
 
 /* ---------- Remote connect (kit.remoteconnect): k-remote on the <dialog>. The QR stays black on white in every theme, or phones cannot scan it ---------- */
 .k-remote { --k-dialog-w: var(--k-remote-w, 24rem) } .k-remote .k-dialog-foot { justify-content: space-between }

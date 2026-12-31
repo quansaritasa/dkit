@@ -25,7 +25,7 @@
 .k-badge-outline { background: transparent; color: var(--k-c-text); box-shadow: inset 0 0 0 1px var(--k-c-line) }
 .k-badge-sm { height: 1rem; min-width: 1rem; padding: 0 max(4px, var(--k-s-1)); font-size: var(--k-fs-xs) } .k-badge-lg { height: 1.5rem; padding: 0 var(--k-s-3); font-size: var(--k-fs-sm) }
 .k-chip { display: inline-flex; align-items: center; gap: var(--k-s-1); font-size: var(--k-fs-xs); font-weight: 550; border-radius: var(--k-r-sm); padding: var(--k-s-0) var(--k-s-2); background: var(--k-neutral-soft); box-shadow: inset 0 0 0 1px var(--k-line); color: var(--k-ink); white-space: nowrap }
-.k-chip-remove { border: 0; background: none; padding: 0; margin-left: var(--k-s-0); color: var(--k-muted); cursor: pointer; opacity: .7; line-height: 1 }
+.k-chip-remove { border: 0; background: none; padding: 0; margin-inline-start: var(--k-s-0); color: var(--k-muted); cursor: pointer; opacity: .7; line-height: 1 }
 .k-chip-remove:hover { opacity: 1; color: var(--k-ink) }
 /* Meter: usage chip. Header cell left (5h), value right (6% · resets 2h). --k-pct (0-100%) draws a bar along the bottom edge. */
 .k-meter { --k-pct: 0%; position: relative; display: inline-flex; align-items: stretch; overflow: hidden; border-radius: var(--k-r); background: var(--k-surface); border: var(--k-bw) solid var(--k-border); box-shadow: var(--k-shadow-xs); font-size: var(--k-fs-sm); white-space: nowrap; font-variant-numeric: tabular-nums }
@@ -51,8 +51,8 @@ button.k-meter:hover, a.k-meter:hover { border-color: var(--k-line-strong); box-
 .k-avatar[data-presence]::after { content: ""; position: absolute; right: 0; bottom: 0; width: 28%; height: 28%; border-radius: 50%; border: 2px solid var(--k-surface); background: var(--k-faint) }
 .k-avatar[data-presence="online"]::after { background: var(--k-success) } .k-avatar[data-presence="busy"]::after { background: var(--k-danger) } .k-avatar[data-presence="away"]::after { background: var(--k-warn) }
 .k-avatar-group { display: inline-flex }
-.k-avatar-group > .k-avatar { margin-left: calc(var(--k-avatar, 2.25rem) * -.3); box-shadow: 0 0 0 2px var(--k-surface) }
-.k-avatar-group > .k-avatar:first-child { margin-left: 0 }
+.k-avatar-group > .k-avatar { margin-inline-start: calc(var(--k-avatar, 2.25rem) * -.3); box-shadow: 0 0 0 2px var(--k-surface) }
+.k-avatar-group > .k-avatar:first-child { margin-inline-start: 0 }
 
 /* ---------- Table: k-table [k-table-striped] [k-table-hover] [k-table-compact] [k-table-sticky] (bounds its k-table-wrap to --k-table-h, default 70dvh, so the header has a scroller to stick to); th[aria-sort] for sortable. Header bg: --k-thead-bg (default accent 10% on surface), set on :root, a theme, or any ancestor ---------- */
 /* colours: --k-tbl-th-text -th-bg -row-bg -alt-bg (striped) -text -hover-text -hover-bg -sel-text -sel-bg, set on the table (skins and kit.custom do) */

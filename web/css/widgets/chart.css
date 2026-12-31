@@ -26,7 +26,7 @@
 .k-chart-tip[data-show] { opacity: 1 }
 .k-chart-tip-title { color: var(--k-muted); margin-bottom: var(--k-s-1); font-size: var(--k-fs-xs) }
 .k-chart-tip-row { display: flex; align-items: center; gap: var(--k-s-2) }
-.k-chart-tip-row b { color: var(--k-ink); font-variant-numeric: tabular-nums; margin-left: auto; padding-left: var(--k-s-3) }
+.k-chart-tip-row b { color: var(--k-ink); font-variant-numeric: tabular-nums; margin-inline-start: auto; padding-inline-start: var(--k-s-3) }
 .k-chart-table { margin-top: var(--k-s-2); font-size: var(--k-fs-sm) }
 .k-chart-table > summary { cursor: pointer; color: var(--k-muted); width: fit-content }
 .k-chart[data-static] :is(.k-chart-line, .k-chart-bar, .k-chart-hbar, .k-chart-slice, .k-chart-dot) { animation: none !important }

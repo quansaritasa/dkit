@@ -142,8 +142,8 @@
 
 /* Join: glue buttons/inputs into one group */
 .k-join { display: inline-flex; align-items: stretch }
-.k-join > * { border-radius: 0; margin-left: -1px }
-.k-join > *:first-child { border-radius: var(--k-r) 0 0 var(--k-r); margin-left: 0 }
+.k-join > * { border-radius: 0; margin-inline-start: -1px }
+.k-join > *:first-child { border-radius: var(--k-r) 0 0 var(--k-r); margin-inline-start: 0 }
 .k-join > *:last-child { border-radius: 0 var(--k-r) var(--k-r) 0 }
 .k-join > *:only-child { border-radius: var(--k-r) }
 .k-join > *:focus-visible, .k-join > *:hover { z-index: 1 }

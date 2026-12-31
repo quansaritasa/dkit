@@ -56,8 +56,8 @@ button, input, select, textarea { font: inherit; color: inherit }
 /* macOS controls are narrower: side padding of text buttons, segmented items and menu rows is fixed at .5rem (7px at the 14px mac root). Icon-only shapes and heights are untouched. */
 /* Physical left/right, not padding-inline: Safari/WKWebView (26.x) drops a var() in a logical longhand when an app rule reverts `padding` with revert-layer (dkit-app.css), leaving 0. */
 html[data-os="mac"] { --k-pad-x: .5rem }
-html[data-os="mac"] .k-btn:not(.k-btn-link, .k-btn-square, .k-btn-circle, .k-fab) { padding-left: var(--k-pad-x); padding-right: var(--k-pad-x) }
-html[data-os="mac"] :is(.k-seg-item, .k-menu-item) { padding-left: var(--k-pad-x); padding-right: var(--k-pad-x) }
+html[data-os="mac"] .k-btn:not(.k-btn-link, .k-btn-square, .k-btn-circle, .k-fab) { padding-inline-start: var(--k-pad-x); padding-inline-end: var(--k-pad-x) }
+html[data-os="mac"] :is(.k-seg-item, .k-menu-item) { padding-inline-start: var(--k-pad-x); padding-inline-end: var(--k-pad-x) }
 /* Touch screens: iOS Safari zooms the page in on focus of any text field under 16px and never zooms back; kit
    inputs are --k-fs-md (~14px). A real 16px (not rem: the mac root scale must not pull it under) is the floor
    iOS checks. !important because size modifiers such as .k-input-sm set font-size with a class. */
