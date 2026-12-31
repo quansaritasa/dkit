@@ -9,9 +9,11 @@
     {"part": "k-list-item", "role": "listitem", "in": "k-list", "many": true}
   ],
   "variants": {
-    "k-list-hover": "rows react to the pointer"
+    "k-list-hover": "rows react to the pointer",
+    "k-list-cols": "rows share three columns (lead, main, meta) through subgrid; main truncates, meta right-aligns"
   },
   "examples": [
-    {"title": "Basic", "html": "<ul class=\"k-list k-list-hover\"><li class=\"k-list-item\">API</li><li class=\"k-list-item\">Worker</li></ul>"}
+    {"title": "Basic", "html": "<ul class=\"k-list k-list-hover\"><li class=\"k-list-item\">API</li><li class=\"k-list-item\">Worker</li></ul>"},
+    {"title": "Shared columns", "html": "<ul class=\"k-list k-list-cols\"><li class=\"k-list-item\"><span>A</span><span>API gateway</span><span>12 ms</span></li><li class=\"k-list-item\"><span>B</span><span>Background worker</span><span>140 ms</span></li></ul>"}
   ]
 }

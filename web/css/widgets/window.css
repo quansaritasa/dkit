@@ -54,6 +54,11 @@
 .k-set-row:not(:has(> .k-set-desc)) > .k-set-control { grid-row: 1 } /* no hint: the control centres on the title alone */
 .k-set-row.k-field { row-gap: var(--k-s-0) }
 .k-set-row + .k-set-row { border-top: var(--k-bw) solid var(--k-border) }
+/* Aligned controls: a group or card of rows owns the two columns and each row is a subgrid of them (same pattern as .k-form-h),
+   so every control starts on one vertical line. Rows outside such a parent keep their own columns. */
+:is(.k-group.k-set-group, .k-set-card):has(> .k-set-row) { display: grid; grid-template-columns: minmax(0, 1fr) max-content; column-gap: var(--k-s-4) }
+:is(.k-group.k-set-group, .k-set-card):has(> .k-set-row) > * { grid-column: 1 / -1 }
+:is(.k-group.k-set-group, .k-set-card) > .k-set-row { grid-template-columns: subgrid; column-gap: inherit }
 .k-set-text { display: flex; flex-direction: column; gap: var(--k-s-0) }
 .k-set-title { font-weight: 600; color: var(--k-ink) }
 .k-set-desc { font-size: var(--k-fs-md); color: var(--k-muted) }
@@ -78,6 +83,7 @@
 @media (max-width: 37.5rem) {
   .k-win { min-width: 0 }
   .k-win-pane { padding: var(--k-s-4) var(--k-s-3) }
+  :is(.k-group.k-set-group, .k-set-card):has(> .k-set-row) { grid-template-columns: minmax(0, 1fr) }
   .k-set-row { grid-template-columns: minmax(0, 1fr); align-items: stretch }
   .k-set-row > .k-set-control { grid-column: 1; grid-row: auto; margin-top: var(--k-s-2) }
   .k-set-control { flex: initial; min-width: 0; max-width: 100% }
@@ -88,6 +94,7 @@
   .k-win-pane :is(.k-set-title, .k-set-desc, p, code) { overflow-wrap: anywhere }
 }
 @container (max-width: 37.5rem) {
+  :is(.k-group.k-set-group, .k-set-card):has(> .k-set-row) { grid-template-columns: minmax(0, 1fr) }
   .k-set-row { grid-template-columns: minmax(0, 1fr); align-items: stretch }
   .k-set-row > .k-set-control { grid-column: 1; grid-row: auto; margin-top: var(--k-s-2) }
   .k-set-control { flex: initial; min-width: 0; max-width: 100% }
