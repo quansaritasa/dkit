@@ -307,7 +307,7 @@ Copy the `[data-theme="dark"]` block in `css/tokens.css` and rename it, change t
 |---|---|
 | `css/tokens.css` | themes (light, dark), shared sizes/radii/speeds, effect tokens, chart palette |
 | `css/base.css` | reset, focus ring, typography (`k-h1..3 k-label k-link k-mono k-muted k-small k-truncate k-clamp-2 k-sr-only`), icons |
-| `css/layout.css` | `k-screen k-stack k-row k-wrap k-gap-0..6 k-grow k-fill k-scroll k-grid k-cols-2..4/auto k-split k-pad*`, navbar, side nav, drawer, divider, indicator, join |
+| `css/layout.css` | `k-screen k-stack k-row k-wrap k-gap-0..6 k-grow k-fill k-scroll k-grid k-cols-2..4/auto (4 and 3 step to 2 columns under 56.25em, all to 1 under 36em) k-split k-pad*`, navbar, side nav, drawer, divider, indicator, join |
 | `css/fx.css` | effect classes, skeleton (`k-skeleton`, tokens `--k-skel-w/-h/-r/-bg/-hi`), ripple, keyframes, reduced motion |
 | `css/widgets/empty.css` | `kit.emptyState`: `k-empty-state`, `-symbol`, `-title`, `-detail`, `-action` |
 | `css/widgets/skeleton.css` | `kit.skeleton` lines variant: `k-skeleton-lines`, `--k-skel-lh`, `--k-skel-gap` |

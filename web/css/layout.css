@@ -154,8 +154,11 @@
 
 @media (max-width: 56.25em) {
   .k-screen { height: auto; padding: var(--k-s-3) }
-  .k-split, .k-split[data-side], .k-cols-2, .k-cols-3, .k-cols-4 { grid-template-columns: 1fr }
+  .k-split, .k-split[data-side] { grid-template-columns: 1fr }
+  .k-cols-3, .k-cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)) }
   .k-split > .k-split-grip { display: none }
   .k-split[data-collapsed]:not([data-rail]):not([data-side="end"]) > :nth-child(1 of :not(.k-split-grip)),
   .k-split[data-collapsed]:not([data-rail])[data-side="end"] > :nth-last-child(1 of :not(.k-split-grip)) { display: none }
 }
+/* Columns step 4 -> 2 (above) -> 1 (here) */
+@media (max-width: 36em) { .k-cols-2, .k-cols-3, .k-cols-4 { grid-template-columns: 1fr } }
