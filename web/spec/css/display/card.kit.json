@@ -14,7 +14,8 @@
   ],
   "variants": {
     "k-card-flat": "no shadow",
-    "k-card-hover": "the whole card reacts to the pointer"
+    "k-card-hover": "the whole card reacts to the pointer",
+    "k-card-align": "on the grid parent (k-grid k-cols-N): each card spans three rows through subgrid, so heads, bodies and foots line up across cards; every card needs head, body and foot. Also aligns k-stat children"
   },
   "tokens": {
     "--k-card-head-bg": {"doc": "head band background; default --k-thead-bg, the table header tint"},
@@ -24,6 +25,7 @@
     "--k-thead-bg": {"doc": "shared header tint, used when --k-card-head-bg is unset"}
   },
   "examples": [
-    {"title": "Full", "html": "<section class=\"k-card\"><header class=\"k-card-head\"><h3 class=\"k-card-title\">Usage</h3></header><div class=\"k-card-body\">42 runs</div><footer class=\"k-card-foot\"><button type=\"button\" class=\"k-btn\">Close</button></footer></section>"}
+    {"title": "Full", "html": "<section class=\"k-card\"><header class=\"k-card-head\"><h3 class=\"k-card-title\">Usage</h3></header><div class=\"k-card-body\">42 runs</div><footer class=\"k-card-foot\"><button type=\"button\" class=\"k-btn\">Close</button></footer></section>"},
+    {"title": "Aligned across a grid", "html": "<div class=\"k-grid k-cols-2 k-card-align\"><section class=\"k-card\"><header class=\"k-card-head\">A</header><div class=\"k-card-body\">Short</div><footer class=\"k-card-foot\">Foot</footer></section><section class=\"k-card\"><header class=\"k-card-head\">B</header><div class=\"k-card-body\">Much longer body text that wraps onto several lines</div><footer class=\"k-card-foot\">Foot</footer></section></div>"}
   ]
 }
