@@ -159,7 +159,7 @@
 :is(.k-card-foot, .k-dialog-foot, .k-popover-foot, .k-drawer-foot) { display: flex; justify-content: flex-end; gap: var(--k-s-2) }
 
 /* Size classes (one set everywhere): compact < 37.5rem, medium < 52.5rem, expanded < 75rem, large above. A container query cannot use var(),
-   so the --k-bp-* tokens document the numbers and the rules repeat them. Containers: .k-shell, .k-split-box, .k-win-set-main (a container cannot
+   so the --k-bp-* tokens document the numbers and the rules repeat them. Containers: .k-shell, .k-split-box, .k-win-set (a container cannot
    query itself: put it on the parent). The @media copies are the fallback for one release: no container ancestor, or an old engine. */
 .k-shell, .k-split-box { container-type: inline-size }
 @media (max-width: 52.5rem) {
