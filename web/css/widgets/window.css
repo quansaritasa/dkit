@@ -52,8 +52,7 @@
 .k-set-row > :not(.k-set-control) { grid-column: 1 }
 .k-set-row > .k-set-control { grid-column: 2; grid-row: 1 / span 2 }
 .k-set-row:not(:has(> .k-set-desc)) > .k-set-control { grid-row: 1 } /* no hint: the control centres on the title alone */
-.k-set-row.k-field > .k-field-label { margin-bottom: 0 }
-.k-set-row.k-field > .k-field-hint { margin-top: var(--k-s-0) }
+.k-set-row.k-field { row-gap: var(--k-s-0) }
 .k-set-row + .k-set-row { border-top: var(--k-bw) solid var(--k-border) }
 .k-set-text { display: flex; flex-direction: column; gap: var(--k-s-0) }
 .k-set-title { font-weight: 600; color: var(--k-ink) }
@@ -73,7 +72,7 @@
 .k-win-set-dense .k-win-pane .k-set-group + .k-set-group, .k-win-set-dense .k-win-pane .k-set-card + .k-set-card { margin-top: var(--k-s-5) }
 .k-win-set-dense .k-win-pane :is(.k-set-row, .k-set-line, .k-set-card > :not(.k-set-row, .k-set-line)) { padding: var(--k-s-2) 0 }
 .k-win-set-dense .k-win-pane .k-group.k-set-group > :not(legend, .k-set-row, .k-set-line) { padding-block: var(--k-s-2) }
-.k-win-set-dense .k-set-row.k-field > .k-field-hint { margin-top: 0 }
+.k-win-set-dense .k-set-row.k-field { row-gap: 0 }
 .k-win-set-dense .k-win-pane .k-set-title { font-weight: 500 }
 /* Phone: one column — each row stacks its control under the text, fields fill the width, and long text wraps instead of being cut off */
 @media (max-width: 40em) {

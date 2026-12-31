@@ -86,8 +86,7 @@ Primitives compared:
 
 Margin used to space siblings, where `gap` on the parent would do:
 
-- `.k-field > .k-field-label { margin-bottom }` and `.k-field > .k-field-hint/-error { margin-top }` (controls.css:188-189). `.k-field` is a flex column; a `gap` replaces both.
-- `.k-field > .k-choice + .k-choice { margin-top }` (controls.css:189). Same fix.
+- ~~`.k-field` label/hint/error and `.k-choice + .k-choice` margins~~: done; `.k-field` uses `gap` (hint/error in forms stay absolute with their own offset).
 - `.k-divider { margin: var(--k-s-2) 0 }` and `.k-divider-vertical { margin: 0 var(--k-s-2) }` (layout.css:136).
 - `.k-sidenav-caption { margin-top }`, `.k-sidenav-sub { margin-block }` (layout.css:59-62). Sidenav is a flex column with `gap: var(--k-s-0)`.
 - `.k-menu-head`, `.k-menu-sep` margins (overlay.css:19-22), `.k-shortcuts-group { margin-top }` (overlay.css:69). `.k-dialog-foot` / `.k-popover-foot` have no margin.
