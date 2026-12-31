@@ -4,6 +4,7 @@ All notable changes to `dkit` are documented in this file.
 
 ## [Unreleased]
 
+- grid page-shell audit: find every page and widget shell in web/ (web/css/layout. #167; fluid sizing and density audit: review web/css/tokens.css, base.css and the dens #166; app-shell audit: compare d
 - Research docs (`docs/research/`): layout primitives, app-shell layouts, overlays and top layer, fluid sizing and density, grid page shells, checked against `web/`. No code changed.
 - kit.tabbar: cleaner tabs. The close button shows only on the open tab and on hover or focus (its slot stays, so widths never jump). A dirty tab shows its dot in the close slot, turning into the x on hover; a dirty tab with no x gets `k-tabbar-dot`, so a long name cut with an ellipsis no longer hides the dot. Badges are an accent pill, a hairline parts pinned tabs from the rest, the plain rail tints the open tab, compact tabs centre the icon with the badge and dot on its corner, and an edge with hidden tabs fades out (`data-more-start`, `data-more-end`).
 - kit.filter: a group can carry an `icon` (kit icon name) shown before its row label, like kit.settings sections. Row labels (`k-filter-label`) use the header colour `--k-head-ink`. Settings nav and filter row icons use `--k-head-icon`, which defaults to the accent `--k-accent`.
