@@ -248,6 +248,40 @@ kit.markdown(cacheKey, text); kit.inspector(opts); kit.store.get/set/del; kit.fm
 
 Some behaviour needs no JS call at all. kit.js handles it by event delegation: toggle buttons (`.k-btn-toggle`), `.k-swap`, `.k-seg` (fires `change`), `.k-tabs` (click and arrow keys, shows the `aria-controls` panel, fires `change`), sortable tables (`th[aria-sort]`), range fill, file drag-over, and ripple.
 
+## Pick a layout
+
+Plain HTML and classes, no JS unless the row says so. Each row links to the CSS that holds the recipe and the research that explains it.
+
+| I want | Use | Recipe |
+|---|---|---|
+| Items stacked down, even gaps | `.k-stack`, gap `.k-gap-0`..`.k-gap-N` | [layout.css](../web/css/layout.css), [layout-primitives](research/layout-primitives.md) |
+| Items in a line, centred | `.k-row` | [layout.css](../web/css/layout.css), [layout-primitives](research/layout-primitives.md) |
+| A line that wraps (chips, tags, buttons) | `.k-row.k-wrap` | [layout-primitives](research/layout-primitives.md) (Cluster / Braid Inline) |
+| Equal columns or a card grid | `.k-grid` + `.k-cols-2/3/4`; `.k-cols-auto` fills by width, minimum `--k-col-min` (13.75rem) | [layout.css](../web/css/layout.css), [layout-primitives](research/layout-primitives.md) |
+| Main area plus a side panel | `.k-split` (`data-side="end"` for a supporting pane) | [layout.css](../web/css/layout.css), [app-shell-layouts](research/app-shell-layouts.md) |
+| List and detail that stack on a narrow screen | `.k-split[data-pane="list"]` or `"detail"` shows one pane; `data-side="end"` + `data-sheet="bottom"` makes the end pane a sheet | [split-pane.css](../web/css/split-pane.css), [app-shell-layouts](research/app-shell-layouts.md) |
+| Sidebar that becomes a drawer or rail | `.k-shell[data-nav="auto"]`, or pin it with `drawer`, `rail`, `full` | [shell-nav.css](../web/css/shell-nav.css), [app-shell-layouts](research/app-shell-layouts.md) |
+| Full-page head, main and foot, main scrolls | `.k-screen-grid` with `.k-area-head/-main/-foot` | [layout.css](../web/css/layout.css), [grid-page-shells](research/grid-page-shells.md) |
+| Page with a sidebar spanning head and main | `.k-shell-areas` with `.k-area-side/-head/-main` | [layout.css](../web/css/layout.css), [grid-page-shells](research/grid-page-shells.md) |
+| Labels and fields aligned across rows | `.k-form-h` (each `.k-field` is a subgrid) | [form.css](../web/css/form.css), [grid-page-shells](research/grid-page-shells.md) |
+| Icon, text and meta aligned across list rows | `.k-list-cols` (each item is a subgrid) | [lists.css](../web/css/lists.css), [grid-page-shells](research/grid-page-shells.md) |
+| Cards whose head, body and foot line up | `.k-card-align` (rows are a subgrid) | [display.css](../web/css/display.css), [grid-page-shells](research/grid-page-shells.md) |
+| A strip that scrolls sideways | `.k-reel`: proposed, not shipped. `.k-toolbar`, `.k-tabs` and `.k-seg` each carry the scroll rules today | [layout-primitives](research/layout-primitives.md) (Missing primitives) |
+| A fixed-ratio box that crops its image | `.k-frame`: proposed, not shipped. Use `aspect-ratio` + `object-fit: cover` for now | [layout-primitives](research/layout-primitives.md) (Missing primitives) |
+
+**Container query or media query.** Use a container query when the part sits in something that changes width (a split, drawer, dialog or shell): `.k-shell` and `.k-split-box` are size containers, so a part collapses by its own width, not the window's. Keep `@media` for page-level things (`.k-screen` padding) and as the fallback beside a container rule. A size container cannot restyle itself, so the query sits on a parent. Write thresholds in `rem`, because `em` inside a query follows the container's font size, and write the number out, because `var()` is invalid in a query ([app-shell-layouts](research/app-shell-layouts.md)).
+
+**Size classes** (width, 16px root):
+
+| Class | Width | Rule today |
+|---|---|---|
+| Compact | under 37.5rem | `.k-cols-2/3/4` become one column; form rows stack |
+| Medium | 37.5rem to 52.5rem | `.k-cols-3/4` become two columns; `.k-split` stacks |
+| Expanded | over 52.5rem | `.k-split` is two panes |
+| Large | 75rem and up | full sidebar; no layout rule changes |
+
+`.k-shell[data-nav="auto"]` picks drawer, rail or full from the shell's own width and writes `data-mode` and `data-size` on it ([shell-nav.css](../web/css/shell-nav.css)).
+
 ## Naming: how to pick a control and an effect
 
 | Part | Pattern | Examples |
