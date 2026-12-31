@@ -180,6 +180,33 @@ build and specify them in `skills/control-spec/SKILL.md`, and `speclib.py check`
 Generated output is committed, so using the kit still needs no build step. CI runs the generator and
 fails if any committed file changes.
 
+## Layout contracts
+
+Layout classes and attributes are not controls, so they have no `.kit.json`. They use the same contract shape in
+tables: **part** (class or attribute), **needs** (parent or siblings), **states** (modifiers and attributes), **doc**.
+Every `k-*` class and `data-*` attribute in a backticked first column below must exist in `web/css`:
+`tests/spec/layout_contract_test.py` fails when one is renamed or removed.
+
+| Part | Needs | Modifiers and attributes | Doc |
+|---|---|---|---|
+| `k-stack` | none | `k-gap-0` to `k-gap-6`, `k-grow`, `k-fill` | Column. `--k-gap` sets the gap, default `--k-s-2` |
+| `k-row` | none | `k-wrap`, `k-between`, `k-center`, `k-top`, `k-end`, `k-gap-*` | Row, items centred. `k-end` pushes itself and later siblings to the end |
+| `k-grid` | none | `k-cols-2`, `k-cols-3`, `k-cols-4`, `k-cols-auto`, `--k-col-min` | Grid. `k-cols-auto` fills as many columns as fit |
+| `k-split` | two panes | `data-side` (`end`), `data-collapsed`, `data-rail`, `data-pane` (`list`, `detail`), `data-sheet` (`bottom`), `--k-side`, `--k-split-main` | Side pane beside main. `data-pane` picks the shown pane when the split stacks under 52.5rem; with `data-side="end"` the end pane becomes a sheet |
+| `k-split-grip` | child of `k-split` | none | Drag handle, added by `kit.split` |
+| `k-shell` | `k-sidebar` and a page | `data-nav` (`auto`, `drawer`, `rail`, `full`), `data-mode`, `k-shell-page`, `k-shell-areas` | Sidebar beside a page. `kit.shell()` turns `data-nav` into `data-mode` from the shell's own width |
+| `k-screen` | none | `k-screen-grid` | Page frame, full height. See the `screen` spec |
+| `k-screen-grid` | on `k-screen` | children `k-area-head`, `k-area-main`, `k-area-foot` | Rows auto, 1fr, auto; main scrolls |
+| `k-shell-areas` | on `k-shell` | children `k-area-side`, `k-area-head`, `k-area-main` | One grid: the sidebar spans head and main |
+| `k-list-cols` | `k-list` | child `k-list-item` of lead, main, meta | Subgrid: rows share columns |
+| `k-form-h` | `k-field` children | none | Subgrid: labels share one column |
+| `k-card-align` | `k-card` or `k-stat` children | none | Subgrid: cards in a row share row heights |
+
+### Not built yet
+
+`k-reel` (horizontal scroll strip) and `k-frame` (fixed aspect box). Add them to the table
+when their CSS lands; the test then covers them.
+
 ## Layout language: plain HTML
 
 No new DSL. Layout stays in static HTML with `k-*` classes, so the owner can edit it directly. The
