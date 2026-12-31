@@ -110,19 +110,23 @@
 /* One grid instead of the wrapper column: sidebar spans both rows beside the head and main (.k-area-side|head|main). Sidebar track follows its width */
 .k-shell-areas { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); grid-template-areas: "side head" "side main"; gap: 0 }
 
-/* Drawer: off-canvas panel (kit.drawer() or toggle [open]) */
-.k-drawer { position: fixed; inset: 0; z-index: 900; pointer-events: none }
-.k-drawer::before { content: ""; position: absolute; inset: 0; background: var(--k-backdrop); -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); opacity: 0; transition: opacity var(--k-med) }
-.k-drawer-panel { position: absolute; top: 0; bottom: 0; left: 0; width: min(var(--k-drawer-w, 22.5rem), 90vw); background: var(--k-surface); border-right: var(--k-bw) solid var(--k-border); box-shadow: var(--k-shadow-pop); transform: translateX(-100%); transition: transform var(--k-med) var(--k-ease); display: flex; flex-direction: column; overflow: hidden }
+/* Drawer: a modal <dialog class="k-drawer"> (kit.drawer()). Top layer, inert page and focus trap come from showModal(); no z-index.
+   Enter by @starting-style from --k-drawer-from, exit by .k-drawer-out (drawer.js waits, then close()). ::backdrop is the dim. */
+.k-drawer { --k-drawer-from: translateX(-100%); position: fixed; inset: 0 auto 0 0; margin: 0; padding: 0; max-width: none; max-height: none; width: min(var(--k-drawer-w, 22.5rem), 90vw); height: auto; color: var(--k-text); background: var(--k-surface); border: 0; border-right: var(--k-bw) solid var(--k-border); box-shadow: var(--k-shadow-pop); overflow: hidden; flex-direction: column }
+.k-drawer[open] { display: flex; transform: none; transition: transform var(--k-med) var(--k-ease) }
+.k-drawer[open].k-drawer-out { transform: var(--k-drawer-from) }
+.k-drawer::backdrop { background: var(--k-backdrop); -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); opacity: 1; transition: opacity var(--k-med) }
+.k-drawer-out::backdrop { opacity: 0 }
+@starting-style { .k-drawer[open] { transform: var(--k-drawer-from) } .k-drawer[open]::backdrop { opacity: 0 } }
 .k-drawer-body { flex: 1; min-height: 0; overflow: auto; padding: var(--k-s-4) }
 .k-drawer-foot { flex: none; padding: var(--k-s-3) var(--k-s-4) }
-.k-drawer-left[data-max] .k-drawer-panel, .k-drawer-right[data-max] .k-drawer-panel { width: 100vw }
-.k-drawer-top[data-max] .k-drawer-panel, .k-drawer-bottom[data-max] .k-drawer-panel { height: 100dvh }
+.k-drawer-left[data-max], .k-drawer-right[data-max] { width: 100vw }
+.k-drawer-top[data-max], .k-drawer-bottom[data-max] { height: 100dvh }
 .k-drawer[data-max] .k-drawer-grip { display: none }
-.k-drawer-right .k-drawer-panel { left: auto; right: 0; border-right: 0; border-left: var(--k-bw) solid var(--k-border); transform: translateX(100%) }
-.k-drawer-top .k-drawer-panel, .k-drawer-bottom .k-drawer-panel { left: 0; right: 0; width: auto; height: min(var(--k-drawer-h, 22.5rem), 90dvh); border-left: 0; border-right: 0 }
-.k-drawer-top .k-drawer-panel { bottom: auto; border-bottom: var(--k-bw) solid var(--k-border); transform: translateY(-100%) }
-.k-drawer-bottom .k-drawer-panel { top: auto; bottom: 0; border-top: var(--k-bw) solid var(--k-border); transform: translateY(100%) }
+.k-drawer-right { --k-drawer-from: translateX(100%); inset: 0 0 0 auto; border-right: 0; border-left: var(--k-bw) solid var(--k-border) }
+.k-drawer-top, .k-drawer-bottom { inset-inline: 0; width: auto; height: min(var(--k-drawer-h, 22.5rem), 90dvh); border-left: 0; border-right: 0 }
+.k-drawer-top { --k-drawer-from: translateY(-100%); inset-block: 0 auto; border-bottom: var(--k-bw) solid var(--k-border) }
+.k-drawer-bottom { --k-drawer-from: translateY(100%); inset-block: auto 0; border-top: var(--k-bw) solid var(--k-border) }
 .k-drawer-grip { position: absolute; z-index: 1; touch-action: none; background: transparent }
 .k-drawer-grip:hover, .k-drawer-grip:focus-visible, .k-drawer-grip:active { background: var(--k-accent) }
 .k-drawer-left .k-drawer-grip, .k-drawer-right .k-drawer-grip { top: 0; bottom: 0; width: .25rem; cursor: col-resize }
@@ -131,9 +135,6 @@
 .k-drawer-top .k-drawer-grip, .k-drawer-bottom .k-drawer-grip { left: 0; right: 0; height: .25rem; cursor: row-resize }
 .k-drawer-top .k-drawer-grip { bottom: 0 }
 .k-drawer-bottom .k-drawer-grip { top: 0 }
-.k-drawer[open] { pointer-events: auto }
-.k-drawer[open]::before { opacity: 1 }
-.k-drawer[open] .k-drawer-panel { transform: none }
 
 /* Divider: <div class="k-divider">or</div> */
 .k-divider { display: flex; align-items: center; gap: var(--k-s-3); color: var(--k-faint); font-size: var(--k-fs-sm); margin: var(--k-s-2) 0 }

@@ -4,7 +4,7 @@
 [data-k-custom~="text"] { --k-text: var(--k-u-text); --k-ink: var(--k-u-text) }
 [data-k-custom~="bg"] { --k-bg: var(--k-u-bg); --k-bg-grad: var(--k-u-bg) }
 [data-k-custom~="panel"] { --k-surface: var(--k-u-panel); --k-raised: var(--k-u-panel) }
-[data-k-custom~="panel"] :is(.k-card, .k-dialog, .k-win, .k-drawer-panel) { background-color: var(--k-u-panel) } /* outline skins (geo) draw cards clear: the user asked for a fill */
+[data-k-custom~="panel"] :is(.k-card, .k-dialog, .k-win, .k-drawer) { background-color: var(--k-u-panel) } /* outline skins (geo) draw cards clear: the user asked for a fill */
 [data-k-custom~="head"] { --k-head-ink: var(--k-u-head) }
 [data-k-custom~="head"] :is(.k-h1, .k-h2, .k-h3, .k-card-title, .k-card-head) { color: var(--k-u-head) }
 [data-k-custom~="head"] :is(.k-table, .k-vtable) { --k-tbl-th-text: var(--k-u-head) }
@@ -55,7 +55,7 @@
 [data-k-custom~="depth"]:not([data-skin="geo"]) .k-reply-head { box-shadow: inset 0 0 0 1px var(--k-line), var(--k-shadow-sm) }
 [data-k-custom~="depth"][data-skin="soft"] .k-reply-head { box-shadow: var(--k-shadow-sm) }
 [data-k-custom~="depth"][data-skin="ink"] .k-reply-head { box-shadow: inset 0 0 0 var(--k-bw) var(--k-ink-pen), var(--k-shadow-sm) }
-[data-k-custom~="depth"]:not([data-skin="geo"]) :is(.k-menu, .k-popover, .k-dialog, .k-win, .k-toast, .k-drawer-panel, .k-chart-tip) { box-shadow: var(--k-shadow-pop) }
+[data-k-custom~="depth"]:not([data-skin="geo"]) :is(.k-menu, .k-popover, .k-dialog, .k-win, .k-toast, .k-drawer, .k-chart-tip) { box-shadow: var(--k-shadow-pop) }
 /* framed buttons at rest: the kit's own shadow list; hover, focus and press keep their skin rules */
 [data-k-custom~="depth"]:not([data-skin="geo"]) .k-btn:not(.k-btn-flat, .k-btn-link, .k-btn-soft, :disabled, [aria-disabled="true"], :hover, :focus-visible, :active) {
   box-shadow: var(--k-btn-shadow), 0 0 0 0 transparent, 0 0 0 var(--k-fx-ring-w) transparent;
@@ -65,7 +65,7 @@
 /* geo: chamfered (clip-path) pieces lose any outer shadow, so depth grows their inner glow (--k-u-gg) and adds the inset shadow */
 [data-k-custom~="depth"][data-skin="geo"] { --k-u-gg: calc(.5rem + var(--k-u-depth)) }
 [data-k-custom~="depth"][data-skin="geo"] :is(.k-list, .k-accordion, .k-tasks, .k-navbar:not(.k-navbar-flush), .k-sidebar:not(.k-sidebar-flush), .k-bubble, .k-table-wrap, .k-vtable, .k-menu, .k-popover, .k-dialog, .k-win, .k-toast,
-  .k-drawer-panel, .k-chart-tip, .k-card:has(.k-chart), .k-stat, .k-filter, .k-group, .k-file:not(:hover, .k-file-over), .k-dropzone-thumb, .k-item:not([aria-current="true"])) {
+  .k-drawer, .k-chart-tip, .k-card:has(.k-chart), .k-stat, .k-filter, .k-group, .k-file:not(:hover, .k-file-over), .k-dropzone-thumb, .k-item:not([aria-current="true"])) {
   box-shadow: inset 0 0 var(--k-u-gg) color-mix(in srgb, var(--k-geo-c) 30%, transparent), var(--k-shadow-inset) }
 [data-k-custom~="depth"][data-skin="geo"] :is(.k-log, .k-reply-head) { box-shadow: inset 0 0 0 1px var(--k-border), inset 0 0 var(--k-u-gg) color-mix(in srgb, var(--k-geo-c) 30%, transparent), var(--k-shadow-inset) }
 [data-k-custom~="depth"][data-skin="geo"] :is(.k-item[aria-current="true"], .k-btn:is([aria-pressed="true"], [aria-current="page"]):not(.k-btn-flat, .k-btn-link, :hover, :focus-visible),

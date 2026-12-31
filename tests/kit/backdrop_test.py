@@ -16,7 +16,7 @@ POPUPS = {
     "folderpicker": ("kit.folderpicker()", "dialog.k-folderpicker", "dialog.k-folderpicker"),
     "remoteconnect": ("kit.remoteconnect()", "dialog.k-remote", "dialog.k-remote"),
     "win": ("kit.win({ title: 'T', body: 'hello' })", ".k-win-layer", ".k-win"),
-    "drawer": ("kit.drawer({ title: 'T', body: 'hello' })", ".k-drawer", ".k-drawer-panel"),
+    "drawer": ("kit.drawer({ title: 'T', body: 'hello' })", ".k-drawer", ".k-drawer"),
 }
 
 

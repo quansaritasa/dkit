@@ -114,7 +114,7 @@ class Chatbox(KitPage):
         self.page.evaluate("(box.style.width = '100%', box.style.height = '400px', kit.drawer({ body: box, side: 'right', width: '36rem' }))")
         self.page.click("[aria-label='System prompt']")
         self.page.keyboard.press("Escape")
-        self.page.wait_for_selector("dialog", state="detached")
+        self.page.wait_for_selector("dialog.k-dialog", state="detached")
         self.page.wait_for_timeout(400)  # longer than the drawer's close animation
         self.assertEqual(self.page.locator(".k-drawer").count(), 1)
 
@@ -122,7 +122,7 @@ class Chatbox(KitPage):
     def test_fills_a_drawer_without_scrolling_its_title_away(self):
         self.page.evaluate("(box.style.cssText = '', kit.drawer({ title: 'Chat', body: box, side: 'right', width: '36rem' }))")
         self.page.wait_for_timeout(400)
-        over, head = self.page.evaluate("""() => { const p = document.querySelector('.k-drawer-panel');
+        over, head = self.page.evaluate("""() => { const p = document.querySelector('.k-drawer');
           return [p.scrollHeight - p.clientHeight, p.querySelector('.k-win-head').getBoundingClientRect().top]; }""")
         self.assertLessEqual(over, 1)
         self.assertGreaterEqual(head, 0)

@@ -4,6 +4,7 @@ All notable changes to `dkit` are documented in this file.
 
 ## [Unreleased]
 
+- Drawer on `<dialog>`: `kit.drawer()` is now a modal `<dialog class="k-drawer">` (top layer, native focus trap and Escape, `::backdrop` dim), so the hand-written Tab trap and `z-index: 900` are gone; the root and the panel are one element, and `.k-drawer-panel` is now `.k-drawer`
 - Split pane state: a stacked `.k-split[data-pane="list|detail"]` shows one pane, `kit.splitShow(root, name)` or a `[data-k-split-pane]` button switches it and moves focus; with `data-side="end"` the end pane becomes a right drawer (or `data-sheet="bottom"` sheet) below the threshold
 - Responsive nav: `.k-shell[data-nav="auto"]` makes its sidebar a drawer on a compact shell, an icon rail on medium and full from expanded up, by the shell's own width; `drawer`, `rail` and `full` pin one form. `[data-k-sidebar-toggle]` opens the drawer, `kit.shell(root).size` and `.nav(mode)` read and set it, and `.k-tabbar-v` is documented as a document rail, not nav. The gallery app uses `data-nav="auto"`.
 - Mac density: the mac skin's spacing compensation is now a spacing-only factor `--k-sk` (1/.875) that `--k-s-1..6` multiply with `--k-density`, in place of a retyped `--k-unit`; mac spacing is unchanged and still composes with the dense skin.

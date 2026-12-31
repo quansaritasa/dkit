@@ -15,7 +15,7 @@ OPENERS = {
     "drawer": "kit.drawer({ title: 'T', body: 'x', side: 'right' })",
     "shortcuts": "kit.shortcuts.help()",
 }
-BOX = ".k-win, dialog.k-dialog[open], .k-drawer-panel"
+BOX = ".k-win, dialog.k-dialog[open], .k-drawer"
 MEASURE = """(sel) => {
   const box = document.querySelector(sel), head = box.querySelector(':scope > .k-win-head');
   if (!head) return null;
@@ -47,7 +47,7 @@ class WinHead(KitPage):
         self.page.wait_for_timeout(350)
         self.page.click(".k-drawer .k-win-head [aria-label=Maximize]")
         self.page.wait_for_timeout(350)
-        w = self.page.evaluate("document.querySelector('.k-drawer-panel').getBoundingClientRect().width")
+        w = self.page.evaluate("document.querySelector('.k-drawer').getBoundingClientRect().width")
         self.assertAlmostEqual(w, self.page.evaluate("innerWidth"), delta=1)
         self.page.click(".k-drawer .k-win-head [aria-label=Restore]")
         self.page.click(".k-drawer .k-win-head [aria-label=Close]")

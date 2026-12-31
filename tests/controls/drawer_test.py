@@ -10,7 +10,7 @@ MOUNT = """async () => {
   window.kit = await import('/kit/kit.js');
   window.sizes = [];
   window.open = (o) => { window.d = kit.drawer({ title: 'T', body: 'x', ...o }); return new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))); };
-  window.box = () => { const r = d.el.querySelector('.k-drawer-panel').getBoundingClientRect(); return { l: r.left, r: r.right, t: r.top, b: r.bottom, w: r.width, h: r.height }; };
+  window.box = () => { const r = d.el.getBoundingClientRect(); return { l: r.left, r: r.right, t: r.top, b: r.bottom, w: r.width, h: r.height }; };
 }"""
 
 

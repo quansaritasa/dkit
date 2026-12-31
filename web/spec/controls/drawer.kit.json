@@ -4,7 +4,7 @@
   "api": "kit.drawer",
   "level": "core",
   "source": "builder",
-  "about": "Side panel over a dimmed page; traps focus while open. Nothing is focused on open unless focusInput is set.",
+  "about": "Side panel over a dimmed page; is a modal <dialog> (top layer, page inert, native focus trap and Escape). Nothing is focused on open unless focusInput is set.",
   "functions": [
     {"name": "drawer", "ts": "export function drawer(opts?: { title?: string; body?: Child; foot?: Child; side?: \"left\" | \"right\" | \"top\" | \"bottom\"; width?: string; height?: string; resize?: boolean | { min?: number; max?: number }; onresize?: (rem: number, side: string) => void; focusInput?: boolean; chrome?: OverlayChrome }): DrawerHandle;", "args": [{"name": "opts", "type": {"object": {"title": {"type": "string", "optional": true}, "body": {"type": "content", "optional": true}, "foot": {"type": "content", "optional": true}, "side": {"type": {"enum": ["left", "right", "top", "bottom"]}, "optional": true}, "width": {"type": "string", "optional": true}, "height": {"type": "string", "optional": true}, "resize": {"type": {"union": ["boolean", {"object": {"min": {"type": "number", "optional": true}, "max": {"type": "number", "optional": true}}}]}, "optional": true}, "onresize": {"type": {"function": {"args": [{"name": "rem", "type": "number"}, {"name": "side", "type": "string"}], "returns": "none"}}, "optional": true}, "focusInput": {"type": "boolean", "optional": true}, "chrome": {"type": {"ref": "OverlayChrome"}, "optional": true}}}, "optional": true}], "returns": {"ref": "DrawerHandle"}, "doc": "opens it; returns { el, close, setSide }"}
   ],
@@ -13,18 +13,18 @@
   ],
   "uses": ["win", "btn"],
   "anatomy": [
-    {"part": "k-drawer", "required": true},
-    {"part": "k-drawer-panel", "role": "dialog", "in": "k-drawer", "required": true},
-    {"part": "k-win-head", "in": "k-drawer-panel", "order": 1, "from": "win", "doc": "title, Maximize, Close", "when": "chrome.head is not false"},
-    {"part": "k-drawer-body", "in": "k-drawer-panel", "order": 2, "required": true},
-    {"part": "k-drawer-foot", "in": "k-drawer-panel", "order": 3, "when": "foot", "doc": "button strip"},
-    {"part": "k-drawer-grip", "role": "separator", "in": "k-drawer-panel", "order": 4, "when": "resize"}
+    {"part": "k-drawer", "role": "dialog", "required": true, "doc": "a modal <dialog>"},
+    {"part": "k-win-head", "in": "k-drawer", "order": 1, "from": "win", "doc": "title, Maximize, Close", "when": "chrome.head is not false"},
+    {"part": "k-drawer-body", "in": "k-drawer", "order": 2, "required": true},
+    {"part": "k-drawer-foot", "in": "k-drawer", "order": 3, "when": "foot", "doc": "button strip"},
+    {"part": "k-drawer-grip", "role": "separator", "in": "k-drawer", "order": 4, "when": "resize"}
   ],
   "variants": {
     "k-drawer-left": "opens from the left",
     "k-drawer-right": "opens from the right",
     "k-drawer-top": "opens from the top",
-    "k-drawer-bottom": "opens from the bottom"
+    "k-drawer-bottom": "opens from the bottom",
+    "k-drawer-out": "leaving: drawer.js waits for the slide-out, then closes"
   },
   "props": {
     "title": {"type": "string", "default": "", "doc": "heading and accessible name"},
@@ -63,7 +63,7 @@
   ],
   "checks": [
     {"title": "Escape closes", "steps": [["wait", ".k-drawer[open]"], ["press", null, "Escape"]], "expect": {".k-drawer": 0}},
-    {"title": "Tab goes into the panel", "steps": [["wait", ".k-drawer[open]"], ["press", null, "Tab"]], "expect": {".k-drawer-panel button:focus": 1}},
+    {"title": "Tab goes into the panel", "steps": [["wait", ".k-drawer[open]"], ["press", null, "Tab"]], "expect": {".k-drawer button:focus": 1}},
     {"title": "Maximize fills", "steps": [["wait", ".k-drawer[open]"], ["click", ".k-win-head button"]], "expect": {".k-drawer[data-max]": 1}},
     {"title": "size, title, body and focus", "js": "kit.drawer({ title: \"Filters\", body: kit.el(\"input\"), width: \"30rem\", focusInput: true })", "steps": [["wait", ".k-drawer[open]"]], "expect": {".k-drawer .k-win-title@.textContent": "Filters", ".k-drawer-body input:focus": 1, ".k-drawer[style*=\"--k-drawer-w: 30rem\"]": 1}},
     {"title": "height of a bottom drawer", "js": "kit.drawer({ side: \"bottom\", height: \"20rem\" })", "steps": [["wait", ".k-drawer[open]"]], "expect": {".k-drawer-bottom[style*=\"--k-drawer-h: 20rem\"]": 1}},
@@ -74,7 +74,7 @@
     {"title": "setSide", "js": "kit.drawer({ side: \"left\" }).setSide(\"right\")", "steps": [["wait", ".k-drawer[open]"]], "expect": {".k-drawer-right": 1}},
     {"title": "close", "js": "kit.drawer().close()", "expect": {".k-drawer": 0}},
     {"title": "foot and chrome", "js": "kit.drawer({ title: \"F\", foot: kit.btn(\"primary\", null, \"Apply\"), chrome: { headBg: \"rgb(1, 2, 3)\", footLine: true } })", "steps": [["wait", ".k-drawer[open]"]], "expect": {".k-drawer-foot .k-btn": 1, ".k-win-head[style*=\"--k-head-bg\"]": 1, ".k-drawer-foot[style*=\"--k-foot-line\"]": 1}},
-    {"title": "chrome.head: false drops the head", "js": "kit.drawer({ title: \"F\", chrome: { head: false } })", "steps": [["wait", ".k-drawer[open]"]], "expect": {".k-drawer .k-win-head": 0, ".k-drawer-panel[aria-label=\"F\"]": 1}}
+    {"title": "chrome.head: false drops the head", "js": "kit.drawer({ title: \"F\", chrome: { head: false } })", "steps": [["wait", ".k-drawer[open]"]], "expect": {".k-drawer .k-win-head": 0, ".k-drawer[aria-label=\"F\"]": 1}}
   ],
   "testedBy": ["tests/controls/drawer_test.py"]
 }

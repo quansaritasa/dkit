@@ -8,7 +8,7 @@ from skincss import skins
 CH = "{ line: false, headBg: 'rgb(10, 20, 30)', headInk: 'rgb(200, 210, 220)', footLine: true, footBg: 'rgb(40, 50, 60)' }"
 OPENERS = {
     "dialog": ("kit.dialog({ title: 'T', body: 'x', chrome: %s })" % CH, "dialog.k-dialog[open]", ".k-dialog-foot"),
-    "drawer": ("kit.drawer({ title: 'T', body: 'x', foot: kit.btn('', null, 'OK'), chrome: %s })" % CH, ".k-drawer-panel", ".k-drawer-foot"),
+    "drawer": ("kit.drawer({ title: 'T', body: 'x', foot: kit.btn('', null, 'OK'), chrome: %s })" % CH, ".k-drawer", ".k-drawer-foot"),
     "popover": ("(document.body.append(kit.btn('', null, 'A')), kit.popover(document.body.lastChild, 'x', { title: 'T', foot: kit.btn('', null, 'OK'), chrome: %s }))" % CH, ".k-popover", ".k-popover-foot"),
 }
 MEASURE = """([box, foot]) => {
@@ -43,7 +43,7 @@ class Chrome(KitPage):
 
     def test_head_false_drops_the_head(self):
         for js, box in [("kit.dialog({ title: 'T', chrome: { head: false } })", "dialog.k-dialog[open]"),
-                        ("kit.drawer({ title: 'T', chrome: { head: false } })", ".k-drawer-panel"),
+                        ("kit.drawer({ title: 'T', chrome: { head: false } })", ".k-drawer"),
                         ("kit.menu({ x: 10, y: 10 }, [{ label: 'a' }], { title: 'T', chrome: { head: false } })", ".k-menu")]:
             with self.subTest(js=js):
                 self.open("default", js)
