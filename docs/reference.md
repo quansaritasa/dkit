@@ -260,6 +260,8 @@ Some behaviour needs no JS call at all. kit.js handles it by event delegation: t
 | State | native / ARIA only | `:hover :active :focus-visible :disabled [aria-pressed] [aria-busy] [aria-invalid] [aria-selected] [aria-current] [aria-sort] [open]` |
 | Token | `--k-<group>-<name>` | `--k-accent`, `--k-danger-soft`, `--k-h-sm`, `--k-r-lg`, `--k-fx-press`, `--k-chart-3` |
 
+`--k-h-xs` and `--k-h-sm` never compute under 24px in any skin or OS root size (WCAG 2.5.8); `tests/skins/density_floor_test.py` checks it.
+
 ### AI chat panels: one background
 
 `--k-chat-bg` sets the background of every AI chat panel: `k-bubble`, a markdown bubble (`.md-view.k-bubble`) and the `kit.reply` plan and tables. It is white by default, or `--k-surface` on a dark theme, where white would hide the text. Wire leaves it unset and stays clear; set it to `initial` to get a skin's own fill. Set it on `:root` or on one chat; the user's own bubble (`k-bubble-me`), the reply head and code blocks keep theirs. An app's own chat panel joins in with `background: var(--k-chat-bg, <its default>)`.
