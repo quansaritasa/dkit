@@ -32,7 +32,7 @@ class Switcher(Base):
     def test_lists_pages_and_opens_one(self):
         self.page.click("#page-switch")
         items = self.page.locator(".k-menu .k-menu-item")
-        self.assertEqual(items.count(), 3)
+        self.assertEqual(items.count(), 4)
         self.assertEqual(self.page.get_attribute('.k-menu-item:has-text("Gallery")', "aria-checked"), "true")
         self.assertEqual(self.page.get_attribute(".k-menu-item[data-active]", "aria-checked"), "true")  # opens on the current page, not the first row
         self.page.keyboard.press("Escape")

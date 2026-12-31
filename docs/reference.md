@@ -269,6 +269,8 @@ Plain HTML and classes, no JS unless the row says so. Each row links to the CSS 
 | A strip that scrolls sideways | `.k-reel`: proposed, not shipped. `.k-toolbar`, `.k-tabs` and `.k-seg` each carry the scroll rules today | [layout-primitives](research/layout-primitives.md) (Missing primitives) |
 | A fixed-ratio box that crops its image | `.k-frame`: proposed, not shipped. Use `aspect-ratio` + `object-fit: cover` for now | [layout-primitives](research/layout-primitives.md) (Missing primitives) |
 
+Copyable versions of the shell, list-detail, settings window, aligned form and dashboard recipes: [gallery-recipes.html](../templates/wails/web/gallery-recipes.html) (Copy button on each).
+
 **Container query or media query.** Use a container query when the part sits in something that changes width (a split, drawer, dialog or shell): `.k-shell` and `.k-split-box` are size containers, so a part collapses by its own width, not the window's. Keep `@media` for page-level things (`.k-screen` padding) and as the fallback beside a container rule. A size container cannot restyle itself, so the query sits on a parent. Write thresholds in `rem`, because `em` inside a query follows the container's font size, and write the number out, because `var()` is invalid in a query ([app-shell-layouts](research/app-shell-layouts.md)).
 
 **Size classes** (width, 16px root):

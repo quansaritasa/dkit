@@ -5,6 +5,7 @@ import * as kit from "/kit/kit.js";
 export const PAGES = [
   { label: "Gallery: every control", value: "gallery.html", icon: "home" },
   { label: "Forms: sign in, register, settings, layouts", value: "gallery-forms.html", icon: "edit" },
+  { label: "Layout recipes: copy and paste", value: "gallery-recipes.html", icon: "sidebar" },
   { label: "App demo: full-page app", value: "gallery-app.html", icon: "sidebar" },
 ];
 

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Layout recipes: copy and paste</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/kit/kit.css">
+</head>
+<body>
+<header class="k-navbar k-navbar-flush">
+  <button type="button" class="k-btn k-btn-flat" id="page-switch" aria-haspopup="menu" title="Switch demo page"><strong>dkit Recipes</strong><span data-icon="upDown"></span></button>
+  <span class="k-navbar-end"><button type="button" class="k-btn k-btn-flat k-btn-square" id="theme-toggle" aria-label="Switch light or dark"><span data-icon="moon"></span></button></span>
+</header>
+
+<main class="k-screen k-stack k-gap-5" id="recipes">
+  <p class="k-muted k-small">Each recipe is plain HTML and kit classes: no JS builds the layout. Copy puts the markup on the clipboard. Every recipe sizes by its own container, so it reflows when you drag its corner.</p>
+
+  <!-- Recipe 1: app shell. data-nav="auto" picks drawer, rail or full from the shell's own width. -->
+  <section class="k-stack k-gap-2" id="r-shell" data-recipe aria-label="App shell">
+    <div class="k-row k-between"><h2 class="k-h2">App shell with auto nav</h2><button type="button" class="k-btn k-btn-sm" data-copy>Copy</button></div>
+    <div class="k-split-box" style="resize:horizontal;overflow:auto;max-width:100%;width:100%">
+      <div data-src>
+<div class="k-shell k-card" data-nav="auto">
+  <aside class="k-sidebar">
+    <nav class="k-sidenav" aria-label="Sections">
+      <a class="k-sidenav-item" href="#" aria-current="page"><span class="k-sidenav-label">Overview</span></a>
+      <a class="k-sidenav-item" href="#"><span class="k-sidenav-label">Reports</span></a>
+      <a class="k-sidenav-item" href="#"><span class="k-sidenav-label">Settings</span></a>
+    </nav>
+  </aside>
+  <main class="k-fill k-pad k-stack"><h3 class="k-h3">Overview</h3><p class="k-muted">The sidebar is full when wide, a rail when medium, a drawer when narrow.</p></main>
+</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Recipe 2: list and detail. data-pane shows one pane when the split stacks. -->
+  <section class="k-stack k-gap-2" id="r-split" data-recipe aria-label="List and detail">
+    <div class="k-row k-between"><h2 class="k-h2">List and detail split</h2><button type="button" class="k-btn k-btn-sm" data-copy>Copy</button></div>
+    <div class="k-split-box" style="resize:horizontal;overflow:auto;max-width:100%;width:100%">
+      <div data-src>
+<div class="k-split" style="--k-side:14rem" data-pane="list">
+  <div class="k-card k-pad k-stack k-gap-2"><span>Inbox</span><button type="button" class="k-btn k-btn-sm" data-k-split-pane="detail">Open</button></div>
+  <div class="k-card k-pad k-stack k-gap-2"><span>Message</span><button type="button" class="k-btn k-btn-sm" data-k-split-pane="list">Back</button></div>
+</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Recipe 3: settings window. Nav left, pane right; stacks under 37.5rem. -->
+  <section class="k-stack k-gap-2" id="r-settings" data-recipe aria-label="Settings window">
+    <div class="k-row k-between"><h2 class="k-h2">Settings window</h2><button type="button" class="k-btn k-btn-sm" data-copy>Copy</button></div>
+    <div class="k-split-box" style="resize:horizontal;overflow:auto;max-width:100%;width:100%">
+      <div data-src>
+<div class="k-card k-win-set">
+  <div class="k-win-search"><input class="k-input" type="search" placeholder="Search settings" aria-label="Search settings"></div>
+  <div class="k-win-set-main">
+    <nav class="k-sidenav k-win-nav" aria-label="Settings sections">
+      <a class="k-sidenav-item" href="#" aria-current="page"><span class="k-sidenav-label">General</span></a>
+      <a class="k-sidenav-item" href="#"><span class="k-sidenav-label">Appearance</span></a>
+    </nav>
+    <div class="k-win-pane">
+      <fieldset class="k-group k-set-group"><legend>General</legend>
+        <label class="k-field k-set-row"><span class="k-field-label">Notifications</span><input type="checkbox" class="k-switch"></label>
+        <label class="k-field k-set-row"><span class="k-field-label">Language</span><select class="k-select"><option>English</option></select></label>
+      </fieldset>
+    </div>
+  </div>
+</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Recipe 4: aligned form. Every label takes the width of the longest; stacks under 37.5rem. -->
+  <section class="k-stack k-gap-2" id="r-form" data-recipe aria-label="Aligned form">
+    <div class="k-row k-between"><h2 class="k-h2">Aligned form</h2><button type="button" class="k-btn k-btn-sm" data-copy>Copy</button></div>
+    <div class="k-split-box" style="resize:horizontal;overflow:auto;max-width:100%;width:100%">
+      <div data-src>
+<form class="k-card k-pad k-form-h">
+  <label class="k-field"><span class="k-field-label">Name</span><input class="k-input" name="name"></label>
+  <label class="k-field"><span class="k-field-label">Email address</span><input class="k-input" name="email" type="email"></label>
+  <label class="k-field"><span class="k-field-label">Role</span><select class="k-select"><option>Admin</option></select></label>
+</form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Recipe 5: dashboard. k-cols-4 steps to 2 then 1 column; k-card-align lines the stat rows up. -->
+  <section class="k-stack k-gap-2" id="r-dash" data-recipe aria-label="Dashboard">
+    <div class="k-row k-between"><h2 class="k-h2">Dashboard with columns and stat subgrid</h2><button type="button" class="k-btn k-btn-sm" data-copy>Copy</button></div>
+    <div class="k-split-box" style="resize:horizontal;overflow:auto;max-width:100%;width:100%">
+      <div data-src>
+<div class="k-grid k-cols-4 k-card-align k-gap-3">
+  <div class="k-stat k-card"><span class="k-stat-label">Revenue</span><span class="k-stat-value">$48k</span><span class="k-stat-delta k-stat-delta-up">12%</span></div>
+  <div class="k-stat k-card"><span class="k-stat-label">New customers this month</span><span class="k-stat-value">312</span><span class="k-stat-delta k-stat-delta-up">4%</span></div>
+  <div class="k-stat k-card"><span class="k-stat-label">Churn</span><span class="k-stat-value">2.1%</span><span class="k-stat-delta k-stat-delta-down">0.3%</span></div>
+  <div class="k-stat k-card"><span class="k-stat-label">Tickets</span><span class="k-stat-value">87</span><span class="k-stat-delta">same</span></div>
+</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script type="module" src="/gallery/skin.js"></script>
+<script type="module" src="/gallery/recipes.js"></script>
+<script type="module" src="/gallery/pages.js"></script>
+<script type="module" src="/gallery/theme.js"></script>
+<script type="module" src="/dev-reload.js"></script>
+</body>
+</html>
