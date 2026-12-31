@@ -41,7 +41,7 @@ export function busy<T>(button: HTMLElement, promise: Promise<T>): Promise<T>;
 export function copyBtn(label: string, getText: string | (() => string), props?: ElProps): HTMLButtonElement;
 
 // ---------- Words ----------
-export type TextKey = "ok" | "cancel" | "close" | "done" | "open" | "previous" | "next" | "remove" | "maximize" | "restore" | "copied" | "copyFailed" | "switchTheme" | "search" | "searchName" | "noMatch" | "select" | "clearAll" | "more" | "pages" | "rating" | "stars" | "pickDate" | "pickRange" | "today" | "shortcuts" | "showShortcuts" | "general" | "thenKey" | "command" | "openPalette" | "recent" | "typing" | "resizeDrawer" | "settings" | "searchSettings" | "resizeColumn" | "resizePane" | "selectRow" | "selectAllRows" | "table" | "series" | "value" | "total" | "chart" | "trend" | "noTrend" | "when" | "then" | "toggleBranches" | "addBelow" | "addBranch" | "removeBranch" | "fileType" | "fileSize" | "fileCount" | "fileCountOne";
+export type TextKey = "ok" | "cancel" | "close" | "done" | "open" | "previous" | "next" | "remove" | "maximize" | "restore" | "copied" | "copyFailed" | "switchTheme" | "fontSample" | "search" | "searchName" | "noMatch" | "select" | "clearAll" | "more" | "pages" | "rating" | "stars" | "pickDate" | "pickRange" | "today" | "shortcuts" | "showShortcuts" | "general" | "thenKey" | "command" | "openPalette" | "recent" | "typing" | "resizeDrawer" | "settings" | "searchSettings" | "resizeColumn" | "resizePane" | "selectRow" | "selectAllRows" | "table" | "series" | "value" | "total" | "chart" | "trend" | "noTrend" | "when" | "then" | "toggleBranches" | "addBelow" | "addBranch" | "removeBranch" | "fileType" | "fileSize" | "fileCount" | "fileCountOne";
 /** Reword or translate what the controls show and read out; call it before building them. Returns every word. */
 export function text(words?: Partial<Record<TextKey, string>>): Record<TextKey, string>;
 
@@ -134,7 +134,7 @@ export const shortcuts: {
 export type MenuEntry<T = unknown> =
   | { sep: true }
   | { title: string }
-  | { label: string; value?: T; icon?: string; hint?: string; badge?: string; more?: boolean; feature?: boolean; danger?: boolean; disabled?: boolean; checked?: boolean; sub?: MenuEntry<T>[] };
+  | { label: string; value?: T; icon?: string; hint?: string; badge?: string; more?: boolean; feature?: boolean; danger?: boolean; disabled?: boolean; checked?: boolean; font?: string; sub?: MenuEntry<T>[] };
 export interface MenuOptions<T = unknown> {
   align?: "start" | "end" | "side";
   search?: boolean;
@@ -142,6 +142,7 @@ export interface MenuOptions<T = unknown> {
   minWidth?: number;
   title?: string | Node;
   onPick?: (value: T, item: MenuEntry<T>) => void;
+  onActive?: (item: MenuEntry<T> | null, row: HTMLElement | null) => void;
   chrome?: OverlayChrome;
 }
 export function menu<T = unknown>(anchor: Element | { x: number; y: number }, items: MenuEntry<T>[], opts?: MenuOptions<T>): Promise<T | null>;

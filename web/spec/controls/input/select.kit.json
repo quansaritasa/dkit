@@ -3,16 +3,20 @@
   "control": "select",
   "level": "core",
   "source": "html",
-  "about": "Native select whose list is a k-menu. The select stays the source of truth; touch devices keep the native picker.",
+  "about": "Native select whose list is a k-menu. The select stays the source of truth; touch devices keep the native picker. With k-font-select, each row draws in its option's font and the active row shows sample text beside the list.",
   "uses": ["menu"],
   "anatomy": [
     {"part": "k-select", "role": ["combobox", "listbox"], "required": true},
     {"part": "k-menu", "when": "open", "from": "menu", "portal": true},
-    {"part": "k-menu-item", "role": "option", "in": "k-menu", "many": true, "from": "menu"}
+    {"part": "k-menu-item", "role": "option", "in": "k-menu", "many": true, "from": "menu"},
+    {"part": "k-menu-preview", "when": "k-font-select and a row with a font is active", "portal": true},
+    {"part": "k-menu-preview-name", "in": "k-menu-preview"},
+    {"part": "k-menu-preview-text", "in": "k-menu-preview"}
   ],
   "variants": {
     "k-select-sm": "small",
-    "k-select-lg": "large"
+    "k-select-lg": "large",
+    "k-font-select": "font picker: rows in their option's font, a search box past 8 options, sample text beside the list"
   },
   "states": {
     "k-select": {"aria-expanded": {"type": "boolean", "doc": "while the list is open"}, "aria-invalid": {"type": "boolean", "doc": "red frame"}, ":disabled": {"doc": "off"}, "multiple": {"type": "flag", "doc": "native list box, no k-menu"}},
@@ -29,17 +33,20 @@
   "tokens": {
     "--k-input-h": {"doc": "height"},
     "--k-input-radius": {"doc": "corner radius"},
-    "--k-float-lh": {"doc": "line height of the floating label inside k-float, set by k-float"}
+    "--k-float-lh": {"doc": "line height of the floating label inside k-float, set by k-float"},
+    "--k-menu-preview-w": {"doc": "width of the sample text panel"}
   },
   "examples": [
     {"title": "Basic", "html": "<select class=\"k-select\" aria-label=\"Theme\"><option>Light</option><option>Dark</option></select>"},
     {"title": "Invalid and disabled", "html": "<select class=\"k-select k-select-sm\" aria-invalid=\"true\" aria-label=\"A\"><option>A</option></select><select class=\"k-select\" disabled aria-label=\"B\"><option>B</option></select>"},
-    {"title": "Multiple", "html": "<select class=\"k-select\" multiple aria-label=\"C\"><option>C</option></select>"}
+    {"title": "Multiple", "html": "<select class=\"k-select\" multiple aria-label=\"C\"><option>C</option></select>"},
+    {"title": "Font picker", "html": "<select class=\"k-select k-font-select\" aria-label=\"Font\"><option value=\"\">Default</option><option value=\"Georgia\" style=\"font-family: Georgia, serif\">Georgia</option><option value=\"Courier\" style=\"font-family: 'Courier New', monospace\">Courier</option></select>"}
   ],
   "checks": [
     {"title": "ArrowDown opens, Enter picks", "steps": [["press", ".k-select", "ArrowDown"], ["wait", ".k-menu"], ["press", null, "ArrowDown"], ["press", null, "Enter"]], "expect": {".k-select@.value": "Dark"}, "fires": {"event": "change"}},
     {"title": "ArrowUp opens, Escape keeps the value", "steps": [["press", ".k-select", "ArrowUp"], ["wait", ".k-menu [role=\"listbox\"]"], ["press", null, "Escape"]], "expect": {".k-menu": 0, ".k-select@.value": "Light"}},
     {"title": "Enter opens", "steps": [["press", ".k-select", "Enter"]], "expect": {".k-menu": 1}},
-    {"title": "Space opens", "steps": [["press", ".k-select", "Space"], ["press", null, "ArrowDown"], ["press", null, "Enter"]], "fires": {"event": "input"}}
+    {"title": "Space opens", "steps": [["press", ".k-select", "Space"], ["press", null, "ArrowDown"], ["press", null, "Enter"]], "fires": {"event": "input"}},
+    {"title": "A font row shows its sample beside the list", "example": 3, "steps": [["press", ".k-select", "ArrowDown"], ["press", null, "ArrowDown"], ["wait", ".k-menu-preview-text"]], "expect": {".k-menu-preview-name@.textContent": "Georgia"}}
   ]
 }

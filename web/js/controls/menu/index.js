@@ -7,15 +7,17 @@ import { moveNext, movePrev, first, last, typeahead, selectHighlighted } from ".
 
 // ---------- Menu ----------
 // menu(anchor | {x, y}, items, opts) -> Promise<value | null>
-// items: { label, value, icon, hint, badge, more, feature, danger, disabled, checked }  (more: trailing chevron; feature: highlighted row) | { sep: true } | { title: "Group" }
+// items: { label, value, icon, hint, badge, more, feature, danger, disabled, checked, font }  (font: a CSS font-family the label draws in)  (more: trailing chevron; feature: highlighted row) | { sep: true } | { title: "Group" }
 // opts: { align: "start" | "end", search: bool, keepOpen: bool, minWidth: px, title: string | Node, onPick(value, item), chrome }  (title: a read-only header on top, e.g. what was right-clicked; chrome: { head, line, headBg, headInk } styles it)
 // item.sub: [items] opens a second list beside the row (hover, click or ArrowRight; ArrowLeft goes back). Picking inside it resolves the whole menu.
+// opts.onActive(item, row): called when a row becomes active (hover or arrow keys), e.g. to show a preview beside the menu.
 // opts.listbox: true | "multi" makes the popup a listbox of options for a combobox-style anchor (picker.js, select.js): checked becomes
 // aria-selected, and the focused search box (or the list) points at the active option.
 let openMenu = null;
 let openAnchor = null;
 let lastBox = null;
 let itemUid = 0;
+const rowItem = new WeakMap();
 const topLayer = typeof HTMLElement !== "undefined" && !!HTMLElement.prototype.showPopover;
 export function menu(anchor, items, opts = {}) {
   if (openMenu && !opts.nested) openMenu(null, false);
@@ -48,9 +50,10 @@ export function menu(anchor, items, opts = {}) {
         if (it.sep) return q ? null : el("div", { className: "k-menu-sep", role: "separator" });
         if (it.title) return q ? null : el("div", { className: "k-menu-title", textContent: it.title });
         const b = el("button", { id: "k-mi-" + ++itemUid, type: "button", className: mods("k-menu-item", (it.danger ? "danger " : "") + (it.feature ? "feature" : "")), role: opts.listbox ? "option" : it.checked != null ? "menuitemcheckbox" : "menuitem", tabIndex: -1 },
-          it.icon ? icon(it.icon) : hasIcon ? el("span", { className: "k-icon" }) : null, el("span", { className: "k-grow k-truncate", textContent: it.label }),
+          it.icon ? icon(it.icon) : hasIcon ? el("span", { className: "k-icon" }) : null, el("span", { className: "k-grow k-truncate", textContent: it.label, attrs: { style: it.font ? `font-family: ${it.font}` : null } }),
           it.badge ? el("span", { className: "k-menu-badge", textContent: it.badge }) : null, it.hint ? el("span", { className: "k-menu-hint", textContent: it.hint }) : null,
           it.more || it.sub ? icon("chevronRight", "k-menu-more") : null);
+        rowItem.set(b, it);
         if (it.checked != null) b.setAttribute(mark, String(!!it.checked));
         if (it.disabled) b.setAttribute("aria-disabled", "true");
         b.onclick = () => (it.sub ? openSub(it, b) : pick(it, b));
@@ -65,6 +68,7 @@ export function menu(anchor, items, opts = {}) {
       list.querySelectorAll("[data-active]").forEach((x) => x.removeAttribute("data-active"));
       if (b) { b.setAttribute("data-active", ""); owner.setAttribute("aria-activedescendant", b.id); b.scrollIntoView({ block: "nearest" }); }
       else owner.removeAttribute("aria-activedescendant");
+      if (opts.onActive) opts.onActive(b ? rowItem.get(b) : null, b);
     };
     // pure index logic lives in state.js; rows here are the enabled item buttons, so labels come from their text
     const go = (fn, ...a) => {
