@@ -18,7 +18,22 @@ export function place(node, anchorRect, align = "start", gap = 6) {
   node.style.top = y + "px";
 }
 
-// closeOn: closes a floating node on outside pointerdown, Escape (topmost only), resize, and outer scroll. Returns the cleanup fn.
+// anchorTo: where CSS anchor positioning exists, lets the browser place node against anchor (overlay.css, data-anchor); returns false when
+// place() must do it. The anchor gets a unique name for as long as the node is open; the returned-from-anchorTo cleanup is `release`.
+let anchorSeq = 0;
+const anchored = () => CSS.supports("position-anchor: --a"); // read per call, so a test can force the fallback
+export function anchorTo(node, anchor, align = "start") {
+  if (!anchor || !anchor.style || !anchored()) return false;
+  const name = "--k-a" + ++anchorSeq;
+  anchor.style.setProperty("anchor-name", name);
+  node.style.setProperty("position-anchor", name);
+  node.dataset.anchor = align;
+  node._release = () => anchor.style.removeProperty("anchor-name");
+  return true;
+}
+export const release = (node) => node._release && node._release();
+
+// closeOn: closes a floating node on outside pointerdown, Escape (topmost only), resize, and outer scroll (not when anchored: it follows its anchor). Returns the cleanup fn.
 const escStack = [];
 const owners = new WeakMap();
 const isOwnedBy = (t, node) => {
@@ -42,7 +57,9 @@ export function closeOn(node, anchor, close) {
   };
   const away = (e) => {
     const t = e.target instanceof Element ? e.target : null;
-    if (!inside(t)) close(null, false);
+    if (inside(t)) return;
+    if (node.dataset.anchor) return; // anchored: the browser moves the node with its anchor, so a scroll does not dismiss
+    close(null, false);
   };
   const onResize = () => close(null, false);
   escStack.push(close);
@@ -62,4 +79,11 @@ export function closeOn(node, anchor, close) {
     removeEventListener("resize", onResize);
     document.removeEventListener("scroll", away, true);
   };
+}
+
+// reveal: scrolls only the floating node itself to show row. scrollIntoView would also scroll the page behind an anchored node.
+export function reveal(node, row) {
+  const r = row.getBoundingClientRect(), c = node.getBoundingClientRect();
+  if (r.top < c.top) node.scrollTop -= c.top - r.top;
+  else if (r.bottom > c.bottom) node.scrollTop += r.bottom - c.bottom;
 }

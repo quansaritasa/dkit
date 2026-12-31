@@ -1,6 +1,6 @@
 // popover.js — anchored floating content.
 import { el, focusInput } from "../base/dom.js";
-import { closeOn, place } from "./float.js";
+import { anchorTo, closeOn, place, release } from "./float.js";
 import { winHead } from "../base/winhead.js";
 import { chrome as paint } from "../base/chrome.js";
 
@@ -20,12 +20,13 @@ export function popover(anchor, content, opts = {}) {
   const box = el("div", { className: "k-popover", role: "dialog", ariaLabel: opts.label || opts.title || null, tabIndex: -1, attrs: { popover: topLayer ? "manual" : null } }, ...framed);
   ((anchor && anchor.closest && anchor.closest("dialog")) || document.body).append(box);
   if (topLayer) box.showPopover();
-  place(box, anchor.getBoundingClientRect(), opts.align);
+  if (!anchorTo(box, anchor, opts.align)) place(box, anchor.getBoundingClientRect(), opts.align);
   if (anchor && anchor.setAttribute) anchor.setAttribute("aria-expanded", "true");
   let cleanup = () => {};
   const close = (_v, restore = false) => {
     if (!box.isConnected) return;
     cleanup();
+    release(box);
     box.remove();
     if (openPopover === close) openPopover = null;
     if (anchor && anchor.setAttribute) {

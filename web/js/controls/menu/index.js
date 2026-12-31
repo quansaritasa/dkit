@@ -1,6 +1,6 @@
 // menu.js — menu / dropdown / context menu: keyboard list, search, submenus.
 import { el, icon, mods } from "../../base/dom.js";
-import { closeOn, place } from "../float.js";
+import { anchorTo, closeOn, place, release, reveal } from "../float.js";
 import { t } from "../../base/text.js";
 import { chrome as paint } from "../../base/chrome.js";
 import { moveNext, movePrev, first, last, typeahead, selectHighlighted } from "./state.js";
@@ -63,7 +63,7 @@ export function menu(anchor, items, opts = {}) {
     const itemsEls = () => [...list.querySelectorAll(".k-menu-item:not([aria-disabled='true'])")];
     const activate = (b) => {
       list.querySelectorAll("[data-active]").forEach((x) => x.removeAttribute("data-active"));
-      if (b) { b.setAttribute("data-active", ""); owner.setAttribute("aria-activedescendant", b.id); b.scrollIntoView({ block: "nearest" }); }
+      if (b) { b.setAttribute("data-active", ""); owner.setAttribute("aria-activedescendant", b.id); reveal(box, b); }
       else owner.removeAttribute("aria-activedescendant");
     };
     // pure index logic lives in state.js; rows here are the enabled item buttons, so labels come from their text
@@ -94,6 +94,7 @@ export function menu(anchor, items, opts = {}) {
       if (!box.isConnected) return;
       closeSub();
       cleanup();
+      release(box);
       box.remove();
       if (lastBox === box) lastBox = null;
       if (!opts.nested) { openMenu = null; openAnchor = null; }
@@ -122,7 +123,7 @@ export function menu(anchor, items, opts = {}) {
     const host = (!isPoint && anchor.closest && anchor.closest("dialog")) || document.body;
     host.append(box);
     if (topLayer) box.showPopover();
-    place(box, rect, opts.align);
+    if (isPoint || !anchorTo(box, anchor, opts.align)) place(box, rect, opts.align);
     if (!isPoint && anchor.setAttribute) {
       if (!anchor.hasAttribute("aria-haspopup")) anchor.setAttribute("aria-haspopup", opts.listbox ? "listbox" : "menu");
       if (opts.listbox) anchor.setAttribute("aria-controls", list.id);

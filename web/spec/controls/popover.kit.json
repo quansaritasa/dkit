@@ -16,7 +16,7 @@
     {"part": "k-popover-foot", "in": "k-popover", "order": 3, "when": "foot", "doc": "button strip"}
   ],
   "props": {
-    "align": {"type": {"enum": ["start", "end"]}, "default": "start", "doc": "start or end edge of the anchor"},
+    "align": {"type": {"enum": ["start", "end"]}, "default": "start", "doc": "start or end edge of the anchor; placed by CSS anchor positioning where supported, float.js place() otherwise"},
     "onClose": {"type": {"function": {"args": [], "returns": "none"}}, "doc": "called after it closes"},
     "focusInput": {"type": "boolean", "default": false, "doc": "focus the first text field"},
     "label": {"type": "string", "doc": "accessible name"},

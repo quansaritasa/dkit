@@ -56,6 +56,7 @@ function show() {
 function enter(node) {
   const next = node && node.closest ? node.closest("[data-tip]") : null;
   if (next === owner) return;
+  if (next && next.getAttribute("aria-expanded") === "true") return hide(); // an open menu or popover holds the anchor name
   hide();
   if (!next) return;
   owner = next;

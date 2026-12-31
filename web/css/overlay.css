@@ -127,3 +127,12 @@ body:has(dialog:modal) { overflow: hidden }
 .k-folderpicker-list .k-item strong { font-weight: 600 }
 .k-folderpicker-where { overflow-wrap: anywhere; color: var(--k-muted) }
 .k-folderpicker-path { flex: 1 }
+
+/* Anchor positioning: float.js anchorTo() names the anchor and sets data-anchor; where it is unsupported place() sets left/top instead.
+   start / end are logical (RTL aware); side is a submenu beside its row. Flip when the box would run off the window. */
+@supports (position-anchor: --a) {
+  :is(.k-menu, .k-popover)[data-anchor] { position-try-fallbacks: flip-block, flip-inline; margin-block: 6px; max-inline-size: calc(100vw - 1rem) }
+  :is(.k-menu, .k-popover)[data-anchor="start"] { position-area: block-end span-inline-end }
+  :is(.k-menu, .k-popover)[data-anchor="end"] { position-area: block-end span-inline-start }
+  .k-menu[data-anchor="side"] { position-area: inline-end span-block-end; margin: 0 2px }
+}
