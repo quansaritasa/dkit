@@ -4,6 +4,7 @@ All notable changes to `dkit` are documented in this file.
 
 ## [Unreleased]
 
+- Join and footer CSS: `.k-join` and `.k-input-group` now share one rule set with logical corner radii, so joined groups round correctly in RTL; the card, dialog, popover and drawer footers share one right-aligned flex rule. Both class names still work.
 - grid page-shell audit: find every page and widget shell in web/ (web/css/layout. #167; fluid sizing and density audit: review web/css/tokens.css, base.css and the dens #166; app-shell audit: compare d
 - Research docs (`docs/research/`): layout primitives, app-shell layouts, overlays and top layer, fluid sizing and density, grid page shells, checked against `web/`. No code changed.
 - kit.tabbar: cleaner tabs. The close button shows only on the open tab and on hover or focus (its slot stays, so widths never jump). A dirty tab shows its dot in the close slot, turning into the x on hover; a dirty tab with no x gets `k-tabbar-dot`, so a long name cut with an ellipsis no longer hides the dot. Badges are an accent pill, a hairline parts pinned tabs from the rest, the plain rail tints the open tab, compact tabs centre the icon with the badge and dot on its corner, and an edge with hidden tabs fades out (`data-more-start`, `data-more-end`).

@@ -3,7 +3,7 @@
   "control": "join",
   "level": "core",
   "source": "html",
-  "about": "Glues buttons or inputs into one group with shared edges.",
+  "about": "Glues buttons or inputs into one group with shared edges. k-input-group is the same rule set (block-level), so both names work.",
   "uses": ["btn"],
   "anatomy": [
     {"part": "k-join", "required": true}

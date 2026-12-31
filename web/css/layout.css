@@ -109,7 +109,7 @@
 .k-drawer::before { content: ""; position: absolute; inset: 0; background: var(--k-backdrop); -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); opacity: 0; transition: opacity var(--k-med) }
 .k-drawer-panel { position: absolute; top: 0; bottom: 0; left: 0; width: min(var(--k-drawer-w, 22.5rem), 90vw); background: var(--k-surface); border-right: var(--k-bw) solid var(--k-border); box-shadow: var(--k-shadow-pop); transform: translateX(-100%); transition: transform var(--k-med) var(--k-ease); display: flex; flex-direction: column; overflow: hidden }
 .k-drawer-body { flex: 1; min-height: 0; overflow: auto; padding: var(--k-s-4) }
-.k-drawer-foot { flex: none; display: flex; justify-content: flex-end; gap: var(--k-s-2); padding: var(--k-s-3) var(--k-s-4) }
+.k-drawer-foot { flex: none; padding: var(--k-s-3) var(--k-s-4) }
 .k-drawer-left[data-max] .k-drawer-panel, .k-drawer-right[data-max] .k-drawer-panel { width: 100vw }
 .k-drawer-top[data-max] .k-drawer-panel, .k-drawer-bottom[data-max] .k-drawer-panel { height: 100dvh }
 .k-drawer[data-max] .k-drawer-grip { display: none }
@@ -140,13 +140,17 @@
 .k-indicator { position: relative; display: inline-flex }
 .k-indicator-item { position: absolute; top: 0; right: 0; transform: translate(40%, -40%); z-index: 1 }
 
-/* Join: glue buttons/inputs into one group */
-.k-join { display: inline-flex; align-items: stretch }
-.k-join > * { border-radius: 0; margin-inline-start: -1px }
-.k-join > *:first-child { border-radius: var(--k-r) 0 0 var(--k-r); margin-inline-start: 0 }
-.k-join > *:last-child { border-radius: 0 var(--k-r) var(--k-r) 0 }
-.k-join > *:only-child { border-radius: var(--k-r) }
-.k-join > *:focus-visible, .k-join > *:hover { z-index: 1 }
+/* Join: glue buttons/inputs into one group (.k-input-group is the same pattern, block-level). Logical radii so RTL flips. */
+:is(.k-join, .k-input-group) { display: inline-flex; align-items: stretch }
+.k-input-group { display: flex }
+:is(.k-join, .k-input-group) > * { border-radius: 0 !important; margin-inline-start: -1px }
+:is(.k-join, .k-input-group) > :first-child { border-start-start-radius: var(--k-r) !important; border-end-start-radius: var(--k-r) !important; margin-inline-start: 0 }
+:is(.k-join, .k-input-group) > :last-child { border-start-end-radius: var(--k-r) !important; border-end-end-radius: var(--k-r) !important }
+:is(.k-join, .k-input-group) > :only-child { border-radius: var(--k-r) !important }
+:is(.k-join, .k-input-group) > :is(:hover, :focus, :focus-visible) { z-index: 1 }
+
+/* Footer strip shared by card, dialog, popover and drawer: right-aligned action row; each keeps its own padding */
+:is(.k-card-foot, .k-dialog-foot, .k-popover-foot, .k-drawer-foot) { display: flex; justify-content: flex-end; gap: var(--k-s-2) }
 
 @media (max-width: 56.25em) {
   .k-screen { height: auto; padding: var(--k-s-3) }

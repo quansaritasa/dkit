@@ -107,13 +107,7 @@
 input.k-input[type="date"], input.k-input[type="time"], input.k-input[type="datetime-local"] { padding-inline-end: var(--k-s-2) }
 input.k-input[type="search"]::-webkit-search-cancel-button { cursor: pointer }
 
-/* Input group: <div class="k-input-group"><span class="k-input-addon">https://</span><input class="k-input"></div> */
-.k-input-group { display: flex; align-items: stretch }
-.k-input-group > * { border-radius: 0 !important; margin-inline-start: -1px }
-.k-input-group > :first-child { border-radius: var(--k-r) 0 0 var(--k-r) !important; margin-inline-start: 0 }
-.k-input-group > :last-child { border-radius: 0 var(--k-r) var(--k-r) 0 !important }
-.k-input-group > :only-child { border-radius: var(--k-r) !important }
-.k-input-group > :is(:hover, :focus, :focus-visible) { z-index: 1 }
+/* Input group (rules in layout.css, shared with .k-join): <div class="k-input-group"><span class="k-input-addon">https://</span><input class="k-input"></div> */
 .k-input-addon { display: inline-flex; align-items: center; padding: 0 var(--k-s-3); background: var(--k-soft); border: var(--k-bw) solid var(--k-border); box-shadow: var(--k-shadow-xs); color: var(--k-muted); font-size: var(--k-fs-md); white-space: nowrap }
 /* Input with a leading icon: <label class="k-input-icon">{icon}<input class="k-input"></label> */
 .k-input-icon { position: relative; display: block }
