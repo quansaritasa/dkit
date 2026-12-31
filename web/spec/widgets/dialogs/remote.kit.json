@@ -36,7 +36,8 @@
   "checks": [
     {"title": "shows the code and address", "steps": [["wait", ".k-remote-qr svg"]], "expect": {".k-remote-url@.value": "http://192.0.2.1/"}},
     {"title": "Escape closes", "steps": [["wait", ".k-remote-qr svg"], ["press", ".k-remote-url", "Escape"]], "expect": {".k-remote": 0}},
-    {"title": "title", "js": "(kit.setTransport({ name: \"spec\", call: async () => ({ url: \"\" }) }), kit.remoteconnect({ title: \"On your phone\" }))", "expect": {".k-remote .k-win-title@.textContent": "On your phone"}}
+    {"title": "title", "js": "(kit.setTransport({ name: \"spec\", call: async () => ({ url: \"\" }) }), kit.remoteconnect({ title: \"On your phone\" }))", "expect": {".k-remote .k-win-title@.textContent": "On your phone"}},
+    {"title": "chrome paints the head", "js": "(kit.setTransport({ name: \"spec\", call: async () => ({ url: \"\" }) }), kit.remoteconnect({ chrome: { headBg: \"rgb(1, 2, 3)\" } }))", "expect": {".k-win-head[style*=\"--k-head-bg: rgb(1, 2, 3)\"]": 1}}
   ],
   "testedBy": ["tests/widgets/dialogs/remoteconnect_test.py"]
 }

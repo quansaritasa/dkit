@@ -30,7 +30,8 @@
     "k-avatar": {"data-presence": {"type": "enum", "values": ["online", "busy", "away", "offline"], "doc": "the presence dot"}}
   },
   "tokens": {
-    "--k-avatar": {"doc": "diameter"}
+    "--k-avatar": {"doc": "diameter"},
+    "--k-ratio": {"doc": "aspect ratio, width / height (default 1, a circle)"}
   },
   "examples": [
     {"title": "Built", "js": "kit.avatar({ name: \"Ada Lovelace\", presence: \"online\" })"},

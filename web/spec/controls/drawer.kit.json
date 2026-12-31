@@ -54,7 +54,8 @@
     "--k-drawer-h": {"doc": "height, top and bottom"},
     "--k-foot-line": {"doc": "border over the button strip; off by default"},
     "--k-foot-bg": {"doc": "button strip background"},
-    "--k-foot-ink": {"doc": "button strip text colour"}
+    "--k-foot-ink": {"doc": "button strip text colour"},
+    "--k-drawer-from": {"internal": true, "doc": "transform the drawer enters from and leaves to, set by the CSS per side"}
   },
   "examples": [
     {"title": "Basic", "js": "kit.drawer({ title: \"Filters\", body: \"Body\" })"},

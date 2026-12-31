@@ -5,17 +5,22 @@
   "source": "html",
   "about": "Page frame. Add k-screen-grid for named head, main and foot rows (main scrolls, no k-fill), or k-shell-areas for a sidebar spanning a head and a main with no wrapper column.",
   "anatomy": [
-    {"part": "k-screen", "required": true},
-    {"part": "k-screen-grid", "in": "k-screen"},
-    {"part": "k-area-head", "in": "k-screen"},
-    {"part": "k-area-main", "in": "k-screen"},
+    {"part": "k-screen"},
+    {"part": "k-shell-areas"},
+    {"part": "k-area-side", "in": "k-shell-areas"},
+    {"part": "k-area-head", "in": ["k-screen", "k-shell-areas"]},
+    {"part": "k-area-main", "in": ["k-screen", "k-shell-areas"]},
     {"part": "k-area-foot", "in": "k-screen"}
   ],
   "variants": {
     "k-screen-grid": "on k-screen: rows auto / 1fr / auto from the k-area-* children; the old k-screen with k-fill keeps working",
     "k-shell-areas": "on k-shell k-shell-page: one grid, side | head over main; children take k-area-side, k-area-head, k-area-main"
   },
+  "states": {
+    "k-shell-areas": {"data-mode": {"type": "enum", "values": ["drawer", "rail", "full"], "doc": "set by shell(): drawer makes the sidebar an off-canvas panel"}}
+  },
   "examples": [
-    {"title": "Head, main, foot", "html": "<div class=\"k-screen k-screen-grid\" style=\"height:10rem\"><nav class=\"k-navbar k-area-head\"><span class=\"k-navbar-brand\">dkit</span></nav><main class=\"k-area-main\">Scrolls</main><footer class=\"k-area-foot\">Foot</footer></div>"}
+    {"title": "Head, main, foot", "html": "<div class=\"k-screen k-screen-grid\" style=\"height:10rem\"><nav class=\"k-navbar k-area-head\"><span class=\"k-navbar-brand\">dkit</span></nav><main class=\"k-area-main\">Scrolls</main><footer class=\"k-area-foot\">Foot</footer></div>"},
+    {"title": "Shell areas, sidebar as a drawer", "html": "<div class=\"k-shell k-shell-page k-shell-areas\" data-mode=\"drawer\" style=\"height:10rem\"><aside class=\"k-sidebar k-area-side\">Nav</aside><nav class=\"k-navbar k-area-head\"><span class=\"k-navbar-brand\">dkit</span></nav><main class=\"k-area-main\">Scrolls</main></div>"}
   ]
 }

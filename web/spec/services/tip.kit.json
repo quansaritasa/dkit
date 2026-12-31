@@ -13,7 +13,8 @@
     "[data-tip]": {"data-tip": {"type": "string", "doc": "the text"}, "data-tip-pos": {"type": "enum", "values": ["top", "bottom", "left", "right"], "doc": "where it goes, top by default; flips when there is no room. Browsers with CSS anchor positioning place it in CSS (position-area, position-try-fallbacks); older ones fall back to a measured left/top"}}
   },
   "states": {
-    "[data-tip]": {"aria-describedby": {"type": "id", "doc": "the open tooltip"}}
+    "[data-tip]": {"aria-describedby": {"type": "id", "doc": "the open tooltip"}},
+    "k-tip": {"data-side": {"type": "enum", "values": ["top", "bottom", "left", "right"], "doc": "set by kit from data-tip-pos where CSS anchor positioning exists: the side the browser places the tip on"}}
   },
   "keys": {
     "[data-tip]": {"Escape": "hide"}

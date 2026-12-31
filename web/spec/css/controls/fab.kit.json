@@ -8,6 +8,9 @@
   "anatomy": [
     {"part": "k-fab", "with": ["k-btn"], "role": "button", "required": true}
   ],
+  "tokens": {
+    "--k-icon-lead": {"internal": true, "doc": "blank space left of the leading icon's glyph, set by icon() in viewBox units of 20"}
+  },
   "examples": [
     {"title": "Basic", "html": "<button type=\"button\" class=\"k-btn k-btn-primary k-fab\" aria-label=\"New\">+</button>"}
   ]

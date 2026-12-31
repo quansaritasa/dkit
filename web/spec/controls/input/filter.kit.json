@@ -39,6 +39,9 @@
     "change": {"on": "k-filter", "detail": {"map": {"list": "string"}}, "bubbles": true, "doc": "the new value; also in .value"},
     "done": {"on": "k-filter", "detail": {"map": {"list": "string"}}, "bubbles": true, "doc": "Done was pressed; the value"}
   },
+  "tokens": {
+    "--k-head-icon": {"doc": "group label icon colour (default the accent)"}
+  },
   "examples": [
     {"title": "Basic", "js": "kit.filter({ groups: [{ id: \"s\", label: \"State\", collapse: 2, options: [{ label: \"Open\", value: \"open\", color: \"green\" }, \"done\", \"late\"] }] })"}
   ],

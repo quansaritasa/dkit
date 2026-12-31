@@ -8,7 +8,7 @@
   "functions": [
     {"name": "split", "ts": "export function split(root: Element, collapsed?: boolean): boolean;", "args": [{"name": "root", "type": "element"}, {"name": "collapsed", "type": "boolean", "optional": true}], "returns": "boolean", "doc": "fold, unfold, or toggle when the second argument is left out"},
     {"name": "splitRestore", "ts": "export function splitRestore(root: Element): void;", "args": [{"name": "root", "type": "element"}], "returns": "none", "doc": "put back what data-k-split-key saved, for a split added after load"},
-    {"name": "splitShow", "ts": "export function splitShow(root: Element, pane: \"list\" | \"detail\"): \"list\" | \"detail\";", "args": [{"name": "root", "type": "element"}, {"name": "pane", "type": "enum", "values": ["list", "detail"]}], "returns": "string", "doc": "show one pane of a stacked split and move focus into it; on a data-side=end split with data-pane the end pane is a sheet that this opens or closes"}
+    {"name": "splitShow", "ts": "export function splitShow(root: Element, pane: \"list\" | \"detail\"): \"list\" | \"detail\";", "args": [{"name": "root", "type": "element"}, {"name": "pane", "type": {"enum": ["list", "detail"]}}], "returns": {"enum": ["list", "detail"]}, "doc": "show one pane of a stacked split and move focus into it; on a data-side=end split with data-pane the end pane is a sheet that this opens or closes"}
   ],
   "anatomy": [
     {"part": "k-split-box", "doc": "optional parent of k-split: it becomes a container, so the split stacks to one column under 52.5rem of its own width (a .k-shell parent does the same)"},
@@ -34,7 +34,8 @@
     "--k-side-rail": {"doc": "folded width"},
     "--k-split-main": {"doc": "least width kept for main"},
     "--k-split-gap": {"internal": true, "doc": "copy of the gap, for the grip"},
-    "--k-split-w": {"internal": true, "doc": "computed side width"}
+    "--k-split-w": {"internal": true, "doc": "computed side width"},
+    "--k-sheet-w": {"doc": "width of the end pane shown as a sheet on a stacked split (default 22.5rem, at most 90%)"}
   },
   "examples": [
     {"title": "Basic", "html": "<div class=\"k-split\"><aside>Side</aside><main>Main <button type=\"button\" data-k-split-toggle>Fold</button></main><div class=\"k-split-grip\" role=\"separator\" aria-orientation=\"vertical\" aria-label=\"Resize\" tabindex=\"0\"></div></div>"}

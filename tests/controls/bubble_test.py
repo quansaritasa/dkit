@@ -81,7 +81,7 @@ class Bubble(KitPage):
 
     def test_sides_and_spots(self):
         rem = self.page.evaluate("parseFloat(getComputedStyle(document.documentElement).fontSize)")
-        edge = self.page.evaluate("(() => { const s = getComputedStyle(add({})); return parseFloat(s.borderTopLeftRadius) + parseFloat(s.getPropertyValue('--k-bubble-tip')) * 16 * .7072; })()")
+        edge = self.page.evaluate("(() => { const b = add({ tip: 'bottom' }); return parseFloat(getComputedStyle(b).borderTopLeftRadius) + parseFloat(getComputedStyle(b, '::before').width) * .7072; })()")
         t = self.tip({"tip": "bottom"})  # default spot: nearest the left corner, on the outer bottom edge
         self.assertAlmostEqual(t["left"], edge, delta=0.5)
         self.assertAlmostEqual(t["top"], t["h"] - 1, delta=0.5)  # padding box height + 1px = outer edge
@@ -98,7 +98,7 @@ class Bubble(KitPage):
 
     def test_tip_stays_off_the_rounded_corners(self):
         # edge = radius + half the tip's diagonal: the tip's base must sit on the straight part of the edge.
-        edge = self.page.evaluate("(() => { const s = getComputedStyle(add({})); return parseFloat(s.borderTopLeftRadius) + parseFloat(s.getPropertyValue('--k-bubble-tip')) * 16 * .7072; })()")
+        edge = self.page.evaluate("(() => { const b = add({ tip: 'bottom' }); return parseFloat(getComputedStyle(b).borderTopLeftRadius) + parseFloat(getComputedStyle(b, '::before').width) * .7072; })()")
         for o in ({"tip": "left", "at": "30%", "text": "Hi"}, {"tip": "right", "end": True, "text": "Hi"}, {"tip": "top", "at": "2px"}, {"tip": "bottom", "at": "1px", "end": True}):
             t = self.tip(o)
             side = t["h"] - 2 if o["tip"] in ("left", "right") else t["w"] - 2

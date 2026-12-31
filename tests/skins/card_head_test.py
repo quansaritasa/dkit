@@ -41,8 +41,11 @@ class CardHead(KitPage):
             with self.subTest(skin=skin):
                 self.show(skin, rows)
                 head, plain, name = self.page.evaluate(read)
-                self.assertNotEqual(head, plain)
                 self.assertEqual(head, name)
+                if skin != "geo":  # legends wear --k-head-ink by default (98142f9); geo keeps its own legend ink unless k-head-text
+                    self.assertEqual(head, plain)
+                else:
+                    self.assertNotEqual(head, plain)
         self.show("classic", "<style>:root { --k-head-ink: rgb(7, 8, 9) }</style>" + rows)
         head, plain, name = self.page.evaluate(read)
         self.assertEqual((head, name), ("rgb(7, 8, 9)", "rgb(7, 8, 9)"))

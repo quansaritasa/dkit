@@ -29,7 +29,12 @@ if (typeof document !== "undefined") {
     if (!s) return;
     e.preventDefault(); // blocks the native popup
     s.focus({ preventScroll: true });
-    open(s);
+  }, true);
+  // Open on click, not mousedown: a popover="auto" menu shown on mousedown is light-dismissed by the same gesture's pointerup.
+  // A press while open: light dismiss closes it, then closeIfOpenOn (pressedOn) keeps this click from reopening it.
+  document.addEventListener("click", (e) => {
+    const s = e.button === 0 && !coarse() && sel(e.target);
+    if (s) open(s);
   }, true);
 
   document.addEventListener("keydown", (e) => {
