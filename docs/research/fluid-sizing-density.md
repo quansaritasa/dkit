@@ -5,7 +5,7 @@ Research, 2026-12-31. Read from `web/css/tokens.css`, `web/css/base.css`, `web/c
 ## Summary
 
 - dkit has **no fluid sizing**. Every size is a fixed `rem`. Zero `clamp()` in the three files.
-- Density is done by **redefining 25 tokens** in two places: the dense skin (`[data-skin="dense"]`) and `html[data-os="mac"]`. Each re-types every value by hand, so the three scales (classic, mac, dense) drift apart and cannot combine.
+- Density is done by **redefining 27 tokens** in two places: the dense skin (`[data-skin="dense"]`) and `html[data-os="mac"]`. Each re-types every value by hand, so the three scales (classic, mac, dense) drift apart and cannot combine.
 - Proposal: keep the named steps, derive them from **one base length and one `--k-density` multiplier**. Add an optional `clamp()` only for the display steps (`xl`..`3xl`), never for control text or heights.
 - Dense breaks the 24px minimum target (WCAG 2.5.8) on `--k-h-xs` (20px) and `--k-h-sm` (22px). Mac breaks it too on the same two (19.6px, 23.1px).
 
@@ -15,7 +15,7 @@ Utopia picks a min and max viewport (for example 320 and 1280px) and a type rati
 
 ## 2. Fixed tokens today
 
-### Type (`--k-fs-*`), `tokens.css:143`
+### Type (`--k-fs-*`), `tokens.css:147`
 
 | Token | Classic | Mac (root 14px) | Dense | Dense/classic |
 |---|---|---|---|---|
@@ -29,7 +29,7 @@ Utopia picks a min and max viewport (for example 320 and 1280px) and a type rati
 
 Dense is a ratio of 0.86 to 0.92, uneven: small steps lose 1px, large steps lose 3 to 4px. Mac is a flat 0.875 because the root shrinks.
 
-### Spacing (`--k-s-*`), `tokens.css:140`
+### Spacing (`--k-s-*`), `tokens.css:144`
 
 | Token | Classic | Mac | Dense | Dense/classic |
 |---|---|---|---|---|
@@ -43,7 +43,7 @@ Dense is a ratio of 0.86 to 0.92, uneven: small steps lose 1px, large steps lose
 
 Mac rescales spacing by 1/.875 so spacing stays at the classic pixel values while type shrinks. `--k-s-0` is the one step mac forgets, and dense leaves it alone: it does not scale.
 
-### Control heights, `tokens.css:150`
+### Control heights, `tokens.css:152`
 
 | Token | Classic | Mac | Dense | Dense, mac root |
 |---|---|---|---|---|
@@ -57,7 +57,7 @@ Mac rescales spacing by 1/.875 so spacing stays at the classic pixel values whil
 | `--k-ctl-h` | = `--k-h-lg` | follows | = `--k-h` | follows |
 | `--k-ctl-icon` | 1.125rem = 18px | 15.75px | 1rem = 16px | 14px |
 
-Note `--k-h: 2.1rem` is the only height off the 4px grid (33.6px), and the mac values (1.4, 1.65, 2.35, 2.7rem) are hand-fitted so the pixel result lands near 20/23/28/33/38.
+Note `--k-h` (2.1rem = 33.6px) and `--k-h-xl` (2.9rem = 46.4px) are off the 4px grid, as are the mac heights. The mac values (1.4, 1.65, 2.35, 2.7rem) are hand-fitted so the pixel result lands near 20/23/28/33/38.
 
 ### Other fixed sizes
 
@@ -73,7 +73,7 @@ Note `--k-h: 2.1rem` is the only height off the 4px grid (33.6px), and the mac v
 
 Not scaled by dense: `--k-s-0`, `--k-hud-cut`, `--k-hud-pad` (uses `--k-s-2/4` so it follows), `--k-hud-blur`, scrollbar width, `.k-textarea` min-height, the `.0625rem` trims. Not scaled by mac: `--k-s-0`, `--k-head-h-compact`, `--k-ctl-icon`'s derivation (fixed `1.125rem` so it shrinks with the root, which is intended).
 
-Specificity trap: `html[data-os="mac"]` (0,2,1) beats `[data-skin="dense"]` (0,1,0). If an app puts `data-skin="dense"` on `<html>` on macOS, the mac spacing and height values win over the dense ones, and only the dense type sizes (which mac does not set) survive. Dense + mac on one element is therefore not a supported combination today. Test before trusting it; not verified in a browser here.
+Specificity trap: `html[data-os="mac"]` (0,1,1) beats `[data-skin="dense"]` (0,1,0). If an app puts `data-skin="dense"` on `<html>` on macOS, the mac spacing and height values win over the dense ones, and only the dense type sizes (which mac does not set) survive. Dense + mac on one element is therefore not a supported combination today. Test before trusting it; not verified in a browser here.
 
 ## 4. Proposal: one scale, density as a multiplier
 
@@ -107,7 +107,7 @@ Rules behind it:
 1. **Density is one number.** Space scales by it directly. Type scales by a damped factor (`.6 + .4 * density`), so dense at .8 gives 0.92 of the type and 0.8 of the space, matching the observed dense/classic ratios (type 0.87-0.92, space 0.67-0.75) more evenly than today's hand values.
 2. **Floors are in the token.** `max(1.5rem, ...)` on `--k-h-xs/sm` makes the 24px target a property of the scale, not of each skin author remembering it.
 3. **Mac stays a root font-size change**, because that is what gives native 13px text. Its spacing compensation (`1/.875`) is the same idea as a density factor; it could become `--k-density: 1.143` set only on `s-*`, removing the six hand-typed rem values.
-4. **Fluid only where it helps:** `--k-fs-xl/2xl/3xl` and page gutters. Example for `3xl`: `clamp(1.5rem, 1.2rem + 1vw, 1.75rem)` (Utopia-style: 24px at 320px, 28px at 640px+). Cap the max where a desktop window will sit, so it is effectively fixed in an app and only helps a narrow browser tab. Control type and heights stay non-fluid.
+4. **Fluid only where it helps:** `--k-fs-xl/2xl/3xl` and page gutters. Example for `3xl`: `clamp(1.5rem, 1.25rem + 1.25vw, 1.75rem)` (Utopia-style: 24px at 320px, 28px at 640px+). Cap the max where a desktop window will sit, so it is effectively fixed in an app and only helps a narrow browser tab. Control type and heights stay non-fluid.
 5. **Narrower alternative** if one multiplier is too invasive: keep today's tokens, add the `max(1.5rem, ...)` floors in dense and mac only, and derive dense spacing as `calc(classic * .75)`. Smaller change, fixes the target problem, keeps three scales.
 
 ### Token table: today vs proposed (16px root)
@@ -130,7 +130,7 @@ Rules behind it:
 | `--k-h-lg` | 40px | 40px | 30px | 32px |
 | `--k-h-xl` | 46.4px | 46.4px | 36px | 37.1px |
 
-Proposed values fall within 1.5px of today's dense values except the two floored heights and `s-5` / `h-lg` / `h-xl`, which grow slightly; a density of .75 would match `s-*` better and `h-lg` exactly. Pick the number by looking at a dense page, not from this table.
+Proposed values fall within 1.5px of today's dense values except the two floored heights, `s-3` (9.6 vs 8px), `s-6` (25.6 vs 24px) and `s-5` / `h-lg` / `h-xl`, which grow slightly; a density of .75 would match `s-*` better and `h-lg` exactly. Pick the number by looking at a dense page, not from this table.
 
 ## 5. Contrast and hit targets density would break
 

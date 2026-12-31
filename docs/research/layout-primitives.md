@@ -67,7 +67,7 @@ Primitives compared:
 - Column stacks. `.k-sidenav`, `.k-sidenav-sub`, `.k-sidebar`, `.k-sidebar-text`, `.k-stat`, `.k-field` each write `flex-direction: column; gap`. `.k-stack` covers them.
 - Scroll strips. `.k-toolbar`, `.k-tabs` and `.k-seg` repeat `overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none` plus a `::-webkit-scrollbar` hide. One `.k-reel` rule.
 - Drawer sides. Eight near-identical `.k-drawer-{left,right,top,bottom}` rules. Logical properties (`inset-inline-start`, `inset-block-start`) would halve them and fix RTL.
-- Mobile collapse. `.k-split` and `.k-cols-*` collapse at `56.25em`; `.k-form-h`, `.k-filter-row`, `.k-dialog` at `40em`. Two breakpoints, three files.
+- Mobile collapse. `.k-split` and `.k-cols-*` collapse at `56.25em`; `.k-form-h`, `.k-filter-row`, `.k-dialog` at `40em`. Two breakpoints; the 40em rule is in four files (form, filter, overlay, window).
 - Grip handles. `.k-split-grip`, `.k-sidebar-grip`, `.k-drawer-grip` repeat the invisible-hit-area plus accent-line pattern.
 
 ## Missing primitives worth adding

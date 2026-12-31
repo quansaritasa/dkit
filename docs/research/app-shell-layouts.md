@@ -18,7 +18,7 @@ Compared with Material 3 canonical layouts (list-detail, supporting pane, feed) 
 | Screen | `.k-screen` | `100dvh` column. At `56.25em` it drops to `height: auto`. |
 | Dialog / window | `.k-dialog`, `.k-win` | `40em` rule: nearly full-screen. |
 
-Breakpoints in use: `40em` (640px) in form, overlay, window, template; `56.25em` (900px) in layout.css. Nothing uses `@container` or `container-type` (grep of `web/css`: no hit).
+Breakpoints in use: `40em` (640px) in form, filter, overlay, window (four files) and the wails template; the gallery pages add `48rem` (gallery-forms.html:28) and `64em` (gallery.html:49); `56.25em` (900px) in layout.css. Nothing uses `@container` or `container-type` (grep of `web/css`: no hit).
 
 ## Per size class: nav pattern and what is missing
 
@@ -64,13 +64,13 @@ Verdict: yes, a container query on the shell can replace the viewport queries fo
 | 2 | No bottom nav bar | compact | `.k-navbar-bottom` / `.k-tabs-bar` variant reusing `.k-tab` with icon above label | New component, optional |
 | 3 | List-detail stacks both panes | compact, medium | `[data-pane="list"|"detail"]` state on `.k-split`, back button via `kit.split.show()` | New attr + JS |
 | 4 | Supporting pane has no sheet mode | compact, medium | Below the threshold, show the end side as `.k-drawer-right` or bottom sheet | Reuse drawer |
-| 5 | Two unrelated breakpoints (40em, 56.25em) | all | One token set: 37.5rem / 52.5rem / 75rem container thresholds | Doc + CSS, no public name breaks |
+| 5 | Unrelated breakpoints (40em, 56.25em in CSS; 48rem, 64em in gallery templates) | all | One token set: 37.5rem / 52.5rem / 75rem container thresholds | Doc + CSS, no public name breaks |
 | 6 | Viewport media queries inside embedded panes | all | `container-type: inline-size` on `.k-shell`, `.k-split`, `.k-win-set-main` | Small, testable in browser |
 | 7 | Grid jumps 4 -> 1 column | medium | `.k-cols-N` step to 2 columns first | CSS only |
 | 8 | No feed container (max width + gutters) | large | `.k-page` / `.k-feed` with `max-inline-size` + auto margins | New helper |
 | 9 | Template shell has no phone layout, own `@media` | compact | Move the rule into kit CSS; template keeps markup only | Template + CSS |
 | 10 | Tabbar vertical rail is not a nav rail | medium | Document that `.k-tabbar-v` is for documents; use `.k-sidebar[data-collapsed]` for nav | Doc only |
-| 11 | Toggle button wiring | compact | `[data-k-sidebar-toggle]` opens the drawer form when the sidebar is in drawer mode | JS in sidebar.js |
+| 11 | Toggle button wiring | compact | `[data-k-sidebar-toggle]` exists today (sidebar.js:13, gallery-app.html:83); extend it to open the drawer form when the sidebar is in drawer mode | JS in sidebar.js |
 
 ## Proposed shell API
 
