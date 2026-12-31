@@ -7,6 +7,10 @@
 .k-gap-0 { --k-gap: 0 } .k-gap-1 { --k-gap: var(--k-s-1) } .k-gap-2 { --k-gap: var(--k-s-2) } .k-gap-3 { --k-gap: var(--k-s-3) } .k-gap-4 { --k-gap: var(--k-s-4) } .k-gap-5 { --k-gap: var(--k-s-5) } .k-gap-6 { --k-gap: var(--k-s-6) }
 .k-grow { flex: 1 1 auto; min-width: 0 }
 .k-fill { flex: 1; min-height: 0; min-width: 0 }
+/* Page grid (additive, same look): .k-screen-grid puts head / main / foot in named rows, so main scrolls without .k-fill. Children take .k-area-head|main|foot */
+.k-screen-grid { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; grid-template-areas: "head" "main" "foot" }
+.k-area-head { grid-area: head; min-width: 0 } .k-area-foot { grid-area: foot; min-width: 0 }
+.k-area-main { grid-area: main; min-width: 0; min-height: 0; overflow: auto } .k-area-side { grid-area: side; min-height: 0 }
 .k-none { flex: none }
 .k-scroll { overflow: auto; min-height: 0 }
 .k-between { justify-content: space-between } .k-end { justify-content: flex-end; margin-inline-start: auto } .k-center { justify-content: center; align-items: center }
@@ -103,6 +107,8 @@
 .k-sidebar-flush.k-sidebar-end { border-inline-end-width: 0; border-inline-start: var(--k-bw) solid var(--k-line) }
 /* Full-page shell: a flush sidebar beside a column of k-navbar-flush and the scrolling page */
 .k-shell-page { gap: 0; height: 100dvh; background: var(--k-surface) }
+/* One grid instead of the wrapper column: sidebar spans both rows beside the head and main (.k-area-side|head|main). Sidebar track follows its width */
+.k-shell-areas { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); grid-template-areas: "side head" "side main"; gap: 0 }
 
 /* Drawer: off-canvas panel (kit.drawer() or toggle [open]) */
 .k-drawer { position: fixed; inset: 0; z-index: 900; pointer-events: none }

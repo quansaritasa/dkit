@@ -4,6 +4,7 @@ All notable changes to `dkit` are documented in this file.
 
 ## [Unreleased]
 
+- Page shell: opt-in `.k-screen-grid` (rows head, main, foot) and `.k-shell-areas` (sidebar beside head over main) place children by named areas `.k-area-*`, so the scrolling page needs no `.k-fill` or wrapper column; the old classes work unchanged.
 - Cards and stats: `.k-card-align` on a grid (`.k-cols-N`) aligns card head, body and foot rows, and stat label, value and delta rows, across the cards through subgrid; opt-in
 - Settings and lists: settings rows in a group or card now share two columns through subgrid, so every control starts on one line; `.k-list-cols` is an opt-in list whose rows share lead, main and meta columns.
 - Tooltip: `data-tip` tooltips are placed by CSS anchor positioning (`position-area`, `position-try-fallbacks`) where the engine supports it, with 8px gap and flip; older engines keep the measured `left/top` fallback.

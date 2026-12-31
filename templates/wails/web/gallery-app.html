@@ -8,8 +8,7 @@
 <link rel="stylesheet" href="/kit/kit.css">
 <style>
   body { margin: 0 }
-  .a-main { flex: 1; min-width: 0; display: flex; flex-direction: column }
-  .a-page { flex: 1; min-height: 0; overflow: auto; padding: var(--k-s-5) }
+  .a-page { padding: var(--k-s-5) }
   .a-page h1, .a-page p { margin: 0 }
   .a-table { flex: 1; min-height: 20rem; display: flex; flex-direction: column }
   .a-table > .k-table-wrap { min-height: 0; --k-table-h: 100% }
@@ -17,12 +16,12 @@
   .a-table small { display: block; color: var(--k-muted) }
   .a-actions { justify-content: flex-end }
   .a-tech { width: 13rem }
-  @media (max-width: 40em) { .a-region, .a-main .k-breadcrumbs, .a-main .k-navbar-end .k-label { display: none } .a-main .k-navbar-end .k-select { width: 4.5rem } } /* phone: the pickers keep only their selects */
+  @media (max-width: 40em) { .a-region, .k-area-head .k-breadcrumbs, .k-area-head .k-navbar-end .k-label { display: none } .k-area-head .k-navbar-end .k-select { width: 4.5rem } } /* phone: the pickers keep only their selects */
 </style>
 </head>
 <body>
-<div class="k-shell k-shell-page">
-  <aside class="k-sidebar k-sidebar-flush" id="app-nav">
+<div class="k-shell k-shell-page k-shell-areas">
+  <aside class="k-sidebar k-sidebar-flush k-area-side" id="app-nav">
     <button type="button" class="k-sidebar-brand" id="page-switch" aria-haspopup="menu" title="Switch demo page"><span class="k-sidebar-mark" aria-hidden="true">FD</span><span class="k-sidebar-text"><strong>Field desk</strong><small>dkit demo</small></span><span data-icon="upDown"></span></button>
     <nav class="k-sidenav" aria-label="Modules">
       <div class="k-sidenav-caption">Modules</div>
@@ -78,13 +77,12 @@
     <button type="button" class="k-sidebar-account" id="account"><span id="account-avatar"></span><span class="k-sidebar-text"><strong>Ada Lovelace</strong><small>Admin, North</small></span><span data-icon="upDown"></span></button>
     <div class="k-sidebar-grip" role="separator" aria-orientation="vertical" aria-label="Resize the sidebar" tabindex="0"></div>
   </aside>
-  <div class="a-main">
-    <nav class="k-navbar k-navbar-flush" aria-label="Page">
+    <nav class="k-navbar k-navbar-flush k-area-head" aria-label="Page">
       <button type="button" class="k-btn k-btn-flat k-btn-square" id="nav-toggle" data-k-sidebar-toggle aria-controls="app-nav" aria-expanded="true" aria-label="Toggle sidebar"><span data-icon="sidebar"></span></button>
       <ul class="k-breadcrumbs"><li><a href="#">Field work</a></li><li aria-current="page">Visit sign-off</li></ul>
       <span class="k-navbar-end k-row k-gap-3"><span class="k-muted k-small a-region">Region: all</span><label class="k-row"><span class="k-label">Skin</span><select id="skin-select" class="k-select k-select-sm" aria-label="Skin"><option value="">classic</option><option value="geo">geo</option><option value="soft">soft</option><option value="dense">dense</option><option value="ink">ink</option><option value="wire">wire</option></select></label><label class="k-row"><span class="k-label">Theme</span><select id="theme-select" class="k-select k-select-sm" aria-label="Theme"></select></label><button type="button" class="k-btn k-btn-sm k-btn-soft k-btn-primary" id="demo-inspect" data-inspect-toggle aria-pressed="false" data-tip="Toggle UI Inspector (Ctrl/Cmd + Shift + , or Ctrl/Cmd + \)" data-tip-pos="bottom"><span data-icon="search"></span>Inspect</button></span>
     </nav>
-    <main class="a-page k-stack k-gap-4">
+    <main class="a-page k-area-main k-stack k-gap-4">
       <div class="k-row k-between k-wrap">
         <div class="k-stack k-gap-1"><h1 class="k-h1">Visit sign-off</h1><p class="k-muted">Finished visits whose paperwork is still open</p></div>
         <button type="button" class="k-btn" id="refresh"><span data-icon="refresh"></span>Refresh</button>
@@ -97,7 +95,6 @@
       </div>
       <div class="a-table" id="visits"></div>
     </main>
-  </div>
 </div>
 <script src="/kit/inspector/ui-inspector.js"></script>
 <script type="module" src="/gallery/skin.js"></script>
