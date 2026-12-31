@@ -45,7 +45,7 @@
     "k-menu-item": {"data-active": {"type": "flag", "doc": "the active item"}, "aria-checked": {"type": "boolean", "doc": "ticked"}, "aria-selected": {"type": "boolean", "doc": "chosen, in the listbox of combobox, combochip and select"}, "aria-disabled": {"type": "boolean", "doc": "cannot be picked"}, "aria-haspopup": {"type": "enum", "values": ["menu"], "doc": "opens a submenu"}}
   },
   "keys": {
-    "k-menu": {"ArrowDown": "next item", "ArrowUp": "previous item", "Home": "first item", "End": "last item", "Enter": "pick", "Space": "pick", "ArrowRight": "open the submenu", "ArrowLeft": "close the submenu", "Escape": "close, focus the button", "Tab": "close"}
+    "k-menu": {"ArrowDown": "next item", "ArrowUp": "previous item", "Home": "first item", "End": "last item", "Enter": "pick", "Space": "pick", "ArrowRight": "open the submenu", "ArrowLeft": "close the submenu", "Escape": "close, focus the button (popover=auto: a click outside closes it natively)", "Tab": "close"}
   },
   "tokens": {
     "--k-menu-fs": {"doc": "text size"},

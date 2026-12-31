@@ -25,7 +25,7 @@
     "chrome": {"type": {"ref": "OverlayChrome"}, "doc": "head and foot look: head, line, headBg, headInk, footLine, footBg, footInk"}
   },
   "keys": {
-    "document": {"Escape": "close, focus the anchor"}
+    "document": {"Escape": "close, focus the anchor (popover=auto: a click outside closes it natively)"}
   },
   "tokens": {
     "--k-foot-line": {"doc": "border over the button strip; off by default"},

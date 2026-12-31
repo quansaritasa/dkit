@@ -1,6 +1,6 @@
 // popover.js — anchored floating content.
 import { el, focusInput } from "../base/dom.js";
-import { anchorTo, closeOn, place, release } from "./float.js";
+import { anchorTo, closeOn, host, place, release } from "./float.js";
 import { winHead } from "../base/winhead.js";
 import { chrome as paint } from "../base/chrome.js";
 
@@ -17,8 +17,8 @@ export function popover(anchor, content, opts = {}) {
   const strip = opts.foot ? el("div", { className: "k-popover-foot" }, opts.foot) : null;
   paint(h && h.head, strip, chrome);
   const framed = h || strip ? [...(h ? [h.head] : []), el("div", { className: "k-popover-body" }, content), ...(strip ? [strip] : [])] : [content];
-  const box = el("div", { className: "k-popover", role: "dialog", ariaLabel: opts.label || opts.title || null, tabIndex: -1, attrs: { popover: topLayer ? "manual" : null } }, ...framed);
-  ((anchor && anchor.closest && anchor.closest("dialog")) || document.body).append(box);
+  const box = el("div", { className: "k-popover", role: "dialog", ariaLabel: opts.label || opts.title || null, tabIndex: -1, attrs: { popover: topLayer ? "auto" : null } }, ...framed);
+  host(anchor).append(box);
   if (topLayer) box.showPopover();
   if (!anchorTo(box, anchor, opts.align)) place(box, anchor.getBoundingClientRect(), opts.align);
   if (anchor && anchor.setAttribute) anchor.setAttribute("aria-expanded", "true");

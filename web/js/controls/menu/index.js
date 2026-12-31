@@ -1,6 +1,6 @@
 // menu.js — menu / dropdown / context menu: keyboard list, search, submenus.
 import { el, icon, mods } from "../../base/dom.js";
-import { anchorTo, closeOn, place, release, reveal } from "../float.js";
+import { anchorTo, closeOn, host, place, pressedOn, release, reveal } from "../float.js";
 import { t } from "../../base/text.js";
 import { chrome as paint } from "../../base/chrome.js";
 import { moveNext, movePrev, first, last, typeahead, selectHighlighted } from "./state.js";
@@ -23,7 +23,7 @@ export function menu(anchor, items, opts = {}) {
     const entries = items.map((it) => ({ ...it }));
     const isPoint = anchor && typeof anchor.x === "number" && !anchor.getBoundingClientRect;
     const rect = isPoint ? new DOMRect(anchor.x, anchor.y, 0, 0) : anchor.getBoundingClientRect();
-    const box = el("div", { className: "k-menu", role: opts.listbox ? null : "menu", tabIndex: -1, attrs: { "data-k-sub": opts.nested || null, popover: topLayer ? "manual" : null } });
+    const box = el("div", { className: "k-menu", role: opts.listbox ? null : "menu", tabIndex: -1, attrs: { "data-k-sub": opts.nested || null, popover: topLayer ? "auto" : null } });
     lastBox = box;
     let subFor = null, closeSub = () => {};
     const openSub = (it, b) => {
@@ -120,8 +120,7 @@ export function menu(anchor, items, opts = {}) {
     box.append(list);
     render();
     if (opts.minWidth) box.style.minWidth = opts.minWidth + "px";
-    const host = (!isPoint && anchor.closest && anchor.closest("dialog")) || document.body;
-    host.append(box);
+    host(isPoint ? null : anchor).append(box);
     if (topLayer) box.showPopover();
     if (isPoint || !anchorTo(box, anchor, opts.align)) place(box, rect, opts.align);
     if (!isPoint && anchor.setAttribute) {
@@ -140,7 +139,7 @@ export function menu(anchor, items, opts = {}) {
 // dropdown(button, items | () => items, onSelect, opts): opens a menu under the button on click / ArrowDown.
 // closeIfOpenOn closes the open top-level menu when it belongs to anchor; true when it did.
 export function closeIfOpenOn(anchor, restoreFocus) {
-  if (openAnchor !== anchor) return false;
+  if (openAnchor !== anchor) return pressedOn(anchor); // light dismiss just closed it on this press: the click is the same gesture
   openMenu(null, restoreFocus);
   return true;
 }

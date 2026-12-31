@@ -1,4 +1,4 @@
-// float.js — placement and outside-dismiss for floating nodes (menu, popover).
+// float.js — placement and dismiss wiring for floating nodes (menu, popover).
 
 export function place(node, anchorRect, align = "start", gap = 6) {
   const vw = innerWidth, vh = innerHeight, r = { width: node.offsetWidth, height: node.offsetHeight }; // layout size: the open animation's scale would shrink a measured rect and misalign the edges
@@ -33,53 +33,51 @@ export function anchorTo(node, anchor, align = "start") {
 }
 export const release = (node) => node._release && node._release();
 
-// closeOn: closes a floating node on outside pointerdown, Escape (topmost only), resize, and outer scroll (not when anchored: it follows its anchor). Returns the cleanup fn.
-const escStack = [];
-const owners = new WeakMap();
-const isOwnedBy = (t, node) => {
-  for (let cur = t && t.closest(".k-menu, .k-popover"); cur; cur = owners.get(cur)) if (cur === node) return true;
-  return false;
-};
+// closeOn: wires dismissal of a floating node and returns the cleanup fn. Where the popover API exists the node is popover="auto", so
+// the browser does outside click and Escape (topmost only, a nested menu or popover living inside its owner's DOM survives); a
+// beforetoggle to "closed" is all that is heard. Resize closes, and so does an outer scroll unless anchored (it follows its anchor).
+// Without the popover API a pointerdown outside and Escape on the node do the same.
+let pressed = null; // the anchor last pressed while its overlay was open: light dismiss closes the overlay, then its click must not reopen it
+export const pressedOn = (anchor) => { const hit = !!pressed && pressed.anchor === anchor && Date.now() - pressed.at < 600; if (hit) pressed = null; return hit; };
 export function closeOn(node, anchor, close) {
-  const owner = anchor && anchor.closest ? anchor.closest(".k-menu, .k-popover") : null;
-  if (owner && owner !== node) owners.set(node, owner);
-  const inside = (t) => !!(t && (node.contains(t) || isOwnedBy(t, node)));
+  const native = node.hasAttribute("popover");
+  let esc = false;
+  const onKey = (e) => { if (e.key === "Escape") { esc = true; setTimeout(() => (esc = false)); } };
+  const onToggle = (e) => { if (e.newState === "closed") close(null, esc); };
+  const press = () => { pressed = { anchor, at: Date.now() }; };
+  const inside = (t) => !!(t && node.contains(t));
   const down = (e) => {
     const t = e.target instanceof Element ? e.target : null;
     if (!inside(t) && !(t && anchor && anchor.contains && anchor.contains(t))) close(null, false);
   };
-  const key = (e) => {
-    if (e.key === "Escape" && escStack[escStack.length - 1] === close) {
-      e.preventDefault();
-      e.stopImmediatePropagation();
-      close(null, true);
-    }
-  };
+  const nodeKey = (e) => { if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); close(null, true); } };
   const away = (e) => {
-    const t = e.target instanceof Element ? e.target : null;
-    if (inside(t)) return;
-    if (node.dataset.anchor) return; // anchored: the browser moves the node with its anchor, so a scroll does not dismiss
+    if (inside(e.target instanceof Element ? e.target : null) || node.dataset.anchor) return;
     close(null, false);
   };
   const onResize = () => close(null, false);
-  escStack.push(close);
   const tid = setTimeout(() => {
-    document.addEventListener("pointerdown", down, true);
+    if (!native) document.addEventListener("pointerdown", down, true);
     document.addEventListener("scroll", away, true);
   });
-  document.addEventListener("keydown", key, true);
+  if (native) { node.addEventListener("beforetoggle", onToggle); document.addEventListener("keydown", onKey, true); }
+  else node.addEventListener("keydown", nodeKey);
+  if (anchor && anchor.addEventListener) anchor.addEventListener("pointerdown", press, true);
   addEventListener("resize", onResize);
   return () => {
-    owners.delete(node);
-    const i = escStack.lastIndexOf(close);
-    if (i >= 0) escStack.splice(i, 1);
     clearTimeout(tid);
+    node.removeEventListener("beforetoggle", onToggle);
+    node.removeEventListener("keydown", nodeKey);
+    document.removeEventListener("keydown", onKey, true);
     document.removeEventListener("pointerdown", down, true);
-    document.removeEventListener("keydown", key, true);
-    removeEventListener("resize", onResize);
     document.removeEventListener("scroll", away, true);
+    if (anchor && anchor.removeEventListener) anchor.removeEventListener("pointerdown", press, true);
+    removeEventListener("resize", onResize);
   };
 }
+// host: where an overlay opened from anchor is appended. Inside the owning menu or popover (so native light dismiss keeps the owner open),
+// else inside the nearest <dialog> (so it is not inert), else the body.
+export const host = (anchor) => (anchor && anchor.closest && anchor.closest(".k-menu, .k-popover, dialog")) || document.body;
 
 // reveal: scrolls only the floating node itself to show row. scrollIntoView would also scroll the page behind an anchored node.
 export function reveal(node, row) {
