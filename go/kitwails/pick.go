@@ -4,7 +4,6 @@ import (
 	"context"
 	"os"
 	"path/filepath"
-	"runtime"
 	"strings"
 	"sync/atomic"
 
@@ -75,7 +74,7 @@ func bindOpenDialog(r *kit.Router, host *atomic.Pointer[windowHost], name string
 
 // startDir is the folder a dialog opens in for p: p itself when it is a folder, else its parent, else "".
 func startDir(p string) string {
-	p = expandDir(p)
+	p = kit.CleanPath(p)
 	if p == "" {
 		return ""
 	}
@@ -85,21 +84,4 @@ func startDir(p string) string {
 		}
 	}
 	return ""
-}
-
-// expandDir is kit.CleanPath; swap it in once go.mod requires a dkit release that exports it.
-func expandDir(p string) string {
-	p = strings.TrimSpace(p)
-	if len(p) > 1 && strings.HasPrefix(p, `"`) && strings.HasSuffix(p, `"`) {
-		p = p[1 : len(p)-1]
-	}
-	if runtime.GOOS == "windows" && len(p) == 2 && p[1] == ':' {
-		return p + `\`
-	}
-	if p == "~" || strings.HasPrefix(p, "~/") || strings.HasPrefix(p, `~\`) {
-		if home, err := os.UserHomeDir(); err == nil {
-			p = filepath.Join(home, p[1:])
-		}
-	}
-	return p
 }
