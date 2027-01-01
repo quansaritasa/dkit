@@ -4,6 +4,7 @@ All notable changes to `dkit` are documented in this file.
 
 ## [Unreleased]
 
+- kit.shell: setting data-nav on a live .k-shell now switches its nav form, and the shell observer no longer rescans on every DOM change; tests for shell data-nav and right-click contextMenu
 - Layout recipes: the gallery has a `gallery-recipes.html` page with five copyable layouts (app shell, list-detail split, settings window, aligned form, dashboard with stat subgrid), each with a Copy button and a test that none overflows at compact, medium and expanded widths.
 - Menu and popover anchoring: where CSS anchor positioning exists, `kit.menu` and `kit.popover` are placed by the browser (`position-area`, flip fallbacks, RTL aware); `float.js` `place()` and `closeOn` stay as the fallback and for point menus
 - Drawer on `<dialog>`: `kit.drawer()` is now a modal `<dialog class="k-drawer">` (top layer, native focus trap and Escape, `::backdrop` dim), so the hand-written Tab trap and `z-index: 900` are gone; the root and the panel are one element, and `.k-drawer-panel` is now `.k-drawer`

@@ -42,6 +42,14 @@ export function shell(root) {
 
 if (typeof document !== "undefined" && typeof ResizeObserver !== "undefined") {
   const scan = () => document.querySelectorAll(".k-shell[data-nav]").forEach((r) => shell(r));
-  new MutationObserver(scan).observe(document.documentElement, { childList: true, subtree: true, attributeFilter: ["data-nav"] });
+  // A data-nav change re-applies a live shell (or starts a new one); only added nodes need a full rescan.
+  const changed = (recs) => {
+    for (const m of recs) {
+      if (m.type !== "attributes" || !m.target.matches(".k-shell[data-nav]")) continue;
+      if (live.has(m.target)) apply(m.target); else shell(m.target);
+    }
+    if (recs.some((m) => m.type === "childList" && m.addedNodes.length)) scan();
+  };
+  new MutationObserver(changed).observe(document.documentElement, { childList: true, subtree: true, attributeFilter: ["data-nav"] });
   scan();
 }
