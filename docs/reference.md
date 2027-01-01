@@ -1,6 +1,6 @@
 # dkit
 
-A desktop UI kit with a host for each runtime: themes, controls, effects and SVG charts in plain CSS/JS. The same page runs on **Wails (Go)**, **Electron** or **Tauri (Rust)**, and a browser dev server.
+A UI kit for web and desktop apps, with a host for each runtime: themes, controls, layouts, effects and SVG charts in plain CSS/JS. The same page runs in any browser (static, served by Go, or wasm) and on **Wails (Go)**, **Electron** or **Tauri (Rust)**.
 
 ```
 page (web/: kit.css + kit.js)  ── kit.call("method", args) / kit.on("event", fn) ──┐

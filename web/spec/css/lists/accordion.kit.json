@@ -26,7 +26,7 @@
     "--k-acc-v": {"internal": true, "doc": "chevron offset, set by the CSS"}
   },
   "examples": [
-    {"title": "Basic", "html": "<details class=\"k-accordion\"><summary>What is dkit?</summary><div>A desktop UI kit.</div></details>"},
+    {"title": "Basic", "html": "<details class=\"k-accordion\"><summary>What is dkit?</summary><div>A UI kit for web and desktop apps.</div></details>"},
     {"title": "Single, one always open", "html": "<div class=\"k-accordion-group\" data-mode=\"single\" data-collapsible=\"false\"><details class=\"k-accordion\" open><summary>One</summary><div>First.</div></details><details class=\"k-accordion\"><summary>Two</summary><div>Second.</div></details></div>"}
   ],
   "checks": [

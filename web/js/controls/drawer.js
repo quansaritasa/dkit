@@ -38,8 +38,8 @@ export function drawer({ title = "", body = "", foot = null, side = "left", widt
     if (closed) return;
     closed = true;
     root.classList.add("k-drawer-out");
-    setTimeout(() => { root.close(); root.remove(); }, 250);
-    prev && prev.focus && prev.focus();
+    // Focus goes back only once the dialog is closed: while it is modal the page is inert and focus() does nothing.
+    setTimeout(() => { root.close(); root.remove(); prev && prev.isConnected && prev.focus && prev.focus(); }, 250);
   };
   // Escape is the dialog's own cancel; md-editor's full-screen chart takes it first.
   root.addEventListener("cancel", (e) => { e.preventDefault(); if (!root.querySelector(".mermaid-fullscreen-overlay")) close(); });

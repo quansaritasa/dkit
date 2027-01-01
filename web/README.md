@@ -1,6 +1,6 @@
 # @quansaritasa/dkit
 
-Zero-dependency desktop UI kit in plain CSS and JavaScript: themes, skins, controls, effects, SVG charts, and a unified host transport (`kit.call`, `kit.on`) for Wails (Go), Electron, Tauri (Rust), and browser dev servers.
+Zero-dependency UI kit for web and desktop apps in plain CSS and JavaScript: themes, skins, controls, layouts, effects, SVG charts, and a unified host transport (`kit.call`, `kit.on`) for browsers (Go server or wasm), Wails (Go), Electron and Tauri (Rust).
 
 ## Install
 

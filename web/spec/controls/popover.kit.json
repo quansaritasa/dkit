@@ -24,6 +24,9 @@
     "foot": {"type": "content", "doc": "button strip under the content"},
     "chrome": {"type": {"ref": "OverlayChrome"}, "doc": "head and foot look: head, line, headBg, headInk, footLine, footBg, footInk"}
   },
+  "states": {
+    "k-popover": {"data-anchor": {"type": "enum", "values": ["start", "end"], "doc": "set by kit where CSS anchor positioning exists: the browser places the popover against its anchor; absent, place() set left and top"}}
+  },
   "keys": {
     "document": {"Escape": "close, focus the anchor (popover=auto: a click outside closes it natively)"}
   },

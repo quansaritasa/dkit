@@ -8,6 +8,9 @@
   "anatomy": [
     {"part": "k-join", "required": true}
   ],
+  "tokens": {
+    "--k-join-r": {"doc": "outer corner radius of the group (default --k-r); set it on the group to round it differently, since the join radii beat control skins"}
+  },
   "examples": [
     {"title": "Buttons", "html": "<div class=\"k-join\"><button type=\"button\" class=\"k-btn\">Left</button><button type=\"button\" class=\"k-btn\">Right</button></div>"}
   ]

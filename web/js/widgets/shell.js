@@ -2,7 +2,7 @@
 // data-nav="auto" follows the shell's own width: compact = drawer, medium = rail, expanded and up = full. drawer | rail | full pin it.
 // Writes data-size (compact | medium | expanded | large) and data-mode (the nav form now in force) on the shell; CSS keys on data-mode.
 // The shell's first-level .k-sidebar is the nav. Rail = its [data-collapsed]; drawer = slides over the page, [data-open] shows it.
-import { sidebar } from "./sidebar.js";
+import { openDrawer, sidebar } from "./sidebar.js";
 
 const SIZES = [[37.5, "compact"], [52.5, "medium"], [75, "expanded"]];
 const MODES = ["drawer", "rail", "full"];
@@ -19,14 +19,23 @@ function apply(root) {
   if (mode === was) return;
   const side = root.querySelector(":scope > .k-sidebar");
   if (!side) return;
-  side.removeAttribute("data-open");
+  openDrawer(side, false); // also lifts inert from the page and clears toggles (in the sidebar or aria-controls) to closed
   sidebar(side, mode === "rail");
-  if (mode === "drawer") document.querySelectorAll("[data-k-sidebar-toggle]").forEach((b) => { if (b.getAttribute("aria-controls") === side.id) b.setAttribute("aria-expanded", "false"); });
+  if (mode === "drawer") document.querySelectorAll("[data-k-sidebar-toggle]").forEach((b) => { if (b.getAttribute("aria-controls") === side.id || side.contains(b)) b.setAttribute("aria-expanded", "false"); });
+}
+
+// stop: the shell left the page or lost data-nav. Drop its observer and the state CSS keys on.
+function stop(root) {
+  const ro = live.get(root);
+  if (!ro) return;
+  ro.disconnect();
+  live.delete(root);
+  if (!root.dataset.nav) { delete root.dataset.mode; delete root.dataset.size; }
 }
 
 export function shell(root) {
   if (!live.has(root)) {
-    const ro = new ResizeObserver(() => apply(root));
+    const ro = new ResizeObserver(() => (root.isConnected ? apply(root) : stop(root))); // a removed shell reports size 0: let it go
     ro.observe(root);
     live.set(root, ro);
     apply(root);
@@ -41,14 +50,18 @@ export function shell(root) {
 }
 
 if (typeof document !== "undefined" && typeof ResizeObserver !== "undefined") {
-  const scan = () => document.querySelectorAll(".k-shell[data-nav]").forEach((r) => shell(r));
+  const SEL = ".k-shell[data-nav]";
+  const scan = () => document.querySelectorAll(SEL).forEach((r) => shell(r));
   // A data-nav change re-applies a live shell (or starts a new one); only added nodes need a full rescan.
   const changed = (recs) => {
     for (const m of recs) {
-      if (m.type !== "attributes" || !m.target.matches(".k-shell[data-nav]")) continue;
-      if (live.has(m.target)) apply(m.target); else shell(m.target);
+      if (m.type !== "attributes") continue;
+      if (!m.target.matches(SEL)) stop(m.target);
+      else if (live.has(m.target)) apply(m.target); else shell(m.target);
     }
-    if (recs.some((m) => m.type === "childList" && m.addedNodes.length)) scan();
+    // Rescan only when an added element is or holds a shell; streamed text and plain rows cost one matches() each.
+    const hasShell = (n) => n.nodeType === 1 && (n.matches(SEL) || !!n.querySelector(SEL));
+    if (recs.some((m) => m.type === "childList" && [...m.addedNodes].some(hasShell))) scan();
   };
   new MutationObserver(changed).observe(document.documentElement, { childList: true, subtree: true, attributeFilter: ["data-nav"] });
   scan();

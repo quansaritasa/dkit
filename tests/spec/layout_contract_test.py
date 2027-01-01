@@ -16,7 +16,7 @@ def contract():
 class LayoutContract(unittest.TestCase):
     def test_section_has_the_layouts(self):
         names = set(contract())
-        for n in ("k-stack", "k-row", "k-grid", "k-split", "k-shell", "data-pane", "data-nav"):
+        for n in ("k-stack", "k-row", "k-grid", "k-split", "k-shell", "data-pane", "data-nav", "k-reel", "k-frame"):
             self.assertIn(n, names)
 
     def test_every_documented_name_is_in_css(self):

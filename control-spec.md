@@ -194,18 +194,16 @@ Every `k-*` class and `data-*` attribute in a backticked first column below must
 | `k-grid` | none | `k-cols-2`, `k-cols-3`, `k-cols-4`, `k-cols-auto`, `--k-col-min` | Grid. `k-cols-auto` fills as many columns as fit |
 | `k-split` | two panes | `data-side` (`end`), `data-collapsed`, `data-rail`, `data-pane` (`list`, `detail`), `data-sheet` (`bottom`), `--k-side`, `--k-split-main` | Side pane beside main. `data-pane` picks the shown pane when the split stacks under 52.5rem; with `data-side="end"` the end pane becomes a sheet |
 | `k-split-grip` | child of `k-split` | none | Drag handle, added by `kit.split` |
-| `k-shell` | `k-sidebar` and a page | `data-nav` (`auto`, `drawer`, `rail`, `full`), `data-mode`, `k-shell-page`, `k-shell-areas` | Sidebar beside a page. `kit.shell()` turns `data-nav` into `data-mode` from the shell's own width |
+| `k-shell` | `k-sidebar` and a page | `data-nav` (`auto`, `drawer`, `rail`, `full`), `data-mode`, `data-size`, `k-shell-page`, `k-shell-areas` | Sidebar beside a page. `kit.shell()` turns `data-nav` into `data-mode` from the shell's own width |
 | `k-screen` | none | `k-screen-grid` | Page frame, full height. See the `screen` spec |
 | `k-screen-grid` | on `k-screen` | children `k-area-head`, `k-area-main`, `k-area-foot` | Rows auto, 1fr, auto; main scrolls |
 | `k-shell-areas` | on `k-shell` | children `k-area-side`, `k-area-head`, `k-area-main` | One grid: the sidebar spans head and main |
 | `k-list-cols` | `k-list` | child `k-list-item` of lead, main, meta | Subgrid: rows share columns |
 | `k-form-h` | `k-field` children | none | Subgrid: labels share one column |
 | `k-card-align` | `k-card` or `k-stat` children | none | Subgrid: cards in a row share row heights |
+| `k-reel` | none | `--k-gap` | Row that scrolls sideways, scrollbar hidden. `k-toolbar`, `k-tabs`, `k-seg` and `k-pagination` are reels already |
+| `k-frame` | one `img`, `video` or `canvas` child | `--k-ratio` (default 1) | Fixed-ratio box; the media child fills and crops. `k-avatar` is a frame |
 
-### Not built yet
-
-`k-reel` (horizontal scroll strip) and `k-frame` (fixed aspect box). Add them to the table
-when their CSS lands; the test then covers them.
 
 ## Layout language: plain HTML
 

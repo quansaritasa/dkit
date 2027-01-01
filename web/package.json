@@ -1,7 +1,7 @@
 {
   "name": "@quansaritasa/dkit",
   "version": "0.8.3",
-  "description": "dkit UI kit: themes, controls, effects and SVG charts for desktop apps (Wails, Electron, Tauri)",
+  "description": "dkit UI kit: themes, controls, layouts, effects and SVG charts for web and desktop apps (browser, Wails, Electron, Tauri)",
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -10,7 +10,7 @@
   },
   "homepage": "https://quansaritasa.github.io/dkit/",
   "bugs": "https://github.com/quansaritasa/dkit/issues",
-  "keywords": ["ui", "ui-kit", "desktop", "css", "components", "wails", "electron", "tauri", "charts", "zero-dependency"],
+  "keywords": ["ui", "ui-kit", "web", "desktop", "responsive", "css", "components", "wails", "electron", "tauri", "charts", "zero-dependency"],
   "type": "module",
   "main": "kit.js",
   "types": "./kit.d.ts",

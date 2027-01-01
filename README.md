@@ -8,7 +8,7 @@
 
 ![One page switching through the classic, geo, soft, dense, ink and wire skins](docs/media/hero.gif)
 
-A desktop UI kit in plain CSS and JavaScript: themes, controls, effects and SVG charts, with no framework and no build step. One page runs unchanged on **Wails (Go)**, **Electron**, **Tauri (Rust)** and a plain browser dev server.
+A UI kit for web and desktop apps in plain CSS and JavaScript: themes, controls, layouts, effects and SVG charts, with no framework and no build step. One page runs unchanged in **any browser** (a static site, a web app or the phone) and on **Wails (Go)**, **Electron** and **Tauri (Rust)**. Layouts reflow by their own container, from a phone-width drawer to a wide desktop window.
 
 ## Demo
 
@@ -27,10 +27,11 @@ go run ./cmd/web        # then open the address it prints
 | Area | What you get |
 |---|---|
 | Controls | Buttons, inputs, menus, tabs, tables and virtual tables, trees, steps, timeline, calendar, date and range pickers, command palette, shortcuts, dropzone, folder picker, decision tree |
+| Layouts | Stack, row, grid, split and app shell primitives that size by their container: `.k-shell[data-nav="auto"]` turns the sidebar into a drawer, rail or full nav; `.k-split` stacks list over detail; a density multiplier (`--k-density`) scales spacing, type and control heights. Copyable recipes in the gallery |
 | Surfaces | Dialogs (movable, maximizable), drawers, popovers, toasts, collapsible sidebar with icon rail, document tab bar (strip or rail, drag between bars) |
 | Theming | Light and dark, plus presets: sage, mint, mist, lavender, blush, midnight, charcoal. Colours are CSS variables, so charts recolour without a redraw. Skins reshape every control: `data-skin="geo"` gives a wireframe hologram look |
 | Charts | Line, area, bar, donut, pie and more as SVG, with draw-in animation (off under reduced motion) |
-| Hosts | One transport contract (`kit.call`, `kit.on`) for Go, Electron, Tauri and wasm (Go routes in the page, for static hosting); the page never changes between them |
+| Hosts | One transport contract (`kit.call`, `kit.on`) for a web server (Go), Electron, Tauri and wasm (Go routes in the page, for static hosting); the page never changes between them. No host at all works too: the kit is plain CSS and ES modules |
 | Extras | Optional markdown pack, optional UI inspector, optional color picker, QR code dialog to open the app from a phone |
 | Accessibility | Reduced-motion support, rem-based type and spacing that follow the user's font size (macOS root scales to 87.5%, spacing tokens compensate so gaps keep their pixel size) |
 

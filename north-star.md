@@ -1,7 +1,7 @@
 # dkit north star
 
-A desktop UI kit in plain CSS and JavaScript. No framework, no build step. One page runs unchanged
-on any desktop host and in a browser.
+A UI kit for web and desktop apps in plain CSS and JavaScript. No framework, no build step. One page
+runs unchanged in a browser and on any desktop host.
 
 **Guiding star: speed.** Reading, changing, porting and shipping an app on dkit is faster than
 without it.

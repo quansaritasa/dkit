@@ -70,6 +70,16 @@ class Recipes(Server):
         self.assertEqual(len(rows), 2)
         self.assertTrue(all(r["beside"] and r["sameRow"] for r in rows), rows)
 
+    def test_shell_nav_is_reachable_in_drawer_and_rail(self):
+        size = """(w) => new Promise((r) => { document.querySelector('#r-shell .k-split-box').style.width = w; requestAnimationFrame(() => requestAnimationFrame(r)); })"""
+        self.page.evaluate(size, "45rem")
+        self.assertEqual(self.page.get_attribute("#r-shell .k-shell", "data-mode"), "rail")
+        self.assertGreater(self.page.evaluate("document.querySelector('#r-shell .k-sidenav-item svg').getBoundingClientRect().width"), 0, "rail shows no icons")
+        self.page.evaluate(size, "30rem")
+        self.assertEqual(self.page.get_attribute("#r-shell .k-shell", "data-mode"), "drawer")
+        self.page.click("#r-shell [data-k-sidebar-toggle]")
+        self.assertTrue(self.page.evaluate("document.getElementById('r-shell-nav').hasAttribute('data-open')"), "toggle does not open the drawer")
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -11,7 +11,11 @@ let dlgSeq = 0;
 function exitDone(d) {
   const ms = typeof getComputedStyle === "function" ? parseFloat(getComputedStyle(d).transitionDuration) * 1000 : 0;
   if (!(ms > 1)) return Promise.resolve();
-  return new Promise((r) => { d.addEventListener("transitionend", r, { once: true }); setTimeout(r, ms + 60); });
+  return new Promise((r) => {
+    const own = (e) => { if (e.target === d) { d.removeEventListener("transitionend", own); r(); } }; // a child's hover transition bubbles here too
+    d.addEventListener("transitionend", own);
+    setTimeout(() => { d.removeEventListener("transitionend", own); r(); }, ms + 60);
+  });
 }
 
 // dialog({ title, body: Node|string, buttons: [{ label, value, variants }], size: "sm"|"lg", movable: bool, resizable: bool, focusInput: bool, chrome })

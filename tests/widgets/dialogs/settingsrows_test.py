@@ -50,6 +50,20 @@ class SettingsRows(KitPage):
         titles = self.page.eval_on_selector_all(".k-set-title", "es => es.filter(e => e.checkVisibility()).map(e => e.textContent)")
         self.assertEqual(titles, ["Name", "Style"])
 
+    def test_one_wide_control_leaves_titles_room(self):
+        got = self.page.evaluate("""async () => {
+          const kit = await import('/kit/kit.js');
+          const sel = kit.el('select', { className: 'k-select' }, kit.el('option', { textContent: 'y'.repeat(300) }));
+          const g = kit.settingsGroup('Wide', kit.settingsRow('Short', null, kit.el('input', { type: 'checkbox', className: 'k-switch' })), kit.settingsRow('Long', null, sel));
+          g.style.width = '40rem';
+          document.querySelector('.k-win-pane').append(g);
+          await new Promise((r) => requestAnimationFrame(r));
+          const t = g.querySelector('.k-set-title').getBoundingClientRect().width, w = g.getBoundingClientRect().width;
+          return { ratio: t / w, overflow: g.scrollWidth - g.clientWidth };
+        }""")
+        self.assertGreater(got["ratio"], 0.35, got)
+        self.assertLessEqual(got["overflow"], 1, got)
+
 
 if __name__ == "__main__":
     unittest.main()

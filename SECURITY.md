@@ -2,7 +2,7 @@
 
 ## Threat Model
 
-`dkit` is a desktop UI kit and local host framework. Routes bound to `kit.Router` (such as `BindFolderPicker`, `BindChat`, or `BindRemote`) execute with the privileges of the local desktop user:
+`dkit` is a UI kit for web and desktop apps, plus a local host framework. Routes bound to `kit.Router` (such as `BindFolderPicker`, `BindChat`, or `BindRemote`) execute with the privileges of the local desktop user:
 
 - Always bind `kit.Serve` to loopback (`127.0.0.1`) or an authenticated private tunnel (e.g. Tailscale). Never expose the HTTP dev server directly on untrusted public networks without TLS.
 - Never pass an empty token to `kit.HTTPHandler` (it panics to fail closed).

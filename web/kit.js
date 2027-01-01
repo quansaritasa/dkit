@@ -65,7 +65,7 @@ export * from "./js/widgets/date/calendar.js";
 export * from "./js/widgets/date/datepicker.js";
 export * from "./js/widgets/window.js";
 export * from "./js/widgets/vtable/index.js";
-export * from "./js/widgets/sidebar.js";
+export { sidebar } from "./js/widgets/sidebar.js"; // openDrawer stays internal (shell.js)
 export * from "./js/widgets/shell.js";
 export * from "./js/widgets/split.js";
 export * from "./js/widgets/split-pane.js";

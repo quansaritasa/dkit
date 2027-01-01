@@ -64,8 +64,13 @@ export function closeOn(node, anchor, close) {
   else node.addEventListener("keydown", nodeKey);
   if (anchor && anchor.addEventListener) anchor.addEventListener("pointerdown", press, true);
   addEventListener("resize", onResize);
+  // Anchored: the browser follows the anchor, so nothing else notices it being re-rendered away; a gone anchor closes the node.
+  const io = node.dataset.anchor && anchor && typeof IntersectionObserver !== "undefined"
+    ? new IntersectionObserver(() => { if (!anchor.isConnected) close(null, false); }) : null;
+  if (io) io.observe(anchor);
   return () => {
     clearTimeout(tid);
+    if (io) io.disconnect();
     node.removeEventListener("beforetoggle", onToggle);
     node.removeEventListener("keydown", nodeKey);
     document.removeEventListener("keydown", onKey, true);

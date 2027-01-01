@@ -158,9 +158,9 @@
 :is(.k-join, .k-input-group) { display: inline-flex; align-items: stretch }
 .k-input-group { display: flex }
 :is(.k-join, .k-input-group) > * { border-radius: 0 !important; margin-inline-start: -1px }
-:is(.k-join, .k-input-group) > :first-child { border-start-start-radius: var(--k-r) !important; border-end-start-radius: var(--k-r) !important; margin-inline-start: 0 }
-:is(.k-join, .k-input-group) > :last-child { border-start-end-radius: var(--k-r) !important; border-end-end-radius: var(--k-r) !important }
-:is(.k-join, .k-input-group) > :only-child { border-radius: var(--k-r) !important }
+:is(.k-join, .k-input-group) > :first-child { border-start-start-radius: var(--k-join-r, var(--k-r)) !important; border-end-start-radius: var(--k-join-r, var(--k-r)) !important; margin-inline-start: 0 }
+:is(.k-join, .k-input-group) > :last-child { border-start-end-radius: var(--k-join-r, var(--k-r)) !important; border-end-end-radius: var(--k-join-r, var(--k-r)) !important }
+:is(.k-join, .k-input-group) > :only-child { border-radius: var(--k-join-r, var(--k-r)) !important } /* !important beats control skins; set --k-join-r on the group to round it differently */
 :is(.k-join, .k-input-group) > :is(:hover, :focus, :focus-visible) { z-index: 1 }
 
 /* Footer strip shared by card, dialog, popover and drawer: right-aligned action row; each keeps its own padding */

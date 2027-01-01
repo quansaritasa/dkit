@@ -52,3 +52,38 @@ class ShellNav(KitPage):
         self.page.wait_for_timeout(400)
         self.page.keyboard.press("Escape")
         self.assertFalse(self.page.evaluate("() => document.getElementById('nav').hasAttribute('data-open')"))
+
+    def test_removing_data_nav_stops_the_shell(self):
+        self.page.evaluate(SETUP)
+        got = self.page.evaluate("""async () => {
+          window.sh.removeAttribute('data-nav');
+          await new Promise((r) => setTimeout(r));
+          window.sh.style.width = '30rem';
+          await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+          return [window.sh.dataset.mode || null, window.sh.dataset.size || null];
+        }""")
+        self.assertEqual(got, [None, None])
+
+    def test_added_nodes_without_a_shell_do_not_rescan(self):
+        self.page.evaluate(SETUP)
+        n = self.page.evaluate("""async () => {
+          let scans = 0; const q = document.querySelectorAll.bind(document);
+          document.querySelectorAll = (s) => { if (s === '.k-shell[data-nav]') scans++; return q(s); };
+          for (let i = 0; i < 5; i++) { document.querySelector('main').append('text ' + i, document.createElement('p')); await new Promise((r) => setTimeout(r)); }
+          return scans;
+        }""")
+        self.assertEqual(n, 0)
+
+    def test_drawer_traps_the_page_and_returns_focus(self):
+        got = self.page.evaluate("""async () => {
+          await import('/kit/kit.js');
+          document.body.innerHTML = '<div class="k-shell" data-nav="drawer" style="width:30rem"><aside class="k-sidebar" id="dn"><a class="k-sidenav-item" href="#a" id="first">A</a></aside><main><button id="tog" data-k-sidebar-toggle aria-controls="dn">Menu</button></main></div>';
+          await new Promise((r) => setTimeout(r, 20));
+          const tog = document.getElementById('tog'); tog.focus(); tog.click();
+          await new Promise((r) => setTimeout(r, 20));
+          return [document.activeElement.id, document.querySelector('main').inert];
+        }""")
+        self.assertEqual(got, ["first", True])
+        self.page.keyboard.press("Escape")
+        got = self.page.evaluate("() => [document.activeElement.id, document.querySelector('main').inert, document.getElementById('dn').hasAttribute('data-open')]")
+        self.assertEqual(got, ["tog", False, False])

@@ -62,7 +62,7 @@ export function displaySection({ section, row, html, INTENTS }) {
       el("div", { className: "k-stack" }, el("span", { className: "k-label", textContent: "Table (kit.table: sortable, striped, hover, sticky)" }), tbl),
       el("div", { className: "k-stack" },
         el("span", { className: "k-label", textContent: "Accordion (k-accordion)" }),
-        html('<details class="k-accordion" open><summary>What is the kit?</summary><div>Go routes + themed web controls for desktop apps.</div></details><details class="k-accordion"><summary>Does it need Node?</summary><div>No. Plain files embedded in the Go binary.</div></details>'),
+        html('<details class="k-accordion" open><summary>What is the kit?</summary><div>Go routes + themed web controls for web and desktop apps.</div></details><details class="k-accordion"><summary>Does it need Node?</summary><div>No. Plain files embedded in the Go binary.</div></details>'),
         el("span", { className: "k-label", textContent: "Accordion group (data-mode=single, data-collapsible=false)" }),
         html('<div class="k-accordion-group" data-mode="single" data-collapsible="false"><details class="k-accordion" open><summary>One</summary><div>Opening another closes this.</div></details><details class="k-accordion"><summary>Two</summary><div>Closing this opens the next one.</div></details></div>'),
         el("span", { className: "k-label", textContent: "Timeline (k-timeline)" }),

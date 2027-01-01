@@ -8,9 +8,21 @@
 const facesRight = (root) => (getComputedStyle(root).direction === "rtl") === root.classList.contains("k-sidebar-end");
 // In a .k-shell[data-mode=drawer] the sidebar is a drawer: the toggle shows or hides it ([data-open]) instead of folding it to a rail.
 const drawerOf = (root) => (root.parentElement?.matches(".k-shell[data-mode=drawer]") ? root : null);
-const openDrawer = (root, open = !root.hasAttribute("data-open")) => {
+// Open acts modal: the shell's other children go inert (no Tab or click behind the scrim), focus moves in and comes back on close.
+export const openDrawer = (root, open = !root.hasAttribute("data-open")) => {
+  const was = root.hasAttribute("data-open");
   root.toggleAttribute("data-open", open);
   document.querySelectorAll("[data-k-sidebar-toggle]").forEach((b) => { if (target(b) === root) b.setAttribute("aria-expanded", String(open)); });
+  if (open === was) return;
+  [...(root.parentElement?.children || [])].forEach((c) => { if (c !== root) c.inert = open; });
+  if (open) {
+    root._prev = document.activeElement;
+    const first = root.querySelector("a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex='-1'])");
+    (first || root).focus({ preventScroll: true });
+  } else if (root._prev) {
+    if (root._prev.isConnected) root._prev.focus({ preventScroll: true });
+    root._prev = null;
+  }
 };
 const target = (t) => (t.hasAttribute("aria-controls") ? document.getElementById(t.getAttribute("aria-controls")) : t.closest(".k-sidebar"));
 

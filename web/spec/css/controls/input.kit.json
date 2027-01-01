@@ -28,7 +28,8 @@
   "tokens": {
     "--k-input-h": {"doc": "height"},
     "--k-input-radius": {"doc": "corner radius"},
-    "--k-float-lh": {"doc": "line height of the floating label inside k-float, set by k-float"}
+    "--k-float-lh": {"doc": "line height of the floating label inside k-float, set by k-float"},
+    "--k-join-r": {"doc": "outer corner radius of a k-input-group (default --k-r); set it on the group"}
   },
   "examples": [
     {"title": "Basic", "html": "<input class=\"k-input\" aria-label=\"Name\">"},
