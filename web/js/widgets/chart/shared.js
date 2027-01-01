@@ -1,7 +1,7 @@
 // shared.js — chart constants, SVG helper, tick and path math.
 
 export const NS = "http://www.w3.org/2000/svg";
-export const SLOTS = 8;
+const SLOTS = 8;
 export const PAD = { top: 10, right: 12, bottom: 24, left: 8 };
 export const color = (slot) => `var(--k-chart-${((((Number(slot) || 0) % SLOTS) + SLOTS) % SLOTS) + 1})`;
 

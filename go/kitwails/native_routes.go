@@ -2,7 +2,6 @@ package kitwails
 
 import (
 	"context"
-	"slices"
 	"sync/atomic"
 
 	"github.com/quansaritasa/dkit/go/kit"
@@ -20,16 +19,15 @@ type okReply struct {
 // bindNative adds the native shims as kit routes: clipboard/files-read, clipboard/files-write,
 // clipboard/image-write, fs/trash, page/export-pdf, page/print. A name the app registered itself is left alone.
 // Routes needing the window answer "window not ready" until it exists.
-func bindNative(r *kit.Router, host *atomic.Pointer[pickerHost]) {
-	have := r.Names()
+func bindNative(r *kit.Router, host *atomic.Pointer[windowHost]) {
 	win := func() (*application.WebviewWindow, error) {
-		h := host.Load()
-		if h == nil {
-			return nil, kit.Errorf("window not ready")
+		h, err := loadHost(host)
+		if err != nil {
+			return nil, err
 		}
 		return h.win, nil
 	}
-	reg := func(name string) bool { return !slices.Contains(have, name) }
+	reg := func(name string) bool { return !r.Has(name) }
 	if reg("clipboard/files-read") {
 		kit.Bind(r, "clipboard/files-read", func(context.Context, struct{}) (any, error) {
 			p, err := ClipboardFiles()

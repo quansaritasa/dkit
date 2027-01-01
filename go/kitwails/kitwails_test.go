@@ -23,11 +23,11 @@ func TestWindowsOptions(t *testing.T) {
 }
 
 func TestSelfIndex(t *testing.T) {
-	apps := OwnerApps()
+	apps := []App{{Name: "a", BundleID: "com.x.a"}, {Name: "nobundle"}, {Name: "b", BundleID: "com.x.b"}}
 	for _, tc := range []struct {
 		id   string
 		want int
-	}{{"com.quansaritasa.dcoder", 0}, {"com.quansaritasa.dgo", 1}, {"", -1}, {"other", -1}} {
+	}{{"com.x.a", 0}, {"com.x.b", 2}, {"", -1}, {"other", -1}} { // "" must not match the entry with no BundleID
 		if got := selfIndex(apps, tc.id); got != tc.want {
 			t.Errorf("selfIndex(%q) = %d, want %d", tc.id, got, tc.want)
 		}

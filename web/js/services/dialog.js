@@ -51,14 +51,17 @@ export function dialog({ title = "", body = "", buttons = [{ label: t("ok"), val
     }
     // A string body is the detail under the title: its own block, so CSS can set it apart from the title.
     const main = typeof body === "string" ? (body ? el("div", { className: "k-dialog-text", textContent: body }) : null) : body;
+    // The text describes the dialog, and names it when there is no title (confirm(message) alone).
+    if (main && typeof body === "string") { main.id = "k-dlg-d-" + ++dlgSeq; d.setAttribute("aria-describedby", main.id); if (!title) d.setAttribute("aria-labelledby", main.id); }
     const foot = el("div", { className: "k-dialog-foot" }, ...btns);
     paint(head, foot, chrome);
     d.append(...(head ? [head] : []), el("div", { className: "k-dialog-body" }, main), foot);
     d.oncancel = (e) => { e.preventDefault(); done(null); };
     // Enter presses the last (primary) button, unless focus sits on a control that owns Enter.
+    // A held Enter (e.repeat) is ignored: the key that opened confirm() must not also accept it.
     // On document: nothing is focused on open, so keys reach the body, not the dialog.
     const onEnter = (e) => {
-      if (e.key !== "Enter" || e.isComposing || e.shiftKey || e.altKey || e.ctrlKey || e.metaKey || !btns.length) return;
+      if (e.key !== "Enter" || e.repeat || e.isComposing || e.shiftKey || e.altKey || e.ctrlKey || e.metaKey || !btns.length) return;
       if ([...document.querySelectorAll("dialog[open]")].pop() !== d) return; // a dialog opened over this one
       if (e.target.closest?.("button, a[href], textarea, select, [contenteditable='true'], [contenteditable='']")) return;
       e.preventDefault();

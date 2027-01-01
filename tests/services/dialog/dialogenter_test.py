@@ -24,6 +24,13 @@ class DialogEnter(KitPage):
         self.page.wait_for_function("window.__v !== 'pending'")
         self.assertEqual(self.page.evaluate("window.__v"), "yes")
 
+    def test_held_enter_does_not_accept(self):
+        self.page.evaluate(OPEN, "Delete it?")
+        self.page.locator("dialog.k-dialog[open]").wait_for()
+        self.page.evaluate("document.body.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', repeat: true, bubbles: true }))")
+        self.page.wait_for_timeout(150)
+        self.assertEqual(self.page.evaluate("window.__v"), "pending")
+
     def test_enter_on_focused_button_presses_that_button(self):
         self.page.evaluate(OPEN, "Delete it?")
         self.page.locator("dialog.k-dialog[open] button", has_text="Cancel").focus()

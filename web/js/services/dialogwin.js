@@ -3,6 +3,7 @@
 // Works on kit.dialog and on a page's own markup: a <dialog>, or a box centred in an overlay. Its offset is its inline `translate`.
 // Not a custom property: an inherited one restyles the whole body on every move, so a big body drags with lag.
 // The offset and size live only in the inline style, so clearing style.translate / width / height puts the box back.
+import { clamp } from "../base/dom.js";
 const KEEP = 40; // px of the box that stays on screen
 const MAXED = "k-dialog-max";
 // track(node, e, move): pointer capture on node; move(event) runs until the pointer is released.
@@ -25,7 +26,7 @@ export function windowize(d, head, { resize = false } = {}) {
     const minX = KEEP - r.right + x, maxX = innerWidth - KEEP - r.left + x;
     const minY = -r.top + y, maxY = innerHeight - KEEP - r.top + y;
     const sx = e.clientX - x, sy = e.clientY - y;
-    track(head, e, (m) => at(d, Math.max(minX, Math.min(maxX, m.clientX - sx)), Math.max(minY, Math.min(maxY, m.clientY - sy))));
+    track(head, e, (m) => at(d, clamp(m.clientX - sx, minX, maxX), clamp(m.clientY - sy, minY, maxY)));
   };
   if (resize) addGrip(d);
   return head;
@@ -45,8 +46,8 @@ function addGrip(d) {
     const r0 = d.getBoundingClientRect(), cs = getComputedStyle(d);
     const minW = parseFloat(cs.minWidth) || 0, minH = parseFloat(cs.minHeight) || 0;
     track(grip, e, (m) => {
-      d.style.width = Math.max(minW, Math.min(innerWidth - r0.left, r0.width + m.clientX - e.clientX)) + "px";
-      d.style.height = Math.max(minH, Math.min(innerHeight - r0.top, r0.height + m.clientY - e.clientY)) + "px";
+      d.style.width = clamp(r0.width + m.clientX - e.clientX, minW, innerWidth - r0.left) + "px";
+      d.style.height = clamp(r0.height + m.clientY - e.clientY, minH, innerHeight - r0.top) + "px";
       const r = d.getBoundingClientRect(), [x, y] = offset(d);
       at(d, x + r0.left - r.left, y + r0.top - r.top);
     });

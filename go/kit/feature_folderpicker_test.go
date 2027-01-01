@@ -26,3 +26,18 @@ func TestFolderListAndScan(t *testing.T) {
 		t.Fatalf("scan %+v partial=%v (a excluded, node_modules skipped)", repos, partial)
 	}
 }
+
+func TestCleanPath(t *testing.T) {
+	home, _ := os.UserHomeDir()
+	for in, want := range map[string]string{
+		"":              "",
+		`  "/tmp/a b" `: "/tmp/a b",
+		"~":             home,
+		"~/x":           filepath.Join(home, "x"),
+		"/plain":        "/plain",
+	} {
+		if got := CleanPath(in); got != want {
+			t.Errorf("CleanPath(%q) = %q, want %q", in, got, want)
+		}
+	}
+}

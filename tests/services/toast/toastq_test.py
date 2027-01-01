@@ -1,13 +1,13 @@
 """Pure toast queue (web/js/base/toastq.js): limit, pause/resume, tick. Runs under node, no browser.
 
-Run: cd tests && python3 -m unittest services.toastq_test
+Run: cd tests && python3 -m unittest services.toast.toastq_test
 """
 import json
 import subprocess
 import unittest
 from pathlib import Path
 
-MOD = Path(__file__).resolve().parents[2] / "web/js/base/toastq.js"
+MOD = Path(__file__).resolve().parents[3] / "web/js/base/toastq.js"
 
 
 def run(body):

@@ -1,7 +1,7 @@
 // tooltip.js — chart tooltip and pointer hover.
 import { el } from "../../base/dom.js";
 
-export function tipRows(rows) {
+function tipRows(rows) {
   return rows.map((r) => el("div", { className: "k-chart-tip-row" },
     el("span", { className: "k-chart-key " + (r.line ? "k-chart-key-line" : ""), style: "background:" + r.color }),
     el("span", { textContent: r.name }), el("b", { textContent: r.value })));

@@ -36,7 +36,7 @@ func TestMacWindow(t *testing.T) {
 }
 
 func TestWindowRoutes(t *testing.T) {
-	var host atomic.Pointer[pickerHost]
+	var host atomic.Pointer[windowHost]
 	r := kit.NewRouter()
 	bindWindow(r, &host, Options{AppTitleBar: true})
 	for _, n := range []string{"window/chrome", "window/minimise", "window/maximise", "window/close"} {

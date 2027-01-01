@@ -13,7 +13,7 @@ const words = {
   shortcuts: "Keyboard shortcuts", showShortcuts: "Show keyboard shortcuts", general: "General", thenKey: "then",
   command: "Type a command…", openPalette: "Open command palette", recent: "Recent",
   // panels
-  typing: "Typing", resizeDrawer: "Resize drawer", settings: "Settings", searchSettings: "Search settings",
+  typing: "Typing", drawer: "Drawer", resizeDrawer: "Resize drawer", settings: "Settings", searchSettings: "Search settings",
   // data
   resizeColumn: "Resize column", resizePane: "Resize pane", selectRow: "Select row", selectAllRows: "Select all rows",
   table: "Table", series: "Series", value: "Value", total: "Total", chart: "{type} chart", trend: "trend from {from} to {to}", noTrend: "empty trend",

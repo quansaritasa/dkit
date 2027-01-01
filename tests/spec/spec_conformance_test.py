@@ -1,4 +1,4 @@
-"""Every control spec (web/spec/**/*.kit.json) against the running control, plus the static checks of speclib.py.
+"""Every control spec (web/spec/**/*.kit.json) against the running control, plus the static checks of speccheck.py.
 
 Run: cd tests && python -m unittest spec_conformance_test   (one control: ... spec_conformance_test.Conformance.test_tabs)
 """
@@ -6,6 +6,7 @@ import re
 import time
 import unittest
 
+import speccheck
 import speclib
 import spectypes
 from kitpage import KitPage
@@ -89,7 +90,7 @@ class Exports(KitPage):
 
 class Static(unittest.TestCase):
     def test_specs_match_the_code(self):
-        self.assertEqual(speclib.check_all(), [])
+        self.assertEqual(speccheck.check_all(), [])
 
 
 if __name__ == "__main__":

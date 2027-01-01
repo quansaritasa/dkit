@@ -7,8 +7,8 @@
 @import url("css/tokens.css") layer(dkit.tokens);
 @import url("css/base.css") layer(dkit.kit);
 @import url("css/layout.css") layer(dkit.kit);
-@import url("css/shell-nav.css") layer(dkit.kit);
-@import url("css/split-pane.css") layer(dkit.kit);
+@import url("css/widgets/shell.css") layer(dkit.kit);
+@import url("css/widgets/split.css") layer(dkit.kit);
 @import url("css/fx.css") layer(dkit.kit);
 @import url("css/controls.css") layer(dkit.kit);
 @import url("css/form.css") layer(dkit.kit);
@@ -23,8 +23,8 @@
 @import url("css/widgets/window.css") layer(dkit.kit);
 @import url("css/widgets/tabbar.css") layer(dkit.kit);
 @import url("css/widgets/chart.css") layer(dkit.kit);
-@import url("css/color.css");
-@import url("css/md.css");
+@import url("css/packs/color.css");
+@import url("css/packs/md.css");
 @import url("css/widgets/chatbox.css") layer(dkit.kit);
 @import url("reply/reply.css") layer(dkit.kit);
 @import url("css/widgets/odometer.css") layer(dkit.kit);

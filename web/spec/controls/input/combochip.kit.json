@@ -41,7 +41,7 @@
     "change": {"on": "k-combochip", "detail": {"list": {"param": "T"}}, "bubbles": true, "doc": "the new value; also in .value"}
   },
   "keys": {
-    "k-combochip": {"Enter": "open", "Space": "open", "ArrowDown": "open"},
+    "k-combochip": {"Enter": "open", "Space": "open", "ArrowDown": "open", "Backspace": "remove the last chip", "Delete": "remove the last chip"},
     "k-menu": {"ArrowDown": "next option", "ArrowUp": "previous option", "Home": "first option", "End": "last option", "Enter": "add or remove the option; the list stays open", "Escape": "close, focus the trigger", "Tab": "close"}
   },
   "examples": [
@@ -54,6 +54,8 @@
     {"title": "Enter opens, Enter picks", "steps": [["press", ".k-combochip", "Enter"], ["press", null, "ArrowDown"], ["press", null, "Enter"]], "expect": {".k-chip": 1, ".k-menu": 1, "[role=\"listbox\"]@aria-multiselectable": "true"}, "fires": {"event": "change"}},
     {"title": "Space opens, Escape closes", "steps": [["press", ".k-combochip", "Space"], ["press", null, "Escape"]], "expect": {".k-menu": 0, ".k-combochip:focus": 1}},
     {"title": "Home, End, then Tab closes", "steps": [["press", ".k-combochip", "Enter"], ["press", null, "End"], ["press", null, "Home"], ["press", null, "Tab"]], "expect": {".k-menu": 0}},
+    {"title": "Backspace drops the last chip; chip buttons are no Tab stop", "js": "kit.combochip({ options: [\"Go\", \"Rust\"], value: [\"Go\", \"Rust\"], label: \"Languages\" })", "steps": [["press", ".k-combochip", "Backspace"]], "expect": {".k-chip": 1, ".k-chip-remove@tabindex": "-1", ".k-chip@.textContent": "Go×"}, "fires": {"event": "change", "detail": ["Go"]}},
+    {"title": "Delete drops the last chip", "js": "kit.combochip({ options: [\"Go\"], value: [\"Go\"], label: \"Languages\" })", "steps": [["press", ".k-combochip", "Delete"]], "expect": {".k-chip": 0, ".k-combochip:focus": 1}},
     {"title": "the chip button removes it", "example": 1, "steps": [["click", ".k-chip-remove"]], "expect": {".k-chip": 0}, "fires": {"event": "change", "detail": []}},
     {"title": "Space opens", "steps": [["press", ".k-combochip", "Space"]], "expect": {".k-menu [role=\"listbox\"]": 1}},
     {"title": "ArrowDown, ArrowUp", "js": "kit.combochip({ options: [\"Hanoi\", \"Hue\", \"Saigon\"], label: \"City\" })", "steps": [["press", ".k-combochip", "Enter"], ["press", null, "ArrowDown"], ["press", null, "ArrowDown"], ["press", null, "ArrowDown"], ["press", null, "ArrowUp"]], "expect": {".k-menu-item[data-active]@.textContent": "Hue"}},

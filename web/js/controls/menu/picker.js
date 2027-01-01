@@ -18,13 +18,13 @@ function picker(kind, multiple, { options = [], value = null, search = true, pla
     if (!vals.length) return trigger.replaceChildren(el("span", { className: "k-" + kind + "-placeholder", textContent: placeholder }));
     if (!multiple) return trigger.replaceChildren(el("span", { className: "k-truncate", textContent: labelOf(current) }));
     trigger.replaceChildren(...vals.map((v) => {
-      const x = el("button", { type: "button", className: "k-chip-remove", textContent: "×", ariaLabel: t("remove", { name: labelOf(v) }) });
+      const x = el("button", { type: "button", className: "k-chip-remove", tabIndex: -1, textContent: "×", ariaLabel: t("remove", { name: labelOf(v) }) });
       x.onclick = (e) => {
         e.stopPropagation();
         if (trigger.disabled) return;
         closeIfOpenOn(trigger, false);
         set(current.filter((c) => c !== v));
-        (trigger.querySelector(".k-chip-remove") || trigger).focus({ preventScroll: true });
+        trigger.focus({ preventScroll: true });
       };
       return el("span", { className: "k-chip" }, labelOf(v), x);
     }));
@@ -43,7 +43,12 @@ function picker(kind, multiple, { options = [], value = null, search = true, pla
     }
   };
   trigger.onclick = (e) => { if (!(e.target instanceof Element && e.target.closest(".k-chip-remove"))) open(); };
-  trigger.onkeydown = (e) => { if (e.target === trigger && (e.key === "Enter" || e.key === " " || e.key === "ArrowDown")) { e.preventDefault(); open(); } };
+  // Chip buttons are out of the Tab order (no nested Tab stops in the combobox): Backspace/Delete drops the last chip.
+  trigger.onkeydown = (e) => {
+    if (e.target !== trigger) return;
+    if (e.key === "Enter" || e.key === " " || e.key === "ArrowDown") { e.preventDefault(); open(); }
+    else if (multiple && (e.key === "Backspace" || e.key === "Delete") && current.length && !trigger.disabled) { e.preventDefault(); set(current.slice(0, -1)); }
+  };
   offSwitch(trigger, disabled);
   paint();
   return trigger;

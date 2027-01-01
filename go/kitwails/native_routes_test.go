@@ -31,9 +31,9 @@ func nativeFixture(t *testing.T, ready bool) (*kit.Router, *calls) {
 	old := nativeOps
 	nativeOps = fakeOps(c)
 	t.Cleanup(func() { nativeOps = old })
-	var host atomic.Pointer[pickerHost]
+	var host atomic.Pointer[windowHost]
 	if ready {
-		host.Store(&pickerHost{win: &application.WebviewWindow{}})
+		host.Store(&windowHost{win: &application.WebviewWindow{}})
 	}
 	r := kit.NewRouter()
 	bindNative(r, &host)
@@ -95,7 +95,7 @@ func TestNativeValidationAndWindow(t *testing.T) {
 func TestNativeSkipsRegistered(t *testing.T) {
 	r := kit.NewRouter()
 	kit.Bind(r, "fs/trash", func(context.Context, struct{}) (any, error) { return "mine", nil })
-	var host atomic.Pointer[pickerHost]
+	var host atomic.Pointer[windowHost]
 	bindNative(r, &host)
 	if out, err := call(r, "fs/trash", `{}`); err != nil || !strings.Contains(out, "mine") {
 		t.Fatalf("app route replaced: %q %v", out, err)

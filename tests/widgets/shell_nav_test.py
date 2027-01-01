@@ -87,3 +87,39 @@ class ShellNav(KitPage):
         self.page.keyboard.press("Escape")
         got = self.page.evaluate("() => [document.activeElement.id, document.querySelector('main').inert, document.getElementById('dn').hasAttribute('data-open')]")
         self.assertEqual(got, ["tog", False, False])
+
+    def open_drawer(self, extra=""):
+        self.page.evaluate("""async (extra) => {
+          await import('/kit/kit.js');
+          document.body.innerHTML = '<div class="k-shell" data-nav="drawer" style="width:30rem"><aside class="k-sidebar" id="dn"><a class="k-sidenav-item" href="#a">A</a></aside><main><button id="tog" data-k-sidebar-toggle aria-controls="dn">Menu</button></main>' + extra + '</div>';
+          await new Promise((r) => setTimeout(r, 20));
+          document.getElementById('tog').click();
+          await new Promise((r) => setTimeout(r, 20));
+        }""", extra)
+        self.assertTrue(self.page.evaluate("() => document.querySelector('main').inert"))
+
+    def test_removing_data_nav_closes_an_open_drawer(self):
+        self.open_drawer()
+        got = self.page.evaluate("""async () => {
+          document.querySelector('.k-shell').removeAttribute('data-nav');
+          await new Promise((r) => setTimeout(r, 20));
+          return [document.querySelector('main').inert, document.getElementById('dn').hasAttribute('data-open')];
+        }""")
+        self.assertEqual(got, [False, False], "the page stayed inert behind a drawer nothing can close")
+
+    def test_re_rendered_open_drawer_frees_the_page(self):
+        self.open_drawer()
+        got = self.page.evaluate("""async () => {
+          const old = document.getElementById('dn'), fresh = document.createElement('aside');
+          fresh.className = 'k-sidebar'; fresh.id = 'dn';
+          old.replaceWith(fresh);
+          await new Promise((r) => setTimeout(r, 20));
+          return document.querySelector('main').inert;
+        }""")
+        self.assertFalse(got, "the replaced sidebar left the page inert")
+
+    def test_closing_the_drawer_keeps_the_apps_own_inert(self):
+        self.open_drawer('<div id="busy" inert>Loading</div>')
+        self.page.keyboard.press("Escape")
+        got = self.page.evaluate("() => [document.querySelector('main').inert, document.getElementById('busy').inert]")
+        self.assertEqual(got, [False, True])

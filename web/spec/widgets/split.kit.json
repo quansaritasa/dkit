@@ -27,7 +27,7 @@
     "k-split-pane": {"on": "k-split", "detail": {"object": {"pane": {"type": "string"}}}, "bubbles": true, "doc": "the pane now shown, after splitShow or a [data-k-split-pane] button"}
   },
   "keys": {
-    "k-split-grip": {"ArrowLeft": "1rem left", "ArrowRight": "1rem right", "Home": "smallest side", "End": "largest side", "Enter": "fold or unfold", "Space": "fold or unfold"}
+    "k-split-grip": {"ArrowLeft": "1rem left (mirrored in RTL)", "ArrowRight": "1rem right (mirrored in RTL)", "Home": "smallest side", "End": "largest side", "Enter": "fold or unfold", "Space": "fold or unfold"}
   },
   "tokens": {
     "--k-side": {"doc": "side width"},

@@ -1,13 +1,13 @@
 // Gallery: every kit control, its variants, states and effects, plus charts. Open /gallery.html.
 import * as kit from "/kit/kit.js";
-import { shellDemo } from "./shell.js";
-import { tabbarDemo } from "./tabbar.js";
+import { shellDemo } from "./widgets/shell.js";
+import { tabbarDemo } from "./widgets/tabbar.js";
 import { filterDemo } from "./filter.js";
-import { themePicker } from "./theme.js";
-import { hudDemo } from "./hud.js";
-import { odometerDemo } from "./odometer.js";
-import { skeletonDemo } from "./skeleton.js";
-import { emptyStateDemo } from "./emptystate.js";
+import { themePicker } from "./frame/theme.js";
+import { hudDemo } from "./widgets/hud.js";
+import { odometerDemo } from "./widgets/odometer.js";
+import { skeletonDemo } from "./widgets/skeleton.js";
+import { emptyStateDemo } from "./widgets/emptystate.js";
 import { layoutDemo } from "./forms/layout.js";
 import { customPanel } from "./custom.js";
 import { chromeDemos, composerDemos, popupDemos } from "./popups.js";
@@ -183,7 +183,7 @@ $("sections").append(skeletonDemo());
 $("sections").append(emptyStateDemo());
 $("sections").append(hudDemo());
 await import("./data.js"); // appended last, after the sections above
-await import("./toc.js"); // the left nav lists every section, so it runs once they are all in
+await import("./frame/toc.js"); // the left nav lists every section, so it runs once they are all in
 
 // demoSettings(opts): the kit.settings demo — icons on every section, a "Preferences" caption over the first two, a line above Account, opts.dense for the tight layout
 function demoSettings(opts) {

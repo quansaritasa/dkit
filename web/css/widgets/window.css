@@ -34,7 +34,7 @@
 .k-set-hit-head { display: flex; align-items: center; justify-content: space-between; gap: var(--k-s-2) }
 .k-set-hit-head > .k-h2 { margin: 0; min-width: 0; overflow-wrap: anywhere }
 ::highlight(k-set-find) { background: var(--k-accent-soft); color: var(--k-ink) }
-@media (max-width: 37.5rem) {
+@media (max-width: 37.5em) {
   .k-win-flush:not(.k-win-set) { flex-direction: column }
   .k-win-set { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr); grid-template-areas: "search" "nav" "pane" }
   .k-win-nav { width: auto; max-height: 40%; border-right: 0; border-bottom: var(--k-bw) solid var(--k-border) }
@@ -82,7 +82,7 @@
 .k-win-set-dense .k-set-row.k-field { row-gap: 0 }
 .k-win-set-dense .k-win-pane .k-set-title { font-weight: 500 }
 /* Phone: one column — each row stacks its control under the text, fields fill the width, and long text wraps instead of being cut off */
-@media (max-width: 37.5rem) {
+@media (max-width: 37.5em) {
   .k-win { min-width: 0 }
   .k-win-pane { padding: var(--k-s-4) var(--k-s-3) }
   :is(.k-group.k-set-group, .k-set-card):has(> .k-set-row) { grid-template-columns: minmax(0, 1fr) }

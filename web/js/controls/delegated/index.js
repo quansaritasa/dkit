@@ -1,10 +1,10 @@
-// delegated.js — document-level behaviour installed once: ripple, toggle, swap, segmented, tabs, toolbar keys, range fill.
-import { el, fire } from "../base/dom.js";
+// delegated/index.js — document-level behaviour installed once: ripple, toggle, swap, segmented, tabs, toolbar keys, range fill.
+import { el, fire } from "../../base/dom.js";
 import { centerItem, installSegDrag } from "./segscroll.js";
-import { sortBy } from "./table.js";
+import { sortBy } from "../table.js";
 import { toolbarKey } from "./toolbar.js";
 import { ratio } from "./slider.js";
-import { onClick as accordionClick, onToggle, syncAria } from "./accordion-dom.js";
+import { onClick as accordionClick, onToggle, syncAria } from "../accordion/dom.js";
 
 function rangeFill(r) {
   const min = Number(r.min || 0), max = Number(r.max || 100), v = Number(r.value);

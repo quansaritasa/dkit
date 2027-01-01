@@ -1,4 +1,4 @@
-// dom.js — el/mods, icons, buttons, caret, busy. No state, no imports.
+// dom.js — el/mods, icons, buttons, caret, busy, clamp, topLayer. No state, no imports.
 
 // ---------- DOM helpers ----------
 // el(tag, props, ...children): props are DOM properties; data-*/aria-* go through "attrs": { "data-x": 1 }.
@@ -185,3 +185,8 @@ export async function busy(button, promise) {
     } else busyCount.set(button, left);
   }
 }
+
+// clamp: v kept in [lo, hi]; lo wins when lo > hi (a box larger than its room keeps its start edge).
+export const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+// topLayer: the popover API exists, so a floating node can use popover and rise to the top layer.
+export const topLayer = typeof HTMLElement !== "undefined" && !!HTMLElement.prototype.showPopover;

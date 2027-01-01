@@ -1,4 +1,4 @@
-// split-pane.js — which pane a stacked .k-split shows. splitShow(root, "list" | "detail") -> the pane name.
+// split/pane.js — which pane a stacked .k-split shows. splitShow(root, "list" | "detail") -> the pane name.
 // Writes data-pane on the split (CSS shows one pane when stacked), moves focus into the shown pane and fires a bubbling
 // "k-split-pane" event, detail { pane }. list = first pane, detail = second, in DOM order. On a data-side="end" split with
 // data-pane the end pane is a sheet: "detail" opens it (focus goes in), "list" closes it and puts focus back where it was.

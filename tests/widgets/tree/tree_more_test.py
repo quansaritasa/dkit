@@ -1,6 +1,6 @@
 """tree: multi-select (Mod+click, Shift range, Shift+arrows, Mod+A), pointer drag onto a branch or the top level, wrapped names.
 
-Run: cd tests && python3 -m unittest widgets.tree_more_test   (needs playwright; no Go needed)
+Run: cd tests && python3 -m unittest widgets.tree.tree_more_test   (needs playwright; no Go needed)
 """
 from kitpage import KitPage
 

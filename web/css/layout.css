@@ -170,7 +170,7 @@
    so the --k-bp-* tokens document the numbers and the rules repeat them. Containers: .k-shell, .k-split-box, .k-win-set (a container cannot
    query itself: put it on the parent). The @media copies are the fallback for one release: no container ancestor, or an old engine. */
 .k-shell, .k-split-box { container-type: inline-size }
-@media (max-width: 52.5rem) {
+@media (max-width: 52.5em) {
   .k-screen { height: auto; padding: var(--k-s-3) }
   .k-split, .k-split[data-side] { grid-template-columns: 1fr }
   .k-cols-3, .k-cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)) }
@@ -179,7 +179,7 @@
   .k-split[data-collapsed]:not([data-rail])[data-side="end"] > :nth-last-child(1 of :not(.k-split-grip)) { display: none }
 }
 /* Columns step 4 -> 2 (above) -> 1 (here) */
-@media (max-width: 37.5rem) { .k-cols-2, .k-cols-3, .k-cols-4 { grid-template-columns: 1fr } }
+@media (max-width: 37.5em) { .k-cols-2, .k-cols-3, .k-cols-4 { grid-template-columns: 1fr } }
 @container (max-width: 52.5rem) {
   .k-split, .k-split[data-side] { grid-template-columns: 1fr }
   .k-cols-3, .k-cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)) }

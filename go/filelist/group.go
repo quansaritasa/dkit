@@ -2,6 +2,7 @@ package filelist
 
 import (
 	"fmt"
+	"slices"
 	"sort"
 	"time"
 )
@@ -23,8 +24,16 @@ type Group struct {
 	Items []Item `json:"items"`
 }
 
-// Groupings are the valid Opts.Group values; "folder" is the default.
-var Groupings = []string{"folder", "date", "type", "flat"}
+// Group kinds: the valid Opts.Group values and Group.Kind.
+const (
+	GroupFolder = "folder" // the default
+	GroupDate   = "date"
+	GroupType   = "type"
+	GroupFlat   = "flat"
+)
+
+// Groupings are the valid Opts.Group values; GroupFolder is the default.
+var Groupings = []string{GroupFolder, GroupDate, GroupType, GroupFlat}
 
 // Opts is how to arrange: Group (Groupings), Sort (SortModes) and the Types filter.
 type Opts struct {
@@ -35,11 +44,9 @@ type Opts struct {
 
 // Normalize puts an unknown Group or Sort back to folder and name-asc.
 func (o Opts) Normalize() Opts {
-	d := Opts{Group: "folder", Sort: "name-asc", Types: CloneTypes(o.Types)}
-	for _, g := range Groupings {
-		if o.Group == g {
-			d.Group = g
-		}
+	d := Opts{Group: GroupFolder, Sort: "name-asc", Types: CloneTypes(o.Types)}
+	if slices.Contains(Groupings, o.Group) {
+		d.Group = o.Group
 	}
 	if ValidSort(o.Sort) {
 		d.Sort = o.Sort
@@ -53,14 +60,14 @@ func Arrange(entries []Entry, p Opts, nameMatch func(Entry) bool, contentHits ma
 	p = p.Normalize()
 	kept := Filter(entries, p.Types, nameMatch, contentHits)
 	switch p.Group {
-	case "date":
+	case GroupDate:
 		return byDate(kept, p.Sort)
-	case "type":
+	case GroupType:
 		return byType(kept, p.Sort)
-	case "flat":
-		return []Group{one("flat", flagDups(sorted(kept, p.Sort)))}
+	case GroupFlat:
+		return []Group{one(GroupFlat, flagDups(sorted(kept, p.Sort)))}
 	}
-	return []Group{one("folder", wrap(sorted(kept, p.Sort), nil))}
+	return []Group{one(GroupFolder, wrap(sorted(kept, p.Sort), nil))}
 }
 
 // Filter keeps the entries that pass name AND content AND Types, in input order.
@@ -81,7 +88,7 @@ func Filter(entries []Entry, types map[string]bool, nameMatch func(Entry) bool, 
 }
 
 // Ordered is one flat group in the given order (Local and Recent keep theirs).
-func Ordered(es []Entry) []Group { return []Group{one("flat", wrap(es, nil))} }
+func Ordered(es []Entry) []Group { return []Group{one(GroupFlat, wrap(es, nil))} }
 
 func sorted(es []Entry, mode string) []Entry {
 	out := append([]Entry(nil), es...)
@@ -141,12 +148,12 @@ func byDate(es []Entry, mode string) []Group {
 	}
 	var out []Group
 	for _, k := range keys {
-		g := one("date", flagDups(sorted(buckets[k], mode)))
+		g := one(GroupDate, flagDups(sorted(buckets[k], mode)))
 		g.Key, g.Label = k, fmt.Sprintf("%s/%s", k[4:6], k[6:8])
 		out = append(out, g)
 	}
 	if len(undated) > 0 {
-		g := one("date", flagDups(sorted(undated, "name-asc")))
+		g := one(GroupDate, flagDups(sorted(undated, "name-asc")))
 		g.Key = "undated"
 		out = append(out, g)
 	}
@@ -164,7 +171,7 @@ func byType(es []Entry, mode string) []Group {
 		if len(buckets[k]) == 0 {
 			continue
 		}
-		g := one("type", flagDups(sorted(buckets[k], mode)))
+		g := one(GroupType, flagDups(sorted(buckets[k], mode)))
 		g.Key, g.Label = k, TypeLabels[k]
 		out = append(out, g)
 	}

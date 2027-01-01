@@ -1,5 +1,5 @@
 // menu.js — menu / dropdown / context menu: keyboard list, search, submenus.
-import { el, icon, mods } from "../../base/dom.js";
+import { el, icon, mods, topLayer } from "../../base/dom.js";
 import { anchorTo, closeOn, host, place, pressedOn, release, reveal } from "../float.js";
 import { t } from "../../base/text.js";
 import { chrome as paint } from "../../base/chrome.js";
@@ -15,26 +15,26 @@ import { moveNext, movePrev, first, last, typeahead, selectHighlighted } from ".
 // aria-selected, and the focused search box (or the list) points at the active option.
 let openMenu = null;
 let openAnchor = null;
-let lastBox = null;
 let itemUid = 0;
 const rowItem = new WeakMap();
-const topLayer = typeof HTMLElement !== "undefined" && !!HTMLElement.prototype.showPopover;
-export function menu(anchor, items, opts = {}) {
+export function menu(anchor, items, opts = {}) { return build(anchor, items, opts).promise; }
+// build: menu(), plus the box it opened, so openSub can close the nested menu it started.
+function build(anchor, items, opts) {
   if (openMenu && !opts.nested) openMenu(null, false);
-  return new Promise((resolve) => {
+  let box;
+  const promise = new Promise((resolve) => {
     const entries = items.map((it) => ({ ...it }));
     const isPoint = anchor && typeof anchor.x === "number" && !anchor.getBoundingClientRect;
     const rect = isPoint ? new DOMRect(anchor.x, anchor.y, 0, 0) : anchor.getBoundingClientRect();
-    const box = el("div", { className: "k-menu", role: opts.listbox ? null : "menu", tabIndex: -1, attrs: { "data-k-sub": opts.nested || null, popover: topLayer ? "auto" : null } });
-    lastBox = box;
+    box = el("div", { className: "k-menu", role: opts.listbox ? null : "menu", tabIndex: -1, attrs: { "data-k-sub": opts.nested || null, popover: topLayer ? "auto" : null } });
     let subFor = null, closeSub = () => {};
     const openSub = (it, b) => {
       if (subFor === b) return;
       closeSub();
       subFor = b;
-      menu(b, it.sub, { align: "side", nested: true, onPick: opts.onPick }).then((v) => { if (subFor === b) subFor = null; if (v != null) close(v, true); });
-      const sub = lastBox;
-      closeSub = () => { subFor = null; closeSub = () => {}; sub && sub.isConnected && sub.dispatchEvent(new Event("k-sub-close")); };
+      const sub = build(b, it.sub, { align: "side", nested: true, onPick: opts.onPick });
+      sub.promise.then((v) => { if (subFor === b) subFor = null; if (v != null) close(v, true); });
+      closeSub = () => { subFor = null; closeSub = () => {}; sub.box.isConnected && sub.box.dispatchEvent(new Event("k-sub-close")); };
     };
     let query = "";
     const search = opts.search ? el("input", { className: "k-input k-input-sm k-menu-search", type: "search", placeholder: t("search"), ariaLabel: t("searchName") }) : null;
@@ -100,7 +100,6 @@ export function menu(anchor, items, opts = {}) {
       cleanup();
       release(box);
       box.remove();
-      if (lastBox === box) lastBox = null;
       if (!opts.nested) { openMenu = null; openAnchor = null; }
       if (!isPoint && anchor.setAttribute) {
         anchor.setAttribute("aria-expanded", "false");
@@ -138,6 +137,7 @@ export function menu(anchor, items, opts = {}) {
     (search || owner).focus({ preventScroll: true });
     if (!search) { const xs = itemsEls(); activate(xs.find((x) => x.getAttribute(mark) === "true") || xs[0]); } // opens on the ticked row, else the first
   });
+  return { promise, box };
 }
 
 // dropdown(button, items | () => items, onSelect, opts): opens a menu under the button on click / ArrowDown.

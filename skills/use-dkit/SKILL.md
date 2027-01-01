@@ -39,4 +39,4 @@ Result: the app's own page, in the app's own repo, drawn with dkit controls. Its
 Rebuild it in a new folder, as in `examples/sprint-board`: `ui-map.json` (widget, control, `uses`, and `missing`), `contract.json` (routes), a page that sets `data-ready` on body, and a skin if the look must stay. `D check <folder> out.png --before <screenshot>` checks all of them. Only for an app the user owns or may copy; do not commit the screenshot, photos of people, logos or private data.
 
 ## Make the next run better
-Something you did by hand twice becomes a rule in `inject.py`; a mistake `check` missed becomes a check in `dkit.py`.
+Something you did by hand twice becomes a rule in `markup.py` (tag, class and role maps) or `inject.py` (links, sheet); a mistake `check` missed becomes a check in `contracts.py`.

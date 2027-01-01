@@ -45,6 +45,14 @@ class Drawer(KitPage):
         self.assertAlmostEqual(p.evaluate("box().t"), 0, delta=1)
         self.assertTrue(p.evaluate("d.el.classList.contains('k-drawer-top') && !d.el.classList.contains('k-drawer-right')"))
 
+    def test_accessible_name_with_and_without_title(self):
+        p = self.page
+        p.evaluate("open({})")
+        self.assertEqual(p.evaluate("document.getElementById(d.el.getAttribute('aria-labelledby')).textContent"), "T")
+        for o in ("{ title: '' }", "{ title: '', chrome: { head: false } }"):
+            p.evaluate(f"open({o})")
+            self.assertEqual(p.evaluate("[d.el.getAttribute('aria-label'), d.el.hasAttribute('aria-labelledby')]"), ["Drawer", False], o)
+
     def test_no_grip_unless_asked(self):
         self.page.evaluate("open({ side: 'right' })")
         self.assertEqual(self.page.locator(".k-drawer-grip").count(), 0)

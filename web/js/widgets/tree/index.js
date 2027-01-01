@@ -147,7 +147,15 @@ export function tree(nodes, opts = {}) {
   root.picked = () => (opts.multi ? [...S.picked] : S.sel == null ? [] : [S.sel]);
   root.pick = (ids) => { if (!opts.multi) return; S.picked = new Set((ids || []).filter((id) => meta.has(id))); P.render(true); }; // silent
   // reveal: open the ancestors and scroll the row into view; selection and focus stay where they are
-  root.reveal = (id) => { const m = meta.get(id); if (!m) return false; let shut = false; for (let p = m.parent; p; p = p.parent) if (!open.has(p.n.id)) { open.add(p.n.id); shut = true; } if (shut) flatten(); P.reveal(m); return true; };
+  root.reveal = (id) => {
+    const m = meta.get(id);
+    if (!m) return false;
+    let opened = false;
+    for (let p = m.parent; p; p = p.parent) if (!open.has(p.n.id)) { open.add(p.n.id); opened = true; }
+    if (opened) flatten();
+    P.reveal(m);
+    return true;
+  };
   // setActive: move the keyboard's active row (ring and scroll) to a drawn row; picks, the selection and onActive stay as they are
   root.setActive = (id) => { const m = shown(meta.get(id)); if (!m || m.n.id !== id) return false; S.go(m); return true; };
   root.expanded = () => [...open].filter((id) => meta.has(id));

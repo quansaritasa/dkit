@@ -29,6 +29,20 @@ class DialogText(KitPage):
         self.assertNotEqual(s["tc"], s["xc"])
         self.assertEqual(s["line"], "solid")
 
+    def test_text_names_and_describes(self):
+        self.page.evaluate("async () => { const kit = await import('/kit/kit.js'); kit.confirm('Discard changes?'); }")
+        self.page.locator("dialog.k-dialog[open] .k-dialog-text").wait_for()
+        aria = self.page.evaluate("""() => { const d = document.querySelector('dialog.k-dialog[open]'), x = d.querySelector('.k-dialog-text');
+          return [d.getAttribute('aria-labelledby') === x.id, d.getAttribute('aria-describedby') === x.id, !!x.id]; }""")
+        self.assertEqual(aria, [True, True, True])
+
+    def test_title_names_text_describes(self):
+        self.page.evaluate(OPEN)
+        self.page.locator("dialog.k-dialog[open] .k-dialog-text").wait_for()
+        got = self.page.evaluate("""() => { const d = document.querySelector('dialog.k-dialog[open]');
+          return [document.getElementById(d.getAttribute('aria-labelledby')).textContent, document.getElementById(d.getAttribute('aria-describedby')).textContent]; }""")
+        self.assertEqual(got, ["Delete task", "Delete the task and its chat?"])
+
     def test_node_body_is_kept(self):
         self.page.evaluate("""async () => {
           const kit = await import('/kit/kit.js');

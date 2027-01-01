@@ -1,7 +1,7 @@
 // tooltip.js — draws data-tip in the top layer, so no dialog, window or scroller can clip it.
 // Where CSS anchor positioning exists the browser places it (nav.css); place() is the fallback.
 // Without the popover API the CSS tooltip in nav.css stays.
-import { el } from "../base/dom.js";
+import { clamp, el, topLayer } from "../base/dom.js";
 import { createTipState } from "../base/tipstate.js";
 
 const GAP = 8, EDGE = 4; // px, px
@@ -32,8 +32,8 @@ function place(a) {
   else if (side === "right" && a.right + GAP + w > vw - EDGE) side = "left";
   const x = side === "left" ? a.left - GAP - w : side === "right" ? a.right + GAP : a.left + (a.width - w) / 2;
   const y = side === "top" ? a.top - GAP - h : side === "bottom" ? a.bottom + GAP : a.top + (a.height - h) / 2;
-  tip.style.left = Math.max(EDGE, Math.min(x, vw - w - EDGE)) + "px";
-  tip.style.top = Math.max(EDGE, Math.min(y, vh - h - EDGE)) + "px";
+  tip.style.left = clamp(x, EDGE, vw - w - EDGE) + "px";
+  tip.style.top = clamp(y, EDGE, vh - h - EDGE) + "px";
 }
 
 function show() {
@@ -64,7 +64,7 @@ function enter(node) {
   else timer = setTimeout(() => { if (machine.ready(performance.now())) show(); }, machine.delay);
 }
 
-if (typeof HTMLElement !== "undefined" && HTMLElement.prototype.showPopover) {
+if (topLayer) {
   document.documentElement.setAttribute("data-k-tips", "");
   document.addEventListener("pointerover", (e) => enter(e.target));
   document.addEventListener("pointerout", (e) => {

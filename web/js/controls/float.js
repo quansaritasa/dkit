@@ -1,4 +1,8 @@
 // float.js — placement and dismiss wiring for floating nodes (menu, popover).
+import { clamp } from "../base/dom.js";
+
+export const EDGE = 8; // the gap kept between a floating node and the viewport edge
+const SIDE_GAP = 2; // between a submenu and its parent menu
 
 export function place(node, anchorRect, align = "start", gap = 6) {
   const vw = innerWidth, vh = innerHeight, r = { width: node.offsetWidth, height: node.offsetHeight }; // layout size: the open animation's scale would shrink a measured rect and misalign the edges
@@ -7,13 +11,13 @@ export function place(node, anchorRect, align = "start", gap = 6) {
   // would run off the viewport and the other fits, so a menu from a button in a corner hangs inward, still edge-aligned.
   const rightEdge = (align === "end") !== (getComputedStyle(node).direction === "rtl");
   const fromLeft = anchorRect.left, fromRight = anchorRect.right - r.width;
-  let x = side ? (anchorRect.right + 2 + r.width > vw - 8 ? anchorRect.left - 2 - r.width : anchorRect.right + 2) : rightEdge ? fromRight : fromLeft;
-  if (!side && !rightEdge && x + r.width > vw - 8 && fromRight >= 8) x = fromRight;
-  if (!side && rightEdge && x < 8 && fromLeft + r.width <= vw - 8) x = fromLeft;
-  let y = side ? anchorRect.top - 8 : anchorRect.bottom + gap;
-  if (!side && y + r.height > vh - 8 && anchorRect.top - gap - r.height > 8) y = anchorRect.top - gap - r.height; // flip up
-  x = Math.max(8, Math.min(x, vw - r.width - 8));
-  y = Math.max(8, Math.min(y, vh - r.height - 8));
+  let x = side ? (anchorRect.right + SIDE_GAP + r.width > vw - EDGE ? anchorRect.left - SIDE_GAP - r.width : anchorRect.right + SIDE_GAP) : rightEdge ? fromRight : fromLeft;
+  if (!side && !rightEdge && x + r.width > vw - EDGE && fromRight >= EDGE) x = fromRight;
+  if (!side && rightEdge && x < EDGE && fromLeft + r.width <= vw - EDGE) x = fromLeft;
+  let y = side ? anchorRect.top - 8 : anchorRect.bottom + gap; // side: up by the menu's top padding, so the first row sits level with the anchor row
+  if (!side && y + r.height > vh - EDGE && anchorRect.top - gap - r.height > EDGE) y = anchorRect.top - gap - r.height; // flip up
+  x = clamp(x, EDGE, vw - r.width - EDGE);
+  y = clamp(y, EDGE, vh - r.height - EDGE);
   node.style.left = x + "px";
   node.style.top = y + "px";
 }
@@ -65,12 +69,17 @@ export function closeOn(node, anchor, close) {
   if (anchor && anchor.addEventListener) anchor.addEventListener("pointerdown", press, true);
   addEventListener("resize", onResize);
   // Anchored: the browser follows the anchor, so nothing else notices it being re-rendered away; a gone anchor closes the node.
+  // IO only reports a change of intersection, and an anchor already off-screen or clipped that is then removed is no change:
+  // while it is out of view, check it every frame instead.
+  let poll = 0;
+  const watch = () => { poll = anchor.isConnected ? requestAnimationFrame(watch) : (close(null, false), 0); };
   const io = node.dataset.anchor && anchor && typeof IntersectionObserver !== "undefined"
-    ? new IntersectionObserver(() => { if (!anchor.isConnected) close(null, false); }) : null;
+    ? new IntersectionObserver((es) => { cancelAnimationFrame(poll); poll = 0; if (!anchor.isConnected) close(null, false); else if (!es[es.length - 1].isIntersecting) watch(); }) : null;
   if (io) io.observe(anchor);
   return () => {
     clearTimeout(tid);
     if (io) io.disconnect();
+    cancelAnimationFrame(poll);
     node.removeEventListener("beforetoggle", onToggle);
     node.removeEventListener("keydown", nodeKey);
     document.removeEventListener("keydown", onKey, true);

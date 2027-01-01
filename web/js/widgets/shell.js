@@ -25,11 +25,14 @@ function apply(root) {
 }
 
 // stop: the shell left the page or lost data-nav. Drop its observer and the state CSS keys on.
+// An open nav drawer closes first: once data-mode is gone, Escape and the scrim no longer reach it and its inert siblings would stay frozen.
 function stop(root) {
   const ro = live.get(root);
   if (!ro) return;
   ro.disconnect();
   live.delete(root);
+  const open = root.querySelector(":scope > .k-sidebar[data-open]");
+  if (open) openDrawer(open, false);
   if (!root.dataset.nav) { delete root.dataset.mode; delete root.dataset.size; }
 }
 
@@ -55,6 +58,8 @@ if (typeof document !== "undefined" && typeof ResizeObserver !== "undefined") {
   // A data-nav change re-applies a live shell (or starts a new one); only added nodes need a full rescan.
   const changed = (recs) => {
     for (const m of recs) {
+      // An open drawer sidebar removed (re-rendered) frees the siblings it inerted.
+      if (m.type === "childList") m.removedNodes.forEach((n) => { if (n._inerted) openDrawer(n, false); });
       if (m.type !== "attributes") continue;
       if (!m.target.matches(SEL)) stop(m.target);
       else if (live.has(m.target)) apply(m.target); else shell(m.target);

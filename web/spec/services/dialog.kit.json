@@ -73,5 +73,5 @@
     {"title": "chrome: no line, coloured head, strip over the buttons", "js": "kit.dialog({ title: \"A\", chrome: { line: false, headBg: \"rgb(1, 2, 3)\", footLine: true } })", "expect": {".k-win-head[style*=\"--k-head-line: none\"]": 1, ".k-win-head[style*=\"--k-head-bg: rgb(1, 2, 3)\"]": 1, ".k-dialog-foot[style*=\"--k-foot-line\"]": 1}},
     {"title": "chrome.head: false drops the head", "js": "kit.dialog({ title: \"A\", chrome: { head: false } })", "expect": {".k-dialog .k-win-head": 0, ".k-dialog[aria-label=\"A\"]": 1}}
   ],
-  "testedBy": ["tests/services/dialogtext_test.py", "tests/services/dialogwin_test.py", "tests/kit/backdrop_test.py", "tests/base/winhead_test.py"]
+  "testedBy": ["tests/services/dialog/dialogtext_test.py", "tests/services/dialog/dialogwin_test.py", "tests/kit/backdrop_test.py", "tests/base/winhead_test.py"]
 }

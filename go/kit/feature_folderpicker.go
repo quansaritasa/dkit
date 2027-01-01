@@ -1,6 +1,7 @@
 package kit
 
 import (
+	"cmp"
 	"context"
 	"os"
 	"path/filepath"
@@ -74,7 +75,7 @@ func FolderList(path string) (FolderListing, error) {
 		}
 		return FolderListing{Path: DrivesPath, Dirs: dirs, Drives: roots}, nil
 	}
-	p := folderResolve(typedPath(path))
+	p := folderResolve(cmp.Or(CleanPath(path), "~")) // empty means home
 	if st, err := os.Stat(p); err != nil || !st.IsDir() {
 		return FolderListing{}, Errorf("not a folder")
 	}
@@ -110,29 +111,32 @@ func FolderList(path string) (FolderListing, error) {
 	return FolderListing{Path: p, Parent: parent, Git: exists(filepath.Join(p, ".git")), Dirs: dirs, Drives: roots}, nil
 }
 
-// typedPath cleans a hand-typed or pasted path: surrounding quotes ("Copy as path") are dropped,
-// a bare "E:" means the drive root, and empty means home.
-func typedPath(p string) string {
+// CleanPath cleans a hand-typed or pasted path: surrounding quotes ("Copy as path") are dropped, a bare "E:"
+// means the drive root on Windows and a leading "~" is the home folder. Empty stays empty. go/kitwails pickers
+// read typed paths the same way.
+func CleanPath(p string) string {
 	p = strings.TrimSpace(p)
 	if len(p) > 1 && strings.HasPrefix(p, `"`) && strings.HasSuffix(p, `"`) {
 		p = p[1 : len(p)-1]
 	}
-	if p == "" {
-		return "~"
-	}
 	if runtime.GOOS == "windows" && len(p) == 2 && p[1] == ':' {
 		return p + `\`
+	}
+	return expandHome(p)
+}
+
+func expandHome(p string) string {
+	if p == "~" || strings.HasPrefix(p, "~/") || strings.HasPrefix(p, `~\`) {
+		if home, err := os.UserHomeDir(); err == nil {
+			p = filepath.Join(home, p[1:])
+		}
 	}
 	return p
 }
 
 // folderResolve expands a leading "~" and returns a clean absolute path.
 func folderResolve(p string) string {
-	if p == "~" || strings.HasPrefix(p, "~/") || strings.HasPrefix(p, `~\`) {
-		if home, err := os.UserHomeDir(); err == nil {
-			p = filepath.Join(home, p[1:])
-		}
-	}
+	p = expandHome(p)
 	if abs, err := filepath.Abs(p); err == nil {
 		return abs
 	}

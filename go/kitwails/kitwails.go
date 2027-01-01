@@ -66,7 +66,7 @@ func Run(a kit.App, o Options) error {
 		o.MinHeight = 480
 	}
 	var quitting atomic.Bool
-	var host atomic.Pointer[pickerHost]
+	var host atomic.Pointer[windowHost]
 	bindPicker(a.Router, &host)
 	bindFilePicker(a.Router, &host)
 	bindNative(a.Router, &host)
@@ -101,7 +101,7 @@ func Run(a kit.App, o Options) error {
 		URL: "/", DevToolsEnabled: o.DevTools, Windows: application.WindowsWindow{Menu: switchMenu(o.Apps, self)},
 		Mac: macWindow(o), Frameless: titleMode(o, runtime.GOOS) == TitleFrameless,
 	})
-	host.Store(&pickerHost{app: app, win: win})
+	host.Store(&windowHost{app: app, win: win})
 	emitWindowState(app, win)
 	cancel := a.Events.Subscribe(func(e kit.Event) {
 		if quitting.Load() {

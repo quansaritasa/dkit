@@ -44,23 +44,19 @@ type windowState struct {
 
 // bindWindow adds the routes a page-drawn title bar needs: window/chrome ({titleBar, maximised}), window/minimise,
 // window/maximise (toggles) and window/close. A name the app registered itself is left alone.
-func bindWindow(r *kit.Router, host *atomic.Pointer[pickerHost], o Options) {
+func bindWindow(r *kit.Router, host *atomic.Pointer[windowHost], o Options) {
 	mode := titleMode(o, runtime.GOOS)
-	have := map[string]bool{}
-	for _, n := range r.Names() {
-		have[n] = true
-	}
 	act := func(name string, fn func(*application.WebviewWindow)) {
-		if have[name] {
+		if r.Has(name) {
 			return
 		}
 		kit.Bind(r, name, func(context.Context, struct{}) (any, error) {
-			h := host.Load()
-			if h == nil {
+			h, err := loadHost(host)
+			if err != nil {
 				if name == "window/chrome" {
 					return windowState{TitleBar: mode}, nil
 				}
-				return nil, kit.Errorf("window not ready")
+				return nil, err
 			}
 			fn(h.win)
 			return windowState{TitleBar: mode, Maximised: h.win.IsMaximised()}, nil
@@ -75,7 +71,9 @@ func bindWindow(r *kit.Router, host *atomic.Pointer[pickerHost], o Options) {
 // emitWindowState sends "window-state" ({maximised}) when the window maximises or restores, so a drawn max button
 // keeps its glyph after a double-click on the drag area or an OS snap.
 func emitWindowState(app *application.App, win *application.WebviewWindow) {
-	send := func(*application.WindowEvent) { app.Event.Emit("window-state", map[string]bool{"maximised": win.IsMaximised()}) }
+	send := func(*application.WindowEvent) {
+		app.Event.Emit("window-state", map[string]bool{"maximised": win.IsMaximised()})
+	}
 	for _, e := range []events.WindowEventType{events.Common.WindowMaximise, events.Common.WindowUnMaximise, events.Common.WindowRestore} {
 		win.OnWindowEvent(e, send)
 	}

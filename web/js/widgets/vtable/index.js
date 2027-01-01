@@ -2,7 +2,7 @@
 // Every size is rem (--k-vtable-row, column widths), so browser zoom and root font size scale it with no JS.
 // JS measures the rendered row height in px only for the scroll -> row index maths, and re-measures on any resize.
 // Features live in select.js, resize.js, edit.js, keys.js, tree.js (nested rows) and pinned.js (rows that stay put). With select, .value is the chosen rows and "change" fires with them; "sort" fires on a header click.
-import { el, fire } from "../../base/dom.js";
+import { clamp, el, fire } from "../../base/dom.js";
 import { editable } from "./edit.js";
 import { keyboard } from "./keys.js";
 import { pinnable } from "./pinned.js";
@@ -142,7 +142,7 @@ export function vtable(columns, rows, opts = {}) {
   function setActive(r, c) {
     const n = ctx.view.length, H = ctx.rowH;
     if (!n) return;
-    ctx.active = { r: Math.max(0, Math.min(r, n - 1)), c: Math.max(0, Math.min(c, cols.length - 1)) };
+    ctx.active = { r: clamp(r, 0, n - 1), c: clamp(c, 0, cols.length - 1) };
     if (ctx.active.r * H < body.scrollTop) body.scrollTop = ctx.active.r * H; // the sticky header covers one row-height
     else if ((ctx.active.r + 2 + ctx.pinned) * H > body.scrollTop + body.clientHeight) body.scrollTop = (ctx.active.r + 2 + ctx.pinned) * H - body.clientHeight;
     if (H) anchor = body.scrollTop / H;
@@ -157,7 +157,7 @@ export function vtable(columns, rows, opts = {}) {
   root.scrollToIndex = (i) => {
     if (!ctx.rowH) layout();
     if (!ctx.view.length || !ctx.rowH) return;
-    const idx = Math.max(0, Math.min(i, ctx.view.length - 1));
+    const idx = clamp(i, 0, ctx.view.length - 1);
     anchor = idx;
     body.scrollTop = idx * ctx.rowH;
   };

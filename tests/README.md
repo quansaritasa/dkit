@@ -4,9 +4,9 @@ Python unittest suites (static and Chromium through Playwright), grouped like `w
 
 - `lib/` — shared helpers: `kitpage` (blank page with the kit), `server` (template dev server), `skincss`, spec tools.
 - `base/` — layering, units, OS scaling, font centring, text table, window head.
-- `controls/` — buttons, icons, bubble, drawer, filter, tabs, toolbar, table headers.
-- `services/` — dialogs, markdown, shortcuts, toast, theme follow, custom overrides, popups.
-- `widgets/` — chatbox, tree, vtable, split, sidebar, hud, reply, dropzone; `dialogs/` for palette, pick path, remote connect, settings search.
+- `controls/` — icons, bubble, drawer, filter, tabs, toolbar, table headers, pure state; `btn/` for buttons, `menu/` for menus, context menu and font select.
+- `services/` — markdown, shortcuts, theme follow, custom overrides, popups, tooltips; `dialog/` for dialogs, `toast/` for toasts and the toast queue.
+- `widgets/` — chatbox, split, sidebar, shell, hud, reply, dropzone; `tree/`, `vtable/`, `tiles/` per widget; `dialogs/` for palette, pick path, remote connect, settings search.
 - `skins/` — every-skin guards, skin-only looks, themes, depth and panel shadows.
 - `spec/` — control contracts match the code and the running control; the use-dkit tool.
 - `kit/` — whole-kit and gallery checks, hosts, audit regressions.

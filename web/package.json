@@ -16,7 +16,7 @@
   "types": "./kit.d.ts",
   "sideEffects": [
     "*.css",
-    "css/*.css",
+    "css/**/*.css",
     "md/*.css",
     "md/themes/*.css",
     "color/*.css",
@@ -25,10 +25,11 @@
     "js/services/theme.js",
     "js/services/tooltip.js",
     "js/services/shortcuts.js",
-    "js/controls/delegated.js",
+    "js/controls/delegated/index.js",
     "js/controls/menu/select.js",
     "js/widgets/sidebar.js",
-    "js/widgets/split.js",
+    "js/widgets/split/split.js",
+    "js/widgets/split/pane.js",
     "js/widgets/inspector.js",
     "js/widgets/dialogs/palette.js"
   ],

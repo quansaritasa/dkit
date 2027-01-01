@@ -133,5 +133,5 @@
     {"title": "expand opens again", "js": "kit.vtable([{ key: \"a\", label: \"a\" }, { key: \"b\", label: \"b\" }], [{ a: \"p\", b: 1, kids: [{ a: \"c1\", b: 2 }, { a: \"c2\", b: 3 }] }, { a: \"q\", b: 4 }], { rowKey: (r) => r.a, children: (r) => r.kids, expanded: [\"p\"], pinTop: [{ a: \"top\", b: 0 }], pinBottom: [{ a: \"sum\", b: 10 }] })", "steps": [["wait", ".k-vtable-row"], ["eval", ".k-vtable", "n.collapse(\"p\"); n.expand(\"p\")"]], "expect": {".k-vtable-sizer .k-vtable-row": 4}},
     {"title": "value can be set", "js": "kit.vtable([{ key: \"a\", label: \"a\" }, { key: \"b\", label: \"b\" }], [{ a: 1, b: 2 }, { a: 3, b: 4 }], { select: \"multi\", sortable: true })", "steps": [["wait", ".k-vtable-row"], ["eval", ".k-vtable", "n.value = [n.rows[1]]"]], "expect": {".k-vtable-row:nth-child(2)@aria-selected": "true", ".k-vtable-row[aria-selected=\"true\"]": 1}}
   ],
-  "testedBy": ["tests/widgets/vtable_test.py", "tests/widgets/vtable_grid_test.py", "tests/widgets/vtable_rows_test.py"]
+  "testedBy": ["tests/widgets/vtable/vtable_test.py", "tests/widgets/vtable/vtable_grid_test.py", "tests/widgets/vtable/vtable_rows_test.py"]
 }

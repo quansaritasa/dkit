@@ -28,6 +28,8 @@ export function setTransport(t) {
   }
 }
 
+// stopAll runs and drops every unsubscribe a transport collected; one that throws does not stop the rest.
+const stopAll = (offs) => offs.splice(0).forEach((f) => { try { f(); } catch { /* ignore */ } });
 const unwrap = (e) => new Error(String((e && e.message) || e).replace(/^Error invoking remote method '[^']+': (?:Error: )?/, ""));
 
 export function electronTransport(api = window[ELECTRON_GLOBAL]) {
@@ -36,7 +38,7 @@ export function electronTransport(api = window[ELECTRON_GLOBAL]) {
     name: "electron",
     async call(method, args) { try { return JSON.parse(await api.call(method, JSON.stringify(args ?? null))); } catch (e) { throw unwrap(e); } },
     listen(name, cb) { const off = api.on(name, cb); if (typeof off === "function") offs.push(off); },
-    close() { offs.splice(0).forEach((f) => { try { f(); } catch { /* ignore */ } }); },
+    close() { stopAll(offs); },
   };
 }
 
@@ -51,7 +53,7 @@ export function tauriTransport(api = window.__TAURI__) {
         .then((off) => { if (typeof off !== "function") return; if (closed) off(); else offs.push(off); })
         .catch((e) => console.error("dkit: tauri listen failed", e));
     },
-    close() { closed = true; offs.splice(0).forEach((f) => { try { f(); } catch { /* ignore */ } }); },
+    close() { closed = true; stopAll(offs); },
   };
 }
 
@@ -61,12 +63,13 @@ export function wailsTransport(runtime, bridge) {
     name: "wails",
     async call(method, args) { try { return JSON.parse(await runtime.Call.ByName(bridge, method, JSON.stringify(args ?? null))); } catch (e) { throw unwrap(e); } },
     listen(name, cb) { const off = runtime.Events.On(name, (ev) => cb(ev.data)); if (typeof off === "function") offs.push(off); },
-    close() { offs.splice(0).forEach((f) => { try { f(); } catch { /* ignore */ } }); },
+    close() { stopAll(offs); },
   };
 }
 
 // The phone token lives in localStorage so it survives closing the browser; sessionStorage dies with the tab.
 const TOKEN_KEY = "kit-token";
+const RECONNECT_MS = 1500; // wait before reopening a dropped /kit/events stream
 const keep = {
   get() { try { return localStorage.getItem(TOKEN_KEY) || store.get(TOKEN_KEY, ""); } catch { return store.get(TOKEN_KEY, ""); } },
   set(v) { try { localStorage.setItem(TOKEN_KEY, v); } catch { store.set(TOKEN_KEY, v); } },
@@ -92,7 +95,7 @@ export function httpTransport(base = "") {
     return tok;
   };
   let ctl = null;
-  let retry = 0;
+  let retryTimer = 0;
   const subs = new Map();
   const emit = (raw) => { let e; try { e = JSON.parse(raw); } catch { return; } const f = subs.get(e.name); if (f) f(e.data); };
   const pump = async (myCtl) => {
@@ -122,7 +125,7 @@ export function httpTransport(base = "") {
         if (done) break;
       }
     } catch { /* reconnect unless closed */ }
-    if (ctl === myCtl && !myCtl.signal.aborted) retry = setTimeout(() => pump(myCtl), 1500);
+    if (ctl === myCtl && !myCtl.signal.aborted) retryTimer = setTimeout(() => pump(myCtl), RECONNECT_MS);
   };
   return {
     name: "http",
@@ -143,7 +146,7 @@ export function httpTransport(base = "") {
       pump(ctl);
     },
     close() {
-      clearTimeout(retry);
+      clearTimeout(retryTimer);
       if (ctl) { ctl.abort(); ctl = null; }
       subs.clear();
     },

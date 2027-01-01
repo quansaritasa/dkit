@@ -2,7 +2,7 @@
 import { el } from "../../base/dom.js";
 import { gripEl } from "./grip.js";
 
-export function paneFor(panes, id) {
+function paneFor(panes, id) {
   if (!panes.has(id)) panes.set(id, el("div", { className: "k-tiles-pane", attrs: { "data-tile-id": id } }));
   return panes.get(id);
 }

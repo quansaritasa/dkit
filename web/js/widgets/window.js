@@ -1,5 +1,5 @@
 // window.js — floating window (win) and settings window (settings): centered, movable, resizable, maximizable.
-import { closeOutside, el, focusInput, icon } from "../base/dom.js";
+import { clamp, closeOutside, el, focusInput, icon } from "../base/dom.js";
 import { winHead } from "../base/winhead.js";
 import { avatar } from "../controls/avatar.js";
 import { settingsSearch } from "./dialogs/settingssearch.js";
@@ -8,7 +8,6 @@ import { t } from "../base/text.js";
 
 const KEEP = 64; // px of the window that must stay on screen
 const FOCUSABLE = 'a[href], button:not(:disabled), input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex]:not([tabindex="-1"])';
-const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
 const winStack = [];
 
 // win({ title, body, modal = true, flush, onClose, focusInput }) -> { el, body, close, toggleMax }

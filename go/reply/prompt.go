@@ -9,6 +9,7 @@ import (
 const (
 	StyleConfirm = "confirm"
 	StyleDirect  = "direct"
+	styleBrief   = "brief" // retired: its short-reply lines now live in Direct, so it maps there
 )
 
 // base is the JSON Lines format every style shares. It replaces text-art such as a boxed header,
@@ -19,9 +20,9 @@ Objects:
 {"t":"header","model":"<your model>","repo":"<repo name>","skill":"<skill name or manual>","task":"<task id, omit if none>","text":"<one line: what you are doing>"}
 ` + objMD + objTable + objCode + `{"t":"choice","text":"<question>","options":[{"label":"Yes","value":"<message sent if picked>"},{"label":"No","value":"No"}]}
 ` + objChart + `{"t":"plan","steps":[{"text":"<one step, short>","status":"todo|doing|done"}]}
-` + objEnd + `Start with one header object and finish with one end object. Prefer table over a Markdown table. Use a choice object, placed just before end, whenever you need the user to pick: 2 to 9 options, no key (the page labels them a, b, c in order), value is the exact reply it sends. List your recommended option first, so it is always a, and keep that same order in any chart points and table rows about those options.
+` + objEnd + `Start with one header object and finish with one end object. Prefer table over a Markdown table. Use a choice object, placed just before end, whenever you need the user to pick: 2 to 9 options, no key (the page labels them a, b, c in order), value is the exact reply it sends. List your recommended option first, so it is always a, and keep that same order in any chart points and table rows about those options. Mark your recommended option with "pick":true on one option only.
 ` + chartRule + `
-Plan rule: for any task with 3 or more steps, send a plan object right after the header. Send the whole plan again with updated statuses in every reply while any step is not done, each time a step starts or finishes. That includes a reply to a background-task or system notification, not only to a user message. Within one reply the page shows only the newest plan; an earlier reply keeps its old plan, so a reply that leaves it out leaves a step stuck on "doing". When the work is finished, send the plan with every step done. Mark your recommended option with "pick":true on one option only. Never draw boxes or borders with characters.
+Plan rule: for any task with 3 or more steps, send a plan object right after the header. Send the whole plan again with updated statuses in every reply while any step is not done, each time a step starts or finishes. That includes a reply to a background-task or system notification, not only to a user message. Within one reply the page shows only the newest plan; an earlier reply keeps its old plan, so a reply that leaves it out leaves a step stuck on "doing". When the work is finished, send the plan with every step done. Never draw boxes or borders with characters.
 The reply that finishes the work gives conclusions only, in about 4 short lines: what changed, the cause if it was a bug, and anything the user must do or decide (a restart, uncommitted work, an open question). Leave out file lists, test-run details and edge cases unless something failed or needs action.`
 
 const confirmPart = `Before you change anything, restate the request in one md object, give a short plan, and finish with a choice object whose recommended option is "Proceed"; act only after the user picks it.`
@@ -72,7 +73,7 @@ func Valid(style string) bool {
 
 // PromptFor returns the system prompt of a style; an unknown style gets confirm.
 func PromptFor(style string) string {
-	if style == "brief" { // the retired Brief style: its short-reply lines now live in Direct
+	if style == styleBrief {
 		style = StyleDirect
 	}
 	if style != StyleDirect {

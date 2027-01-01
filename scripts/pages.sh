@@ -17,6 +17,7 @@ build() {
   perl -pi -e 's#(href|src)="/(kit/|gallery|app)#$1="./$2#g' "$out"/*.html
   perl -pi -e 's#^import (.*) from "/kit/#import $1 from "./kit/#' "$out"/*.js
   perl -pi -e 's#^import (.*) from "/kit/#import $1 from "../kit/#' "$out"/gallery/*.js
+  perl -pi -e 's#^import (.*) from "/kit/#import $1 from "../../kit/#' "$out"/gallery/*/*.js
   perl -pi -e 's#href="/">Home#href="./">Home#' "$out/gallery.html" "$out/index.html"
   touch "$out/.nojekyll" # serve files as they are: no Jekyll pass over _-prefixed or other paths
 }

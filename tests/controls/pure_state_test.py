@@ -1,4 +1,4 @@
-"""Pure control state (menu/state.js, accordion.js, slider.js): runs under node, no page.
+"""Pure control state (menu/state.js, accordion/state.js, delegated/slider.js, base clamp): runs under node, no page.
 
 Run: cd tests && python3 -m unittest controls.pure_state_test
 """
@@ -40,14 +40,14 @@ class AccordionState(unittest.TestCase):
     def test_settle(self):
         T, F = True, False
         cases = "[m.settle([F,F,F],1,true,true), m.settle([T,T,F],2,true,true), m.settle([F,T,F],1,false,true,false), m.settle([T,T,F],0,false,false), m.settle([F,F,F],1,false,true,true), m.settle([T,F],1,true,false), m.settle([F,F,T],2,false,true,false), m.settle([T],0,false,true,false)]"
-        self.assertEqual(run("accordion.js", cases.replace("T", "true").replace("F", "false")), [[F, T, F], [F, F, T], [F, F, T], [F, T, F], [F, F, F], [T, T], [T, F, F], [T]])
+        self.assertEqual(run("accordion/state.js", cases.replace("T", "true").replace("F", "false")), [[F, T, F], [F, F, T], [F, F, T], [F, T, F], [F, F, F], [T, T], [T, F, F], [T]])
 
     def test_settle_past_32_panels(self):
         # a bitmask aliased panel 32 with panel 0; the array keeps them apart
-        self.assertEqual(run("accordion.js", "(()=>{const o=Array(40).fill(false); o[0]=true; const r=m.settle(o,32,true,false); return [r[0], r[32], r.filter(Boolean).length];})()"), [True, True, 2])
+        self.assertEqual(run("accordion/state.js", "(()=>{const o=Array(40).fill(false); o[0]=true; const r=m.settle(o,32,true,false); return [r[0], r[32], r.filter(Boolean).length];})()"), [True, True, 2])
 
     def test_open_close_toggle_collapse(self):
-        r = run("accordion.js", "[m.open([false,true],0,true), m.close([true,false],0,true,false), m.close([true,false],0), m.toggle([false,true],0), m.toggle([true],0), m.collapseAll([true,true]), m.collapseAll([false,true,true],true,false), m.collapseAll([false,false],true,false)]")
+        r = run("accordion/state.js", "[m.open([false,true],0,true), m.close([true,false],0,true,false), m.close([true,false],0), m.toggle([false,true],0), m.toggle([true],0), m.collapseAll([true,true]), m.collapseAll([false,true,true],true,false), m.collapseAll([false,false],true,false)]")
         self.assertEqual(r, [[True, False], [False, True], [False, False], [True, True], [False], [False, False], [False, True, False], [False, False]])
 
     def test_select_highlighted(self):
@@ -56,13 +56,14 @@ class AccordionState(unittest.TestCase):
 
 class SliderMath(unittest.TestCase):
     def test_clamp_ratio(self):
-        self.assertEqual(run("slider.js", "[m.clamp(5,0,3), m.clamp(-1,0,3), m.ratio(25,0,100), m.ratio(5,5,5), m.ratio(150,0,100)]"), [3, 0, 0.25, 0, 1])
+        self.assertEqual(run("../base/dom.js", "[m.clamp(5,0,3), m.clamp(-1,0,3), m.clamp(5,4,2)]"), [3, 0, 4])
+        self.assertEqual(run("delegated/slider.js", "[m.ratio(25,0,100), m.ratio(5,5,5), m.ratio(150,0,100)]"), [0.25, 0, 1])
 
     def test_snap_has_no_float_noise(self):
-        self.assertEqual(run("slider.js", "[m.snap(0.3,0,1,0.1), m.snap(0.35,0.05,1,0.1), m.snap(5e-7,0,1e-6,1e-7), m.stepBy(0.1,0,1,0.1,2)]"), [0.3, 0.35, 5e-7, 0.3])
+        self.assertEqual(run("delegated/slider.js", "[m.snap(0.3,0,1,0.1), m.snap(0.35,0.05,1,0.1), m.snap(5e-7,0,1e-6,1e-7), m.stepBy(0.1,0,1,0.1,2)]"), [0.3, 0.35, 5e-7, 0.3])
 
     def test_snap_step_by(self):
-        self.assertEqual(run("slider.js", "[m.snap(7,0,100,5), m.snap(8,0,100,5), m.snap(103,0,100,5), m.snap(3,2,10,4), m.snap(9,0,10,0), m.stepBy(10,0,100,5,2), m.stepBy(95,0,100,5,3), m.stepBy(2,0,100,5,-1)]"), [5, 10, 100, 2, 9, 20, 100, 0])
+        self.assertEqual(run("delegated/slider.js", "[m.snap(7,0,100,5), m.snap(8,0,100,5), m.snap(103,0,100,5), m.snap(3,2,10,4), m.snap(9,0,10,0), m.stepBy(10,0,100,5,2), m.stepBy(95,0,100,5,3), m.stepBy(2,0,100,5,-1)]"), [5, 10, 100, 2, 9, 20, 100, 0])
 
 
 if __name__ == "__main__":

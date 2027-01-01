@@ -1,5 +1,5 @@
 // toast.js — kit.toast(msg, intent, ms) and kit.toast.config({ position, ms, max }).
-import { el, mods } from "../base/dom.js";
+import { el, mods, topLayer as top } from "../base/dom.js";
 import { createToastQueue } from "../base/toastq.js";
 
 const POSITIONS = ["top-left", "top-center", "top-right", "bottom-left", "bottom-center", "bottom-right"];
@@ -9,7 +9,6 @@ const nodes = new Map(); // id -> { t, close }
 let seq = 0;
 let timer = 0;
 let host = null;
-const top = typeof HTMLElement !== "undefined" && !!HTMLElement.prototype.showPopover;
 
 // raise puts the stack back on top of the top layer: a modal dialog opened after it would otherwise cover it.
 function raise() {

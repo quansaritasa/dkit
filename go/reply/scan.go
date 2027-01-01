@@ -59,25 +59,39 @@ func scan(text string, final bool) []Block {
 
 // object reads the JSON object s starts with and returns how many bytes it used.
 func object(s string) (Block, int, found) {
-	// The rest of the line as one object first: line() repairs bracket slips.
 	eol := strings.IndexByte(s, '\n')
 	if eol < 0 {
 		eol = len(s)
 	}
-	if b, ok := line(s[:eol]); ok {
-		return b, eol, block
+	// One object on the line: line() alone is quickest. Only a line with more after its first
+	// object (blocks glued together) goes to the decoder first.
+	whole := false
+	if end := firstEnd(s[:eol]); end < 0 || strings.Trim(s[end:eol], " \t\r}]") == "" {
+		if b, ok := line(s[:eol]); ok {
+			return b, eol, block
+		}
+		whole = true
 	}
 	dec := json.NewDecoder(strings.NewReader(s))
 	var raw json.RawMessage
 	err := dec.Decode(&raw)
-	switch {
-	case err == nil:
+	if err == nil {
 		n := int(dec.InputOffset())
-		if b, ok := line(string(raw)); ok {
-			return b, n, block
+		b, ok := line(string(raw))
+		if !ok {
+			return Block{}, n, other
 		}
-		return Block{}, n, other
-	case errors.Is(err, io.ErrUnexpectedEOF) || errors.Is(err, io.EOF):
+		// Stray closers after it on the line are eaten, as the whole-line repair did.
+		if n < eol && strings.Trim(s[n:eol], " \t\r}]") == "" {
+			n = eol
+		}
+		return b, n, block
+	}
+	// Not valid JSON: the rest of the line as one object, where line() repairs bracket slips.
+	if b, ok := line(s[:eol]); !whole && ok {
+		return b, eol, block
+	}
+	if errors.Is(err, io.ErrUnexpectedEOF) || errors.Is(err, io.EOF) {
 		// Hold back what may be a block mid-write: one that opens like a block, or a '{' on the
 		// last line (the `"t"` may not have arrived yet).
 		if blockStart.MatchString(s) || !strings.Contains(s, "\n") {
@@ -85,4 +99,29 @@ func object(s string) (Block, int, found) {
 		}
 	}
 	return Block{}, 0, notObject
+}
+
+// firstEnd is the index just past the object s opens, counting brackets of either kind and
+// skipping strings; -1 if it does not close in s.
+func firstEnd(s string) int {
+	depth, inStr, esc := 0, false, false
+	for i := 0; i < len(s); i++ {
+		c := s[i]
+		switch {
+		case inStr && esc:
+			esc = false
+		case inStr && c == '\\':
+			esc = true
+		case c == '"':
+			inStr = !inStr
+		case inStr:
+		case c == '{' || c == '[':
+			depth++
+		case c == '}' || c == ']':
+			if depth--; depth == 0 {
+				return i + 1
+			}
+		}
+	}
+	return -1
 }

@@ -1,5 +1,5 @@
 // Gallery: AI chat panels (kit.chatbox, kit.reply, chat in a drawer) and the smaller controls the other sections skip.
-import { tilesDemo } from "./tiles.js";
+import { tilesDemo } from "./widgets/tiles.js";
 import * as kit from "/kit/kit.js";
 
 const { el, btn, iconBtn, icon } = kit;

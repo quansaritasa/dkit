@@ -9,6 +9,7 @@ Applies to `web/css/*`, `web/reply/*.css`, `templates/*/web/*.css` and any new k
 | Type, spacing, radius, control heights, component sizes | `rem` | Through tokens: `--k-fs-*`, `--k-s-*`, `--k-r-*`, `--k-h-*`. Never a raw `px` for these. |
 | Icons, spinners, anything sized to its own text | `em` | Scales with the element's font size. |
 | Hairlines: 1-2px borders and outlines, focus rings, box-shadows | `px` | Must stay crisp, so never rem. |
+| Size floors: `--k-h-xs` / `--k-h-sm` (`max(24px, …)`), tight text padding (`max(4px, var(--k-s-1))`) | `px` inside `max()` | The floor must not shrink with a smaller root font (mac 87.5%) or low density: 24px is WCAG 2.5.8's CSS-pixel target size. The scaled value stays rem. |
 | Motion distance (`translate` in keyframes, tooltip offsets) | `px` | Not text-sized. |
 | Layout | `%`, `fr`, `minmax()`, `ch`, `min()`, `clamp()` | Fluid, not fixed. |
 | Media queries | `em` | Follows the user's font size. |
@@ -46,7 +47,7 @@ Before any UI or behaviour change, read `docs/ui-principles.md` (look: tokens, s
 
 ## Code rules
 
-- **A code file stays at or under 200 lines** (`.go`, `.js`, `.css`). Split before it grows past.
+- **A code file stays at or under 200 lines** (`.go`, `.js`, `.css`, `.py`). Split before it grows past.
 - Before any UI or behaviour change, read `docs/ui-principles.md` and `docs/behavior-principles.md`.
 - Every control works in every skin, theme and OS, with WAI-ARIA, keyboard and touch (`ui-control`).
 - Hosts mirror each other: a route or event added to one host is added to all, with tests.
@@ -62,7 +63,7 @@ Structure is grouped, never flat: a reader finds code by meaning, from the folde
 | Layer, then feature | Top level by layer (`web/css`, `web/js/base`, `web/js/controls`, `web/js/services`, `web/js/widgets`, `web/spec/<layer>`, `go/<package>`, `hosts/<host>`, `templates/<host>`, `packages/<name>`). Inside a layer, by feature. |
 | **15 files max** per folder | At most 15 source files, control specs included, directly in one folder. Go `_test.go` files sit next to their code and do not count. Past 15, group by feature into subfolders. |
 | Feature folder at 3 files | A feature with 3+ files (code, CSS, parts) gets its own folder named after it, as `widgets/chart/`, `widgets/vtable/` do. 1–2 files stay as flat files in the layer. |
-| One name per feature | A feature keeps one name across layers: `widgets/tree/`, `css/tree.css` (or `css/tree/`), `tests/widgets/tree_test.py`, `web/spec/widgets/nav/tree.kit.json`. |
+| One name per feature | A feature keeps one name across layers: `widgets/tree/`, `css/tree.css` (or `css/tree/`), `tests/widgets/tree/tree_test.py`, `web/spec/widgets/nav/tree.kit.json`. |
 | Skins in one folder each | `web/css/skins/<name>/` holds `tokens.css`, `ctl.css` and any extra parts of that skin. A new skin never adds files to `web/css` itself. |
 | Tests mirror source | `tests/<layer>/<feature>_test.py` mirrors `web/js/<layer>/`; skin tests go in `tests/skins/`; shared helpers (`kitpage.py`, `skincss.py`) in `tests/lib/`. Go tests stay next to their code. |
 | Go packages by concern | Split a package that passes 15 source files into sub-packages by concern (as `go/filelist` is). Platform files keep the `_darwin` / `_windows` / `_other` suffix inside the package that owns the feature. |
@@ -71,11 +72,11 @@ Structure is grouped, never flat: a reader finds code by meaning, from the folde
 | Root stays small | The repo root holds only top-level docs (`README`, `AGENTS`, `north-star`, `port-app`, `control-spec`, `growth`, `CHANGELOG`…) and build files. No code at the root. |
 | Moves keep paths working | Files hosts load directly (`web/kit.css`, `web/kit.js`, `kit.d.ts`, packages, Go import paths) never move. Internal files move freely, with every import and doc reference updated in the same commit. |
 
-Folders over the limit today (2026-12-25):
+Folders over the limit today (2027-01-01):
 
 | Folder | Source files | Plan |
 |---|---|---|
-| `go/kitwails/` | 24 | sub-packages by concern (window, native dialogs, file ops, pdf); moves exported API, so it waits for the owner |
+| `go/kitwails/` | 20 | sub-packages by concern (window, native dialogs, file ops, pdf); moves exported API, so it waits for the owner |
 
 ## Definition of done (every task)
 

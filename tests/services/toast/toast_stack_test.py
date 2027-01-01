@@ -1,6 +1,6 @@
 """toast() stack limit and hover/focus pause in the real page.
 
-Run: cd tests && python3 -m unittest services.toast_stack_test   (needs playwright; no Go needed)
+Run: cd tests && python3 -m unittest services.toast.toast_stack_test   (needs playwright; no Go needed)
 """
 import unittest
 

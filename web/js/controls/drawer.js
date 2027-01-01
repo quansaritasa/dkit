@@ -1,5 +1,5 @@
 // drawer.js — side panel: a modal <dialog> (top layer, inert page, native focus trap and Escape).
-import { closeOutside, el, focusInput } from "../base/dom.js";
+import { clamp, closeOutside, el, focusInput } from "../base/dom.js";
 import { winHead } from "../base/winhead.js";
 import { chrome as paint } from "../base/chrome.js";
 import { t } from "../base/text.js";
@@ -18,7 +18,7 @@ export function drawer({ title = "", body = "", foot = null, side = "left", widt
   if (h && tid) h.title.id = tid;
   const strip = foot ? el("div", { className: "k-drawer-foot" }, foot) : null;
   paint(h && h.head, strip, chrome);
-  const named = h ? { "aria-labelledby": tid || null } : { "aria-label": title || null };
+  const named = tid && h ? { "aria-labelledby": tid } : { "aria-label": title || t("drawer") }; // no title: a generic name, never none
   const root = el("dialog", { className: "k-drawer", attrs: named },
     ...(h ? [h.head] : []), el("div", { className: "k-drawer-body" }, body), ...(strip ? [strip] : []));
   if (width) root.style.setProperty("--k-drawer-w", width);
@@ -56,7 +56,7 @@ function attachGrip(grip, root, side, onresize, { min, max }) {
   const vert = () => side() === "top" || side() === "bottom";
   const prop = () => (vert() ? "--k-drawer-h" : "--k-drawer-w");
   const size = () => { const r = root.getBoundingClientRect(); return (vert() ? r.height : r.width) / rem(); };
-  const set = (v) => root.style.setProperty(prop(), Math.min(max, Math.max(min, v)) + "rem");
+  const set = (v) => root.style.setProperty(prop(), clamp(v, min, max) + "rem");
   const done = () => onresize && onresize(size(), side());
   grip.onpointerdown = (e) => {
     grip.setPointerCapture(e.pointerId);

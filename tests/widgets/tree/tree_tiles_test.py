@@ -1,6 +1,6 @@
 """tree: group header rows (node.header), tiles (opts.tiles, .setTiles), decorate.
 
-Run: cd tests && python3 -m unittest widgets.tree_tiles_test   (needs playwright; no Go needed)
+Run: cd tests && python3 -m unittest widgets.tree.tree_tiles_test   (needs playwright; no Go needed)
 """
 from kitpage import KitPage
 

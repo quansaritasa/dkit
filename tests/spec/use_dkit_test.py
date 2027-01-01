@@ -1,6 +1,6 @@
 """skills/use-dkit/dkit.py on a page of its own, and on a rebuilt one (examples/sprint-board).
 
-Run: cd tests && python -m unittest use_dkit_test
+Run: python3 -m unittest tests.spec.use_dkit_test
 """
 import shutil
 import sys
@@ -14,8 +14,6 @@ import dkit  # noqa: E402
 from inject import inject, restyle  # noqa: E402
 
 BOARD = ROOT / "examples" / "sprint-board"
-QVIEW = ROOT / "examples" / "qview"  # a local copy of a private app: never committed
-needs_qview = unittest.skipUnless(QVIEW.is_dir(), "no local qview copy")
 
 PAGE = """<!doctype html>
 <html lang="en"><head><title>x</title><link rel="icon" href="data:,"><link rel="stylesheet" href="site.css"></head>
@@ -116,62 +114,6 @@ class UseDkit(unittest.TestCase):
             page.write_text("<head></head><button>x</button>", encoding="utf-8")
             inject(page)
             self.assertEqual((Path(tmp) / "dkit-app.css").read_text(encoding="utf-8"), "/* colours */")  # a second page does not wipe it
-
-    @needs_qview
-    def test_the_qview_example(self):
-        self.assertEqual(dkit.check(QVIEW)[0], [])
-        with dkit.opened(QVIEW) as (page, errors):
-            page.wait_for_selector("#splash", state="detached")
-            page.click("#cat-local")
-            self.assertEqual(page.get_attribute("#cat-local", "aria-selected"), "true")
-            page.click("#cat-all")
-            page.click("#sort-btn")
-            page.focus("#sort-menu [role=menuitem]")
-            page.keyboard.press("ArrowDown")
-            self.assertEqual(page.evaluate("document.activeElement.dataset.sort"), "name-desc")
-            page.keyboard.press("Enter")
-            self.assertIn("active", page.get_attribute("[data-sort=name-desc]", "class"))
-            page.click("#tree a.file:has-text('README')")
-            page.wait_for_selector("#content :text('Qview demo library')")
-            self.assertEqual(errors, [])
-
-    @needs_qview
-    def test_qview_keeps_its_saved_mode(self):
-        state = "[document.documentElement.classList.contains('dark'), document.querySelector('#theme-btn').getAttribute('aria-checked')]"
-        with dkit.opened(QVIEW) as (page, _):
-            for system, saved, want in (("light", "1", [True, "false"]), ("dark", "0", [False, "true"])):
-                page.emulate_media(color_scheme=system)
-                page.evaluate("(v) => localStorage.setItem('md-theme', v)", saved)
-                page.reload(wait_until="networkidle")
-                self.assertEqual(page.evaluate(state), want)
-                self.assertEqual(page.evaluate("getComputedStyle(document.documentElement).colorScheme"), "dark" if want[0] else "light")
-
-    @needs_qview
-    def test_qview_menu_stays_in_the_window(self):
-        with dkit.opened(QVIEW, 1440, 700) as (page, _):
-            page.wait_for_selector("#splash", state="detached")
-            page.click("#tree a.file:has-text('README')", button="right")
-            page.evaluate("Promise.all(document.querySelector('#ctx-menu').getAnimations().map((a) => a.finished))")
-            self.assertLessEqual(page.evaluate("document.querySelector('#ctx-menu').getBoundingClientRect().bottom"), 696.5)  # qview leaves 4px
-
-    @needs_qview
-    def test_qview_details(self):
-        with dkit.opened(QVIEW, 1440, 900) as (page, _):
-            page.wait_for_selector("#splash", state="detached")
-            css = lambda sel, p: page.evaluate("([s, p]) => getComputedStyle(document.querySelector(s))[p]", [sel, p])  # noqa: E731
-            self.assertEqual(css("#zoom-in", "fontSize"), "15px")
-            self.assertIn("Cascadia Code", css("#set-speak-rules", "fontFamily"))
-            page.focus("#content")
-            page.keyboard.press("Control+f")
-            page.wait_for_selector("#find-next", state="visible")
-            self.assertLessEqual(page.evaluate("document.querySelector('#find-bar').getBoundingClientRect().width"), 314)  # as wide as in qview itself
-            page.keyboard.press("Escape")
-            page.add_style_tag(content="* { transition: none !important }")
-            for skin in ("geo", "ink", "soft", "dense", "wire"):  # one accent: qview's
-                page.evaluate("(s) => { document.documentElement.dataset.skin = s; }", skin)
-                accent = page.evaluate("(() => { const p = document.body.appendChild(document.createElement('i')); p.style.color = 'var(--accent)'; const c = getComputedStyle(p).color; p.remove(); return c; })()")
-                for sel in ("#cat-all", "#tree-wrap-btn"):
-                    self.assertEqual(css(sel, "color"), accent, f"{sel} in {skin}")
 
     def test_inject_reads_components_and_templates(self):
         jsx, _, notes = restyle('<button onClick={() => a > b} className="btn-primary">x</button><select className={pick}/><Button/>', ".jsx")

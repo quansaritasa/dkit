@@ -4,6 +4,7 @@ import (
 	"sort"
 	"strings"
 	"unicode"
+	"unicode/utf8"
 )
 
 // Entry is one file: times are Unix ms, Btime 0 when the OS has no creation time.
@@ -44,19 +45,16 @@ func sortParts(mode string) (field string, sign int) {
 }
 
 // NaturalCmp compares names case-insensitively with digit runs as numbers.
+// It walks both strings in place, so a sort allocates nothing per comparison.
 func NaturalCmp(a, b string) int {
-	ra, rb := []rune(strings.ToLower(a)), []rune(strings.ToLower(b))
 	i, j := 0, 0
-	for i < len(ra) && j < len(rb) {
-		if unicode.IsDigit(ra[i]) && unicode.IsDigit(rb[j]) {
+	for i < len(a) && j < len(b) {
+		ra, wa := utf8.DecodeRuneInString(a[i:])
+		rb, wb := utf8.DecodeRuneInString(b[j:])
+		if unicode.IsDigit(ra) && unicode.IsDigit(rb) {
 			si, sj := i, j
-			for i < len(ra) && unicode.IsDigit(ra[i]) {
-				i++
-			}
-			for j < len(rb) && unicode.IsDigit(rb[j]) {
-				j++
-			}
-			na, nb := strings.TrimLeft(string(ra[si:i]), "0"), strings.TrimLeft(string(rb[sj:j]), "0")
+			i, j = digitEnd(a, i), digitEnd(b, j)
+			na, nb := strings.TrimLeft(a[si:i], "0"), strings.TrimLeft(b[sj:j], "0")
 			if len(na) != len(nb) {
 				return cmpInt(int64(len(na)), int64(len(nb)))
 			}
@@ -65,13 +63,24 @@ func NaturalCmp(a, b string) int {
 			}
 			continue
 		}
-		if ra[i] != rb[j] {
-			return cmpInt(int64(ra[i]), int64(rb[j]))
+		if ra, rb = unicode.ToLower(ra), unicode.ToLower(rb); ra != rb {
+			return cmpInt(int64(ra), int64(rb))
 		}
-		i++
-		j++
+		i, j = i+wa, j+wb
 	}
-	return cmpInt(int64(len(ra)-i), int64(len(rb)-j))
+	return cmpInt(int64(len(a)-i), int64(len(b)-j))
+}
+
+// digitEnd is the index just past the digit run that starts at s[i].
+func digitEnd(s string, i int) int {
+	for i < len(s) {
+		r, w := utf8.DecodeRuneInString(s[i:])
+		if !unicode.IsDigit(r) {
+			break
+		}
+		i += w
+	}
+	return i
 }
 
 func cmpInt(a, b int64) int {

@@ -2,7 +2,7 @@
    Panes count in DOM order: list = first, detail = second. kit.splitShow(root, name) or [data-k-split-pane] buttons switch it.
    With data-side="end" and data-pane set, the end pane is a supporting sheet instead: closed on "list", a right drawer on "detail"
    (data-sheet="bottom" for a bottom sheet). Without data-pane the split stacks as before. The @media copy is the fallback, as in layout.css. */
-@media (max-width: 52.5rem) {
+@media (max-width: 52.5em) {
   .k-split[data-pane="list"]:not([data-side="end"]) > :nth-child(2 of :not(.k-split-grip)) { display: none }
   .k-split[data-pane="detail"]:not([data-side="end"]) > :nth-child(1 of :not(.k-split-grip)) { display: none }
   .k-split[data-side="end"][data-pane] > :nth-child(2 of :not(.k-split-grip)) { position: absolute; inset-block: 0; inset-inline-end: 0; z-index: 20; box-sizing: border-box; width: min(var(--k-sheet-w, 22.5rem), 90%); overflow: auto; background: var(--k-surface); border-inline-start: var(--k-bw) solid var(--k-border); box-shadow: var(--k-shadow-pop); translate: 100% 0; visibility: hidden; transition: translate var(--k-med) var(--k-ease), visibility 0s var(--k-med) }

@@ -60,15 +60,15 @@ export * from "./js/controls/rating.js";
 export * from "./js/controls/avatar.js";
 export * from "./js/controls/bubble.js";
 export * from "./js/controls/bounce.js";
-import "./js/controls/delegated.js";
+import "./js/controls/delegated/index.js";
 export * from "./js/widgets/date/calendar.js";
 export * from "./js/widgets/date/datepicker.js";
 export * from "./js/widgets/window.js";
 export * from "./js/widgets/vtable/index.js";
 export { sidebar } from "./js/widgets/sidebar.js"; // openDrawer stays internal (shell.js)
 export * from "./js/widgets/shell.js";
-export * from "./js/widgets/split.js";
-export * from "./js/widgets/split-pane.js";
+export * from "./js/widgets/split/split.js";
+export * from "./js/widgets/split/pane.js";
 export * from "./js/widgets/tabbar/index.js";
 export { tiles } from "./js/widgets/tiles/index.js";
 export * from "./js/widgets/tree/index.js";

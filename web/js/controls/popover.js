@@ -1,5 +1,5 @@
 // popover.js — anchored floating content.
-import { el, focusInput } from "../base/dom.js";
+import { el, focusInput, topLayer } from "../base/dom.js";
 import { anchorTo, closeOn, host, place, release } from "./float.js";
 import { winHead } from "../base/winhead.js";
 import { chrome as paint } from "../base/chrome.js";
@@ -8,7 +8,6 @@ import { chrome as paint } from "../base/chrome.js";
 // popover(anchor, content, { align, onClose, focusInput, label, title, foot, chrome }) -> close(). Any content (forms, pickers) anchored to an element.
 // title adds the kit.win head (title, Close); foot fills a button strip under the content; chrome styles both, as on dialog and drawer.
 // Nothing is focused on open; focusInput: true focuses the first text field. Only one popover is open at a time.
-const topLayer = typeof HTMLElement !== "undefined" && !!HTMLElement.prototype.showPopover;
 let openPopover = null;
 export function popover(anchor, content, opts = {}) {
   const parent = (anchor && anchor.closest && anchor.closest(".k-popover"))?._close || null; // opened from inside a popover: nest, keep the parent open

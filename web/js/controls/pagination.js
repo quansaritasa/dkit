@@ -1,5 +1,5 @@
 // pagination.js — page buttons.
-import { btn, el, fire } from "../base/dom.js";
+import { btn, clamp, el, fire } from "../base/dom.js";
 import { t } from "../base/text.js";
 
 // ---------- Pagination ----------
@@ -23,7 +23,7 @@ export function pagination({ pages = 0, page = 1, onChange } = {}) {
     nav.replaceChildren(...kids);
   };
   const go = (p) => {
-    cur = Math.max(1, Math.min(p, total));
+    cur = clamp(p, 1, total);
     draw();
     const curBtn = nav.querySelector('[aria-current="page"]');
     if (curBtn) curBtn.focus({ preventScroll: true });

@@ -1,5 +1,5 @@
-// accordion-dom.js — wires <details class="k-accordion"> inside .k-accordion-group[data-mode][data-collapsible].
-import { settle } from "./accordion.js";
+// accordion/dom.js — wires <details class="k-accordion"> inside .k-accordion-group[data-mode][data-collapsible].
+import { settle } from "./state.js";
 
 const panels = (g) => [...g.querySelectorAll(".k-accordion")].filter((d) => d.closest(".k-accordion-group") === g);
 export function syncAria(d) {

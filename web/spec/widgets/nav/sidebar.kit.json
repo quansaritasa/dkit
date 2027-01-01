@@ -28,12 +28,16 @@
     "k-sidebar-flush": "part of the page instead of a card: no frame, one line on the inner edge",
     "k-sidebar-end": "docked on the far side of the content (right in LTR, left in RTL); grip, line and rail tips move to its inner edge"
   },
+  "attrs": {
+    "k-sidebar": {"data-k-sidebar-key": {"type": "string", "doc": "remember width and fold under this name (restored on load)"}}
+  },
   "states": {
     "k-sidebar": {"data-collapsed": {"type": "flag", "doc": "icon rail"}, "data-resizing": {"type": "flag", "doc": "the grip is being dragged"}, "data-open": {"type": "flag", "doc": "the drawer form is showing (set by the toggle in a shell whose nav is a drawer)"}},
-    "k-sidebar-account": {"aria-expanded": {"type": "boolean", "doc": "its menu is open"}}
+    "k-sidebar-account": {"aria-expanded": {"type": "boolean", "doc": "its menu is open"}},
+    "k-sidebar-grip": {"aria-valuenow": {"type": "number", "doc": "width in rem, 0 when collapsed"}, "aria-valuemax": {"type": "number", "doc": "largest width (30)"}, "aria-valuemin": {"type": "number", "doc": "always 0"}}
   },
   "keys": {
-    "k-sidebar-grip": {"ArrowLeft": "1rem narrower (wider on k-sidebar-end)", "ArrowRight": "1rem wider (narrower on k-sidebar-end)", "Enter": "collapse"}
+    "k-sidebar-grip": {"ArrowLeft": "1rem narrower (wider on k-sidebar-end)", "ArrowRight": "1rem wider (narrower on k-sidebar-end)", "Home": "smallest width (10rem)", "End": "largest width (30rem)", "Enter": "collapse", "Space": "collapse"}
   },
   "tokens": {
     "--k-sidebar-w": {"doc": "open width"},
@@ -53,6 +57,9 @@
   "checks": [
     {"title": "the toggle collapses", "steps": [["click", "[data-k-sidebar-toggle]"]], "expect": {".k-sidebar[data-collapsed]": 1, "[data-k-sidebar-toggle]@aria-expanded": "false"}},
     {"title": "Enter collapses", "steps": [["press", ".k-sidebar-grip", "Enter"]], "expect": {".k-sidebar[data-collapsed]": 1}},
+    {"title": "Space collapses", "steps": [["press", ".k-sidebar-grip", "Space"]], "expect": {".k-sidebar[data-collapsed]": 1}},
+    {"title": "End widens to 30rem", "steps": [["press", ".k-sidebar-grip", "End"]], "expect": {".k-sidebar-grip@aria-valuenow": "30"}},
+    {"title": "End, then Home", "steps": [["press", ".k-sidebar-grip", "End"], ["press", ".k-sidebar-grip", "Home"]], "expect": {".k-sidebar-grip@aria-valuenow": "10"}},
     {"title": "drag resizes", "steps": [["drag", ".k-sidebar-grip", 40, 0]], "expect": {".k-sidebar[style*=\"--k-sidebar-w\"]": 1}},
     {"title": "ArrowRight by 1rem", "html": "<aside class=\"k-sidebar\" style=\"--k-sidebar-w: 15rem\"><div class=\"k-sidebar-head\"><span class=\"k-sidebar-title\">dkit</span><button type=\"button\" class=\"k-btn\" data-k-sidebar-toggle aria-expanded=\"true\">Menu</button></div><nav class=\"k-sidenav\"><a class=\"k-sidenav-item\" href=\"#a\"><span class=\"k-icon\"></span><span class=\"k-sidenav-label\">Runs</span></a></nav><div class=\"k-sidebar-grip\" role=\"separator\" aria-orientation=\"vertical\" aria-label=\"Resize\" tabindex=\"0\"></div></aside>", "steps": [["press", ".k-sidebar-grip", "ArrowRight"]], "expect": {".k-sidebar[style*=\"--k-sidebar-w: 16rem\"], .k-sidebar[style*=\"--k-sidebar-w:16rem\"]": 1}},
     {"title": "ArrowLeft by 1rem", "html": "<aside class=\"k-sidebar\" style=\"--k-sidebar-w: 15rem\"><div class=\"k-sidebar-head\"><span class=\"k-sidebar-title\">dkit</span><button type=\"button\" class=\"k-btn\" data-k-sidebar-toggle aria-expanded=\"true\">Menu</button></div><nav class=\"k-sidenav\"><a class=\"k-sidenav-item\" href=\"#a\"><span class=\"k-icon\"></span><span class=\"k-sidenav-label\">Runs</span></a></nav><div class=\"k-sidebar-grip\" role=\"separator\" aria-orientation=\"vertical\" aria-label=\"Resize\" tabindex=\"0\"></div></aside>", "steps": [["press", ".k-sidebar-grip", "ArrowLeft"]], "expect": {".k-sidebar[style*=\"--k-sidebar-w: 14rem\"], .k-sidebar[style*=\"--k-sidebar-w:14rem\"]": 1}},

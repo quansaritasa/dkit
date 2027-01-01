@@ -93,7 +93,7 @@ func Trash(paths []string) error {
 // ExportPDF writes the window's current page to a PDF file at path (absolute).
 func ExportPDF(win *application.WebviewWindow, path string) error {
 	if win == nil {
-		return errors.New("window not ready")
+		return errNoWindow
 	}
 	p, err := cleanPaths([]string{path})
 	if err != nil {
@@ -105,7 +105,7 @@ func ExportPDF(win *application.WebviewWindow, path string) error {
 // Print opens the platform print dialog for the window's page.
 func Print(win *application.WebviewWindow) error {
 	if win == nil {
-		return errors.New("window not ready")
+		return errNoWindow
 	}
 	return nativeOps.print(win)
 }

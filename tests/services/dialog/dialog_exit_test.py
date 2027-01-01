@@ -1,6 +1,6 @@
 """A transitionend that bubbles up from a child (a button's hover fade) must not end the dialog's exit early.
 
-Run: cd tests && python3 -m unittest services.dialog_exit_test   (needs playwright)
+Run: cd tests && python3 -m unittest services.dialog.dialog_exit_test   (needs playwright)
 """
 from kitpage import KitPage
 

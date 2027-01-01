@@ -67,7 +67,7 @@ body:has(dialog:modal) { overflow: hidden }
 :is(.k-dialog, .k-popover) > .k-win-head { border-start-start-radius: inherit; border-start-end-radius: inherit }
 :is(.k-dialog-foot, .k-popover-foot) { border-end-start-radius: inherit; border-end-end-radius: inherit }
 /* Phone width: small margin and padding, and the width cap leaves 4px each side, so a dialog (max included) uses the screen. */
-@media (max-width: 37.5rem) {
+@media (max-width: 37.5em) {
   .k-dialog { width: min(var(--k-dialog-w, 28.75rem), calc(100dvw - var(--k-s-2))); max-width: none }
   .k-dialog-max { width: calc(100dvw - var(--k-s-2)); height: calc(100dvh - var(--k-s-2)) }
   .k-dialog-body, .k-dialog-foot { padding: var(--k-s-1) }

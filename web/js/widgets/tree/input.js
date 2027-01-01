@@ -2,6 +2,7 @@
 // With opts.multi: Mod+click adds or drops one row, Shift+click picks the range from the last plain or Mod click,
 // Shift+arrows and Shift+Home/End grow the range from the keyboard, Mod+A picks every shown row, Mod+Space flips the active row.
 // Header rows are never picked and the arrows step over them. On tiles, Up/Down keep the column and Left/Right step along.
+import { clamp } from "../../base/dom.js";
 import { isBranch } from "./row.js";
 
 const mod = (e) => e.metaKey || e.ctrlKey;
@@ -13,7 +14,7 @@ export function bindInput(S) {
   // the first row from j that is not a header, going d (then back the other way)
   const land = (j, d) => {
     const f = S.flat, ok = (k) => k >= 0 && k < f.length;
-    j = Math.max(0, Math.min(j, f.length - 1));
+    j = clamp(j, 0, f.length - 1);
     for (let k = j; ok(k); k += d) if (!f[k].n.header) return f[k];
     for (let k = j; ok(k); k -= d) if (!f[k].n.header) return f[k];
     return null;

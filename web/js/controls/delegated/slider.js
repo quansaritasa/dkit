@@ -1,5 +1,5 @@
 // slider.js — pure slider maths: no DOM. Used by the range fill in delegated.js.
-export const clamp = (v, min, max) => Math.min(Math.max(v, min), max);
+import { clamp } from "../../base/dom.js";
 // snap: v rounded to the nearest step from min, clamped to [min, max]; step <= 0 only clamps.
 // Rounded to the decimals of step and min so 0.1 steps give 0.3, not 0.30000000000000004 (handles 1e-7 notation too).
 const dec = (x) => { const [m, e] = String(x).split("e"); return Math.max(0, (m.split(".")[1] || "").length - (Number(e) || 0)); };

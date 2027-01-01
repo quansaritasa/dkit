@@ -1,6 +1,6 @@
 """k-font-select: each menu row draws in its option's font, a long list gets a search box, and a pick sets the control's font.
 
-Run: cd tests && python3 -m unittest controls.font_select_test   (needs playwright; no Go needed)
+Run: cd tests && python3 -m unittest controls.menu.font_select_test   (needs playwright; no Go needed)
 """
 from kitpage import KitPage
 

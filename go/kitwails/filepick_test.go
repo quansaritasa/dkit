@@ -25,7 +25,7 @@ func TestStartDir(t *testing.T) {
 }
 
 func TestFilePickerRoute(t *testing.T) {
-	var host atomic.Pointer[pickerHost]
+	var host atomic.Pointer[windowHost]
 	r := kit.NewRouter()
 	bindFilePicker(r, &host)
 	if !slices.Contains(r.Names(), "filepicker/pick") {

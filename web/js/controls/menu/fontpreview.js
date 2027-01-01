@@ -1,9 +1,8 @@
 // fontpreview.js — the side panel a k-font-select menu shows for the active row: the font's name over a few lines of
 // sample text, drawn in that font. It sits right of the menu, or left when the right has no room, level with the row.
-import { el } from "../../base/dom.js";
+import { clamp, el, topLayer } from "../../base/dom.js";
 import { t } from "../../base/text.js";
-
-const topLayer = typeof HTMLElement !== "undefined" && !!HTMLElement.prototype.showPopover;
+import { EDGE } from "../float.js";
 
 // fontPreview(select) -> { show(item, row), close() }. A row with no font (a "default" option) hides the panel.
 export function fontPreview(select) {
@@ -18,9 +17,9 @@ export function fontPreview(select) {
   const place = (row) => {
     const box = row.closest(".k-menu").getBoundingClientRect(), r = row.getBoundingClientRect();
     const w = panel.offsetWidth, h = panel.offsetHeight, vw = innerWidth, vh = innerHeight, gap = 6;
-    const right = box.right + gap + w <= vw - 8 || box.left - gap - w < 8;
-    panel.style.left = Math.max(8, right ? box.right + gap : box.left - gap - w) + "px";
-    panel.style.top = Math.max(8, Math.min(r.top, vh - h - 8)) + "px";
+    const right = box.right + gap + w <= vw - EDGE || box.left - gap - w < EDGE;
+    panel.style.left = Math.max(EDGE, right ? box.right + gap : box.left - gap - w) + "px";
+    panel.style.top = clamp(r.top, EDGE, vh - h - EDGE) + "px";
     panel.dataset.side = right ? "right" : "left";
   };
   return {

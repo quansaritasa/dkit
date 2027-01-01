@@ -9,6 +9,7 @@ import (
 	"fmt"
 	"io"
 	"log"
+	"maps"
 	"net/http"
 	"sync/atomic"
 	"time"
@@ -42,8 +43,9 @@ func HTTPHandler(app App, token string) http.Handler {
 	files := http.FileServerFS(Assets(app, Transport{Mode: "http"}))
 	var sseClients atomic.Int64
 	var eventID atomic.Uint64
+	embedded, mounts := app.Kit == nil, maps.Clone(app.Mount)
 	mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
-		w.Header().Set("Cache-Control", "no-store")
+		setCache(w.Header(), r.URL.Path, embedded, mounts)
 		w.Header().Set("X-Content-Type-Options", "nosniff")
 		w.Header().Set("Referrer-Policy", "no-referrer")
 		// page files are open to all; a sandboxed iframe (opaque origin) needs this to load its module scripts

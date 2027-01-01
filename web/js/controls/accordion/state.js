@@ -1,4 +1,4 @@
-// accordion.js — pure accordion state over an array of booleans (open[n] = panel n open). No DOM.
+// accordion/state.js — pure accordion state over an array of booleans (open[n] = panel n open). No DOM.
 // Array, not the bitmask task 110 named: a bitmask aliases panel 32 with panel 0 in JS, an array works for any size.
 // settle: the open states after panel n changed to `opened`. single closes the rest; collapsible=false
 // keeps one open in single mode: closing the last open panel opens the next one (wrapping), or keeps it if it is alone.
