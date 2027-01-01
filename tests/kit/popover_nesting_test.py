@@ -31,3 +31,18 @@ class PopoverNesting(KitPage):
         self.assertIsNone(self.page.evaluate("() => window.mp"))
         self.assertEqual(self.page.evaluate(UP), [True, False, False])
         self.page.evaluate("() => window.closePop()")
+
+    def test_popover_from_inside_a_popover_nests(self):
+        # A datepicker-style trigger inside a popover form: the child opens inside the parent, which stays open.
+        self.page.evaluate("""async () => {
+          const kit = await import('/kit/kit.js');
+          const anchor = kit.btn('', null, 'Pop'), inner = kit.btn('', null, 'Inner');
+          document.body.replaceChildren(anchor);
+          kit.popover(anchor, inner);
+          await new Promise((r) => setTimeout(r, 10));
+          window.closeChild = kit.popover(inner, document.createTextNode('child'));
+        }""")
+        self.assertEqual(self.errors, [])
+        self.assertEqual(self.page.evaluate("() => document.querySelectorAll('.k-popover').length"), 2)
+        self.page.keyboard.press("Escape")
+        self.assertEqual(self.page.evaluate("() => document.querySelectorAll('.k-popover').length"), 1, "Escape closes only the child")

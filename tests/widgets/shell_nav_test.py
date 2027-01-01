@@ -35,3 +35,20 @@ class ShellNav(KitPage):
           return document.querySelector('.k-shell').dataset.mode;
         }""")
         self.assertEqual(mode, "rail")
+
+    def test_escape_in_a_dialog_leaves_the_nav_drawer_open(self):
+        self.page.evaluate(SETUP)
+        self.page.evaluate(SET, "drawer")
+        self.page.evaluate("""async () => {
+          document.getElementById('nav').setAttribute('data-open', '');
+          const kit = await import('/kit/kit.js');
+          kit.dialog({ title: 'Top', body: 'x' });
+          await new Promise((r) => setTimeout(r, 50));
+        }""")
+        self.page.keyboard.press("Escape")
+        self.page.wait_for_timeout(50)
+        self.assertTrue(self.page.evaluate("() => document.getElementById('nav').hasAttribute('data-open')"), "one Escape closed the nav drawer under the dialog")
+        self.page.keyboard.press("Escape")
+        self.page.wait_for_timeout(400)
+        self.page.keyboard.press("Escape")
+        self.assertFalse(self.page.evaluate("() => document.getElementById('nav').hasAttribute('data-open')"))

@@ -4,6 +4,7 @@ All notable changes to `dkit` are documented in this file.
 
 ## [Unreleased]
 
+- Fix v0.9.38 regressions: form.css closes its @media block (desktop forms got their row gap and hint placement back); a tooltip no longer strips a menu's anchor name; dense skin shrinks control heights on mac again (--k-hb-* base heights); a context menu inside a drawer or dialog is clickable; Escape closes a dialog or popover before the nav drawer under it; a popover opened from inside a popover nests instead of throwing; settings recipe uses the real row markup
 - kit.shell: setting data-nav on a live .k-shell now switches its nav form, and the shell observer no longer rescans on every DOM change; tests for shell data-nav and right-click contextMenu
 - Layout recipes: the gallery has a `gallery-recipes.html` page with five copyable layouts (app shell, list-detail split, settings window, aligned form, dashboard with stat subgrid), each with a Copy button and a test that none overflows at compact, medium and expanded widths.
 - Menu and popover anchoring: where CSS anchor positioning exists, `kit.menu` and `kit.popover` are placed by the browser (`position-area`, flip fallbacks, RTL aware); `float.js` `place()` and `closeOn` stay as the fallback and for point menus

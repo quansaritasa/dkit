@@ -11,7 +11,8 @@ import { chrome as paint } from "../base/chrome.js";
 const topLayer = typeof HTMLElement !== "undefined" && !!HTMLElement.prototype.showPopover;
 let openPopover = null;
 export function popover(anchor, content, opts = {}) {
-  if (openPopover) openPopover(null, false);
+  const parent = (anchor && anchor.closest && anchor.closest(".k-popover"))?._close || null; // opened from inside a popover: nest, keep the parent open
+  if (openPopover && openPopover !== parent) openPopover(null, false);
   const chrome = opts.chrome || {};
   const h = opts.title && chrome.head !== false ? winHead(opts.title, { movable: false, onClose: () => close(null, true) }) : null;
   const strip = opts.foot ? el("div", { className: "k-popover-foot" }, opts.foot) : null;
@@ -25,16 +26,20 @@ export function popover(anchor, content, opts = {}) {
   let cleanup = () => {};
   const close = (_v, restore = false) => {
     if (!box.isConnected) return;
+    if (close.child) close.child(null, false);
     cleanup();
     release(box);
     box.remove();
-    if (openPopover === close) openPopover = null;
+    if (openPopover === close) openPopover = parent;
+    if (parent && parent.child === close) parent.child = null;
     if (anchor && anchor.setAttribute) {
       anchor.setAttribute("aria-expanded", "false");
       if (restore && anchor.focus) anchor.focus({ preventScroll: true });
     }
     opts.onClose && opts.onClose();
   };
+  box._close = close;
+  if (parent) parent.child = close;
   openPopover = close;
   cleanup = closeOn(box, anchor, close);
   if (opts.focusInput) focusInput(box);

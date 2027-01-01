@@ -13,6 +13,7 @@
   .k-form-h > .k-field { row-gap: var(--k-s-1) }
   .k-form-h > .k-field > .k-field-label { min-height: 0; justify-content: flex-start; text-align: start }
   .k-form-h .k-field > :is(.k-field-hint, .k-field-error) { grid-row: auto }
+}
 @container (max-width: 37.5rem) {
   .k-form-h { grid-template-columns: minmax(0, 1fr) }
   .k-form-h > *, .k-form-h > .k-field > *, .k-form-h > .k-field > .k-field-label { grid-column: 1; grid-row: auto }

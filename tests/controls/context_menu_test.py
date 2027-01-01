@@ -32,3 +32,20 @@ class ContextMenu(KitPage):
         self.page.mouse.click(600, 500)
         self.page.wait_for_timeout(50)
         self.assertFalse(self.page.evaluate(OPEN))
+
+    def test_right_click_inside_a_drawer_picks(self):
+        # The drawer is a showModal dialog, so the body is inert: the menu must be appended inside the drawer.
+        self.page.evaluate("""async () => {
+          const kit = await import('/kit/kit.js');
+          const zone = document.createElement('div'); zone.id = 'dz'; zone.style.cssText = 'width:200px;height:150px';
+          window.picked = null;
+          kit.drawer({ title: 'D', body: zone });
+          kit.contextMenu(zone, [{ label: 'One', value: 1 }], (v) => { window.picked = v; });
+        }""")
+        self.page.wait_for_timeout(300)
+        box = self.page.locator("#dz").bounding_box()
+        self.page.mouse.click(box["x"] + 40, box["y"] + 40, button="right")
+        self.page.wait_for_timeout(50)
+        self.assertTrue(self.page.evaluate("() => !!document.querySelector('dialog .k-menu')"), "menu not inside the drawer")
+        self.page.locator(".k-menu-item").first.click(timeout=2000)
+        self.assertEqual(self.page.evaluate("() => window.picked"), 1)

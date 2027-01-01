@@ -28,7 +28,7 @@ export function anchorTo(node, anchor, align = "start") {
   anchor.style.setProperty("anchor-name", name);
   node.style.setProperty("position-anchor", name);
   node.dataset.anchor = align;
-  node._release = () => anchor.style.removeProperty("anchor-name");
+  node._release = () => { if (anchor.style.getPropertyValue("anchor-name") === name) anchor.style.removeProperty("anchor-name"); };
   return true;
 }
 export const release = (node) => node._release && node._release();

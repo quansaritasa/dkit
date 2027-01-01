@@ -144,6 +144,7 @@
   /* Spacing scale (4px base, rem): padding, margin, gap. Odd values snap to the nearest step. */
   --k-s-0: .125rem; /* fixed hairline step; --k-s-1..6 derive from --k-unit and --k-density in the rule at the end of this file */
   --k-density: 1; --k-unit: .25rem; --k-sk: 1; /* density multiplier (dense skin: .8), the 4px spacing grid, and a spacing-only factor (mac: 1/.875 offsets its smaller root) */
+  --k-hb-xs: 1.5rem; --k-hb-sm: 1.75rem; --k-hb: 2.1rem; --k-hb-lg: 2.5rem; --k-hb-xl: 2.9rem; /* control base heights at density 1; mac overrides them (base.css) */
 
   /* Type scale: --k-fs-lg is the body size (derived at the end of this file) */
   --k-fast: .12s; --k-med: .2s; --k-slow: .35s; --k-ease: cubic-bezier(.2, .8, .2, 1);
@@ -189,6 +190,6 @@
   --k-fk: calc(.6 + .4 * var(--k-density)); /* type factor */
   --k-fs-xs: calc(.6875rem * var(--k-fk)); --k-fs-sm: calc(.75rem * var(--k-fk)); --k-fs-md: calc(.8125rem * var(--k-fk)); --k-fs-lg: calc(.9375rem * var(--k-fk));
   --k-fs-xl: calc(1.125rem * var(--k-fk)); --k-fs-2xl: calc(1.375rem * var(--k-fk)); --k-fs-3xl: calc(1.75rem * var(--k-fk));
-  --k-h-xs: max(1.5rem, calc(1.5rem * var(--k-density))); --k-h-sm: max(1.5rem, calc(1.75rem * var(--k-density)));
-  --k-h: calc(2.1rem * var(--k-density)); --k-h-lg: calc(2.5rem * var(--k-density)); --k-h-xl: calc(2.9rem * var(--k-density));
+  --k-h-xs: max(24px, calc(var(--k-hb-xs) * var(--k-density))); --k-h-sm: max(24px, calc(var(--k-hb-sm) * var(--k-density)));
+  --k-h: calc(var(--k-hb) * var(--k-density)); --k-h-lg: calc(var(--k-hb-lg) * var(--k-density)); --k-h-xl: calc(var(--k-hb-xl) * var(--k-density));
 }

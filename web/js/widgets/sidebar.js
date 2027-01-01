@@ -66,8 +66,10 @@ if (typeof document !== "undefined") {
     if (root) sidebar(root);
   });
 
+  // Escape closes only the topmost layer: a modal dialog or an open menu/popover above the nav drawer takes it first.
+  const overlayOpen = () => { try { return !!document.querySelector("dialog:modal, :popover-open"); } catch { return !!document.querySelector("dialog[open]"); } };
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") document.querySelectorAll(".k-shell[data-mode=drawer] > .k-sidebar[data-open]").forEach((d) => openDrawer(d, false));
+    if (e.key === "Escape" && !e.defaultPrevented && !overlayOpen()) document.querySelectorAll(".k-shell[data-mode=drawer] > .k-sidebar[data-open]").forEach((d) => openDrawer(d, false));
     const root = e.target instanceof Element ? e.target.closest(".k-sidebar-grip")?.closest(".k-sidebar") : null;
     if (!root) return;
     if (e.key === "Enter") return sidebar(root);

@@ -18,7 +18,7 @@ function hide(hard) {
     if (prevDesc) owner.setAttribute("aria-describedby", prevDesc);
     else owner.removeAttribute("aria-describedby");
   }
-  if (owner) owner.style.removeProperty("anchor-name");
+  if (owner && owner.style.getPropertyValue("anchor-name") === ANCHOR) owner.style.removeProperty("anchor-name"); // a menu opened on owner holds its own name
   if (tip) tip.remove();
   owner = tip = prevDesc = null;
 }

@@ -15,8 +15,8 @@ PROBE = """toks => { const p = document.createElement('div'); document.body.appe
 
 
 class DensityScale(KitPage):
-    def px(self, skin):
-        self.page.evaluate("s => { document.documentElement.dataset.os = 'linux'; document.documentElement.dataset.skin = s }", skin)
+    def px(self, skin, os="linux"):
+        self.page.evaluate("([s, o]) => { document.documentElement.dataset.os = o; document.documentElement.dataset.skin = s }", [skin, os])
         return self.page.evaluate(PROBE, TOKENS)
 
     def test_classic_values_unchanged(self):
@@ -34,6 +34,14 @@ class DensityScale(KitPage):
             self.assertAlmostEqual(got[t], CLASSIC[t] * .8, delta=.1)
         self.assertLess(got["--k-fs-lg"], CLASSIC["--k-fs-lg"])
         self.assertGreater(got["--k-fs-lg"], CLASSIC["--k-fs-lg"] * .8)
+
+    def test_dense_scales_mac_heights_too(self):
+        # mac's own base heights (base.css) must still go through --k-density, not beat it from a higher layer.
+        mac, dense = self.px("classic", "mac"), self.px("dense", "mac")
+        self.assertAlmostEqual(mac["--k-h"], 28, delta=.1)
+        for t in ("--k-h", "--k-h-lg", "--k-h-xl"):
+            with self.subTest(token=t):
+                self.assertAlmostEqual(dense[t], mac[t] * .8, delta=.1)
 
 
 if __name__ == "__main__":

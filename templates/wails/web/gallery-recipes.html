@@ -14,7 +14,7 @@
 </header>
 
 <main class="k-screen k-stack k-gap-5" id="recipes">
-  <p class="k-muted k-small">Each recipe is plain HTML and kit classes: no JS builds the layout. Copy puts the markup on the clipboard. Every recipe sizes by its own container, so it reflows when you drag its corner.</p>
+  <p class="k-muted k-small">Each recipe is plain HTML and kit classes: no JS builds the layout. Copy puts the markup on the clipboard. Drag a recipe's corner to narrow it: the shell, split and form reflow by their container; the settings window stacks by viewport width.</p>
 
   <!-- Recipe 1: app shell. data-nav="auto" picks drawer, rail or full from the shell's own width. -->
   <section class="k-stack k-gap-2" id="r-shell" data-recipe aria-label="App shell">
@@ -48,7 +48,7 @@
     </div>
   </section>
 
-  <!-- Recipe 3: settings window. Nav left, pane right; stacks under 37.5rem. -->
+  <!-- Recipe 3: settings window. Nav left, pane right; stacks when the viewport is under 37.5rem (a media query: the grid is its own container). -->
   <section class="k-stack k-gap-2" id="r-settings" data-recipe aria-label="Settings window">
     <div class="k-row k-between"><h2 class="k-h2">Settings window</h2><button type="button" class="k-btn k-btn-sm" data-copy>Copy</button></div>
     <div class="k-split-box" style="resize:horizontal;overflow:auto;max-width:100%;width:100%">
@@ -61,10 +61,12 @@
       <a class="k-sidenav-item" href="#"><span class="k-sidenav-label">Appearance</span></a>
     </nav>
     <div class="k-win-pane">
-      <fieldset class="k-group k-set-group"><legend>General</legend>
-        <label class="k-field k-set-row"><span class="k-field-label">Notifications</span><input type="checkbox" class="k-switch"></label>
-        <label class="k-field k-set-row"><span class="k-field-label">Language</span><select class="k-select"><option>English</option></select></label>
-      </fieldset>
+      <form onsubmit="return false">
+        <fieldset class="k-group k-set-group"><legend>General</legend>
+          <div class="k-field k-set-row"><label class="k-field-label k-set-title" for="r-set-notify">Notifications</label><div class="k-set-control"><input id="r-set-notify" type="checkbox" class="k-switch"></div></div>
+          <div class="k-field k-set-row"><label class="k-field-label k-set-title" for="r-set-lang">Language</label><div class="k-set-control"><select id="r-set-lang" class="k-select"><option>English</option></select></div></div>
+        </fieldset>
+      </form>
     </div>
   </div>
 </div>

@@ -62,6 +62,14 @@ class Recipes(Server):
         tops = self.page.evaluate("[...document.querySelectorAll('#r-dash .k-stat-value')].map((e) => e.getBoundingClientRect().top)")
         self.assertTrue(all(abs(t - tops[0]) < 1 for t in tops))
 
+    def test_settings_controls_sit_beside_their_titles(self):
+        rows = self.page.evaluate("""[...document.querySelectorAll('#r-settings .k-set-row')].map((r) => {
+          const t = r.querySelector('.k-set-title').getBoundingClientRect(), c = r.querySelector('.k-set-control').getBoundingClientRect();
+          return { beside: c.left >= t.right, sameRow: Math.abs((c.top + c.bottom) / 2 - (t.top + t.bottom) / 2) < 8 };
+        })""")
+        self.assertEqual(len(rows), 2)
+        self.assertTrue(all(r["beside"] and r["sameRow"] for r in rows), rows)
+
 
 if __name__ == "__main__":
     unittest.main()

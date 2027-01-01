@@ -145,7 +145,7 @@ export interface MenuOptions<T = unknown> {
   onActive?: (item: MenuEntry<T> | null, row: HTMLElement | null) => void;
   chrome?: OverlayChrome;
 }
-export function menu<T = unknown>(anchor: Element | { x: number; y: number }, items: MenuEntry<T>[], opts?: MenuOptions<T>): Promise<T | null>;
+export function menu<T = unknown>(anchor: Element | { x: number; y: number; from?: Element }, items: MenuEntry<T>[], opts?: MenuOptions<T>): Promise<T | null>;
 export function dropdown<T = unknown, E extends HTMLElement = HTMLElement>(button: E, items: MenuEntry<T>[] | (() => MenuEntry<T>[]), onSelect?: (value: T) => void, opts?: MenuOptions<T>): E & { destroy(): void };
 export function contextMenu<T = unknown, E extends HTMLElement = HTMLElement>(target: E, items: MenuEntry<T>[] | ((e: MouseEvent) => MenuEntry<T>[]), onSelect?: (value: T, e: MouseEvent) => void, opts?: Omit<MenuOptions<T>, "title"> & { title?: string | Node | ((e: MouseEvent) => string | Node) }): E & { destroy(): void };
 

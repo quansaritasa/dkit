@@ -124,7 +124,7 @@ export function menu(anchor, items, opts = {}) {
     box.append(list);
     render();
     if (opts.minWidth) box.style.minWidth = opts.minWidth + "px";
-    host(isPoint ? null : anchor).append(box);
+    host(isPoint ? anchor.from : anchor).append(box); // a point menu from a modal (drawer, dialog) goes inside it, or the inert body eats its clicks
     if (topLayer) box.showPopover();
     if (isPoint || !anchorTo(box, anchor, opts.align)) place(box, rect, opts.align);
     if (!isPoint && anchor.setAttribute) {
@@ -164,7 +164,7 @@ export function dropdown(button, items, onSelect, opts = {}) {
 export function contextMenu(target, items, onSelect, opts = {}) {
   const onCtx = async (e) => {
     e.preventDefault();
-    const v = await menu({ x: e.clientX, y: e.clientY }, typeof items === "function" ? items(e) : items,
+    const v = await menu({ x: e.clientX, y: e.clientY, from: e.target }, typeof items === "function" ? items(e) : items,
       { ...opts, title: typeof opts.title === "function" ? opts.title(e) : opts.title });
     if (v != null && onSelect) onSelect(v, e);
   };
