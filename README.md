@@ -114,6 +114,7 @@ go test -race ./...                                    # Go: router, dev server,
 python3 -m unittest discover -s tests -p "*_test.py"   # Static & Chromium tests (needs playwright)
 node --test hosts/electron/test/*.test.cjs             # Electron host
 (cd hosts/tauri && cargo test)                         # Tauri host
+npx stylelint@18.2.0 "web/**/*.css"                    # CSS syntax: unclosed blocks, unknown at-rules and properties
 ```
 
 Conventions are in [`AGENTS.md`](AGENTS.md): rem-based CSS units, token scales, no fixed max widths. See [`CONTRIBUTING.md`](CONTRIBUTING.md) and [`SECURITY.md`](SECURITY.md).

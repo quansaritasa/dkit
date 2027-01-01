@@ -1,0 +1,8 @@
+{
+  "rules": {
+    "no-invalid-double-slash-comments": true,
+    "at-rule-no-unknown": [true, { "ignoreAtRules": ["starting-style", "position-try", "layer", "container", "property", "scope"] }],
+    "property-no-unknown": [true, { "ignoreProperties": ["position-area", "position-try-fallbacks", "position-anchor", "anchor-name", "position-visibility", "interpolate-size", "field-sizing", "reading-flow"] }]
+  },
+  "ignoreFiles": ["**/*.min.css", "**/node_modules/**"]
+}
