@@ -44,5 +44,6 @@
 @import url("css/skins/wire/tokens.css") layer(dkit.skin);
 @import url("css/skins/wire/ctl.css") layer(dkit.skin);
 @import url("css/skins/cathedral/tokens.css") layer(dkit.skin);
+@import url("css/skins/cathedral/ctl.css") layer(dkit.skin);
 @import url("css/sel.css") layer(dkit.sel);
 @import url("css/custom.css") layer(dkit.custom);

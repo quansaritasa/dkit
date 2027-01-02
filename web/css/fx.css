@@ -23,8 +23,8 @@
   box-shadow: var(--k-btn-shadow), var(--k-fx-shadow), 0 0 0 var(--k-fx-ring-w) color-mix(in srgb, var(--k-ring-line) 22%, transparent), var(--k-fx-glow);
 }
 /* Classic and its close kin (dense, soft) swap the flat ring for the halo of a chat suggestion bubble: a crisp 1px edge plus a soft 6px glow.
-   Geo, ink and wire keep their own hover look. */
-.k-btn.k-btn:hover:not(:disabled, [aria-disabled="true"], [data-fx~="no-ring"], [data-fx~="no-ring"] *, :is([data-skin="geo"], [data-skin="ink"], [data-skin="wire"]) *) {
+   Geo, ink, wire and cathedral keep their own hover look. */
+.k-btn.k-btn:hover:not(:disabled, [aria-disabled="true"], [data-fx~="no-ring"], [data-fx~="no-ring"] *, :is([data-skin="geo"], [data-skin="ink"], [data-skin="wire"], [data-skin="cathedral"]) *) {
   box-shadow: var(--k-btn-shadow), var(--k-fx-shadow), 0 0 0 1px color-mix(in srgb, var(--k-ring-line) 45%, transparent), 0 0 6px 1px color-mix(in srgb, var(--k-ring-line) 35%, transparent), var(--k-fx-glow);
 }
 .k-item.k-item:hover:not([data-fx~="no-ring"], [data-fx~="no-ring"] *) { border-color: var(--k-line) }
