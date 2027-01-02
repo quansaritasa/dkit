@@ -72,17 +72,18 @@ class Skins(unittest.TestCase):
                 self.assertIn(f"--k-{name}-c: light-dark(", css)
 
     def test_imported_last_in_skin_layer(self):
-        """Every skin file is imported after hud.css, in layer dkit.skin, each skin's files together; then sel.css and custom.css."""
+        """kit.css imports skins/index.css after hud.css in layer dkit.skin, then sel.css and custom.css; index.css lists every
+        skin file with no layer of its own (it would nest), each skin's files together."""
         imports = re.findall(r'@import url\("css/([^"]+)"\)\s*(layer\([\w.]+\))?', (WEB / "kit.css").read_text(encoding="utf-8"))
         names = [n for n, _ in imports]
         tail = imports[names.index("widgets/hud.css") + 1:]
-        self.assertEqual(tail[-1], ("custom.css", "layer(dkit.custom)"), "user overrides load after every skin")
-        self.assertEqual(tail[-2], ("sel.css", "layer(dkit.sel)"), "selected styles beat every skin, under user overrides")
-        tail = tail[:-2]
-        self.assertEqual(sorted(n for n, _ in tail), sorted(f.relative_to(CSS).as_posix() for f in ALL))
-        for n, layer in tail:
-            self.assertEqual(layer, "layer(dkit.skin)", n)
-        order = [n.split("/")[1] for n, _ in tail]
+        self.assertEqual(tail, [("skins/index.css", "layer(dkit.skin)"), ("sel.css", "layer(dkit.sel)"), ("custom.css", "layer(dkit.custom)")],
+                         "skins, then selected styles, then user overrides last")
+        index = re.findall(r'@import url\("([^"]+)"\)([^;]*);', strip((CSS / "skins" / "index.css").read_text(encoding="utf-8")))
+        self.assertEqual([l.strip() for _, l in index if l.strip()], [], "no layer() inside skins/index.css")
+        files = [f for f, _ in index]
+        self.assertEqual(sorted(files), sorted(f.relative_to(CSS / "skins").as_posix() for f in ALL))
+        order = [f.split("/")[0] for f in files]
         runs = [k for i, k in enumerate(order) if i == 0 or order[i - 1] != k]
         self.assertEqual(len(runs), len(set(runs)), "a skin's files must be imported together")
 

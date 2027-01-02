@@ -1,0 +1,23 @@
+/* skins/index.css — every skin, imported once by kit.css into layer dkit.skin (so no layer() here: it would nest).
+   A skin is a folder skins/<name>/ scoped to [data-skin="<name>"]; list its files together, tokens.css first.
+   Adding a skin edits only this file, so a skin change never runs the whole test suite (see .dimpact.json). */
+@import url("geo/tokens.css");
+@import url("geo/ctl.css");
+@import url("geo/more.css");
+@import url("soft/tokens.css");
+@import url("soft/ctl.css");
+@import url("dense/tokens.css");
+@import url("dense/ctl.css");
+@import url("ink/tokens.css");
+@import url("ink/ctl.css");
+@import url("wire/tokens.css");
+@import url("wire/ctl.css");
+@import url("terra/tokens.css");
+@import url("terra/ctl.css");
+@import url("terra/more.css");
+@import url("arcade/tokens.css");
+@import url("arcade/ctl.css");
+@import url("league/tokens.css");
+@import url("league/ctl.css");
+@import url("pixel/tokens.css");
+@import url("pixel/ctl.css");

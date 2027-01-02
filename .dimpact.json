@@ -4,7 +4,7 @@
     {"match": "web/js/(controls|widgets)/[\\w-]+/([\\w-]+)\\.js", "tests": ["tests/$1/$2*_test.py", "tests/$1/*/$2*_test.py"]},
     {"match": "web/spec/", "tests": ["tests/spec/*_test.py"]},
     {"match": "web/spec/(controls|services|widgets)/([\\w-]+)", "tests": ["tests/$1/$2*_test.py"]},
-    {"match": "web/css/(skins/|skins\\.css)", "tests": ["tests/skins/*_test.py", "tests/base/chrome_test.py", "tests/base/winhead_test.py", "tests/controls/btn/btn_edge_test.py", "tests/controls/bubble_test.py", "tests/controls/menu/menu_title_test.py", "tests/controls/meter_test.py", "tests/controls/table_head_center_test.py", "tests/controls/tabs_design_test.py", "tests/kit/gallery/gallery_skin_test.py", "tests/services/custom_test.py", "tests/services/md_overlay_test.py", "tests/widgets/sidebar_nav_test.py"]},
+    {"match": "web/css/skins/", "tests": ["tests/skins/*_test.py", "tests/base/chrome_test.py", "tests/base/winhead_test.py", "tests/controls/btn/btn_edge_test.py", "tests/controls/bubble_test.py", "tests/controls/menu/menu_title_test.py", "tests/controls/meter_test.py", "tests/controls/table_head_center_test.py", "tests/controls/tabs_design_test.py", "tests/kit/gallery/gallery_skin_test.py", "tests/services/custom_test.py", "tests/services/md_overlay_test.py", "tests/widgets/sidebar_nav_test.py"]},
     {"match": "web/css/(widgets/|packs/)?([\\w-]+)\\.css", "tests": ["tests/*/$2*_test.py", "tests/*/*/$2*_test.py"]},
     {"match": "web/css/(widgets/|packs/)?[\\w-]+\\.css", "tests": ["tests/controls/*_test.py", "tests/base/*_test.py"]},
     {"match": "web/css/|web/js/widgets/(shell|sidebar)\\.js", "tests": ["tests/kit/layout_matrix_test.py"]},

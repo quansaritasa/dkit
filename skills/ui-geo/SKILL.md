@@ -82,7 +82,7 @@ State colours: error = `--k-danger` + red shake; waiting = worried brows; succes
 
 ## dkit `[data-skin="geo"]` skin (controls in the dkit repo)
 
-Files (all in `dkit/web/css/skins/geo/`, imported after `widgets/hud.css` in `web/kit.css` under `layer(dkit.skin)`, each ≤ 200 lines): `skins/geo/tokens.css` tokens only, `skins/geo/ctl.css` surfaces/buttons/menus/tabs/bubbles/tasks, `skins/geo/more.css` status/metrics/fields/nav/tree/scroll/grid/popups/charts. Guard: `cd tests && python3 -m unittest skins_test skin_geo_test skin_tokens_test gallery_skin_test` (`skins_test` = rules every skin shares, `skin_geo_test` = geo-only looks); full suite from the root: `python3 -m unittest discover -s tests -p "*_test.py"`. Docs: `docs/reference.md` → Skins.
+Files (all in `dkit/web/css/skins/geo/`, imported from `web/css/skins/index.css`, which `web/kit.css` loads after `widgets/hud.css` under `layer(dkit.skin)`, each ≤ 200 lines): `skins/geo/tokens.css` tokens only, `skins/geo/ctl.css` surfaces/buttons/menus/tabs/bubbles/tasks, `skins/geo/more.css` status/metrics/fields/nav/tree/scroll/grid/popups/charts. Guard: `cd tests && python3 -m unittest skins_test skin_geo_test skin_tokens_test gallery_skin_test` (`skins_test` = rules every skin shares, `skin_geo_test` = geo-only looks); full suite from the root: `python3 -m unittest discover -s tests -p "*_test.py"`. Docs: `docs/reference.md` → Skins.
 
 ### Hard rules
 1. Every selector starts with `[data-skin="geo"]`. The bare `[data-skin="geo"] {}` block holds custom properties only. A new class must exist in the kit (test checks).
