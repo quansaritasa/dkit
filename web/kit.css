@@ -46,5 +46,11 @@
 @import url("css/skins/terra/tokens.css") layer(dkit.skin);
 @import url("css/skins/terra/ctl.css") layer(dkit.skin);
 @import url("css/skins/terra/more.css") layer(dkit.skin);
+@import url("css/skins/arcade/tokens.css") layer(dkit.skin);
+@import url("css/skins/arcade/ctl.css") layer(dkit.skin);
+@import url("css/skins/league/tokens.css") layer(dkit.skin);
+@import url("css/skins/league/ctl.css") layer(dkit.skin);
+@import url("css/skins/pixel/tokens.css") layer(dkit.skin);
+@import url("css/skins/pixel/ctl.css") layer(dkit.skin);
 @import url("css/sel.css") layer(dkit.sel);
 @import url("css/custom.css") layer(dkit.custom);

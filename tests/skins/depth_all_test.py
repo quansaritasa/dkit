@@ -9,7 +9,7 @@ Run: cd tests && python3 -m unittest depth_all_test   (needs playwright and Go)
 """
 from server import Server
 
-SKINS = ("classic", "geo", "soft", "dense", "ink", "wire", "terra")
+SKINS = ("classic", "geo", "soft", "dense", "ink", "wire", "terra", "arcade", "league", "pixel")
 
 # flat by design: fill-only or unframed buttons, small inline marks, selection states inside a control, the HUD (own SVG edge),
 # a flush sidebar (part of the page, not a card on it; custom.css leaves it out of depth)

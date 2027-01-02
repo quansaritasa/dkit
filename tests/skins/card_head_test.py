@@ -4,7 +4,7 @@ Run: cd tests && python3 -m unittest card_head_test   (needs playwright)
 """
 from kitpage import KitPage
 
-SKINS = ("classic", "geo", "soft", "dense", "ink", "wire", "terra")
+SKINS = ("classic", "geo", "soft", "dense", "ink", "wire", "terra", "arcade", "league", "pixel")
 MARKUP = """<section class="k-card"><div class="k-card-head"><h2 class="k-card-title">Profile</h2></div><div class="k-card-body">Body</div></section>
 <div class="k-table-wrap"><table class="k-table"><thead><tr><th>H</th></tr></thead><tbody><tr><td>1</td></tr></tbody></table></div>"""
 
@@ -16,7 +16,7 @@ READ = """() => { const g = (s) => getComputedStyle(document.querySelector(s));
 
 class CardHead(KitPage):
     def show(self, skin, extra=""):
-        self.page.evaluate("([s, m]) => { if (s !== 'classic') document.documentElement.dataset.skin = s; document.body.innerHTML = m }",
+        self.page.evaluate("([s, m]) => { s === 'classic' ? delete document.documentElement.dataset.skin : document.documentElement.dataset.skin = s; document.body.innerHTML = m }",
                            [skin, extra + MARKUP])
         return self.page.evaluate(READ)
 

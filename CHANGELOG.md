@@ -3,6 +3,7 @@
 All notable changes to `dkit` are documented in this file.
 
 ## [Unreleased]
+- Game skins: `data-skin="arcade"` (thick navy outlines, solid lips, yellow band, purple accent), `data-skin="league"` (soft grey lips, blue band, orange focus) and `data-skin="pixel"` (square blocks, ink outlines, block shadows). Buttons press down into their lip; all three have light and dark looks and pass WCAG AA.
 
 - Terra skin: `data-skin="terra"` re-styles every control with ivory plaster and cream cards, a periwinkle accent, a periwinkle head band under a terracotta roof line, terracotta headings and gold focus, in light and dark; it is in the gallery skin switch
 - Windows Recycle Bin never deletes for good without asking; held Enter no longer confirms a dialog twice; untitled drawers and confirms get accessible names; nav drawer no longer freezes the shell when data-nav is removed; split panes mirror arrows and drag in RTL; sidebar grip gains Home/End, ARIA values and saved width; faster file-list sort and reply parsing

@@ -6,7 +6,7 @@ from kitpage import KitPage
 
 DESIGNS = ("", "k-tabs-pills", "k-tabs-boxed", "k-tabs-cards", "k-tabs-folder", "k-tabs-soft")
 SIDES = {"k-tabs-edge": "Top", "k-tabs-edge-left": "Left", "k-tabs-ring": "Right"}
-SKINS = ("", "dense", "geo", "ink", "soft", "wire", "terra")
+SKINS = ("", "dense", "geo", "ink", "soft", "wire", "terra", "arcade", "league", "pixel")
 LINE = """side => [...document.querySelectorAll('.k-tab')].map((t) => {
     const c = getComputedStyle(t, '::after');
     return { on: c.display !== 'none' && c.opacity === '1' && parseFloat(c.width) > 10 && parseFloat(c.height) > 10 && parseFloat(c['border' + side + 'Width']) >= 1, color: c['border' + side + 'Color'] };

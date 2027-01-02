@@ -1,0 +1,33 @@
+/* skins/pixel/tokens.css — [data-skin="pixel"]: a blocky sandbox game. Grass ground, parchment cards with hard ink outlines
+   and a block shadow down-right, square corners, a brown head band with yellow text, blue primary. Tokens only.
+   Dark: night grass ground, dark parchment, the same band and block shadows. */
+[data-skin="pixel"] {
+  --k-pixel-c: light-dark(#2f5fc4, #7ea6ff); /* the skin accent (gallery and kit.custom read --k-<skin>-c): block blue */
+  --k-pixel-ink: light-dark(#1b1b1b, #000000); /* hard outline and block shadow */
+  --k-pixel-wood: light-dark(#6b4a2b, #5a3d22); /* head band */
+  --k-pixel-gold: light-dark(#ffd23f, #ffd23f); /* band text, current item */
+  --k-pixel-block: .375rem .375rem 0 var(--k-pixel-ink); --k-pixel-block-sm: .25rem .25rem 0 var(--k-pixel-ink);
+  --k-bg: light-dark(#cfe8b0, #1d2a17); --k-bg-grad: linear-gradient(180deg, var(--k-bg) 0%, var(--k-bg) 100%);
+  --k-surface: light-dark(#f3ecd9, #2b2a24); --k-raised: light-dark(#fbf6e8, #34322a);
+  --k-soft: light-dark(#ebe2ca, #34322a); --k-sunken: light-dark(#dfd4b8, #1f1e19);
+  --k-ink: light-dark(#4a3219, #ffe98a); --k-text: light-dark(#1b1b1b, #f3ecd9); --k-muted: light-dark(#4a4636, #c9bfa4); --k-faint: light-dark(#575240, #b3aa90);
+  --k-accent: var(--k-pixel-c); --k-accent-hover: light-dark(#254fa8, #9bbaff); --k-accent-text: light-dark(#244c9e, #a9c3ff);
+  --k-accent-soft: color-mix(in srgb, var(--k-accent) 16%, transparent); --k-accent-ring: color-mix(in srgb, var(--k-accent) 60%, transparent);
+  --k-on-accent: light-dark(#ffffff, #111111);
+  --k-corner: round; --k-cut: .4375rem; --k-clip: none; /* square blocks: near-zero radii, no clip-path (it would cut dropdowns) */
+  --k-r-xs: 0; --k-r-sm: .125rem; --k-r: .125rem; --k-r-lg: .25rem;
+  --k-surface-style: fill; --k-ctl-bg: light-dark(#ffffff, #23221d);
+  --k-bw: 2px; --k-bw-strong: 2px;
+  --k-border: var(--k-pixel-ink); --k-border-strong: var(--k-pixel-ink);
+  --k-line: light-dark(#d2c6a6, #4a473b); --k-line-strong: var(--k-pixel-ink);
+  --k-glow: 0 0 0 0 transparent;
+  --k-shadow-sm: var(--k-pixel-block); --k-shadow: var(--k-pixel-block);
+  --k-focus-w: 2px; --k-focus-color: var(--k-accent);
+  --k-fx-focus: 0 0 0 2px var(--k-accent); --k-fx-ring-w: 2px;
+  --k-ease-ctl: steps(2, end); --k-fx-speed: .08s; /* stepped, like a sprite */
+  --k-thead-bg: var(--k-pixel-wood); --k-thead-c: var(--k-pixel-gold); --k-card-head-ink: var(--k-thead-c);
+  --k-nav-hover-bg: var(--k-soft);
+  --k-nav-sel-bg: var(--k-pixel-ink); --k-nav-sel-hover-bg: var(--k-pixel-ink);
+  --k-nav-sel-c: var(--k-pixel-gold); --k-nav-sel-sh: none;
+  --k-scroll-thumb: light-dark(#8a7a55, #5e5844); --k-scroll-thumb-hover: var(--k-pixel-ink);
+}
