@@ -1,14 +1,14 @@
-"""Cathedral-only looks and WCAG AA contrast. Generic skin rules (scope, units, imports) are in skins_test.py. Static.
+"""Terra-only looks and WCAG AA contrast. Generic skin rules (scope, units, imports) are in skins_test.py. Static.
 
-Run: cd tests && python3 -m unittest skin_cathedral_test
+Run: cd tests && python3 -m unittest skin_terra_test
 """
 import re
 import unittest
 
 from skincss import scope, skins, strip
 
-SCOPE = scope("cathedral")
-FILES = skins()["cathedral"]
+SCOPE = scope("terra")
+FILES = skins()["terra"]
 CSS = strip("".join(f.read_text(encoding="utf-8") for f in FILES))
 TOKENS = dict(re.findall(r"(--k-[\w-]+):\s*((?:[^;()]|\((?:[^()]|\([^()]*\))*\))+);", CSS.split("}")[0]))
 
@@ -60,35 +60,37 @@ def ratio(fg, bg, mode):
     return (hi + .05) / (lo + .05)
 
 
-class SkinCathedral(unittest.TestCase):
+class SkinTerra(unittest.TestCase):
     def test_terracotta_both_themes(self):
-        v = TOKENS["--k-cathedral-c"]
+        v = TOKENS["--k-terra-c"]
         for mode in (0, 1):
             r, g, b, _ = rgb(v, mode)
             self.assertTrue(r > g > b and r > 190, f"terracotta in mode {mode}: {(r, g, b)}")
 
-    def test_focus_and_selected_are_gold(self):
-        self.assertEqual(TOKENS["--k-focus-color"].strip(), "var(--k-cathedral-gold)")
-        self.assertIn("var(--k-cathedral-gold)", TOKENS["--k-fx-focus"])
-        self.assertIn("var(--k-cathedral-gold)", TOKENS["--k-nav-sel-bg"])
-        self.assertIn("var(--k-cathedral-gold)", TOKENS["--k-nav-sel-sh"])
+    def test_focus_is_gold_selection_periwinkle(self):
+        self.assertEqual(TOKENS["--k-focus-color"].strip(), "var(--k-terra-gold)")
+        self.assertIn("var(--k-terra-gold)", TOKENS["--k-fx-focus"])
+        self.assertIn("var(--k-terra-peri-soft)", TOKENS["--k-nav-sel-bg"])
+        self.assertIn("var(--k-terra-gold)", TOKENS["--k-nav-sel-sh"])
         for sel in (r"\.k-btn:focus-visible", r'\.k-tab\[aria-selected="true"\]', r":is\(\.k-input[^{]*:is\(:focus"):
             m = re.search(SCOPE.replace("[", r"\[").replace("]", r"\]") + r" [^\n{]*" + sel + r"[^{]*\{([^}]*)\}", CSS)
             self.assertTrue(m, sel)
-            self.assertIn("var(--k-cathedral-gold)", m.group(1), sel)
+            self.assertIn("var(--k-terra-gold)", m.group(1), sel)
 
     def test_card_double_line_trim(self):
         m = re.search(re.escape(SCOPE) + r" :is\(\.k-card,[^{]*\{([^}]*)\}", CSS)
         self.assertTrue(m, "card rule")
-        self.assertIn("border-color: var(--k-cathedral-cream)", m.group(1))
+        self.assertIn("border-color: var(--k-terra-cream)", m.group(1))
         shadow = re.search(r"box-shadow:([^;}]*)", m.group(1)).group(1)
         self.assertGreaterEqual(len(re.findall(r"inset 0 0 0 [12]px", shadow)), 2, "two trim lines")
 
-    def test_table_balustrade(self):
-        m = re.search(re.escape(SCOPE) + r" \.k-table :is\(td, th\) \{([^}]*)\}", CSS)
-        self.assertTrue(m, "table row rule")
-        self.assertIn("border-bottom: 1px solid var(--k-cathedral-dark)", m.group(1))
-        self.assertIn("inset 0 -2px 0", m.group(1))
+    def test_card_head_band_with_roof_line(self):
+        m = re.search(re.escape(SCOPE) + r" \.k-card-head \{([^}]*)\}", CSS)
+        self.assertTrue(m, "card head rule")
+        self.assertEqual(TOKENS["--k-thead-bg"].strip(), "var(--k-terra-wall)")
+        self.assertIn("inset 0 .25rem 0 var(--k-terra-c)", m.group(1), "terracotta roof line")
+        for mode in (0, 1):  # band label stays readable on the periwinkle wall
+            self.assertGreaterEqual(ratio(TOKENS["--k-thead-c"], TOKENS["--k-thead-bg"], mode), 4.5, f"band label mode {mode}")
 
     def test_tapered_corners_do_not_clip(self):
         self.assertEqual(TOKENS["--k-clip"].strip(), "none")
@@ -102,6 +104,7 @@ class SkinCathedral(unittest.TestCase):
             "primary label": ("--k-on-accent", "--k-accent"),
             "selected tab": ("--k-nav-sel-c", "--k-nav-sel-bg"),
             "table header": ("--k-thead-c", "--k-thead-bg"),
+            "heading": ("--k-ink", "--k-surface"),
         }
         for mode, theme in ((0, "light"), (1, "dark")):
             for name, (fg, bg) in pairs.items():

@@ -46,7 +46,7 @@ class Bubble(KitPage):
           box.innerHTML = '<div class="k-reply"><div class="k-table-wrap"></div></div><div class="k-table-wrap"></div>';
           return [...box.querySelectorAll('.k-table-wrap')].map((n) => getComputedStyle(n).backgroundColor);
         }"""
-        for skin in ["", "geo", "soft", "dense", "ink", "wire", "cathedral"]:
+        for skin in ["", "geo", "soft", "dense", "ink", "wire", "terra"]:
             with self.subTest(skin=skin):
                 plain = self.page.evaluate(fills, [skin, ""])
                 self.assertEqual(plain[0], "rgba(0, 0, 0, 0)" if skin == "wire" else "rgb(255, 255, 255)")
@@ -62,7 +62,7 @@ class Bubble(KitPage):
           box.innerHTML = '<div class="k-bubble"></div><div class="md-view md-editor k-bubble"></div><ul class="k-tasks k-reply-plan"></ul><div class="k-bubble k-bubble-me"></div><ul class="k-tasks"></ul>';
           return [...box.children].map((n) => getComputedStyle(n).backgroundColor);
         }"""
-        for skin in ["", "geo", "soft", "dense", "ink", "wire", "cathedral"]:
+        for skin in ["", "geo", "soft", "dense", "ink", "wire", "terra"]:
             with self.subTest(skin=skin):
                 plain = self.page.evaluate(fills, [skin, ""])
                 if skin == "wire":
@@ -71,7 +71,8 @@ class Bubble(KitPage):
                 else:
                     self.assertEqual(plain[:3], ["rgb(255, 255, 255)"] * 3)
                     self.assertEqual(self.page.evaluate(fills, [skin, "", "sage"])[:3], ["rgb(255, 255, 255)"] * 3)
-                    self.assertEqual(self.page.evaluate(fills, [skin, "", "midnight"])[:3], ["rgb(24, 35, 56)"] * 3)  # its --k-surface
+                    dark = "rgb(38, 43, 71)" if skin == "terra" else "rgb(24, 35, 56)"  # terra sets its own dark --k-surface
+                    self.assertEqual(self.page.evaluate(fills, [skin, "", "midnight"])[:3], [dark] * 3)  # its --k-surface
                 own = self.page.evaluate(fills, [skin, "rgb(1, 2, 3)"])
                 self.assertEqual(own[:3], ["rgb(1, 2, 3)"] * 3)
                 self.assertEqual(own[3:], plain[3:])  # my bubble and other task lists stay

@@ -1,0 +1,37 @@
+/* skins/terra/ctl.css — [data-skin="terra"] rules: cream cards with double trim, a periwinkle head band under a terracotta
+   roof line, terracotta primary, periwinkle secondary, gold focus. Imported after skins/terra/tokens.css.
+   No size changes: colour, border colour and inset shadows only (the roof line is an inset shadow, not a border). */
+/* surfaces: cream line plus an inset second line, like carved trim (an inset shadow, because a clip-path would cut an outer border) */
+[data-skin="terra"] :is(.k-card, .k-stat, .k-accordion, .k-list, .k-menu, .k-dialog, .k-popover, .k-win, .k-toast, .k-tasks) {
+  border-color: var(--k-terra-cream);
+  box-shadow: inset 0 0 0 1px var(--k-surface), inset 0 0 0 2px color-mix(in srgb, var(--k-terra-cream) 70%, transparent), var(--k-shadow-sm)
+}
+/* card head: periwinkle wall band, terracotta roof line on top */
+[data-skin="terra"] .k-card-head {
+  border-color: transparent; /* band colours come from --k-thead-bg / --k-thead-c, so kit.custom can still recolour them */
+  box-shadow: inset 0 .25rem 0 var(--k-terra-c); border-radius: .875rem .875rem 0 0 /* the card's --k-r-lg top pair */
+}
+[data-skin="terra"] .k-card-foot { border-color: var(--k-line) }
+/* buttons: terracotta primary, periwinkle outline secondary, periwinkle tint when pressed */
+[data-skin="terra"] .k-btn.k-btn-primary { --k-c: var(--k-accent); --k-rest-line: var(--k-accent) }
+[data-skin="terra"] .k-btn:not(.k-btn-primary, .k-btn-success, .k-btn-warn, .k-btn-danger, .k-btn-info, .k-btn-neutral, .k-btn-flat, .k-btn-link) {
+  background: transparent; color: var(--k-nav-sel-c); border-color: light-dark(#6c78aa, #7a86b8); --k-rest-line: light-dark(#6c78aa, #7a86b8)
+}
+[data-skin="terra"] .k-btn:not(.k-btn-flat, .k-btn-link):is(:active, [aria-pressed="true"], [aria-expanded="true"]):not(:disabled, [aria-disabled="true"]) {
+  background: var(--k-terra-peri-soft); border-color: var(--k-terra-peri); color: var(--k-nav-sel-c)
+}
+[data-skin="terra"] .k-btn-link { color: light-dark(#3e4870, #b9c1ea) }
+[data-skin="terra"] .k-btn:focus-visible { outline: var(--k-focus-w) solid var(--k-terra-gold); outline-offset: 1px }
+/* fields: cream frame, gold ring on focus */
+[data-skin="terra"] :is(.k-input, .k-select, .k-textarea, .k-combobox, .k-combochip, .k-datepicker) { border-color: var(--k-terra-cream) }
+[data-skin="terra"] :is(.k-input, .k-select, .k-textarea, .k-combobox, .k-combochip, .k-datepicker):is(:focus, :focus-within) {
+  border-color: var(--k-terra-gold); box-shadow: 0 0 0 2px color-mix(in srgb, var(--k-terra-gold) 55%, transparent)
+}
+/* check, radio, switch: cream frame, periwinkle when checked */
+[data-skin="terra"] :is(.k-check, .k-radio, .k-switch) { --k-c: var(--k-terra-peri); border-color: var(--k-border-strong) }
+[data-skin="terra"] :is(.k-check, .k-radio, .k-switch):checked { border-color: var(--k-terra-peri) }
+[data-skin="terra"] :is(.k-check, .k-radio, .k-switch):focus-visible { outline: var(--k-focus-w) solid var(--k-terra-gold); outline-offset: 2px }
+/* the gold ring eases in; a reduced-motion user gets it at once */
+@keyframes k-terra-glow { from { box-shadow: 0 0 0 0 transparent } to { box-shadow: 0 0 0 2px color-mix(in srgb, var(--k-terra-gold) 55%, transparent) } }
+[data-skin="terra"] :is(.k-input, .k-select, .k-textarea):focus { animation: k-terra-glow var(--k-fx-speed) var(--k-ease-ctl) }
+@media (prefers-reduced-motion: reduce) { [data-skin="terra"] * { animation: none !important; transition-property: none !important } }

@@ -28,7 +28,7 @@ flowchart TB
 
   subgraph WEB["web/ — UI kit, plain CSS/JS (npm @quansaritasa/dkit)"]
     direction LR
-    CSS["kit.css<br/>tokens · base · layout · fx · controls · display<br/>dtree · lists · nav · filter · overlay · calendar<br/>window · chart · color · md · chatbox · hud · skin-geo* · skin-soft* · skin-dense* · skin-ink* · skin-wire* · skin-cathedral*"]
+    CSS["kit.css<br/>tokens · base · layout · fx · controls · display<br/>dtree · lists · nav · filter · overlay · calendar<br/>window · chart · color · md · chatbox · hud · skin-geo* · skin-soft* · skin-dense* · skin-ink* · skin-wire* · skin-terra*"]
     JS["kit.js<br/>base ← services ← controls ← widgets"]
     MD["md/<br/>optional markdown pack"]
     INS["inspector/<br/>optional ui-inspector pack"]
@@ -373,7 +373,7 @@ Copy the `[data-theme="dark"]` block in `css/tokens.css` and rename it, change t
 | `css/skins/dense/tokens.css`, `css/skins/dense/ctl.css` | `[data-skin="dense"]`: compact sizing set only through the type, spacing and height tokens; flat hairline frames, spreadsheet-style table with a tinted header |
 | `css/skins/ink/tokens.css`, `css/skins/ink/ctl.css` | `[data-skin="ink"]`: serif type, paper-tinted surfaces, uneven hand-drawn corners, hard offset shadow, small-caps table header on a blue wash |
 | `css/skins/wire/tokens.css`, `css/skins/wire/ctl.css` | `[data-skin="wire"]`: hairlines only; transparent controls, outline buttons, badges and marks, light type, faint accent table header |
-| `css/skins/cathedral/tokens.css`, `css/skins/cathedral/ctl.css`, `css/skins/cathedral/more.css` | `[data-skin="cathedral"]`: own palette and accent (slate-blue surfaces, terracotta accent, cream trim, gold focus and selection), light and dark; tokens, then surfaces, buttons, fields, and menus, tabs, tables, lists, status, popups, charts and scrollbar |
+| `css/skins/terra/tokens.css`, `css/skins/terra/ctl.css`, `css/skins/terra/more.css` | `[data-skin="terra"]`: own palette and accent (slate-blue surfaces, terracotta accent, cream trim, gold focus and selection), light and dark; tokens, then surfaces, buttons, fields, and menus, tabs, tables, lists, status, popups, charts and scrollbar |
 
 Not ported from daisyUI because they're web-page parts, not desktop controls: carousel, hero, footer, device mockups, mask, diff, hover gallery, countdown.
 
@@ -423,7 +423,7 @@ Tag `vX.Y.Z` for the root module (web, md, inspector, color, `go/kit`), npm pack
 
 ## Skins
 
-Set `data-skin="geo"` on `<html>` or any container to re-skin every control: outline surfaces, cyan glow, chamfered corners (`clip-path` from `--k-cut`), mono caps labels. It works with every theme and sets its own cyan accent (`--k-geo-c`, brighter on dark themes). Without the attribute nothing changes. `cathedral` also sets its own palette and accent (slate-blue surfaces, terracotta accent, cream trim, gold focus and selection, light and dark). Four more skins follow the theme accent instead of setting their own: `soft` (rounded, filled, elevated), `dense` (compact, flat, for data-heavy screens), `ink` (serif, paper, hand-drawn corners) and `wire` (hairlines only). Each one sets `--k-thead-bg`, so table and vtable headers and card heads (`k-card-head`) keep a tinted band. Card heads take `--k-card-head-bg` / `--k-card-head-ink` first when set. The gallery has a skin switch (saved in `localStorage` key `kit-skin`); the kit itself does not persist it.
+Set `data-skin="geo"` on `<html>` or any container to re-skin every control: outline surfaces, cyan glow, chamfered corners (`clip-path` from `--k-cut`), mono caps labels. It works with every theme and sets its own cyan accent (`--k-geo-c`, brighter on dark themes). Without the attribute nothing changes. `terra` also sets its own palette and accent (slate-blue surfaces, terracotta accent, cream trim, gold focus and selection, light and dark). Four more skins follow the theme accent instead of setting their own: `soft` (rounded, filled, elevated), `dense` (compact, flat, for data-heavy screens), `ink` (serif, paper, hand-drawn corners) and `wire` (hairlines only). Each one sets `--k-thead-bg`, so table and vtable headers and card heads (`k-card-head`) keep a tinted band. Card heads take `--k-card-head-bg` / `--k-card-head-ink` first when set. The gallery has a skin switch (saved in `localStorage` key `kit-skin`); the kit itself does not persist it.
 
 `geo` sets these tokens (defaults live in `css/tokens.css`): `--k-corner`, `--k-cut`, `--k-clip`, `--k-surface-style`, `--k-ctl-bg`, `--k-bw`, `--k-bw-strong`, `--k-border`, `--k-border-strong`, `--k-glow`, `--k-focus-w`, `--k-focus-color`, `--k-ease-ctl`, `--k-fx-speed`, `--k-hud-c`, `--k-hud-cut`.
 

@@ -6,7 +6,7 @@ import unittest
 
 from kitpage import KitPage
 
-SKINS = ("classic", "geo", "soft", "dense", "ink", "wire", "cathedral")
+SKINS = ("classic", "geo", "soft", "dense", "ink", "wire", "terra")
 TOKENS = ["--k-s-%d" % i for i in range(1, 7)] + ["--k-fs-md", "--k-fs-lg", "--k-h", "--k-h-lg", "--k-h-xl"]
 CLASSIC = dict(zip(TOKENS, [4, 8, 12, 16, 24, 32, 13, 15, 33.6, 40, 46.4]))
 PROBE = """toks => { const p = document.createElement('div'); document.body.append(p);
