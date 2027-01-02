@@ -15,8 +15,8 @@
 [data-skin="cathedral"] .k-table :is(td, th) { border-bottom: 1px solid var(--k-cathedral-dark); box-shadow: inset 0 -2px 0 color-mix(in srgb, var(--k-cathedral-cream) 22%, transparent) }
 [data-skin="cathedral"] .k-table thead :is(td, th) { box-shadow: none }
 [data-skin="cathedral"] .k-list > * + * { border-top: 1px solid var(--k-cathedral-dark); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--k-cathedral-cream) 22%, transparent) }
-/* status, badges, metrics: terracotta accent, gold when active */
-[data-skin="cathedral"] :is(.k-status, .k-badge, .k-stat, .k-meter, .k-progress, .k-radial) { --k-c: var(--k-cathedral-c) }
+/* status, badges, metrics: terracotta accent unless an intent class sets the colour, gold when active */
+[data-skin="cathedral"] :is(.k-status, .k-badge, .k-stat, .k-meter, .k-progress, .k-radial):not([class*="-primary"], [class*="-success"], [class*="-warn"], [class*="-danger"], [class*="-info"], [class*="-neutral"]) { --k-c: var(--k-cathedral-c) }
 [data-skin="cathedral"] :is(.k-status, .k-badge, .k-step):is([aria-current], [aria-selected="true"]) { --k-c: var(--k-cathedral-gold) }
 /* charts keep the colour-blind-safe series palette: only the frame and axis lines take the skin */
 [data-skin="cathedral"] :is(.k-chart) { border-color: var(--k-cathedral-cream) }
