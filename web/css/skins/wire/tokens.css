@@ -16,4 +16,5 @@
   --k-thead-bg: color-mix(in srgb, var(--k-wire-c) 10%, var(--k-soft)); /* faint accent band: the only fill in a table */
   --k-nav-hover-bg: transparent; --k-nav-hover-sh: inset 0 0 0 1px var(--k-line-strong); /* sidebar rows: hairline on hover, accent hairline when selected, no fill */
   --k-nav-sel-bg: transparent; --k-nav-sel-hover-bg: color-mix(in srgb, var(--k-wire-c) 6%, transparent); --k-nav-sel-c: var(--k-wire-c); --k-nav-sel-sh: inset 0 0 0 1px var(--k-wire-c);
+  --k-fx-hover-ring: 0 0 0 0 transparent; /* no kit hover halo: this skin keeps its own hover look */
 }

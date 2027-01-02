@@ -1,0 +1,36 @@
+/* skins/terra/tokens.css — [data-skin="terra"]: warm plaster and clay. Ivory ground, cream cards under a periwinkle head band
+   with a terracotta roof line, terracotta headings, periwinkle accent (primary, links, selection), gold focus. Tokens only.
+   Dark: deep indigo ground, slate cards, cream text, the same band, roof line and accents. */
+[data-skin="terra"] {
+  --k-terra-c: light-dark(#5f6b9e, #8a95c6); /* the skin accent (gallery and kit.custom read --k-<skin>-c): periwinkle */
+  --k-terra-roof: light-dark(#c2582e, #d96a3c); /* terracotta: roof line and headings */
+  --k-terra-wall: light-dark(#5a6d8c, #4a5486); /* periwinkle: card head band */
+  --k-terra-peri: light-dark(#5f6b9e, #4a5486); /* periwinkle: selected tab, checked marks */
+  --k-terra-peri-soft: light-dark(#e4e7f3, #333b66); /* periwinkle tint: chips, selected rows */
+  --k-terra-gold: light-dark(#b8902a, #d9b450); --k-terra-cream: light-dark(#dccaa6, #6e6650); --k-terra-dark: light-dark(#342f3d, #ede6d3);
+  --k-bg: light-dark(#f2ebdd, #1c2036); --k-bg-grad: linear-gradient(180deg, var(--k-bg) 0%, var(--k-bg) 100%);
+  --k-surface: light-dark(#fffaf0, #262b47); --k-raised: light-dark(#fffaf0, #2e3454);
+  --k-soft: light-dark(#f7f0e2, #2a3050); --k-sunken: light-dark(#ece3d0, #181c30);
+  --k-ink: light-dark(#a8461f, #f0a07c); --k-text: light-dark(#342f3d, #ede6d3); --k-muted: light-dark(#665c6c, #b9bfd2); --k-faint: light-dark(#6f6575, #a3abc4);
+  --k-accent: var(--k-terra-c); --k-accent-hover: light-dark(#4e5a8c, #9aa4d2); --k-accent-text: light-dark(#4e5a8c, #b9c1ea); /* periwinkle */
+  --k-accent-soft: color-mix(in srgb, var(--k-accent) 14%, transparent); --k-accent-ring: color-mix(in srgb, var(--k-terra-gold) 55%, transparent);
+  --k-on-accent: light-dark(#ffffff, #1c2036);
+  --k-corner: round; --k-cut: .4375rem; /* arched: round tops, near-square base */
+  --k-clip: none; /* clip-path would cut the gold focus ring and dropdowns; the arch is drawn by the radii below */
+  --k-r-xs: .125rem; --k-r-sm: .625rem .625rem .1875rem .1875rem; --k-r: .75rem .75rem .25rem .25rem; --k-r-lg: .875rem .875rem .25rem .25rem;
+  --k-surface-style: fill; --k-ctl-bg: light-dark(#ffffff, #222741);
+  --k-bw: 1px; --k-bw-strong: 2px;
+  --k-border: var(--k-terra-cream); --k-border-strong: light-dark(#bfa97c, #8a7f66);
+  --k-line: color-mix(in srgb, var(--k-terra-cream) 60%, transparent); --k-line-strong: var(--k-terra-cream);
+  --k-glow: 0 0 .5rem color-mix(in srgb, #6c78aa 30%, transparent);
+  --k-shadow-sm: 0 1px 2px color-mix(in srgb, #5a4a30 18%, transparent); --k-shadow: 0 2px .5rem color-mix(in srgb, #5a4a30 20%, transparent);
+  --k-focus-w: 2px; --k-focus-color: var(--k-terra-gold);
+  --k-fx-focus: 0 0 0 2px var(--k-terra-gold); --k-fx-ring-w: 2px;
+  --k-ease-ctl: cubic-bezier(.3, .7, .3, 1); --k-fx-speed: .08s;
+  --k-thead-bg: var(--k-terra-wall); --k-thead-c: #f7f2e6; /* periwinkle wall band: table heads and card heads */
+  --k-nav-hover-bg: color-mix(in srgb, #6c78aa 12%, transparent);
+  --k-nav-sel-bg: var(--k-terra-peri-soft); --k-nav-sel-hover-bg: color-mix(in srgb, var(--k-terra-peri) 24%, transparent);
+  --k-nav-sel-c: light-dark(#3e4870, #f4efe2); --k-nav-sel-sh: inset 2px 0 0 var(--k-terra-gold);
+  --k-scroll-thumb: light-dark(#cdb98f, #5a6598); --k-scroll-thumb-hover: light-dark(#b8a275, #6c78aa);
+  --k-fx-hover-ring: 0 0 0 0 transparent; /* no kit hover halo: this skin keeps its own hover look */
+}

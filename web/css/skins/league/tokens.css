@@ -1,0 +1,36 @@
+/* skins/league/tokens.css — [data-skin="league"]: a learning-app league screen. Mint ground, white cards with a soft grey lip,
+   no dark outlines, a blue head band, blue primary, orange focus. Tokens only.
+   Dark: slate ground, deep teal-grey cards, the same blue and orange. */
+[data-skin="league"] {
+  --k-league-c: light-dark(#1479c4, #49c0f8); /* the skin accent (gallery and kit.custom read --k-<skin>-c): sky blue */
+  --k-league-orange: light-dark(#e07f00, #ffa526); /* streak orange: focus, current item */
+  --k-league-line: light-dark(#d5ddd9, #0b1418); /* the soft lip under cards and buttons */
+  --k-league-soft: light-dark(#ddf4ff, #163a4f); /* blue tint: selected tab, hover */
+  --k-league-lip: 0 .25rem 0 var(--k-league-line);
+  --k-league-shade: #000000; /* mixed into a filled button's own colour for its lip */
+  --k-btn-sh: var(--k-league-lip); --k-btn-sh-press: 0 0 0 0 transparent; --k-btn-press: 0 .25rem; /* buttons drop onto their lip when pressed */
+  --k-bg: light-dark(#eefaf3, #131f24); --k-bg-grad: linear-gradient(180deg, var(--k-bg) 0%, var(--k-bg) 100%);
+  --k-surface: light-dark(#ffffff, #1f2f36); --k-raised: light-dark(#ffffff, #25363e);
+  --k-soft: light-dark(#f4f8f6, #25363e); --k-sunken: light-dark(#e8efec, #0f181c);
+  --k-ink: light-dark(#2b3a35, #f1f7fb); --k-text: light-dark(#3c3c3c, #f1f7fb); --k-muted: light-dark(#5f6b67, #a9b8c0); --k-faint: light-dark(#6b7773, #93a3ab);
+  --k-accent: var(--k-league-c); --k-accent-hover: light-dark(#0f6aae, #6ccdf9); --k-accent-text: light-dark(#0f5f99, #7fd3fa);
+  --k-accent-soft: color-mix(in srgb, var(--k-accent) 14%, transparent); --k-accent-ring: color-mix(in srgb, var(--k-league-orange) 60%, transparent);
+  --k-on-accent: light-dark(#ffffff, #0b1f2b);
+  --k-corner: round; --k-cut: .4375rem; --k-clip: none;
+  --k-r-xs: .25rem; --k-r-sm: .75rem; --k-r: 1rem; --k-r-lg: 1.25rem;
+  --k-surface-style: fill; --k-ctl-bg: light-dark(#ffffff, #1a282e);
+  --k-bw: 2px; --k-bw-strong: 2px;
+  --k-border: light-dark(#e1e7e4, #37464f); --k-border-strong: light-dark(#cdd6d2, #4a5a63);
+  --k-line: light-dark(#e5ebe8, #2f3e46); --k-line-strong: light-dark(#d5ddd9, #3d4d55);
+  --k-glow: 0 0 0 0 transparent;
+  --k-shadow-sm: var(--k-league-lip); --k-shadow: 0 .3125rem 0 var(--k-league-line);
+  --k-focus-w: 2px; --k-focus-color: var(--k-league-orange);
+  --k-fx-focus: 0 0 0 2px var(--k-league-orange); --k-fx-ring-w: 2px;
+  --k-ease-ctl: cubic-bezier(.3, 1.3, .5, 1); --k-fx-speed: .08s;
+  --k-thead-bg: var(--k-league-c); --k-thead-c: var(--k-on-accent); /* blue band */
+  --k-nav-hover-bg: var(--k-soft);
+  --k-nav-sel-bg: var(--k-league-soft); --k-nav-sel-hover-bg: color-mix(in srgb, var(--k-accent) 22%, transparent);
+  --k-nav-sel-c: light-dark(#0f5f99, #bfe9fc); --k-nav-sel-sh: inset 0 0 0 2px color-mix(in srgb, var(--k-accent) 45%, transparent);
+  --k-scroll-thumb: light-dark(#c9d3cf, #3d4d55); --k-scroll-thumb-hover: light-dark(#aebab5, #51636c);
+  --k-fx-hover-ring: 0 0 0 0 transparent; /* no kit hover halo: this skin keeps its own hover look */
+}

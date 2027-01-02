@@ -20,4 +20,5 @@
   --k-nav-hover-bg: color-mix(in srgb, var(--k-geo-c) 10%, transparent); --k-nav-hover-c: var(--k-geo-c); /* sidebar rows: cyan tint, glowing frame when selected */
   --k-nav-sel-bg: color-mix(in srgb, var(--k-geo-c) 18%, transparent); --k-nav-sel-hover-bg: color-mix(in srgb, var(--k-geo-c) 24%, transparent); --k-nav-sel-c: var(--k-geo-c);
   --k-nav-sel-sh: inset 0 0 0 1px var(--k-geo-c), inset 0 0 .5rem color-mix(in srgb, var(--k-geo-c) 35%, transparent);
+  --k-fx-hover-ring: 0 0 0 0 transparent; /* no kit hover halo: this skin keeps its own hover look */
 }

@@ -27,7 +27,7 @@ INKS = """async ([skin, theme]) => {
 
 class MenuTitle(KitPage):
     def test_group_names_stand_apart_in_every_skin_and_theme(self):
-        for skin in ["", "geo", "soft", "dense", "ink", "wire"]:
+        for skin in ["", "geo", "soft", "dense", "ink", "wire", "terra", "arcade", "league", "pixel"]:
             for theme in "light sage mint mist lavender blush dark midnight charcoal".split():
                 with self.subTest(skin=skin, theme=theme):
                     self.page.goto(self.url)

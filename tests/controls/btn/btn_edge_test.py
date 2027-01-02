@@ -4,6 +4,7 @@ Geo's plain button keeps the inner glow (intent buttons stay classic), and the C
 Run: cd tests && python3 -m unittest btn_edge_test   (needs playwright)
 """
 from kitpage import KitPage
+from skincss import skins
 
 BTNS = '<button id="d" class="k-btn">Default</button><button id="p" class="k-btn k-btn-primary">Primary</button>'
 SHADOW = "s => getComputedStyle(document.querySelector(s)).boxShadow"
@@ -42,6 +43,17 @@ class BtnEdge(KitPage):
                 plain = self.page.evaluate(look, "#d")
                 self.page.hover("#f")
                 self.assertEqual(self.page.evaluate(look, "#f"), plain)
+
+    def test_opted_out_skins_draw_no_hover_halo(self):
+        """Skins that set --k-fx-hover-ring keep their own hover look: no kit halo (1px edge plus 6px glow) stacks on it."""
+        for skin in sorted(n for n, fs in skins().items() if any("--k-fx-hover-ring:" in f.read_text(encoding="utf-8") for f in fs)):
+            self.open([["data-skin", skin]])
+            for style in ("k-btn-outline", "k-btn-primary"):
+                with self.subTest(skin=skin, style=style):
+                    self.page.evaluate("c => { document.querySelector('#d').className = 'k-btn ' + c; }", style)
+                    self.page.hover("#d")
+                    self.page.evaluate("document.querySelector('#d').getAnimations().forEach(a => a.finish())")
+                    self.assertNotIn("0px 0px 6px 1px", self.page.evaluate(SHADOW, "#d"))
 
     def test_geo_hover_has_no_outer_ring(self):
         """The chamfer clip cut the outer ring to slivers at the top right and bottom left, so geo draws none."""

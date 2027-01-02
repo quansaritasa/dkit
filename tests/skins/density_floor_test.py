@@ -4,7 +4,7 @@ Run: cd tests && python3 -m unittest density_floor_test   (needs playwright)
 """
 from kitpage import KitPage
 
-SKINS = ("classic", "geo", "soft", "dense", "ink", "wire")
+SKINS = ("classic", "geo", "soft", "dense", "ink", "wire", "terra", "arcade", "league", "pixel")
 PROBE = """() => { const p = document.createElement('div'); document.body.append(p);
   const out = ['--k-h-xs', '--k-h-sm'].map(t => { p.style.height = `var(${t})`; return parseFloat(getComputedStyle(p).height); });
   p.remove(); return out; }"""

@@ -18,7 +18,7 @@ class Custom(KitPage):
         self.page.evaluate("() => { localStorage.removeItem('kit-custom'); document.body.innerHTML = '<h2 class=\"k-h2\">T</h2><button class=\"k-btn\">B</button>' }")
 
     def test_beats_every_skin(self):
-        for skin in ("", "geo", "soft", "dense", "ink", "wire"):
+        for skin in ("", "geo", "soft", "dense", "ink", "wire", "terra", "arcade", "league", "pixel"):
             with self.subTest(skin=skin or "classic"):
                 self.page.evaluate("s => s ? document.documentElement.dataset.skin = s : delete document.documentElement.dataset.skin", skin)
                 self.page.evaluate(SET, {"accent": "#e11d48", "bw": 3, "head": "#7c2d12"})
@@ -38,7 +38,7 @@ class Custom(KitPage):
         sels = [".k-card", ".k-list", ".k-accordion", ".k-tasks", ".k-sidebar", ".k-table-wrap", ".k-popover", ".k-toast", ".k-menu", ".k-dialog", ".k-win", ".k-drawer", ".k-chart-tip", ".k-btn.k-btn-primary", ".k-btn:not(.k-btn-primary)",
                 ".k-input", ".k-log", ".k-reply-head", ".k-stat", "#chartcard"]
         read = "sels => sels.map(s => getComputedStyle(document.querySelector(s)).boxShadow)"
-        for skin in ("", "geo", "soft", "dense", "ink", "wire"):
+        for skin in ("", "geo", "soft", "dense", "ink", "wire", "terra", "arcade", "league", "pixel"):
             self.page.evaluate("s => s ? document.documentElement.dataset.skin = s : delete document.documentElement.dataset.skin", skin)
             self.page.evaluate(SET, {"depth": 0})
             flat = self.page.evaluate(read, sels)
@@ -61,7 +61,7 @@ class Custom(KitPage):
                   c('tr:nth-child(2) td', 'backgroundColor'), c('tr:nth-child(2) td', 'color'), c('.k-vtable-row', 'backgroundColor')] }"""
         rgb = lambda h: f"rgb({int(h[1:3], 16)}, {int(h[3:5], 16)}, {int(h[5:], 16)})"
         want = [rgb(cols[k]) for k in ("thtext", "thbg", "rowtext", "rowbg", "selbg", "seltext", "selbg")]
-        for skin in ("", "geo", "soft", "dense", "ink", "wire"):
+        for skin in ("", "geo", "soft", "dense", "ink", "wire", "terra", "arcade", "league", "pixel"):
             with self.subTest(skin=skin or "classic"):
                 self.page.evaluate("s => s ? document.documentElement.dataset.skin = s : delete document.documentElement.dataset.skin", skin)
                 self.page.evaluate(SET, {**cols, "head": "#000000"})  # thtext wins over the heading colour

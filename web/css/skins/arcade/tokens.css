@@ -1,0 +1,35 @@
+/* skins/arcade/tokens.css — [data-skin="arcade"]: a game check-in panel. Sky ground, ivory cards with thick navy outlines
+   and a solid navy lip under them, a yellow head band, purple primary, chunky pill chips. Tokens only.
+   Dark: deep navy ground, indigo cards, the same yellow band and purple accent. */
+[data-skin="arcade"] {
+  --k-arcade-c: light-dark(#7b4fd6, #a585f2); /* the skin accent (gallery and kit.custom read --k-<skin>-c): purple */
+  --k-arcade-line: light-dark(#231d3b, #07060f); /* the navy outline and the lip under cards and buttons */
+  --k-arcade-gold: #ffc93c; /* yellow: head band, current item (the same in both themes) */
+  --k-arcade-soft: light-dark(#ece6ff, #3a3168); /* purple tint: chips, hover */
+  --k-arcade-lip: 0 .25rem 0 var(--k-arcade-line);
+  --k-btn-sh: var(--k-arcade-lip); --k-btn-sh-press: 0 1px 0 var(--k-arcade-line); --k-btn-press: 0 .1875rem; /* buttons drop onto their lip when pressed */
+  --k-bg: light-dark(#cfe3f7, #15122a); --k-bg-grad: linear-gradient(180deg, var(--k-bg) 0%, var(--k-bg) 100%);
+  --k-surface: light-dark(#fbf9f4, #221d3d); --k-raised: light-dark(#ffffff, #2a2450);
+  --k-soft: light-dark(#f2eee4, #2a2450); --k-sunken: light-dark(#e7e3d8, #100d20);
+  --k-ink: light-dark(#4b2a99, #d6c7ff); --k-text: light-dark(#231d3b, #f4f1ff); --k-muted: light-dark(#4f4a66, #bdb6dc); --k-faint: light-dark(#5e5878, #a9a2cc);
+  --k-accent: var(--k-arcade-c); --k-accent-hover: light-dark(#6a3fc4, #b89bf7); --k-accent-text: light-dark(#5a35b8, #c9b6ff);
+  --k-accent-soft: color-mix(in srgb, var(--k-accent) 16%, transparent); --k-accent-ring: color-mix(in srgb, var(--k-accent) 55%, transparent);
+  --k-on-accent: light-dark(#ffffff, #15122a);
+  --k-corner: round; --k-cut: .4375rem; --k-clip: none;
+  --k-r-xs: .25rem; --k-r-sm: .625rem; --k-r: .75rem; --k-r-lg: 1.125rem;
+  --k-surface-style: fill; --k-ctl-bg: light-dark(#ffffff, #1b1733);
+  --k-bw: 2px; --k-bw-strong: 2px;
+  --k-border: var(--k-arcade-line); --k-border-strong: var(--k-arcade-line);
+  --k-line: light-dark(#ddd8e6, #3a3463); --k-line-strong: light-dark(#c6c0d4, #4a4380);
+  --k-glow: 0 0 0 0 transparent;
+  --k-shadow-sm: var(--k-arcade-lip); --k-shadow: 0 .3125rem 0 var(--k-arcade-line);
+  --k-focus-w: 2px; --k-focus-color: var(--k-accent);
+  --k-fx-focus: 0 0 0 2px var(--k-accent); --k-fx-ring-w: 2px;
+  --k-ease-ctl: cubic-bezier(.3, 1.4, .5, 1); --k-fx-speed: .08s; /* a small bounce */
+  --k-thead-bg: var(--k-arcade-gold); --k-thead-c: #231d3b; /* yellow band, navy label (both themes) */
+  --k-nav-hover-bg: var(--k-arcade-soft);
+  --k-nav-sel-bg: var(--k-accent); --k-nav-sel-hover-bg: var(--k-accent-hover);
+  --k-nav-sel-c: var(--k-on-accent); --k-nav-sel-sh: none;
+  --k-scroll-thumb: light-dark(#9d8fd0, #5a4aa0); --k-scroll-thumb-hover: var(--k-accent);
+  --k-fx-hover-ring: 0 0 0 0 transparent; /* no kit hover halo: this skin keeps its own hover look */
+}
