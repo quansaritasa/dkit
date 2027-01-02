@@ -17,7 +17,7 @@ from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parents[1]
 OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "docs/media/hero.gif"
 # (skin, theme) per frame; skin "" = classic, as in the gallery's skin select. Themes vary so every frame reads apart.
-FRAMES = [("", "light"), ("geo", "dark"), ("soft", "lavender"), ("dense", "charcoal"), ("ink", "sage"), ("wire", "midnight")]
+FRAMES = [("", "light"), ("geo", "dark"), ("soft", "lavender"), ("dense", "charcoal"), ("ink", "sage"), ("wire", "midnight"), ("cathedral", "dark")]
 HOLD = 0.9  # seconds per skin
 
 

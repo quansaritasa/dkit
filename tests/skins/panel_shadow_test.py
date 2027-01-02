@@ -7,7 +7,7 @@ Run: cd tests && python3 -m unittest panel_shadow_test   (needs playwright and G
 """
 from server import Server
 
-SKINS = ("classic", "geo", "soft", "dense", "ink", "wire")
+SKINS = ("classic", "geo", "soft", "dense", "ink", "wire", "cathedral")
 OUTER = r"""sel => [...document.querySelectorAll(sel)].map(e => getComputedStyle(e).boxShadow.split(/,(?![^(]*\))/)
   .map(l => l.trim()).filter(l => l !== 'none' && !l.includes('inset') && !l.startsWith('rgba(0, 0, 0, 0)')).join(', '))"""
 INSET = r"""sel => [...document.querySelectorAll(sel)].map(e => getComputedStyle(e).boxShadow.includes('inset'))"""

@@ -4,7 +4,7 @@ Run: cd tests && python3 -m unittest card_head_test   (needs playwright)
 """
 from kitpage import KitPage
 
-SKINS = ("classic", "geo", "soft", "dense", "ink", "wire")
+SKINS = ("classic", "geo", "soft", "dense", "ink", "wire", "cathedral")
 MARKUP = """<section class="k-card"><div class="k-card-head"><h2 class="k-card-title">Profile</h2></div><div class="k-card-body">Body</div></section>
 <div class="k-table-wrap"><table class="k-table"><thead><tr><th>H</th></tr></thead><tbody><tr><td>1</td></tr></tbody></table></div>"""
 

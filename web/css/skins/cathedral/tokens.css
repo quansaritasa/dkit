@@ -4,7 +4,7 @@
   --k-cathedral-c: light-dark(#d2653a, #e0794f); /* terracotta accent; follows the inherited color-scheme */
   --k-cathedral-gold: light-dark(#c9a54a, #d9b85c); --k-cathedral-cream: #ede6d3; --k-cathedral-stone: light-dark(#cfcbc2, #3a4258); --k-cathedral-dark: #1e1f24;
   --k-bg: light-dark(#e9f2f9, #141a2b); --k-bg-grad: linear-gradient(180deg, var(--k-bg) 0%, var(--k-bg) 100%);
-  --k-surface: light-dark(#f4f8fc, #1b2338); --k-raised: light-dark(#f4f8fc, #263150); --k-chat-bg: var(--k-surface);
+  --k-surface: light-dark(#f4f8fc, #182338); --k-raised: light-dark(#f4f8fc, #263150); --k-chat-bg: light-dark(#ffffff, var(--k-surface));
   --k-soft: light-dark(#dde7f1, #222c46); --k-sunken: light-dark(#d3dfeb, #10162a);
   --k-ink: light-dark(#1e1f24, #f3ecd9); --k-text: light-dark(#2b3350, #ede6d3); --k-muted: light-dark(#434f70, #b9bfd2); --k-faint: light-dark(#4f5b7b, #a3abc4);
   --k-accent: light-dark(#a8482a, #e0794f); --k-accent-hover: light-dark(#8f3b21, #eb8c64); --k-accent-text: light-dark(#a8482a, #f0a07c);

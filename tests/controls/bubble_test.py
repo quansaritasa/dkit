@@ -46,7 +46,7 @@ class Bubble(KitPage):
           box.innerHTML = '<div class="k-reply"><div class="k-table-wrap"></div></div><div class="k-table-wrap"></div>';
           return [...box.querySelectorAll('.k-table-wrap')].map((n) => getComputedStyle(n).backgroundColor);
         }"""
-        for skin in ["", "geo", "soft", "dense", "ink", "wire"]:
+        for skin in ["", "geo", "soft", "dense", "ink", "wire", "cathedral"]:
             with self.subTest(skin=skin):
                 plain = self.page.evaluate(fills, [skin, ""])
                 self.assertEqual(plain[0], "rgba(0, 0, 0, 0)" if skin == "wire" else "rgb(255, 255, 255)")
@@ -62,7 +62,7 @@ class Bubble(KitPage):
           box.innerHTML = '<div class="k-bubble"></div><div class="md-view md-editor k-bubble"></div><ul class="k-tasks k-reply-plan"></ul><div class="k-bubble k-bubble-me"></div><ul class="k-tasks"></ul>';
           return [...box.children].map((n) => getComputedStyle(n).backgroundColor);
         }"""
-        for skin in ["", "geo", "soft", "dense", "ink", "wire"]:
+        for skin in ["", "geo", "soft", "dense", "ink", "wire", "cathedral"]:
             with self.subTest(skin=skin):
                 plain = self.page.evaluate(fills, [skin, ""])
                 if skin == "wire":

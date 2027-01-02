@@ -33,3 +33,4 @@
 @media (prefers-reduced-motion: reduce) { [data-skin="cathedral"] * { animation: none !important; transition-property: none !important } }
 /* table head: the tokens' light text on the slate band (the default ink text is unreadable on it) */
 [data-skin="cathedral"] :is(.k-table, .k-vtable) { --k-tbl-th-text: var(--k-thead-c) }
+[data-skin="cathedral"] .k-card-head { border-radius: .5rem 2rem 0 0 } /* the card's --k-r-lg corners, top pair: its 4-value radius cannot go through calc() */
