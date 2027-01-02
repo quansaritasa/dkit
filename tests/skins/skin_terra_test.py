@@ -61,11 +61,13 @@ def ratio(fg, bg, mode):
 
 
 class SkinTerra(unittest.TestCase):
-    def test_terracotta_both_themes(self):
-        v = TOKENS["--k-terra-c"]
+    def test_periwinkle_accent_terracotta_roof(self):
+        self.assertEqual(TOKENS["--k-accent"].strip(), "var(--k-terra-c)")
         for mode in (0, 1):
-            r, g, b, _ = rgb(v, mode)
-            self.assertTrue(r > g > b and r > 190, f"terracotta in mode {mode}: {(r, g, b)}")
+            r, g, b, _ = rgb(TOKENS["--k-terra-c"], mode)
+            self.assertTrue(b > g > r - 10 and b - r > 40, f"periwinkle accent in mode {mode}: {(r, g, b)}")
+            r, g, b, _ = rgb(TOKENS["--k-terra-roof"], mode)
+            self.assertTrue(r > g > b and r > 190, f"terracotta roof in mode {mode}: {(r, g, b)}")
 
     def test_focus_is_gold_selection_periwinkle(self):
         self.assertEqual(TOKENS["--k-focus-color"].strip(), "var(--k-terra-gold)")
@@ -88,7 +90,7 @@ class SkinTerra(unittest.TestCase):
         m = re.search(re.escape(SCOPE) + r" \.k-card-head \{([^}]*)\}", CSS)
         self.assertTrue(m, "card head rule")
         self.assertEqual(TOKENS["--k-thead-bg"].strip(), "var(--k-terra-wall)")
-        self.assertIn("inset 0 .25rem 0 var(--k-terra-c)", m.group(1), "terracotta roof line")
+        self.assertIn("inset 0 .25rem 0 var(--k-terra-roof)", m.group(1), "terracotta roof line")
         for mode in (0, 1):  # band label stays readable on the periwinkle wall
             self.assertGreaterEqual(ratio(TOKENS["--k-thead-c"], TOKENS["--k-thead-bg"], mode), 4.5, f"band label mode {mode}")
 

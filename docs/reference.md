@@ -373,7 +373,7 @@ Copy the `[data-theme="dark"]` block in `css/tokens.css` and rename it, change t
 | `css/skins/dense/tokens.css`, `css/skins/dense/ctl.css` | `[data-skin="dense"]`: compact sizing set only through the type, spacing and height tokens; flat hairline frames, spreadsheet-style table with a tinted header |
 | `css/skins/ink/tokens.css`, `css/skins/ink/ctl.css` | `[data-skin="ink"]`: serif type, paper-tinted surfaces, uneven hand-drawn corners, hard offset shadow, small-caps table header on a blue wash |
 | `css/skins/wire/tokens.css`, `css/skins/wire/ctl.css` | `[data-skin="wire"]`: hairlines only; transparent controls, outline buttons, badges and marks, light type, faint accent table header |
-| `css/skins/terra/tokens.css`, `css/skins/terra/ctl.css`, `css/skins/terra/more.css` | `[data-skin="terra"]`: own palette and accent (slate-blue surfaces, terracotta accent, cream trim, gold focus and selection), light and dark; tokens, then surfaces, buttons, fields, and menus, tabs, tables, lists, status, popups, charts and scrollbar |
+| `css/skins/terra/tokens.css`, `css/skins/terra/ctl.css`, `css/skins/terra/more.css` | `[data-skin="terra"]`: own palette and accent (ivory plaster, cream cards, periwinkle accent `--k-terra-c`, periwinkle head band under a terracotta roof line `--k-terra-roof`, terracotta headings, gold focus), light and dark; tokens, then surfaces, buttons, fields, and menus, tabs, tables, lists, status, popups, charts and scrollbar |
 
 Not ported from daisyUI because they're web-page parts, not desktop controls: carousel, hero, footer, device mockups, mask, diff, hover gallery, countdown.
 

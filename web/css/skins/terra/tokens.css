@@ -1,8 +1,9 @@
 /* skins/terra/tokens.css — [data-skin="terra"]: warm plaster and clay. Ivory ground, cream cards under a periwinkle head band
-   with a terracotta roof line, terracotta headings and primary, periwinkle secondary and selection, gold focus. Tokens only.
+   with a terracotta roof line, terracotta headings, periwinkle accent (primary, links, selection), gold focus. Tokens only.
    Dark: deep indigo ground, slate cards, cream text, the same band, roof line and accents. */
 [data-skin="terra"] {
-  --k-terra-c: light-dark(#c2582e, #d96a3c); /* terracotta: roof line, primary, headings */
+  --k-terra-c: light-dark(#5f6b9e, #8a95c6); /* the skin accent (gallery and kit.custom read --k-<skin>-c): periwinkle */
+  --k-terra-roof: light-dark(#c2582e, #d96a3c); /* terracotta: roof line and headings */
   --k-terra-wall: light-dark(#5a6d8c, #4a5486); /* periwinkle: card head band */
   --k-terra-peri: light-dark(#5f6b9e, #4a5486); /* periwinkle: selected tab, checked marks */
   --k-terra-peri-soft: light-dark(#e4e7f3, #333b66); /* periwinkle tint: chips, selected rows */
@@ -11,8 +12,8 @@
   --k-surface: light-dark(#fffaf0, #262b47); --k-raised: light-dark(#fffaf0, #2e3454);
   --k-soft: light-dark(#f7f0e2, #2a3050); --k-sunken: light-dark(#ece3d0, #181c30);
   --k-ink: light-dark(#a8461f, #f0a07c); --k-text: light-dark(#342f3d, #ede6d3); --k-muted: light-dark(#665c6c, #b9bfd2); --k-faint: light-dark(#6f6575, #a3abc4);
-  --k-accent: light-dark(#b04c27, #d96a3c); --k-accent-hover: light-dark(#953f1f, #e57d52); --k-accent-text: light-dark(#a8461f, #f0a07c);
-  --k-accent-soft: color-mix(in srgb, var(--k-terra-c) 14%, transparent); --k-accent-ring: color-mix(in srgb, var(--k-terra-gold) 55%, transparent);
+  --k-accent: var(--k-terra-c); --k-accent-hover: light-dark(#4e5a8c, #9aa4d2); --k-accent-text: light-dark(#4e5a8c, #b9c1ea); /* periwinkle */
+  --k-accent-soft: color-mix(in srgb, var(--k-accent) 14%, transparent); --k-accent-ring: color-mix(in srgb, var(--k-terra-gold) 55%, transparent);
   --k-on-accent: light-dark(#ffffff, #1c2036);
   --k-corner: round; --k-cut: .4375rem; /* arched: round tops, near-square base */
   --k-clip: none; /* clip-path would cut the gold focus ring and dropdowns; the arch is drawn by the radii below */

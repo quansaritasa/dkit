@@ -1,5 +1,5 @@
 /* skins/terra/ctl.css — [data-skin="terra"] rules: cream cards with double trim, a periwinkle head band under a terracotta
-   roof line, terracotta primary, periwinkle secondary, gold focus. Imported after skins/terra/tokens.css.
+   roof line, periwinkle primary and secondary, gold focus. Imported after skins/terra/tokens.css.
    No size changes: colour, border colour and inset shadows only (the roof line is an inset shadow, not a border). */
 /* surfaces: cream line plus an inset second line, like carved trim (an inset shadow, because a clip-path would cut an outer border) */
 [data-skin="terra"] :is(.k-card, .k-stat, .k-accordion, .k-list, .k-menu, .k-dialog, .k-popover, .k-win, .k-toast, .k-tasks) {
@@ -9,10 +9,10 @@
 /* card head: periwinkle wall band, terracotta roof line on top */
 [data-skin="terra"] .k-card-head {
   border-color: transparent; /* band colours come from --k-thead-bg / --k-thead-c, so kit.custom can still recolour them */
-  box-shadow: inset 0 .25rem 0 var(--k-terra-c); border-radius: .875rem .875rem 0 0 /* the card's --k-r-lg top pair */
+  box-shadow: inset 0 .25rem 0 var(--k-terra-roof); border-radius: .875rem .875rem 0 0 /* the card's --k-r-lg top pair */
 }
 [data-skin="terra"] .k-card-foot { border-color: var(--k-line) }
-/* buttons: terracotta primary, periwinkle outline secondary, periwinkle tint when pressed */
+/* buttons: periwinkle primary (the accent), periwinkle outline secondary, periwinkle tint when pressed */
 [data-skin="terra"] .k-btn.k-btn-primary { --k-c: var(--k-accent); --k-rest-line: var(--k-accent) }
 [data-skin="terra"] .k-btn:not(.k-btn-primary, .k-btn-success, .k-btn-warn, .k-btn-danger, .k-btn-info, .k-btn-neutral, .k-btn-flat, .k-btn-link) {
   background: transparent; color: var(--k-nav-sel-c); border-color: light-dark(#6c78aa, #7a86b8); --k-rest-line: light-dark(#6c78aa, #7a86b8)

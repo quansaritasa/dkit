@@ -14,9 +14,9 @@
 [data-skin="terra"] .k-table :is(td, th) { border-bottom: 1px solid var(--k-line) }
 [data-skin="terra"] .k-table thead :is(td, th) { border-bottom: 2px solid var(--k-terra-cream) }
 [data-skin="terra"] .k-list > * + * { border-top: 1px solid var(--k-line) }
-/* status, badges, metrics: terracotta unless an intent class sets the colour; periwinkle when current */
-[data-skin="terra"] :is(.k-status, .k-badge, .k-stat, .k-meter, .k-progress, .k-radial):not([class*="-primary"], [class*="-success"], [class*="-warn"], [class*="-danger"], [class*="-info"], [class*="-neutral"]) { --k-c: var(--k-terra-c) }
-[data-skin="terra"] :is(.k-status, .k-badge, .k-step):is([aria-current], [aria-selected="true"]) { --k-c: var(--k-terra-peri) }
+/* status, badges, metrics: the periwinkle accent unless an intent class sets the colour; gold when current */
+[data-skin="terra"] :is(.k-status, .k-badge, .k-stat, .k-meter, .k-progress, .k-radial):not([class*="-primary"], [class*="-success"], [class*="-warn"], [class*="-danger"], [class*="-info"], [class*="-neutral"]) { --k-c: var(--k-accent) }
+[data-skin="terra"] :is(.k-status, .k-badge, .k-step):is([aria-current], [aria-selected="true"]) { --k-c: var(--k-terra-gold) }
 /* charts keep the colour-blind-safe series palette: only the frame takes the skin */
 [data-skin="terra"] .k-chart { border-color: var(--k-terra-cream) }
 /* scrollbars: clay thumb on the plaster */
