@@ -41,6 +41,7 @@
   "tokens": {
     "--k-table-h": {"doc": "largest height with k-table-sticky"},
     "--k-thead-bg": {"doc": "header background"},
+    "--k-thead-c": {"doc": "header text colour on the band; default --k-ink"},
     "--k-tbl-th-text": {"doc": "header text"},
     "--k-tbl-th-bg": {"doc": "header fill (defaults to --k-thead-bg)"},
     "--k-tbl-text": {"doc": "row text"},

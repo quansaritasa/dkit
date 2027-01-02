@@ -24,6 +24,9 @@
 .k-btn:hover:not(:disabled, [aria-disabled="true"]) { background: var(--k-soft); border-color: var(--k-line-strong); color: var(--k-ink) }
 .k-btn:disabled, .k-btn[aria-disabled="true"] { opacity: .45; cursor: not-allowed; box-shadow: none }
 /* intent without a style = solid */
+/* press: a skin with a solid lip under its buttons sets --k-btn-press (a translate) and --k-btn-sh-press, so the button drops onto the lip. Both default to no change. */
+.k-btn:active:not(.k-btn-soft, .k-btn-flat, .k-btn-link, :disabled, [aria-disabled="true"]) { --k-btn-shadow: var(--k-btn-sh-press, var(--k-btn-sh)); translate: var(--k-btn-press, none) }
+@media (prefers-reduced-motion: reduce) { .k-btn:active { translate: none } }
 .k-btn:is(.k-btn-primary, .k-btn-success, .k-btn-warn, .k-btn-danger, .k-btn-info, .k-btn-neutral) { background: var(--k-c); --k-rest-line: color-mix(in srgb, var(--k-c) 88%, var(--k-ink)); color: var(--k-c-ink); font-weight: 550; --k-btn-shadow: var(--k-btn-sh), var(--k-btn-hi) }
 .k-btn:is(.k-btn-primary, .k-btn-success, .k-btn-warn, .k-btn-danger, .k-btn-info, .k-btn-neutral):hover:not(:disabled, [aria-disabled="true"]) { background: var(--k-c-hover); border-color: var(--k-c-hover); color: var(--k-c-ink) }
 /* styles */

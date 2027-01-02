@@ -11,7 +11,8 @@ MARKUP = """<section class="k-card"><div class="k-card-head"><h2 class="k-card-t
 READ = """() => { const g = (s) => getComputedStyle(document.querySelector(s));
   const head = g('.k-card-head'), card = g('.k-card'), th = g('.k-table th');
   return { head: head.backgroundColor, card: card.backgroundColor, th: th.backgroundColor, radius: head.borderTopLeftRadius,
-           bottom: head.borderBottomLeftRadius, cardRadius: card.borderTopLeftRadius, ink: g('.k-card-title').color }; }"""
+           bottom: head.borderBottomLeftRadius, cardRadius: card.borderTopLeftRadius, ink: g('.k-card-title').color, thc: th.color,
+           band: (() => { const p = document.createElement('i'); p.style.color = 'var(--k-thead-c)'; document.body.append(p); const c = getComputedStyle(p).color; p.remove(); return getComputedStyle(document.documentElement).getPropertyValue('--k-thead-c').trim() ? c : ''; })() }; }"""
 
 
 class CardHead(KitPage):
@@ -28,6 +29,8 @@ class CardHead(KitPage):
                 self.assertNotEqual(r["head"], r["card"])
                 self.assertEqual(r["bottom"], "0px")
                 self.assertEqual(r["radius"] == "0px", r["cardRadius"] == "0px")
+                if r["band"]:  # a skin that sets --k-thead-c writes table and card head text in it
+                    self.assertEqual((r["thc"], r["ink"]), (r["band"], r["band"]))
 
     def test_overrides(self):
         r = self.show("classic", "<style>:root { --k-card-head-bg: rgb(1, 2, 3); --k-card-head-ink: rgb(4, 5, 6) }</style>")

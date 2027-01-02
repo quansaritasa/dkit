@@ -18,7 +18,6 @@
 [data-skin="terra"] :is(.k-status, .k-badge, .k-stat, .k-meter, .k-progress, .k-radial):not([class*="-primary"], [class*="-success"], [class*="-warn"], [class*="-danger"], [class*="-info"], [class*="-neutral"]) { --k-c: var(--k-accent) }
 [data-skin="terra"] :is(.k-status, .k-badge, .k-step):is([aria-current], [aria-selected="true"]) { --k-c: var(--k-terra-gold) }
 /* charts keep the colour-blind-safe series palette: only the frame takes the skin */
-[data-skin="terra"] :is(.k-table, .k-vtable) { --k-tbl-th-text: var(--k-thead-c) } /* header text on the band; kit.custom thtext/head still win */
 [data-skin="terra"] .k-chart { border-color: var(--k-terra-cream) }
 /* scrollbars: clay thumb on the plaster */
 [data-skin="terra"] * { scrollbar-color: var(--k-scroll-thumb) var(--k-soft) }

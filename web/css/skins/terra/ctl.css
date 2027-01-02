@@ -11,6 +11,7 @@
   border-color: transparent; /* band colours come from --k-thead-bg / --k-thead-c, so kit.custom can still recolour them */
   box-shadow: inset 0 .25rem 0 var(--k-terra-roof); border-radius: .875rem .875rem 0 0 /* the card's --k-r-lg top pair */
 }
+[data-skin="terra"] .k-card-head { --k-ink: var(--k-thead-c); --k-text: var(--k-thead-c); --k-muted: var(--k-thead-c); --k-accent-text: var(--k-thead-c) } /* subtitles, links and flat icon buttons in the band take the band text */
 [data-skin="terra"] .k-card-foot { border-color: var(--k-line) }
 /* buttons: periwinkle primary (the accent), periwinkle outline secondary, periwinkle tint when pressed */
 [data-skin="terra"] .k-btn.k-btn-primary { --k-c: var(--k-accent); --k-rest-line: var(--k-accent) }

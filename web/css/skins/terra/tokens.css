@@ -27,9 +27,10 @@
   --k-focus-w: 2px; --k-focus-color: var(--k-terra-gold);
   --k-fx-focus: 0 0 0 2px var(--k-terra-gold); --k-fx-ring-w: 2px;
   --k-ease-ctl: cubic-bezier(.3, .7, .3, 1); --k-fx-speed: .08s;
-  --k-thead-bg: var(--k-terra-wall); --k-thead-c: #f7f2e6; --k-card-head-ink: var(--k-thead-c); /* periwinkle wall band: table heads and card heads */
+  --k-thead-bg: var(--k-terra-wall); --k-thead-c: #f7f2e6; /* periwinkle wall band: table heads and card heads */
   --k-nav-hover-bg: color-mix(in srgb, #6c78aa 12%, transparent);
   --k-nav-sel-bg: var(--k-terra-peri-soft); --k-nav-sel-hover-bg: color-mix(in srgb, var(--k-terra-peri) 24%, transparent);
   --k-nav-sel-c: light-dark(#3e4870, #f4efe2); --k-nav-sel-sh: inset 2px 0 0 var(--k-terra-gold);
   --k-scroll-thumb: light-dark(#cdb98f, #5a6598); --k-scroll-thumb-hover: light-dark(#b8a275, #6c78aa);
+  --k-fx-hover-ring: 0 0 0 0 transparent; /* no kit hover halo: this skin keeps its own hover look */
 }

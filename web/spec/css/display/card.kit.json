@@ -22,7 +22,8 @@
     "--k-card-head-ink": {"doc": "head text and title color; default --k-head-ink, then --k-ink"},
     "--k-card-r": {"doc": "card corner radius, the head band's top corners follow; default --k-r-lg"},
     "--k-head-ink": {"doc": "shared header text color, used when --k-card-head-ink is unset; k-head-text reads it too"},
-    "--k-thead-bg": {"doc": "shared header tint, used when --k-card-head-bg is unset"}
+    "--k-thead-bg": {"doc": "shared header tint, used when --k-card-head-bg is unset"},
+    "--k-thead-c": {"doc": "shared header text colour (a skin's band text), used when --k-card-head-ink is unset"}
   },
   "examples": [
     {"title": "Full", "html": "<section class=\"k-card\"><header class=\"k-card-head\"><h3 class=\"k-card-title\">Usage</h3></header><div class=\"k-card-body\">42 runs</div><footer class=\"k-card-foot\"><button type=\"button\" class=\"k-btn\">Close</button></footer></section>"},

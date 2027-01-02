@@ -5,8 +5,9 @@
   --k-pixel-c: light-dark(#2f5fc4, #7ea6ff); /* the skin accent (gallery and kit.custom read --k-<skin>-c): block blue */
   --k-pixel-ink: light-dark(#1b1b1b, #000000); /* hard outline and block shadow */
   --k-pixel-wood: light-dark(#6b4a2b, #5a3d22); /* head band */
-  --k-pixel-gold: light-dark(#ffd23f, #ffd23f); /* band text, current item */
+  --k-pixel-gold: #ffd23f; /* band text, current item (the same in both themes) */
   --k-pixel-block: .375rem .375rem 0 var(--k-pixel-ink); --k-pixel-block-sm: .25rem .25rem 0 var(--k-pixel-ink);
+  --k-btn-sh: var(--k-pixel-block-sm); --k-btn-sh-press: 0 0 0 0 transparent; --k-btn-press: .25rem .25rem; /* buttons move into their block shadow when pressed */
   --k-bg: light-dark(#cfe8b0, #1d2a17); --k-bg-grad: linear-gradient(180deg, var(--k-bg) 0%, var(--k-bg) 100%);
   --k-surface: light-dark(#f3ecd9, #2b2a24); --k-raised: light-dark(#fbf6e8, #34322a);
   --k-soft: light-dark(#ebe2ca, #34322a); --k-sunken: light-dark(#dfd4b8, #1f1e19);
@@ -25,9 +26,10 @@
   --k-focus-w: 2px; --k-focus-color: var(--k-accent);
   --k-fx-focus: 0 0 0 2px var(--k-accent); --k-fx-ring-w: 2px;
   --k-ease-ctl: steps(2, end); --k-fx-speed: .08s; /* stepped, like a sprite */
-  --k-thead-bg: var(--k-pixel-wood); --k-thead-c: var(--k-pixel-gold); --k-card-head-ink: var(--k-thead-c);
+  --k-thead-bg: var(--k-pixel-wood); --k-thead-c: var(--k-pixel-gold);
   --k-nav-hover-bg: var(--k-soft);
   --k-nav-sel-bg: var(--k-pixel-ink); --k-nav-sel-hover-bg: var(--k-pixel-ink);
   --k-nav-sel-c: var(--k-pixel-gold); --k-nav-sel-sh: none;
   --k-scroll-thumb: light-dark(#8a7a55, #5e5844); --k-scroll-thumb-hover: var(--k-pixel-ink);
+  --k-fx-hover-ring: 0 0 0 0 transparent; /* no kit hover halo: this skin keeps its own hover look */
 }

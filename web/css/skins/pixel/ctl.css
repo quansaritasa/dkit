@@ -1,18 +1,18 @@
 /* skins/pixel/ctl.css — [data-skin="pixel"] rules: hard ink outlines, block shadows down-right, buttons that press into their shadow.
-   Imported after skins/pixel/tokens.css. No size changes: colour, border colour, shadows and a press nudge only. */
+   Imported after skins/pixel/tokens.css. No size changes: colour, border colour and shadows only. */
 /* surfaces: ink outline, block shadow */
 [data-skin="pixel"] :is(.k-card, .k-stat, .k-accordion, .k-list, .k-dialog, .k-win, .k-toast, .k-tasks) { border-color: var(--k-pixel-ink); box-shadow: var(--k-shadow-sm) }
 [data-skin="pixel"] :is(.k-menu, .k-popover, .k-tip) { border-color: var(--k-pixel-ink); box-shadow: var(--k-pixel-block-sm) }
 [data-skin="pixel"] .k-card-head { border-color: var(--k-pixel-ink) }
+[data-skin="pixel"] .k-card-head { --k-ink: var(--k-thead-c); --k-text: var(--k-thead-c); --k-muted: var(--k-thead-c); --k-accent-text: var(--k-thead-c) } /* subtitles, links and flat icon buttons in the band take the band text */
 [data-skin="pixel"] .k-card-foot { border-color: var(--k-pixel-ink) }
-/* buttons: block shadow; pressed moves into it */
-[data-skin="pixel"] .k-btn:not(.k-btn-flat, .k-btn-link) { border-color: var(--k-pixel-ink); box-shadow: var(--k-pixel-block-sm); --k-rest-line: var(--k-pixel-ink) }
+/* buttons: ink frame; the block shadow and the press come from --k-btn-sh / --k-btn-press in tokens.css */
+[data-skin="pixel"] .k-btn:not(.k-btn-flat, .k-btn-link) { border-color: var(--k-pixel-ink); --k-rest-line: var(--k-pixel-ink) }
 [data-skin="pixel"] .k-btn.k-btn-primary { --k-c: var(--k-accent) }
 [data-skin="pixel"] .k-btn:not(.k-btn-primary, .k-btn-success, .k-btn-warn, .k-btn-danger, .k-btn-info, .k-btn-neutral, .k-btn-flat, .k-btn-link) { background: var(--k-ctl-bg); color: var(--k-text) }
-[data-skin="pixel"] .k-btn:not(.k-btn-flat, .k-btn-link):is(:hover):not(:disabled, [aria-disabled="true"]) { filter: brightness(1.08) }
-[data-skin="pixel"] .k-btn:not(.k-btn-flat, .k-btn-link):is(:active, [aria-pressed="true"]):not(:disabled, [aria-disabled="true"]) { box-shadow: none; transform: translate(.25rem, .25rem) }
+[data-skin="pixel"] .k-btn:not(.k-btn-flat, .k-btn-link):hover:not(:disabled, [aria-disabled="true"]) { filter: brightness(1.08) }
 [data-skin="pixel"] .k-btn:focus-visible { outline: var(--k-focus-w) dashed var(--k-accent); outline-offset: 2px }
-/* fields: ink frame, a blue dashed ring on focus */
+/* fields: ink frame, blue frame and block shadow on focus */
 [data-skin="pixel"] :is(.k-input, .k-select, .k-textarea, .k-combobox, .k-combochip, .k-datepicker) { border-color: var(--k-pixel-ink) }
 [data-skin="pixel"] :is(.k-input, .k-select, .k-textarea, .k-combobox, .k-combochip, .k-datepicker):is(:focus, :focus-within) { border-color: var(--k-accent); box-shadow: var(--k-pixel-block-sm) }
 /* check, radio, switch: ink frame, blue when checked */
@@ -27,7 +27,5 @@
 [data-skin="pixel"] .k-table thead :is(td, th) { border-bottom-color: var(--k-pixel-ink) }
 [data-skin="pixel"] .k-list > * + * { border-top: 2px solid var(--k-line) }
 [data-skin="pixel"] .k-table th { border-bottom-width: 1px } /* the kit's header padding offsets a 1px rule; a 2px one puts the text off centre */
-[data-skin="pixel"] :is(.k-table, .k-vtable) { --k-tbl-th-text: var(--k-thead-c) } /* header text on the band; kit.custom thtext/head still win */
 [data-skin="pixel"] .k-chart { border-color: var(--k-pixel-ink) }
 [data-skin="pixel"] * { scrollbar-color: var(--k-scroll-thumb) var(--k-soft) }
-@media (prefers-reduced-motion: reduce) { [data-skin="pixel"] .k-btn { transform: none !important; transition-property: none !important } }

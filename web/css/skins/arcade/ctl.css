@@ -1,16 +1,16 @@
 /* skins/arcade/ctl.css — [data-skin="arcade"] rules: navy outlines with a solid lip, pressable buttons, pill tabs and chips.
-   Imported after skins/arcade/tokens.css. No size changes: colour, border colour, shadows and a press nudge only. */
+   Imported after skins/arcade/tokens.css. No size changes: colour, border colour and shadows only. */
 /* surfaces: navy outline, solid lip under them */
 [data-skin="arcade"] :is(.k-card, .k-stat, .k-accordion, .k-list, .k-dialog, .k-win, .k-toast, .k-tasks) { border-color: var(--k-arcade-line); box-shadow: var(--k-shadow-sm) }
 [data-skin="arcade"] :is(.k-menu, .k-popover, .k-tip) { border-color: var(--k-arcade-line); box-shadow: var(--k-arcade-lip) }
 [data-skin="arcade"] .k-card-head { border-color: var(--k-arcade-line) }
+[data-skin="arcade"] .k-card-head { --k-ink: var(--k-thead-c); --k-text: var(--k-thead-c); --k-muted: var(--k-thead-c); --k-accent-text: var(--k-thead-c) } /* subtitles, links and flat icon buttons in the band take the band text */
 [data-skin="arcade"] .k-card-foot { border-color: var(--k-line) }
-/* buttons: a solid lip that the button drops onto when pressed */
-[data-skin="arcade"] .k-btn:not(.k-btn-flat, .k-btn-link) { border-color: var(--k-arcade-line); box-shadow: var(--k-arcade-lip); --k-rest-line: var(--k-arcade-line) }
+/* buttons: navy frame; the lip and the press come from --k-btn-sh / --k-btn-press in tokens.css */
+[data-skin="arcade"] .k-btn:not(.k-btn-flat, .k-btn-link) { border-color: var(--k-arcade-line); --k-rest-line: var(--k-arcade-line) }
 [data-skin="arcade"] .k-btn.k-btn-primary { --k-c: var(--k-accent) }
 [data-skin="arcade"] .k-btn:not(.k-btn-primary, .k-btn-success, .k-btn-warn, .k-btn-danger, .k-btn-info, .k-btn-neutral, .k-btn-flat, .k-btn-link) { background: var(--k-ctl-bg); color: var(--k-text) }
-[data-skin="arcade"] .k-btn:not(.k-btn-flat, .k-btn-link):is(:hover):not(:disabled, [aria-disabled="true"]) { filter: brightness(1.06) }
-[data-skin="arcade"] .k-btn:not(.k-btn-flat, .k-btn-link):is(:active, [aria-pressed="true"]):not(:disabled, [aria-disabled="true"]) { box-shadow: 0 1px 0 var(--k-arcade-line); transform: translateY(.1875rem) }
+[data-skin="arcade"] .k-btn:not(.k-btn-flat, .k-btn-link):hover:not(:disabled, [aria-disabled="true"]) { filter: brightness(1.06) }
 [data-skin="arcade"] .k-btn:focus-visible { outline: var(--k-focus-w) solid var(--k-accent); outline-offset: 2px }
 /* fields: navy frame, purple ring on focus */
 [data-skin="arcade"] :is(.k-input, .k-select, .k-textarea, .k-combobox, .k-combochip, .k-datepicker) { border-color: var(--k-arcade-line) }
@@ -19,16 +19,14 @@
 [data-skin="arcade"] :is(.k-check, .k-radio, .k-switch) { --k-c: var(--k-accent); border-color: var(--k-arcade-line) }
 [data-skin="arcade"] :is(.k-check, .k-radio, .k-switch):focus-visible { outline: var(--k-focus-w) solid var(--k-accent); outline-offset: 2px }
 /* tabs and chips: pills, the selected one solid purple with a navy outline */
-[data-skin="arcade"] .k-tab { border-radius: 99rem }
+[data-skin="arcade"] .k-tab { border-radius: var(--k-r-pill) }
 [data-skin="arcade"] .k-tab[aria-selected="true"] { background: var(--k-accent); color: var(--k-on-accent); box-shadow: inset 0 0 0 2px var(--k-arcade-line) }
 [data-skin="arcade"] .k-tab::after { background: transparent }
-[data-skin="arcade"] :is(.k-badge, .k-status) { border-radius: 99rem }
+[data-skin="arcade"] :is(.k-badge, .k-status) { border-radius: var(--k-r-pill) }
 [data-skin="arcade"] .k-menu-item:is(:hover, :focus-visible) { background: var(--k-arcade-soft); color: var(--k-text) }
 [data-skin="arcade"] :is(.k-status, .k-badge, .k-step):is([aria-current], [aria-selected="true"]) { --k-c: var(--k-arcade-gold) }
 /* tables and charts: navy rule under the head */
 [data-skin="arcade"] .k-table thead :is(td, th) { border-bottom-color: var(--k-arcade-line) }
 [data-skin="arcade"] .k-table th { border-bottom-width: 1px } /* the kit's header padding offsets a 1px rule; a 2px one puts the text off centre */
-[data-skin="arcade"] :is(.k-table, .k-vtable) { --k-tbl-th-text: var(--k-thead-c) } /* header text on the band; kit.custom thtext/head still win */
 [data-skin="arcade"] .k-chart { border-color: var(--k-arcade-line) }
 [data-skin="arcade"] * { scrollbar-color: var(--k-scroll-thumb) var(--k-soft) }
-@media (prefers-reduced-motion: reduce) { [data-skin="arcade"] .k-btn { transform: none !important; transition-property: none !important } }

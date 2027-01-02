@@ -6,12 +6,12 @@
 .k-card-flat { box-shadow: none }
 .k-card-hover { cursor: pointer; --k-fx-shadow: var(--k-shadow); transition: transform var(--k-fx-speed) var(--k-ease), box-shadow var(--k-fx-speed) var(--k-ease-ctl), border-color var(--k-fx-speed) var(--k-ease-ctl) }
 .k-card-hover:hover { box-shadow: var(--k-fx-shadow); border-color: var(--k-line-strong) } /* add k-fx-lift to also lift it */
-/* header band: --k-card-head-bg / --k-card-head-ink, default the table header tint (--k-thead-bg), so every skin tints both alike */
+/* header band: --k-card-head-bg / --k-card-head-ink, default the table header tint (--k-thead-bg) and its text (--k-thead-c), so every skin tints both alike */
 .k-card-head { display: flex; align-items: center; gap: var(--k-s-3); box-sizing: border-box; min-height: var(--k-head-h); padding: 0 var(--k-s-4); border-bottom: var(--k-bw) solid var(--k-border);
-  background: var(--k-card-head-bg, var(--k-thead-bg, color-mix(in srgb, var(--k-accent) 10%, var(--k-surface)))); color: var(--k-card-head-ink, var(--k-head-ink, var(--k-ink)));
+  background: var(--k-card-head-bg, var(--k-thead-bg, color-mix(in srgb, var(--k-accent) 10%, var(--k-surface)))); color: var(--k-card-head-ink, var(--k-thead-c, var(--k-head-ink, var(--k-ink))));
   border-radius: max(0rem, calc(var(--k-card-r, var(--k-r-lg)) - var(--k-bw))) max(0rem, calc(var(--k-card-r, var(--k-r-lg)) - var(--k-bw))) 0 0 }
 .k-card-title { margin: 0; font-size: var(--k-fs-lg); font-weight: 650; letter-spacing: -.01em; color: var(--k-head-ink, var(--k-ink)) }
-.k-card-head .k-card-title { color: var(--k-card-head-ink, var(--k-head-ink, var(--k-ink))) }
+.k-card-head .k-card-title { color: var(--k-card-head-ink, var(--k-thead-c, var(--k-head-ink, var(--k-ink)))) }
 .k-card-body { padding: var(--k-s-4) var(--k-s-4) }
 .k-card-foot { padding: var(--k-s-3) var(--k-s-4); border-top: var(--k-bw) solid var(--k-border) }
 /* .k-card-align on a grid (.k-cols-N): each card spans 3 rows (head, body, foot) of the grid, so heads, bodies and foots line up across cards of unequal content. Give every card all three parts. */
@@ -58,9 +58,9 @@ button.k-meter:hover, a.k-meter:hover { border-color: var(--k-line-strong); box-
 
 /* ---------- Table: k-table [k-table-striped] [k-table-hover] [k-table-compact] [k-table-sticky] (bounds its k-table-wrap to --k-table-h, default 70dvh, so the header has a scroller to stick to); th[aria-sort] for sortable. Header bg: --k-thead-bg (default accent 10% on surface), set on :root, a theme, or any ancestor ---------- */
 /* colours: --k-tbl-th-text -th-bg -row-bg -alt-bg (striped) -text -hover-text -hover-bg -sel-text -sel-bg, set on the table (skins and kit.custom do) */
-.k-table, .k-vtable { --k-tbl-th-text: var(--k-ink); --k-tbl-th-bg: var(--k-thead-bg, color-mix(in srgb, var(--k-accent) 10%, var(--k-surface))); --k-tbl-row-bg: transparent; --k-tbl-alt-bg: var(--k-soft); --k-tbl-text: var(--k-text);
+.k-table, .k-vtable { --k-tbl-th-text: var(--k-thead-c, var(--k-ink)); --k-tbl-th-bg: var(--k-thead-bg, color-mix(in srgb, var(--k-accent) 10%, var(--k-surface))); --k-tbl-row-bg: transparent; --k-tbl-alt-bg: var(--k-soft); --k-tbl-text: var(--k-text);
   --k-tbl-hover-text: var(--k-tbl-text); --k-tbl-hover-bg: var(--k-soft); --k-tbl-sel-text: var(--k-tbl-text); --k-tbl-sel-bg: var(--k-accent-soft) }
-.k-vtable { --k-tbl-th-text: var(--k-muted); --k-tbl-row-bg: var(--k-surface) }
+.k-vtable { --k-tbl-th-text: var(--k-thead-c, var(--k-muted)); --k-tbl-row-bg: var(--k-surface) }
 .k-table-wrap { overflow: auto; border: var(--k-bw) solid var(--k-border); border-radius: var(--k-r-lg); background: var(--k-surface); box-shadow: var(--k-shadow-sm) }
 .k-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: var(--k-fs-md); color: var(--k-tbl-text) }
 .k-table th { text-align: left; font-size: var(--k-fs-xs); font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--k-tbl-th-text); background: var(--k-tbl-th-bg); padding: calc(var(--k-s-2) + .0625rem) var(--k-s-3) var(--k-s-2); border-bottom: var(--k-bw) solid var(--k-border); white-space: nowrap; height: var(--k-head-h); box-sizing: border-box; text-box: trim-both cap alphabetic } /* trim to cap height and baseline: the text centres by its letters, whatever the font metrics; the 1px extra top pad balances the bottom rule */
@@ -81,10 +81,10 @@ button.k-meter:hover, a.k-meter:hover { border-color: var(--k-line-strong); box-
 .k-table-wrap:has(.k-table-sticky), .k-table-wrap.k-table-sticky { background: linear-gradient(var(--k-thead-bg, color-mix(in srgb, var(--k-accent) 10%, var(--k-surface))) calc(var(--k-head-h) - 1px), var(--k-line) 0) top / 100% var(--k-head-h) no-repeat, var(--k-surface) }
 .k-table tr[aria-selected="true"] td { background: var(--k-tbl-sel-bg); color: var(--k-tbl-sel-text) }
 .k-table th[aria-sort], .k-vtable-th[aria-sort] { cursor: pointer; user-select: none }
-.k-table th[aria-sort]:hover, .k-vtable-th[aria-sort]:hover { color: var(--k-ink) }
+.k-table th[aria-sort]:hover, .k-vtable-th[aria-sort]:hover { color: var(--k-thead-c, var(--k-ink)) } /* a skin with a coloured band (--k-thead-c) keeps its band text */
 .k-table th[aria-sort]::after, .k-vtable-th[aria-sort]::after { content: "↕"; display: inline-block; width: 1em; text-align: center; margin-inline-start: var(--k-s-2); opacity: .35 } /* fixed box: ↕ ↑ ↓ differ in width, and the header text must not move when the sort state changes */
-.k-table th[aria-sort="ascending"]::after, .k-vtable-th[aria-sort="ascending"]::after { content: "↑"; opacity: 1; color: var(--k-accent-text) }
-.k-table th[aria-sort="descending"]::after, .k-vtable-th[aria-sort="descending"]::after { content: "↓"; opacity: 1; color: var(--k-accent-text) }
+.k-table th[aria-sort="ascending"]::after, .k-vtable-th[aria-sort="ascending"]::after { content: "↑"; opacity: 1; color: var(--k-thead-c, var(--k-accent-text)) }
+.k-table th[aria-sort="descending"]::after, .k-vtable-th[aria-sort="descending"]::after { content: "↓"; opacity: 1; color: var(--k-thead-c, var(--k-accent-text)) }
 
 /* ---------- Data grid: vtable(columns, rows). Every size is rem, so zoom and root font size scale it. Height: --k-vtable-h ---------- */
 .k-vtable { --k-vtable-row: 2.25rem; display: flex; flex-direction: column; height: var(--k-vtable-h, 24rem); min-height: 0; overflow: hidden; border: var(--k-bw) solid var(--k-border); border-radius: var(--k-r-lg); background: var(--k-surface); box-shadow: var(--k-shadow-sm); font-size: var(--k-fs-md); color: var(--k-tbl-text) }

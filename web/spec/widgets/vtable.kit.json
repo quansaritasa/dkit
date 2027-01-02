@@ -84,6 +84,7 @@
     "--k-vtable-h": {"doc": "height"},
     "--k-vtable-row": {"doc": "row height"},
     "--k-thead-bg": {"doc": "header background"},
+    "--k-thead-c": {"doc": "header text colour on the band; default --k-muted"},
     "--k-tbl-th-text": {"doc": "header text"},
     "--k-tbl-th-bg": {"doc": "header fill (defaults to --k-thead-bg)"},
     "--k-tbl-text": {"doc": "row text"},

@@ -1,37 +1,36 @@
 /* skins/league/ctl.css — [data-skin="league"] rules: soft grey frames with a lip, pressable buttons, pill tabs, orange focus.
-   Imported after skins/league/tokens.css. No size changes: colour, border colour, shadows and a press nudge only. */
+   Imported after skins/league/tokens.css. No size changes: colour, border colour and shadows only. */
 /* surfaces: soft frame, grey lip */
 [data-skin="league"] :is(.k-card, .k-stat, .k-accordion, .k-list, .k-dialog, .k-win, .k-toast, .k-tasks) { border-color: var(--k-border); box-shadow: var(--k-shadow-sm) }
 [data-skin="league"] :is(.k-menu, .k-popover, .k-tip) { border-color: var(--k-border); box-shadow: var(--k-league-lip) }
 [data-skin="league"] .k-card-head { border-color: transparent }
+[data-skin="league"] .k-card-head { --k-ink: var(--k-thead-c); --k-text: var(--k-thead-c); --k-muted: var(--k-thead-c); --k-accent-text: var(--k-thead-c) } /* subtitles, links and flat icon buttons in the band take the band text */
 [data-skin="league"] .k-card-foot { border-color: var(--k-line) }
-/* buttons: no outline on filled ones, a darker lip of their own colour; plain ones keep the grey frame */
-[data-skin="league"] .k-btn:not(.k-btn-flat, .k-btn-link) { box-shadow: 0 .25rem 0 color-mix(in srgb, var(--k-c, var(--k-border-strong)) 70%, #000000); border-color: transparent; --k-rest-line: transparent }
+/* buttons: no outline on filled ones, a darker lip of their own colour; plain ones keep the grey frame and lip. Inside a kit.custom depth container the depth lift wins. The press comes from --k-btn-press */
+[data-skin="league"] .k-btn:not(.k-btn-flat, .k-btn-link) { border-color: transparent; --k-rest-line: transparent }
+[data-skin="league"] .k-btn:is(.k-btn-primary, .k-btn-success, .k-btn-warn, .k-btn-danger, .k-btn-info, .k-btn-neutral):not(.k-btn-soft, [data-k-custom~="depth"] *) { --k-btn-sh: 0 .25rem 0 color-mix(in srgb, var(--k-c) 70%, var(--k-league-shade)) }
 [data-skin="league"] .k-btn.k-btn-primary { --k-c: var(--k-accent) }
 [data-skin="league"] .k-btn:not(.k-btn-primary, .k-btn-success, .k-btn-warn, .k-btn-danger, .k-btn-info, .k-btn-neutral, .k-btn-flat, .k-btn-link) {
-  background: var(--k-ctl-bg); color: var(--k-accent-text); border-color: var(--k-border); box-shadow: var(--k-league-lip); --k-rest-line: var(--k-border)
+  background: var(--k-ctl-bg); color: var(--k-accent-text); border-color: var(--k-border); --k-rest-line: var(--k-border)
 }
-[data-skin="league"] .k-btn:not(.k-btn-flat, .k-btn-link):is(:hover):not(:disabled, [aria-disabled="true"]) { filter: brightness(1.05) }
-[data-skin="league"] .k-btn:not(.k-btn-flat, .k-btn-link):is(:active, [aria-pressed="true"]):not(:disabled, [aria-disabled="true"]) { box-shadow: none; transform: translateY(.25rem) }
+[data-skin="league"] .k-btn:not(.k-btn-flat, .k-btn-link):hover:not(:disabled, [aria-disabled="true"]) { filter: brightness(1.05) }
 [data-skin="league"] .k-btn:focus-visible { outline: var(--k-focus-w) solid var(--k-league-orange); outline-offset: 2px }
 /* fields: soft frame, thicker grey lip, blue frame on focus */
 [data-skin="league"] :is(.k-input, .k-select, .k-textarea, .k-combobox, .k-combochip, .k-datepicker) { border-color: var(--k-border); background: var(--k-soft) }
 [data-skin="league"] :is(.k-input, .k-select, .k-textarea, .k-combobox, .k-combochip, .k-datepicker):is(:focus, :focus-within) { border-color: var(--k-accent); background: var(--k-ctl-bg); box-shadow: 0 0 0 2px var(--k-accent-ring) }
-/* check, radio, switch: green-free, blue when checked */
+/* check, radio, switch: grey frame, blue when checked */
 [data-skin="league"] :is(.k-check, .k-radio, .k-switch) { --k-c: var(--k-accent); border-color: var(--k-border-strong) }
 [data-skin="league"] :is(.k-check, .k-radio, .k-switch):focus-visible { outline: var(--k-focus-w) solid var(--k-league-orange); outline-offset: 2px }
 /* tabs and chips: pills, the selected one tinted blue with a blue frame */
-[data-skin="league"] .k-tab { border-radius: 99rem }
+[data-skin="league"] .k-tab { border-radius: var(--k-r-pill) }
 [data-skin="league"] .k-tab[aria-selected="true"] { background: var(--k-nav-sel-bg); color: var(--k-nav-sel-c); box-shadow: var(--k-nav-sel-sh) }
 [data-skin="league"] .k-tab::after { background: transparent }
-[data-skin="league"] :is(.k-badge, .k-status) { border-radius: 99rem }
+[data-skin="league"] :is(.k-badge, .k-status) { border-radius: var(--k-r-pill) }
 [data-skin="league"] .k-menu-item:is(:hover, :focus-visible) { background: var(--k-nav-sel-bg); color: var(--k-nav-sel-c) }
 [data-skin="league"] :is(.k-status, .k-badge, .k-step):is([aria-current], [aria-selected="true"]) { --k-c: var(--k-league-orange) }
 /* tables, lists, charts: soft rules */
 [data-skin="league"] .k-table :is(td, th) { border-bottom-color: var(--k-line) }
 [data-skin="league"] .k-list > * + * { border-top: 2px solid var(--k-line) }
 [data-skin="league"] .k-table th { border-bottom-width: 1px } /* the kit's header padding offsets a 1px rule; a 2px one puts the text off centre */
-[data-skin="league"] :is(.k-table, .k-vtable) { --k-tbl-th-text: var(--k-thead-c) } /* header text on the band; kit.custom thtext/head still win */
 [data-skin="league"] .k-chart { border-color: var(--k-border) }
 [data-skin="league"] * { scrollbar-color: var(--k-scroll-thumb) var(--k-soft) }
-@media (prefers-reduced-motion: reduce) { [data-skin="league"] .k-btn { transform: none !important; transition-property: none !important } }

@@ -22,4 +22,5 @@
   --k-thead-bg: color-mix(in srgb, var(--k-ink-c) 10%, var(--k-ink-paper)); /* blue-washed header band */
   --k-nav-hover-bg: color-mix(in srgb, var(--k-ink-c) 7%, transparent); --k-nav-hover-c: var(--k-ink-c); /* sidebar rows: a wash of pen blue, deeper when selected */
   --k-nav-sel-bg: color-mix(in srgb, var(--k-ink-c) 14%, transparent); --k-nav-sel-hover-bg: color-mix(in srgb, var(--k-ink-c) 19%, transparent); --k-nav-sel-c: var(--k-ink-c);
+  --k-fx-hover-ring: 0 0 0 0 transparent; /* no kit hover halo: this skin keeps its own hover look */
 }
