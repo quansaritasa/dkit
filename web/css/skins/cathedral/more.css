@@ -1,0 +1,25 @@
+/* skins/cathedral/more.css — [data-skin="cathedral"] rules: menus, tabs, tables, lists, status, popups, charts, scrollbars.
+   Imported after skins/cathedral/ctl.css. No clip-path (it would cut dropdowns and tooltips); colour, radii and inset shadows only. */
+/* menus and popovers: cream trim frame drawn with inset shadows */
+[data-skin="cathedral"] :is(.k-menu, .k-popover, .k-tip) {
+  border-color: var(--k-cathedral-cream);
+  box-shadow: inset 0 0 0 1px var(--k-surface), inset 0 0 0 2px color-mix(in srgb, var(--k-cathedral-cream) 70%, transparent), var(--k-shadow)
+}
+[data-skin="cathedral"] .k-menu-item:is(:hover, :focus-visible, [aria-selected="true"], [aria-current="true"]) { background: var(--k-nav-sel-bg); color: var(--k-nav-sel-c) }
+/* tabs: pointed-arch top, gold when selected */
+[data-skin="cathedral"] .k-tab { border-radius: .25rem 1rem 0 0 }
+[data-skin="cathedral"] .k-tab::after { background: var(--k-cathedral-gold) }
+[data-skin="cathedral"] .k-tab[aria-selected="true"] { color: var(--k-nav-sel-c); background: var(--k-nav-sel-bg); box-shadow: inset 0 0 0 1px var(--k-cathedral-gold) }
+/* tables and lists: balustrade rows, a near-black hairline with a faint cream repeat, and the tinted head band */
+[data-skin="cathedral"] :is(.k-table, .k-vtable) :is(th, thead) { background: var(--k-thead-bg) }
+[data-skin="cathedral"] .k-table :is(td, th) { border-bottom: 1px solid var(--k-cathedral-dark); box-shadow: inset 0 -2px 0 color-mix(in srgb, var(--k-cathedral-cream) 22%, transparent) }
+[data-skin="cathedral"] .k-table thead :is(td, th) { box-shadow: none }
+[data-skin="cathedral"] .k-list > * + * { border-top: 1px solid var(--k-cathedral-dark); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--k-cathedral-cream) 22%, transparent) }
+/* status, badges, metrics: terracotta accent, gold when active */
+[data-skin="cathedral"] :is(.k-status, .k-badge, .k-stat, .k-meter, .k-progress, .k-radial) { --k-c: var(--k-cathedral-c) }
+[data-skin="cathedral"] :is(.k-status, .k-badge, .k-step):is([aria-current], [aria-selected="true"]) { --k-c: var(--k-cathedral-gold) }
+/* charts keep the colour-blind-safe series palette: only the frame and axis lines take the skin */
+[data-skin="cathedral"] :is(.k-chart) { border-color: var(--k-cathedral-cream) }
+/* scrollbars: slate thumb with a cream edge */
+[data-skin="cathedral"] ::-webkit-scrollbar-thumb { border-color: var(--k-cathedral-cream) }
+[data-skin="cathedral"] * { scrollbar-color: var(--k-scroll-thumb) var(--k-soft) }
